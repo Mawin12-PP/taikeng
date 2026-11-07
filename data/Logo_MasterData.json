@@ -1,0 +1,2121 @@
+[
+  {
+    "id": "LOGO_001",
+    "brand_name": "Apple",
+    "category": "Tech",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/f/fa/Apple_logo_black.svg",
+    "color_palette": "#000000, #A2AAAD",
+    "is_color_playable": false,
+    "zoom_config": {
+      "zoom_level": 3.0,
+      "focus_x": 75,
+      "focus_y": 42
+    }
+  },
+  {
+    "id": "LOGO_002",
+    "brand_name": "Google",
+    "category": "Tech",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/2/2f/Google_2015_logo.svg",
+    "color_palette": "#4285F4, #EA4335, #FBBC05, #34A853",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 2.8,
+      "focus_x": 30,
+      "focus_y": 50
+    }
+  },
+  {
+    "id": "LOGO_003",
+    "brand_name": "Microsoft",
+    "category": "Tech",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/9/96/Microsoft_logo_%282012%29.svg",
+    "color_palette": "#F25022, #7FBA00, #00A4EF, #FFB900",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 2.5,
+      "focus_x": 45,
+      "focus_y": 45
+    }
+  },
+  {
+    "id": "LOGO_004",
+    "brand_name": "Meta",
+    "category": "Tech",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/7/7b/Meta_Platforms_Inc._logo.svg",
+    "color_palette": "#0081FB, #0064E0, #FFFFFF",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 2.8,
+      "focus_x": 50,
+      "focus_y": 50
+    }
+  },
+  {
+    "id": "LOGO_005",
+    "brand_name": "Instagram",
+    "category": "Tech",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/e/e7/Instagram_logo_2016.svg",
+    "color_palette": "#E4405F, #833AB4, #FCAF45",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 2.8,
+      "focus_x": 75,
+      "focus_y": 30
+    }
+  },
+  {
+    "id": "LOGO_006",
+    "brand_name": "YouTube",
+    "category": "Tech",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/0/09/YouTube_full-color_icon_%282017%29.svg",
+    "color_palette": "#FF0000, #282828, #FFFFFF",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 3.0,
+      "focus_x": 48,
+      "focus_y": 50
+    }
+  },
+  {
+    "id": "LOGO_007",
+    "brand_name": "Netflix",
+    "category": "Entertainment",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/0/08/Netflix_2015_logo.svg",
+    "color_palette": "#E50914, #000000",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 3.0,
+      "focus_x": 35,
+      "focus_y": 50
+    }
+  },
+  {
+    "id": "LOGO_008",
+    "brand_name": "Spotify",
+    "category": "Entertainment",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/8/84/Spotify_icon.svg",
+    "color_palette": "#1DB954, #191414",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 2.8,
+      "focus_x": 48,
+      "focus_y": 52
+    }
+  },
+  {
+    "id": "LOGO_009",
+    "brand_name": "Amazon",
+    "category": "Retail",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/a/a9/Amazon_logo.svg",
+    "color_palette": "#FF9900, #146EB4, #000000",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 3.0,
+      "focus_x": 65,
+      "focus_y": 70
+    }
+  },
+  {
+    "id": "LOGO_010",
+    "brand_name": "TikTok",
+    "category": "Tech",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/a/a6/Tiktok_icon.svg",
+    "color_palette": "#000000, #00F2FE, #FE2C55",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 3.0,
+      "focus_x": 55,
+      "focus_y": 45
+    }
+  },
+  {
+    "id": "LOGO_011",
+    "brand_name": "Twitter / X",
+    "category": "Tech",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/6/6f/Logo_of_Twitter.svg",
+    "color_palette": "#1DA1F2, #FFFFFF",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 3.0,
+      "focus_x": 65,
+      "focus_y": 35
+    }
+  },
+  {
+    "id": "LOGO_012",
+    "brand_name": "LINE",
+    "category": "Tech",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/4/41/LINE_logo.svg",
+    "color_palette": "#06C755, #FFFFFF",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 2.8,
+      "focus_x": 50,
+      "focus_y": 50
+    }
+  },
+  {
+    "id": "LOGO_013",
+    "brand_name": "Shopee",
+    "category": "Retail",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/f/fe/Shopee.svg",
+    "color_palette": "#EE4D2D, #FFFFFF",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 2.8,
+      "focus_x": 50,
+      "focus_y": 45
+    }
+  },
+  {
+    "id": "LOGO_014",
+    "brand_name": "Grab",
+    "category": "Tech",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/f/f6/Grab_Logo.svg",
+    "color_palette": "#00B14F, #FFFFFF",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 2.8,
+      "focus_x": 45,
+      "focus_y": 50
+    }
+  },
+  {
+    "id": "LOGO_015",
+    "brand_name": "Lazada",
+    "category": "Retail",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/4/4d/Lazada_%282019%29.svg",
+    "color_palette": "#0F146D, #F5115C, #FF6600",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 2.8,
+      "focus_x": 50,
+      "focus_y": 45
+    }
+  },
+  {
+    "id": "LOGO_016",
+    "brand_name": "Twitch",
+    "category": "Entertainment",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/2/26/Twitch_logo.svg",
+    "color_palette": "#9146FF, #000000, #FFFFFF",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 2.8,
+      "focus_x": 55,
+      "focus_y": 45
+    }
+  },
+  {
+    "id": "LOGO_017",
+    "brand_name": "Telegram",
+    "category": "Tech",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/8/82/Telegram_logo.svg",
+    "color_palette": "#2AABEE, #FFFFFF",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 3.0,
+      "focus_x": 52,
+      "focus_y": 48
+    }
+  },
+  {
+    "id": "LOGO_018",
+    "brand_name": "Pinterest",
+    "category": "Tech",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/0/08/Pinterest-logo.png",
+    "color_palette": "#E60023, #FFFFFF",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 3.0,
+      "focus_x": 50,
+      "focus_y": 45
+    }
+  },
+  {
+    "id": "LOGO_019",
+    "brand_name": "Reddit",
+    "category": "Tech",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/b/b4/Reddit_logo.svg",
+    "color_palette": "#FF4500, #FFFFFF",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 3.0,
+      "focus_x": 65,
+      "focus_y": 30
+    }
+  },
+  {
+    "id": "LOGO_020",
+    "brand_name": "LinkedIn",
+    "category": "Tech",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/c/ca/LinkedIn_logo_initials.png",
+    "color_palette": "#0A66C2, #FFFFFF",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 2.8,
+      "focus_x": 50,
+      "focus_y": 50
+    }
+  },
+  {
+    "id": "LOGO_021",
+    "brand_name": "WhatsApp",
+    "category": "Tech",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg",
+    "color_palette": "#25D366, #FFFFFF",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 3.0,
+      "focus_x": 45,
+      "focus_y": 45
+    }
+  },
+  {
+    "id": "LOGO_022",
+    "brand_name": "Uber",
+    "category": "Tech",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/c/cc/Uber_logo_2018.png",
+    "color_palette": "#000000, #FFFFFF",
+    "is_color_playable": false,
+    "zoom_config": {
+      "zoom_level": 2.5,
+      "focus_x": 50,
+      "focus_y": 50
+    }
+  },
+  {
+    "id": "LOGO_023",
+    "brand_name": "Airbnb",
+    "category": "Tech",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/6/69/Airbnb_Logo_B%C3%A9lo.svg",
+    "color_palette": "#FF5A5F, #00A699, #FC642D",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 3.0,
+      "focus_x": 50,
+      "focus_y": 40
+    }
+  },
+  {
+    "id": "LOGO_024",
+    "brand_name": "Samsung",
+    "category": "Tech",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/a/a7/Samsung_logo.svg",
+    "color_palette": "#1428A0, #FFFFFF",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 2.5,
+      "focus_x": 45,
+      "focus_y": 61
+    }
+  },
+  {
+    "id": "LOGO_025",
+    "brand_name": "Sony",
+    "category": "Tech",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/c/ca/Sony_logo.svg",
+    "color_palette": "#000000, #FFFFFF",
+    "is_color_playable": false,
+    "zoom_config": {
+      "zoom_level": 2.9,
+      "focus_x": 39,
+      "focus_y": 43
+    }
+  },
+  {
+    "id": "LOGO_026",
+    "brand_name": "Nintendo",
+    "category": "Entertainment",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/b/b3/Nintendo_red_logo.svg",
+    "color_palette": "#E60012, #FFFFFF",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 2.4,
+      "focus_x": 50,
+      "focus_y": 47
+    }
+  },
+  {
+    "id": "LOGO_027",
+    "brand_name": "PlayStation",
+    "category": "Entertainment",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/0/00/PlayStation_logo.svg",
+    "color_palette": "#003791, #0070D1",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 3.0,
+      "focus_x": 38,
+      "focus_y": 47
+    }
+  },
+  {
+    "id": "LOGO_028",
+    "brand_name": "Xbox",
+    "category": "Entertainment",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/f/f9/Xbox_one_logo.svg",
+    "color_palette": "#107C10, #0E7A0D, #FFFFFF",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 3.1,
+      "focus_x": 62,
+      "focus_y": 62
+    }
+  },
+  {
+    "id": "LOGO_029",
+    "brand_name": "Xiaomi",
+    "category": "Tech",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/2/29/Xiaomi_logo.svg",
+    "color_palette": "#FF6900, #FFFFFF",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 2.5,
+      "focus_x": 50,
+      "focus_y": 41
+    }
+  },
+  {
+    "id": "LOGO_030",
+    "brand_name": "Canon",
+    "category": "Tech",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/8/8d/Canon_logo.svg",
+    "color_palette": "#CC0000, #000000",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 2.4,
+      "focus_x": 43,
+      "focus_y": 58
+    }
+  },
+  {
+    "id": "LOGO_031",
+    "brand_name": "Intel",
+    "category": "Tech",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/8/85/Intel_logo_2023.svg",
+    "color_palette": "#0068B5, #00C7FD",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 2.7,
+      "focus_x": 42,
+      "focus_y": 38
+    }
+  },
+  {
+    "id": "LOGO_032",
+    "brand_name": "AMD",
+    "category": "Tech",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/7/7c/AMD_Logo.svg",
+    "color_palette": "#ED1C24, #000000",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 3.1,
+      "focus_x": 40,
+      "focus_y": 45
+    }
+  },
+  {
+    "id": "LOGO_033",
+    "brand_name": "Nvidia",
+    "category": "Tech",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/2/21/Nvidia_logo.svg",
+    "color_palette": "#76B900, #000000",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 3.1,
+      "focus_x": 54,
+      "focus_y": 52
+    }
+  },
+  {
+    "id": "LOGO_034",
+    "brand_name": "LG",
+    "category": "Tech",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/8/8d/LG_logo_%282014%29.svg",
+    "color_palette": "#A50034, #6B6868",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 2.9,
+      "focus_x": 43,
+      "focus_y": 39
+    }
+  },
+  {
+    "id": "LOGO_035",
+    "brand_name": "Panasonic",
+    "category": "Tech",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/9/95/Panasonic_logo.svg",
+    "color_palette": "#004098, #FFFFFF",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 3.0,
+      "focus_x": 47,
+      "focus_y": 59
+    }
+  },
+  {
+    "id": "LOGO_036",
+    "brand_name": "Dell",
+    "category": "Tech",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/1/18/Dell_logo_2016.svg",
+    "color_palette": "#007DB8, #444444",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 3.2,
+      "focus_x": 44,
+      "focus_y": 50
+    }
+  },
+  {
+    "id": "LOGO_037",
+    "brand_name": "HP",
+    "category": "Tech",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/a/ad/HP_logo_2012.svg",
+    "color_palette": "#0096D6, #000000",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 3.1,
+      "focus_x": 57,
+      "focus_y": 55
+    }
+  },
+  {
+    "id": "LOGO_038",
+    "brand_name": "Lenovo",
+    "category": "Tech",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/b/b8/Lenovo_logo_2015.svg",
+    "color_palette": "#E2231A, #000000",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 2.6,
+      "focus_x": 45,
+      "focus_y": 50
+    }
+  },
+  {
+    "id": "LOGO_039",
+    "brand_name": "Asus",
+    "category": "Tech",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/d/de/Asus-Logo.svg",
+    "color_palette": "#00539B, #000000",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 3.1,
+      "focus_x": 57,
+      "focus_y": 55
+    }
+  },
+  {
+    "id": "LOGO_040",
+    "brand_name": "Acer",
+    "category": "Tech",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/0/00/Acer_2011.svg",
+    "color_palette": "#83B81A, #000000",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 2.9,
+      "focus_x": 54,
+      "focus_y": 49
+    }
+  },
+  {
+    "id": "LOGO_041",
+    "brand_name": "Vivo",
+    "category": "Tech",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/e/e5/Vivo_logo_2019.svg",
+    "color_palette": "#415FFF, #FFFFFF",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 3.0,
+      "focus_x": 41,
+      "focus_y": 47
+    }
+  },
+  {
+    "id": "LOGO_042",
+    "brand_name": "McDonald's",
+    "category": "F&B",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/3/36/McDonald%27s_Golden_Arches.svg",
+    "color_palette": "#FFC72C, #DA291C",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 3.0,
+      "focus_x": 50,
+      "focus_y": 35
+    }
+  },
+  {
+    "id": "LOGO_043",
+    "brand_name": "KFC",
+    "category": "F&B",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/b/bf/KFC_logo.svg",
+    "color_palette": "#A3080C, #FFFFFF, #000000",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 2.8,
+      "focus_x": 50,
+      "focus_y": 40
+    }
+  },
+  {
+    "id": "LOGO_044",
+    "brand_name": "Starbucks",
+    "category": "F&B",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/f/f6/Starbucks-wordmark-green.svg",
+    "color_palette": "#00704A, #FFFFFF",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 2.8,
+      "focus_x": 50,
+      "focus_y": 30
+    }
+  },
+  {
+    "id": "LOGO_045",
+    "brand_name": "Burger King",
+    "category": "F&B",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/c/cc/Burger_King_2020.svg",
+    "color_palette": "#D62300, #FF8732, #502314",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 2.8,
+      "focus_x": 55,
+      "focus_y": 35
+    }
+  },
+  {
+    "id": "LOGO_046",
+    "brand_name": "Subway",
+    "category": "F&B",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/5/5c/Subway_2016_logo.svg",
+    "color_palette": "#008C15, #FFC20E",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 2.5,
+      "focus_x": 61,
+      "focus_y": 64
+    }
+  },
+  {
+    "id": "LOGO_047",
+    "brand_name": "Pizza Hut",
+    "category": "F&B",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Pizza_Hut_logo_2010_North_America.svg",
+    "color_palette": "#EE3124, #000000, #00A859",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 3.1,
+      "focus_x": 41,
+      "focus_y": 39
+    }
+  },
+  {
+    "id": "LOGO_048",
+    "brand_name": "Domino's Pizza",
+    "category": "F&B",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/7/74/Dominos_pizza_logo.svg",
+    "color_palette": "#006491, #E31837",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 3.1,
+      "focus_x": 63,
+      "focus_y": 44
+    }
+  },
+  {
+    "id": "LOGO_049",
+    "brand_name": "Dairy Queen",
+    "category": "F&B",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/a/ae/Dairy_Queen_logo.svg",
+    "color_palette": "#00629B, #EE3824, #FFFFFF",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 3.0,
+      "focus_x": 38,
+      "focus_y": 55
+    }
+  },
+  {
+    "id": "LOGO_050",
+    "brand_name": "Krispy Kreme",
+    "category": "F&B",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/e/ec/Krispy_Kreme_logo.svg",
+    "color_palette": "#006838, #ED1C24, #FFFFFF",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 2.9,
+      "focus_x": 43,
+      "focus_y": 58
+    }
+  },
+  {
+    "id": "LOGO_051",
+    "brand_name": "Baskin-Robbins",
+    "category": "F&B",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/d/d8/Baskin-Robbins_logo.svg",
+    "color_palette": "#FF1C83, #005FA8",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 2.8,
+      "focus_x": 62,
+      "focus_y": 44
+    }
+  },
+  {
+    "id": "LOGO_052",
+    "brand_name": "Coca-Cola",
+    "category": "F&B",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Coca-Cola_logo.svg",
+    "color_palette": "#F40009, #FFFFFF",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 2.8,
+      "focus_x": 45,
+      "focus_y": 50
+    }
+  },
+  {
+    "id": "LOGO_053",
+    "brand_name": "Pepsi",
+    "category": "F&B",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/0/0f/Pepsi_logo_2014.svg",
+    "color_palette": "#004B93, #E32934, #FFFFFF",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 2.8,
+      "focus_x": 50,
+      "focus_y": 50
+    }
+  },
+  {
+    "id": "LOGO_054",
+    "brand_name": "Heineken",
+    "category": "F&B",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/2/24/Heineken_logo.svg",
+    "color_palette": "#008200, #FF0000, #000000",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 2.9,
+      "focus_x": 58,
+      "focus_y": 43
+    }
+  },
+  {
+    "id": "LOGO_055",
+    "brand_name": "Red Bull",
+    "category": "F&B",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/9/91/Logo_of_Red_bull.svg",
+    "color_palette": "#CC0033, #002244, #FFCC00",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 2.8,
+      "focus_x": 45,
+      "focus_y": 48
+    }
+  },
+  {
+    "id": "LOGO_056",
+    "brand_name": "Asahi",
+    "category": "F&B",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/b/b2/Asahi_logo.svg",
+    "color_palette": "#000000, #C8102E, #A2AAAD",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 2.9,
+      "focus_x": 59,
+      "focus_y": 60
+    }
+  },
+  {
+    "id": "LOGO_057",
+    "brand_name": "Lipton",
+    "category": "F&B",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/0/0e/Lipton_logo.png",
+    "color_palette": "#ED1C24, #FFCC00, #005A9C",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 3.2,
+      "focus_x": 41,
+      "focus_y": 40
+    }
+  },
+  {
+    "id": "LOGO_058",
+    "brand_name": "Nescafé",
+    "category": "F&B",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/2/23/Nescaf%C3%A9_logo_2014.svg",
+    "color_palette": "#ED1C24, #000000",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 3.2,
+      "focus_x": 46,
+      "focus_y": 59
+    }
+  },
+  {
+    "id": "LOGO_059",
+    "brand_name": "KitKat",
+    "category": "F&B",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Logo_of_the_KitKat.svg",
+    "color_palette": "#D12026, #FFFFFF",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 2.5,
+      "focus_x": 38,
+      "focus_y": 37
+    }
+  },
+  {
+    "id": "LOGO_060",
+    "brand_name": "Oreo",
+    "category": "F&B",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/b/bc/Oreo_O%27s_logo.png",
+    "color_palette": "#002B49, #FFFFFF",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 2.8,
+      "focus_x": 45,
+      "focus_y": 36
+    }
+  },
+  {
+    "id": "LOGO_061",
+    "brand_name": "Lay's",
+    "category": "F&B",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/c/c4/Lay%27s_2025.svg",
+    "color_palette": "#ED1C24, #FFD200, #FFFFFF",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 2.4,
+      "focus_x": 51,
+      "focus_y": 58
+    }
+  },
+  {
+    "id": "LOGO_062",
+    "brand_name": "Nestlé",
+    "category": "F&B",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/b/bf/Nestl%C3%A9_textlogo.svg",
+    "color_palette": "#005CA9, #5C768D",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 3.1,
+      "focus_x": 53,
+      "focus_y": 59
+    }
+  },
+  {
+    "id": "LOGO_063",
+    "brand_name": "Pringles",
+    "category": "F&B",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/3/33/Pringles_logo.png",
+    "color_palette": "#E51B24, #000000, #FFD200",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 2.8,
+      "focus_x": 56,
+      "focus_y": 63
+    }
+  },
+  {
+    "id": "LOGO_064",
+    "brand_name": "Nutella",
+    "category": "F&B",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/f/f1/Nutella_logo.svg",
+    "color_palette": "#000000, #E0232A",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 2.5,
+      "focus_x": 49,
+      "focus_y": 43
+    }
+  },
+  {
+    "id": "LOGO_065",
+    "brand_name": "Toblerone",
+    "category": "F&B",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/7/70/Toblerone_logo22.svg",
+    "color_palette": "#9D1E2D, #FFD200",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 3.1,
+      "focus_x": 64,
+      "focus_y": 45
+    }
+  },
+  {
+    "id": "LOGO_066",
+    "brand_name": "Magnum",
+    "category": "F&B",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/e/ec/Magnum_logo.svg",
+    "color_palette": "#582C12, #D4AF37",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 3.0,
+      "focus_x": 57,
+      "focus_y": 35
+    }
+  },
+  {
+    "id": "LOGO_067",
+    "brand_name": "Chupa Chups",
+    "category": "F&B",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/8/8c/Chupa_Chups_logo.svg",
+    "color_palette": "#FFCC00, #ED1C24",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 2.6,
+      "focus_x": 42,
+      "focus_y": 65
+    }
+  },
+  {
+    "id": "LOGO_068",
+    "brand_name": "M&M's",
+    "category": "F&B",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/e/e5/M%26M%27s_logo.svg",
+    "color_palette": "#5C2A1E, #FFFFFF",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 3.2,
+      "focus_x": 58,
+      "focus_y": 60
+    }
+  },
+  {
+    "id": "LOGO_069",
+    "brand_name": "Snickers",
+    "category": "F&B",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/9/97/Snickers_logo.svg",
+    "color_palette": "#003882, #ED1C24, #FFFFFF",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 2.5,
+      "focus_x": 40,
+      "focus_y": 54
+    }
+  },
+  {
+    "id": "LOGO_070",
+    "brand_name": "Nike",
+    "category": "Fashion",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/a/a6/Logo_NIKE.svg",
+    "color_palette": "#000000, #FFFFFF",
+    "is_color_playable": false,
+    "zoom_config": {
+      "zoom_level": 2.8,
+      "focus_x": 30,
+      "focus_y": 55
+    }
+  },
+  {
+    "id": "LOGO_071",
+    "brand_name": "Adidas",
+    "category": "Fashion",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/2/20/Adidas_Logo.svg",
+    "color_palette": "#000000, #FFFFFF",
+    "is_color_playable": false,
+    "zoom_config": {
+      "zoom_level": 2.8,
+      "focus_x": 45,
+      "focus_y": 40
+    }
+  },
+  {
+    "id": "LOGO_072",
+    "brand_name": "Puma",
+    "category": "Fashion",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/a/ae/Puma-logo-%28text%29.svg",
+    "color_palette": "#000000, #00A651",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 3.0,
+      "focus_x": 45,
+      "focus_y": 45
+    }
+  },
+  {
+    "id": "LOGO_073",
+    "brand_name": "Under Armour",
+    "category": "Fashion",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/4/44/Under_armour_logo.svg",
+    "color_palette": "#000000, #1D1D1D",
+    "is_color_playable": false,
+    "zoom_config": {
+      "zoom_level": 2.5,
+      "focus_x": 40,
+      "focus_y": 44
+    }
+  },
+  {
+    "id": "LOGO_074",
+    "brand_name": "New Balance",
+    "category": "Fashion",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/e/ea/New_Balance_logo.svg",
+    "color_palette": "#CF102D, #000000",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 2.6,
+      "focus_x": 49,
+      "focus_y": 53
+    }
+  },
+  {
+    "id": "LOGO_075",
+    "brand_name": "Converse",
+    "category": "Fashion",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/3/30/Converse_logo.svg",
+    "color_palette": "#000000, #FFFFFF",
+    "is_color_playable": false,
+    "zoom_config": {
+      "zoom_level": 2.8,
+      "focus_x": 51,
+      "focus_y": 53
+    }
+  },
+  {
+    "id": "LOGO_076",
+    "brand_name": "Uniqlo",
+    "category": "Fashion",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/3/37/UNIQLO_logo_%28Japanese%29.svg",
+    "color_palette": "#EE1C25, #FFFFFF",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 2.8,
+      "focus_x": 39,
+      "focus_y": 43
+    }
+  },
+  {
+    "id": "LOGO_077",
+    "brand_name": "Zara",
+    "category": "Fashion",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/f/fd/Zara_Logo.svg",
+    "color_palette": "#000000, #FFFFFF",
+    "is_color_playable": false,
+    "zoom_config": {
+      "zoom_level": 2.8,
+      "focus_x": 35,
+      "focus_y": 44
+    }
+  },
+  {
+    "id": "LOGO_078",
+    "brand_name": "H&M",
+    "category": "Fashion",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/5/53/H%26M-Logo.svg",
+    "color_palette": "#CD040B, #FFFFFF",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 3.1,
+      "focus_x": 36,
+      "focus_y": 48
+    }
+  },
+  {
+    "id": "LOGO_079",
+    "brand_name": "IKEA",
+    "category": "Retail",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/c/c5/Ikea_logo.svg",
+    "color_palette": "#0058A3, #FFDB00",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 2.5,
+      "focus_x": 48,
+      "focus_y": 64
+    }
+  },
+  {
+    "id": "LOGO_080",
+    "brand_name": "Levi's",
+    "category": "Fashion",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/7/75/Levi%27s_logo.svg",
+    "color_palette": "#C41230, #FFFFFF",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 2.9,
+      "focus_x": 59,
+      "focus_y": 47
+    }
+  },
+  {
+    "id": "LOGO_081",
+    "brand_name": "Calvin Klein",
+    "category": "Fashion",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/e/e2/Calvin_Klein_logo.svg",
+    "color_palette": "#000000, #FFFFFF",
+    "is_color_playable": false,
+    "zoom_config": {
+      "zoom_level": 2.4,
+      "focus_x": 65,
+      "focus_y": 57
+    }
+  },
+  {
+    "id": "LOGO_082",
+    "brand_name": "Tommy Hilfiger",
+    "category": "Fashion",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/2/26/Tommy_Hilfiger_logo.svg",
+    "color_palette": "#00174F, #CC0C2F, #FFFFFF",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 2.5,
+      "focus_x": 48,
+      "focus_y": 36
+    }
+  },
+  {
+    "id": "LOGO_083",
+    "brand_name": "Ray-Ban",
+    "category": "Fashion",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/8/87/Ray-Ban_logo.svg",
+    "color_palette": "#E41B23, #FFFFFF",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 2.7,
+      "focus_x": 53,
+      "focus_y": 39
+    }
+  },
+  {
+    "id": "LOGO_084",
+    "brand_name": "Gucci",
+    "category": "Fashion",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/2/2e/Gucci_Logo.svg",
+    "color_palette": "#000000, #006644, #CC0000",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 3.0,
+      "focus_x": 50,
+      "focus_y": 50
+    }
+  },
+  {
+    "id": "LOGO_085",
+    "brand_name": "Louis Vuitton",
+    "category": "Fashion",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/6/6a/Louis_Vuitton_logo.svg",
+    "color_palette": "#000000, #4C3C30",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 3.0,
+      "focus_x": 45,
+      "focus_y": 55
+    }
+  },
+  {
+    "id": "LOGO_086",
+    "brand_name": "Chanel",
+    "category": "Fashion",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/9/92/Chanel_logo_interlocking_cs.svg",
+    "color_palette": "#000000, #FFFFFF",
+    "is_color_playable": false,
+    "zoom_config": {
+      "zoom_level": 3.0,
+      "focus_x": 50,
+      "focus_y": 50
+    }
+  },
+  {
+    "id": "LOGO_087",
+    "brand_name": "Prada",
+    "category": "Fashion",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/b/b8/Prada-Logo.svg",
+    "color_palette": "#000000, #FFFFFF",
+    "is_color_playable": false,
+    "zoom_config": {
+      "zoom_level": 3.1,
+      "focus_x": 50,
+      "focus_y": 45
+    }
+  },
+  {
+    "id": "LOGO_088",
+    "brand_name": "Rolex",
+    "category": "Fashion",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/1/1c/Rolex_wordmark_logo.svg",
+    "color_palette": "#006039, #A37E2C",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 2.6,
+      "focus_x": 39,
+      "focus_y": 48
+    }
+  },
+  {
+    "id": "LOGO_089",
+    "brand_name": "Omega",
+    "category": "Fashion",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/f/fb/Omega_Logo.svg",
+    "color_palette": "#C40D2E, #000000",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 3.0,
+      "focus_x": 61,
+      "focus_y": 47
+    }
+  },
+  {
+    "id": "LOGO_090",
+    "brand_name": "Toyota",
+    "category": "Automotive",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/9/9d/Toyota_carlogo.svg",
+    "color_palette": "#EB0A1E, #000000, #FFFFFF",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 2.8,
+      "focus_x": 50,
+      "focus_y": 45
+    }
+  },
+  {
+    "id": "LOGO_091",
+    "brand_name": "Honda",
+    "category": "Automotive",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/0/09/Honda-logo.svg",
+    "color_palette": "#E40521, #000000",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 2.8,
+      "focus_x": 50,
+      "focus_y": 45
+    }
+  },
+  {
+    "id": "LOGO_092",
+    "brand_name": "Isuzu",
+    "category": "Automotive",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/2/24/Isuzu_wordmark.svg",
+    "color_palette": "#ED1B24, #000000",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 3.1,
+      "focus_x": 40,
+      "focus_y": 58
+    }
+  },
+  {
+    "id": "LOGO_093",
+    "brand_name": "Mazda",
+    "category": "Automotive",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/b/b6/Mazda_logo_with_emblem%2C_new.svg",
+    "color_palette": "#101010, #737373",
+    "is_color_playable": false,
+    "zoom_config": {
+      "zoom_level": 2.5,
+      "focus_x": 45,
+      "focus_y": 38
+    }
+  },
+  {
+    "id": "LOGO_094",
+    "brand_name": "Mitsubishi",
+    "category": "Automotive",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/5/5a/Mitsubishi_logo.svg",
+    "color_palette": "#ED1C24, #000000",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 2.9,
+      "focus_x": 45,
+      "focus_y": 53
+    }
+  },
+  {
+    "id": "LOGO_095",
+    "brand_name": "Nissan",
+    "category": "Automotive",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/2/23/Nissan_2020_logo.svg",
+    "color_palette": "#C3002F, #000000",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 2.7,
+      "focus_x": 48,
+      "focus_y": 50
+    }
+  },
+  {
+    "id": "LOGO_096",
+    "brand_name": "Ford",
+    "category": "Automotive",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/a/a0/Ford_Motor_Company_Logo.svg",
+    "color_palette": "#003478, #FFFFFF",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 2.8,
+      "focus_x": 56,
+      "focus_y": 58
+    }
+  },
+  {
+    "id": "LOGO_097",
+    "brand_name": "BMW",
+    "category": "Automotive",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/4/44/BMW.svg",
+    "color_palette": "#0066B1, #000000, #FFFFFF",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 2.8,
+      "focus_x": 40,
+      "focus_y": 40
+    }
+  },
+  {
+    "id": "LOGO_098",
+    "brand_name": "Mercedes-Benz",
+    "category": "Automotive",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/9/90/Mercedes-Logo.svg",
+    "color_palette": "#000000, #333333",
+    "is_color_playable": false,
+    "zoom_config": {
+      "zoom_level": 3.0,
+      "focus_x": 50,
+      "focus_y": 30
+    }
+  },
+  {
+    "id": "LOGO_099",
+    "brand_name": "Audi",
+    "category": "Automotive",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/9/92/Audi-Logo_2016.svg",
+    "color_palette": "#000000, #BB0A30",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 3.0,
+      "focus_x": 42,
+      "focus_y": 50
+    }
+  },
+  {
+    "id": "LOGO_100",
+    "brand_name": "Volkswagen",
+    "category": "Automotive",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/6/6d/Volkswagen_logo_2019.svg",
+    "color_palette": "#001E50, #FFFFFF",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 3.1,
+      "focus_x": 43,
+      "focus_y": 57
+    }
+  },
+  {
+    "id": "LOGO_101",
+    "brand_name": "Volvo",
+    "category": "Automotive",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/2/29/Volvo-Iron-Mark-Black.svg",
+    "color_palette": "#003057, #1E1E1E",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 2.8,
+      "focus_x": 45,
+      "focus_y": 46
+    }
+  },
+  {
+    "id": "LOGO_102",
+    "brand_name": "Hyundai",
+    "category": "Automotive",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/4/44/Hyundai_Motor_Company_logo.svg",
+    "color_palette": "#002C6C, #00AAD2",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 2.8,
+      "focus_x": 55,
+      "focus_y": 44
+    }
+  },
+  {
+    "id": "LOGO_103",
+    "brand_name": "BYD",
+    "category": "Automotive",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/3/30/BYD_Auto_2022_logo.svg",
+    "color_palette": "#C8102E, #000000",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 2.8,
+      "focus_x": 45,
+      "focus_y": 47
+    }
+  },
+  {
+    "id": "LOGO_104",
+    "brand_name": "Tesla",
+    "category": "Automotive",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/b/bd/Tesla_Motors.svg",
+    "color_palette": "#E82127, #000000",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 2.8,
+      "focus_x": 50,
+      "focus_y": 40
+    }
+  },
+  {
+    "id": "LOGO_105",
+    "brand_name": "Lamborghini",
+    "category": "Automotive",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/d/df/Lamborghini_Logo.svg",
+    "color_palette": "#DDB321, #000000",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 2.8,
+      "focus_x": 50,
+      "focus_y": 45
+    }
+  },
+  {
+    "id": "LOGO_106",
+    "brand_name": "Yamaha",
+    "category": "Automotive",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/8/8b/Yamaha_Motor_Logo_%28full%29.svg",
+    "color_palette": "#E60012, #000000",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 3.1,
+      "focus_x": 47,
+      "focus_y": 65
+    }
+  },
+  {
+    "id": "LOGO_107",
+    "brand_name": "Harley-Davidson",
+    "category": "Automotive",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/d/de/Harley-Davidson_logo.svg",
+    "color_palette": "#FF6600, #000000, #FFFFFF",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 3.2,
+      "focus_x": 58,
+      "focus_y": 50
+    }
+  },
+  {
+    "id": "LOGO_108",
+    "brand_name": "Boeing",
+    "category": "Aerospace",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/4/4f/Boeing_full_logo.svg",
+    "color_palette": "#0033A0, #000000",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 2.7,
+      "focus_x": 36,
+      "focus_y": 37
+    }
+  },
+  {
+    "id": "LOGO_109",
+    "brand_name": "LEGO",
+    "category": "Toys",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/2/24/LEGO_logo.svg",
+    "color_palette": "#D11013, #FFD000, #000000, #FFFFFF",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 2.8,
+      "focus_x": 40,
+      "focus_y": 50
+    }
+  },
+  {
+    "id": "LOGO_110",
+    "brand_name": "Barbie",
+    "category": "Toys",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/0/0b/Barbie_Logo.svg",
+    "color_palette": "#E00075, #FFFFFF",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 2.8,
+      "focus_x": 38,
+      "focus_y": 41
+    }
+  },
+  {
+    "id": "LOGO_111",
+    "brand_name": "Disney",
+    "category": "Entertainment",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/3/3e/Disney_wordmark.svg",
+    "color_palette": "#113CCF, #FFFFFF",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 3.0,
+      "focus_x": 30,
+      "focus_y": 45
+    }
+  },
+  {
+    "id": "LOGO_112",
+    "brand_name": "DC Comics",
+    "category": "Entertainment",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/3/3d/DC_Comics_logo.svg",
+    "color_palette": "#0078F0, #000000, #FFFFFF",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 2.4,
+      "focus_x": 46,
+      "focus_y": 42
+    }
+  },
+  {
+    "id": "LOGO_113",
+    "brand_name": "Sephora",
+    "category": "Retail",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/1/1a/Sephora_logo.svg",
+    "color_palette": "#000000, #FFFFFF",
+    "is_color_playable": false,
+    "zoom_config": {
+      "zoom_level": 2.6,
+      "focus_x": 60,
+      "focus_y": 61
+    }
+  },
+  {
+    "id": "LOGO_114",
+    "brand_name": "Colgate",
+    "category": "FMCG",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/9/90/Colgate_logo.svg",
+    "color_palette": "#E11A27, #FFFFFF",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 2.6,
+      "focus_x": 56,
+      "focus_y": 50
+    }
+  },
+  {
+    "id": "LOGO_115",
+    "brand_name": "Gillette",
+    "category": "FMCG",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/1/16/Gillette_logo.svg",
+    "color_palette": "#00205B, #FFFFFF",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 2.7,
+      "focus_x": 35,
+      "focus_y": 60
+    }
+  },
+  {
+    "id": "LOGO_116",
+    "brand_name": "Visa",
+    "category": "Finance",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/5/5e/Visa_Inc._logo.svg",
+    "color_palette": "#1A1F71, #F7B600",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 2.9,
+      "focus_x": 35,
+      "focus_y": 65
+    }
+  },
+  {
+    "id": "LOGO_117",
+    "brand_name": "Mastercard",
+    "category": "Finance",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Mastercard-logo.svg",
+    "color_palette": "#EB001B, #F79E1B",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 3.2,
+      "focus_x": 51,
+      "focus_y": 59
+    }
+  },
+  {
+    "id": "LOGO_118",
+    "brand_name": "American Express",
+    "category": "Finance",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/f/fa/American_Express_logo_%282018%29.svg",
+    "color_palette": "#006FCF, #FFFFFF",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 2.5,
+      "focus_x": 38,
+      "focus_y": 62
+    }
+  },
+  {
+    "id": "LOGO_119",
+    "brand_name": "PayPal",
+    "category": "Finance",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/b/b5/PayPal.svg",
+    "color_palette": "#003087, #0079C1, #00457C",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 2.7,
+      "focus_x": 35,
+      "focus_y": 37
+    }
+  },
+  {
+    "id": "LOGO_120",
+    "brand_name": "eBay",
+    "category": "Retail",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/1/1b/EBay_logo.svg",
+    "color_palette": "#E53238, #0064D2, #F5AF02, #86B817",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 2.9,
+      "focus_x": 56,
+      "focus_y": 50
+    }
+  },
+  {
+    "id": "LOGO_121",
+    "brand_name": "DHL",
+    "category": "Logistics",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/a/ac/DHL_Logo.svg",
+    "color_palette": "#D40511, #FFCC00",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 2.9,
+      "focus_x": 63,
+      "focus_y": 63
+    }
+  },
+  {
+    "id": "LOGO_122",
+    "brand_name": "FedEx",
+    "category": "Logistics",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/9/9d/FedEx_Express.svg",
+    "color_palette": "#4D148C, #FF6600",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 2.8,
+      "focus_x": 42,
+      "focus_y": 58
+    }
+  },
+  {
+    "id": "LOGO_123",
+    "brand_name": "Emirates",
+    "category": "Airlines",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/d/d0/Emirates_logo.svg",
+    "color_palette": "#D71921, #D4AF37, #FFFFFF",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 2.8,
+      "focus_x": 54,
+      "focus_y": 57
+    }
+  },
+  {
+    "id": "LOGO_124",
+    "brand_name": "Qatar Airways",
+    "category": "Airlines",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/8/85/Qatar_Airways_logo.svg",
+    "color_palette": "#5C0632, #8A8D8F",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 3.0,
+      "focus_x": 44,
+      "focus_y": 57
+    }
+  },
+  {
+    "id": "LOGO_125",
+    "brand_name": "Singapore Airlines",
+    "category": "Airlines",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Singapore_Airlines_Logo_2.svg",
+    "color_palette": "#00205B, #F8B32B",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 2.8,
+      "focus_x": 56,
+      "focus_y": 37
+    }
+  },
+  {
+    "id": "LOGO_126",
+    "brand_name": "KBank",
+    "category": "Bank",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/9/97/Kasikornbank_Logo.svg",
+    "color_palette": "#00A950, #1E1E1E",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 2.8,
+      "focus_x": 45,
+      "focus_y": 45
+    }
+  },
+  {
+    "id": "LOGO_127",
+    "brand_name": "SCB",
+    "category": "Bank",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/f/f5/Siam_Commercial_Bank_Logo.svg",
+    "color_palette": "#4E2E7F, #FDB913",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 2.8,
+      "focus_x": 50,
+      "focus_y": 45
+    }
+  },
+  {
+    "id": "LOGO_128",
+    "brand_name": "Bangkok Bank",
+    "category": "Bank",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/1/14/Bangkok_Bank_2023_%28Thai_version%29.svg",
+    "color_palette": "#1E3A8A, #F59E0B, #DC2626",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 2.9,
+      "focus_x": 48,
+      "focus_y": 51
+    }
+  },
+  {
+    "id": "LOGO_129",
+    "brand_name": "Krungsri",
+    "category": "Bank",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/f/f0/Krungsri_Logo.svg",
+    "color_palette": "#FFD100, #4A4A49",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 2.9,
+      "focus_x": 44,
+      "focus_y": 35
+    }
+  },
+  {
+    "id": "LOGO_130",
+    "brand_name": "BAAC",
+    "category": "Bank",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/1/17/BAAC_Logo.svg",
+    "color_palette": "#006633, #FFD100",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 2.7,
+      "focus_x": 51,
+      "focus_y": 42
+    }
+  },
+  {
+    "id": "LOGO_131",
+    "brand_name": "PTT",
+    "category": "Energy",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/a/a8/PTT_Public_Company_logo.svg",
+    "color_palette": "#004C97, #E30613",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 2.8,
+      "focus_x": 50,
+      "focus_y": 45
+    }
+  },
+  {
+    "id": "LOGO_132",
+    "brand_name": "Bangchak",
+    "category": "Energy",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/2/2c/Bangchak_Corporation_logo.svg",
+    "color_palette": "#0079C1, #78BE20",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 3.0,
+      "focus_x": 49,
+      "focus_y": 39
+    }
+  },
+  {
+    "id": "LOGO_133",
+    "brand_name": "SCG",
+    "category": "Conglomerate",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/b/b7/SCG_Logo_Transparent.png",
+    "color_palette": "#ED1C24, #58595B",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 2.8,
+      "focus_x": 53,
+      "focus_y": 38
+    }
+  },
+  {
+    "id": "LOGO_134",
+    "brand_name": "CP",
+    "category": "Conglomerate",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/6/6f/CP_Group_Logo.svg",
+    "color_palette": "#ED1C24, #005A9C, #FFD200",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 3.2,
+      "focus_x": 63,
+      "focus_y": 51
+    }
+  },
+  {
+    "id": "LOGO_135",
+    "brand_name": "CP ALL",
+    "category": "Retail",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/f/fb/CP_ALL_Logo.svg",
+    "color_palette": "#ED1C24, #005A9C",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 3.0,
+      "focus_x": 58,
+      "focus_y": 65
+    }
+  },
+  {
+    "id": "LOGO_136",
+    "brand_name": "CPF",
+    "category": "F&B",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/8/8d/CPF_Logo.svg",
+    "color_palette": "#ED1C24, #005A9C",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 2.6,
+      "focus_x": 62,
+      "focus_y": 63
+    }
+  },
+  {
+    "id": "LOGO_137",
+    "brand_name": "7-Eleven",
+    "category": "Retail",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/e/e0/7-Eleven_logo_2021.svg",
+    "color_palette": "#008060, #EE3124, #F58220",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 2.8,
+      "focus_x": 50,
+      "focus_y": 45
+    }
+  },
+  {
+    "id": "LOGO_138",
+    "brand_name": "Lotus's",
+    "category": "Retail",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/c/c6/Lotus%27s_Logo.svg",
+    "color_palette": "#00A499, #FDB813",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 3.1,
+      "focus_x": 56,
+      "focus_y": 48
+    }
+  },
+  {
+    "id": "LOGO_139",
+    "brand_name": "Big C",
+    "category": "Retail",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/a/a5/Big_C_Logo.svg",
+    "color_palette": "#ED1C24, #95C11F",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 2.8,
+      "focus_x": 63,
+      "focus_y": 38
+    }
+  },
+  {
+    "id": "LOGO_140",
+    "brand_name": "Central",
+    "category": "Retail",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/6/69/Central_Group_Logo.svg",
+    "color_palette": "#C8102E, #1A1A1A",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 2.9,
+      "focus_x": 38,
+      "focus_y": 51
+    }
+  },
+  {
+    "id": "LOGO_141",
+    "brand_name": "Makro",
+    "category": "Retail",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/7/71/Makro_logo.svg",
+    "color_palette": "#ED1C24, #005A9C",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 2.4,
+      "focus_x": 62,
+      "focus_y": 52
+    }
+  },
+  {
+    "id": "LOGO_142",
+    "brand_name": "HomePro",
+    "category": "Retail",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/f/f7/HomePro_Logo.svg",
+    "color_palette": "#005AAB, #F39200",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 2.9,
+      "focus_x": 61,
+      "focus_y": 40
+    }
+  },
+  {
+    "id": "LOGO_143",
+    "brand_name": "Tops",
+    "category": "Retail",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/0/0f/Tops_Logo.svg",
+    "color_palette": "#ED1C24, #FFD100",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 3.1,
+      "focus_x": 36,
+      "focus_y": 61
+    }
+  },
+  {
+    "id": "LOGO_144",
+    "brand_name": "Singha",
+    "category": "F&B",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/0/08/Singha_Beer_Logo.png",
+    "color_palette": "#DA291C, #FFC72C",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 2.6,
+      "focus_x": 35,
+      "focus_y": 57
+    }
+  },
+  {
+    "id": "LOGO_145",
+    "brand_name": "Thai Life Insurance",
+    "category": "Insurance",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/3/3c/Thai_Life_Insurance_Logo.svg",
+    "color_palette": "#0055A5, #ED1C24",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 2.9,
+      "focus_x": 43,
+      "focus_y": 60
+    }
+  },
+  {
+    "id": "LOGO_146",
+    "brand_name": "AIS",
+    "category": "Telecommunications",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/3/3b/Advanced_Info_Service_logo.svg",
+    "color_palette": "#78BE20, #000000",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 2.7,
+      "focus_x": 61,
+      "focus_y": 53
+    }
+  },
+  {
+    "id": "LOGO_147",
+    "brand_name": "True",
+    "category": "Telecommunications",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/1/1c/True_Corporation_%28Thailand%29.svg",
+    "color_palette": "#ED1C24, #F58220",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 2.5,
+      "focus_x": 36,
+      "focus_y": 51
+    }
+  },
+  {
+    "id": "LOGO_148",
+    "brand_name": "Dtac",
+    "category": "Telecommunications",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/th/1/13/DTAC_Logo.svg",
+    "color_palette": "#00A9E0, #FFFFFF",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 2.7,
+      "focus_x": 56,
+      "focus_y": 64
+    }
+  },
+  {
+    "id": "LOGO_149",
+    "brand_name": "BTS",
+    "category": "Transport",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/3/33/BTS-Logo_Dark_Green.svg",
+    "color_palette": "#008000, #0000FF",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 2.8,
+      "focus_x": 58,
+      "focus_y": 42
+    }
+  },
+  {
+    "id": "LOGO_150",
+    "brand_name": "MRT",
+    "category": "Transport",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/a/ae/MRT_%28Bangkok%29_logo_with_name.svg",
+    "color_palette": "#002D62, #009EE0",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 3.0,
+      "focus_x": 57,
+      "focus_y": 61
+    }
+  },
+  {
+    "id": "LOGO_151",
+    "brand_name": "Thailand Post",
+    "category": "Logistics",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/f/fc/ThailandPost_Logo_%282021%29.svg",
+    "color_palette": "#ED1C24, #003366",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 2.5,
+      "focus_x": 43,
+      "focus_y": 55
+    }
+  },
+  {
+    "id": "LOGO_152",
+    "brand_name": "Flash Express",
+    "category": "Logistics",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/b/b5/Flash_Express_Logo.svg",
+    "color_palette": "#FFD200, #1A1A1A",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 2.4,
+      "focus_x": 43,
+      "focus_y": 39
+    }
+  },
+  {
+    "id": "LOGO_153",
+    "brand_name": "Kerry Express",
+    "category": "Logistics",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/0/07/Kerrry_Express.svg",
+    "color_palette": "#F58220, #1A1A1A",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 2.9,
+      "focus_x": 48,
+      "focus_y": 55
+    }
+  },
+  {
+    "id": "LOGO_154",
+    "brand_name": "Thai Airways",
+    "category": "Airlines",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/3/3e/Thai_Airways_logo.svg",
+    "color_palette": "#4B1E78, #E39400, #E4007C",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 2.8,
+      "focus_x": 55,
+      "focus_y": 45
+    }
+  },
+  {
+    "id": "LOGO_155",
+    "brand_name": "Bangkok Airways",
+    "category": "Airlines",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/d/d5/Bangkok_Airways_Logo.svg",
+    "color_palette": "#003876, #009FE3",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 2.5,
+      "focus_x": 59,
+      "focus_y": 48
+    }
+  },
+  {
+    "id": "LOGO_156",
+    "brand_name": "Nok Air",
+    "category": "Airlines",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/th/0/06/Nok_Air_Logo.svg",
+    "color_palette": "#FFDD00, #333333",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 2.6,
+      "focus_x": 35,
+      "focus_y": 51
+    }
+  },
+  {
+    "id": "LOGO_157",
+    "brand_name": "AirAsia",
+    "category": "Airlines",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/f/f5/AirAsia_New_Logo.svg",
+    "color_palette": "#ED1C24, #FFFFFF",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 2.4,
+      "focus_x": 63,
+      "focus_y": 50
+    }
+  },
+  {
+    "id": "LOGO_158",
+    "brand_name": "Mama",
+    "category": "F&B",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/c/c7/Thai_President_Foods_Logo.svg",
+    "color_palette": "#EE2E24, #FFCC00, #000000",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 2.8,
+      "focus_x": 59,
+      "focus_y": 65
+    }
+  },
+  {
+    "id": "LOGO_159",
+    "brand_name": "MK Restaurant",
+    "category": "F&B",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/b/bb/MK_Restaurant_Logo.svg",
+    "color_palette": "#EE1C25, #FFDD00",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 2.6,
+      "focus_x": 39,
+      "focus_y": 39
+    }
+  },
+  {
+    "id": "LOGO_160",
+    "brand_name": "Major Cineplex",
+    "category": "Entertainment",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/6/6a/Major_Cineplex_Logo.svg",
+    "color_palette": "#B38808, #1A1A1A",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 2.7,
+      "focus_x": 62,
+      "focus_y": 35
+    }
+  },
+  {
+    "id": "LOGO_161",
+    "brand_name": "GMM Grammy",
+    "category": "Entertainment",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/8/8a/GMM_Grammy_Logo.svg",
+    "color_palette": "#E30613, #000000",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 3.0,
+      "focus_x": 44,
+      "focus_y": 48
+    }
+  },
+  {
+    "id": "LOGO_162",
+    "brand_name": "Workpoint",
+    "category": "Entertainment",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/8/81/WORKPOINT_Logo.svg",
+    "color_palette": "#ED1C24, #009944, #005BAC",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 3.0,
+      "focus_x": 65,
+      "focus_y": 61
+    }
+  },
+  {
+    "id": "LOGO_163",
+    "brand_name": "Ichitan",
+    "category": "F&B",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/5/5e/Ichitan_Logo.svg",
+    "color_palette": "#009540, #E60012",
+    "is_color_playable": true,
+    "zoom_config": {
+      "zoom_level": 2.7,
+      "focus_x": 58,
+      "focus_y": 38
+    }
+  }
+]

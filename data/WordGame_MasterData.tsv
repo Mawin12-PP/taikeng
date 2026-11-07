@@ -1,0 +1,531 @@
+word	length	category	difficulty	difficulty_tier	translation_th	hint_en	hint_th
+LION	4	Animals	Basic	Easy	สิงโต	The king of the jungle with a majestic mane.	ราชาแห่งทุ่งหญ้าสะวันนาตัวผู้จะมีแผงคอหนาดูน่าเกรงขาม
+TIGER	5	Animals	Basic	Easy	เสือ	A large wild cat with orange fur and black stripes.	สัตว์นักล่าลายพาดกลอน เจ้าแห่งป่าดงดิบที่คำรามดังก้อง
+ZEBRA	5	Animals	Basic	Easy	ม้าลาย	An African wild animal with distinct black and white stripes.	สัตว์กีบกินพืชแถบแอฟริกา ลำตัวมีริ้วแถบสลับขาวดำทั้งตัว
+MONKEY	6	Animals	Basic	Easy	ลิง	A playful animal with a long tail that loves swinging on trees.	สิ่งมีชีวิตแสนซน ชอบปีนป่ายต้นไม้และชอบกินกล้วยเป็นชีวิตจิตใจ
+RABBIT	6	Animals	Basic	Easy	กระต่าย	A small furry mammal with long ears that hops around.	สัตว์ตัวเล็กขนปุยหูยาวสองข้าง ชอบกระโดดไปมาและแทะแครอท
+DOLPHIN	7	Animals	Basic	Medium	โลมา	A highly intelligent marine mammal known for its playful jumps.	สัตว์เลี้ยงลูกด้วยนมในทะเลแสนฉลาด มีครีบหลังและชอบกระโดดเหนือน้ำ
+PENGUIN	7	Animals	Basic	Medium	เพนกวิน	A flightless black-and-white bird that thrives in icy waters.	นกบินไม่ได้ใส่ชุดคล้ายทักซิโด้ อาศัยอยู่ขั้วโลกใต้และว่ายน้ำจับปลาเก่งมาก
+GIRAFFE	7	Animals	Basic	Medium	ยีราฟ	The tallest living terrestrial animal with an extremely long neck.	สิ่งมีชีวิตที่สูงที่สุดในโลก สามารถเอื้อมกินยอดไม้อยู่สูงลิบลิ่วได้อย่างสบาย
+ELEPHANT	8	Animals	Basic	Medium	ช้าง	The largest land mammal with big ears and a long flexible trunk.	สัตว์บกยักษ์ใหญ่ใบหูกว้าง มีงวงยาวยืดหยุ่นและงาสีขาวสง่างาม
+KANGAROO	8	Animals	Basic	Medium	จิงโจ้	An Australian marsupial with strong hind legs and a pouch.	สัตว์สัญลักษณ์แห่งแดนออสเตรเลีย มีกระเป๋าหน้าท้องสำหรับอุ้มลูกน้อยและกระโดดไปมา
+EAGLE	5	Animals	Intermediate	Medium	อินทรี	A majestic bird of prey with incredible eyesight and sharp talons.	นกนักล่าเจ้าเวหา สายตาเฉียบคม บินร่อนโฉบจับเหยื่อด้วยกรงเล็บแหลมคม
+PARROT	6	Animals	Basic	Easy	นกแก้ว	A colorful tropical bird that can imitate human speech.	สัตว์ปีกขนหลากสีสันสดใส มีจะงอยปากโค้งและสามารถเลียนเสียงมนุษย์ได้
+TURTLE	6	Animals	Basic	Easy	เต่า	A slow-moving reptile protected by a hard bony shell.	สัตว์เลื้อยคลานอายุยืน เคลื่อนไหวช้าๆ และสามารถหดหัวเข้ากระดองแข็งได้
+LIZARD	6	Animals	Intermediate	Medium	กิ้งก่า	A small scaly reptile with four legs and a long tail.	สัตว์เลื้อยคลานขนาดเล็กมีสี่ขา ผิวหนังเป็นเกล็ด บางสายพันธุ์เปลี่ยนสีพรางตัวได้
+SPIDER	6	Animals	Basic	Easy	แมงมุม	An eight-legged creature that weaves intricate webs to catch insects.	สิ่งมีชีวิตแปดขาที่ผลิตเส้นใยชักเป็นตาข่ายดักจับแมลงกินเป็นอาหาร
+BEETLE	6	Animals	Intermediate	Medium	ด้วง	An insect with hard, protective front wings covering its back.	แมลงที่มีปีกหน้าแข็งแรงประกบหลัง หลายชนิดมีเขาแหลมใช้ต่อสู้กัน
+SALMON	6	Animals	Intermediate	Medium	ปลาแซลมอน	A popular fish with pinkish flesh that swims upstream to spawn.	สัตว์น้ำเนื้อสีส้มอมชมพูยอดนิยม มีพฤติกรรมว่ายทวนกระแสน้ำขึ้นไปวางไข่
+SHARK	5	Animals	Basic	Easy	ฉลาม	A fierce ocean predator with triangular fins and sharp teeth.	นักล่าใต้ท้องทะเลลึกที่มีฟันแหลมคมหลายแถว พร้อมครีบหลังโผล่เหนือน้ำ
+WHALE	5	Animals	Basic	Easy	วาฬ	The largest mammal on Earth that breathes through a blowhole.	สัตว์เลี้ยงลูกด้วยนมขนาดยักษ์ที่สุดในมหาสมุทร พ่นละอองน้ำขึ้นจากช่องหายใจ
+OCTOPUS	7	Animals	Intermediate	Hard	หมึกยักษ์	A soft-bodied sea animal with eight flexible arms lined with suckers.	สัตว์ทะเลไร้กระดูกสันหลัง มีหนวดแปดเส้นพร้อมปุ่มดูดและพ่นหมึกสีดำเพื่อหนีศัตรู
+CAMEL	5	Animals	Basic	Easy	อูฐ	A desert animal with one or two humps storing fat.	พาหนะกลางทะเลทราย มีหนอกเก็บไขมันไว้บนหลัง ทนต่อความแห้งแล้งได้ดีเยี่ยม
+PANDA	5	Animals	Basic	Easy	แพนด้า	A cute black-and-white bear native to China that feeds on bamboo.	สัตว์ขนปุยสีขาวแต้มวงตาดำจากแดนมังกร ชอบนั่งเคี้ยวต้นไผ่ทั้งวัน
+CHEETAH	7	Animals	Intermediate	Hard	ชีตาห์	The fastest land mammal capable of incredible sprint speeds.	สัตว์บกที่วิ่งเร็วที่สุดในโลก ลำตัวเพรียวลมมีจุดสีดำกลมทั่วตัว
+GORILLA	7	Animals	Basic	Medium	กอริลลา	A ground-dwelling, predominantly herbivorous ape native to Central Africa.	วานรขนาดใหญ่ที่สุดในตระกูลเอป มีกล้ามเนื้อบึกบึนและชอบทุบอกแสดงพลัง
+WOLF	4	Animals	Basic	Easy	หมาป่า	A wild canine that hunts in packs and howls at the full moon.	สัตว์นักล่าตระกูลสุนัขที่ออกล่าเป็นฝูงและชอบส่งเสียงหอนใต้แสงจันทร์
+KOALA	5	Animals	Basic	Easy	โคอาลา	An Australian marsupial with round ears that feeds on eucalyptus leaves.	สัตว์น่ารักขนปุยจากออสเตรเลีย หูใหญ่กลม ชอบนอนเกาะต้นยูคาลิปตัส
+BEAR	4	Animals	Basic	Easy	หมี	A heavy wild mammal with thick fur that hibernates in winter.	สัตว์ขนหนาร่างท้วมแรงเยอะ ชอบกินน้ำผึ้งและจำศีลในถ้ำตลอดฤดูหนาว
+DEER	4	Animals	Basic	Easy	กวาง	A graceful forest animal whose males usually grow branching antlers.	สัตว์กินพืชปราดเปรียว ตัวผู้มีเขาแตกกิ่งก้านเป็นเอกลักษณ์งดงาม
+SHEEP	5	Animals	Basic	Easy	แกะ	A domesticated ruminant raised for its thick wool and milk.	สัตว์ฟาร์มขนปุยสีขาวหนานุ่มที่มนุษย์นิยมตัดขนไปทอเป็นเสื้อกันหนาว
+GOAT	4	Animals	Basic	Easy	แพะ	A hardy animal with horns and a beard that climbs mountains well.	สัตว์เคี้ยวเอื้องมีเคราใต้คางและมีเขาโค้ง ปีนป่ายหน้าผาชันได้อย่างคล่องแคล่ว
+HORSE	5	Animals	Basic	Easy	ม้า	A powerful four-legged animal used for riding and racing.	สัตว์สี่เท้าฝีเท้าจัด มีแผงคอสง่างาม คนนิยมขี่และใช้เทียมเกวียน
+DONKEY	6	Animals	Intermediate	Medium	ลา	A domesticated mammal of the horse family with long ears.	สัตว์คล้ายม้าแต่ตัวเล็กกว่า หูยาว อดทนสูง นิยมใช้แบกสัมภาระข้ามภูเขา
+OTTER	5	Animals	Intermediate	Medium	นาก	A playful semi-aquatic mammal that floats on its back.	สัตว์ครึ่งบกครึ่งน้ำขนกันน้ำได้ ชอบนอนหงายลอยคอบนผิวน้ำและกินหอย
+BEAVER	6	Animals	Intermediate	Medium	บีเวอร์	A rodent known for cutting down trees and building dams across streams.	สัตว์ฟันแทะหางแบนที่ชอบแทะลำต้นไม้มาสร้างเขื่อนกั้นทางน้ำในลำธาร
+BADGER	6	Animals	Intermediate	Medium	แบดเจอร์	A burrowing mammal with black and white striped markings on its face.	สัตว์ชอบขุดโพรงใต้ดิน ใบหน้ามีแถบขาวสลับดำ นิสัยดุร้ายไม่กลัวใคร
+PEACOCK	7	Animals	Intermediate	Hard	นกยูง	A male bird with a magnificent iridescent fan of tail feathers.	สัตว์ปีกตัวผู้ที่ชอบรำแพนหางสีเขียวมรกตแวววาวเพื่ออวดเสน่ห์ตัวเมีย
+OSTRICH	7	Animals	Intermediate	Hard	นกกระจอกเทศ	The largest and heaviest living bird that can run at high speeds.	สัตว์ปีกขนาดใหญ่ที่สุดในโลก บินไม่ได้แต่ขายาววิ่งได้เร็วมากและวางไข่ฟองยักษ์
+FLAMINGO	8	Animals	Intermediate	Hard	ฟลามิงโก	A tall wading bird famous for its bright pink feathers and long legs.	นกลุยน้ำขนสีชมพูสดใส คอยาว ขาเรียวยาว และชอบยืนกระต่ายขาเดียวพักผ่อน
+FALCON	6	Animals	Intermediate	Medium	เหยี่ยว	A bird of prey known for diving through the air at incredible speeds.	นกนักล่าปีกเรียวแหลม ทิ้งดิ่งกลางเวหาโฉบจับนกตัวเล็กได้อย่างรวดเร็วเป็นเลิศ
+SWAN	4	Animals	Basic	Easy	หงส์	A graceful large waterbird with a long flexible neck and white plumage.	สัตว์น้ำแสนสง่างาม ลอยคอเหนือน้ำอย่างอ่อนช้อย ขนสีขาวบริสุทธิ์คู่กับความรัก
+APPLE	5	Food & Drinks	Basic	Easy	แอปเปิ้ล	A crisp round fruit that can be red, green, or yellow.	ผลไม้ทรงกลมเนื้อกรอบสีแดงหรือเขียว มีคำกล่าวว่าวันละลูกช่วยให้ห่างไกลหมอ
+BANANA	6	Food & Drinks	Basic	Easy	กล้วย	A long curved tropical fruit with yellow peel and sweet flesh.	ผลไม้ทรงโค้งยาวเปลือกสีเหลือง ปอกง่าย เนื้อหวานนุ่ม อุดมไปด้วยโพแทสเซียม
+ORANGE	6	Food & Drinks	Basic	Easy	ส้ม	A round citrus fruit packed with vitamin C and divided into segments.	ผลไม้รสเปรี้ยวอมหวาน ผิวสีแสดสดใส แกะออกเป็นกลีบๆ ชุ่มฉ่ำชื่นใจ
+MANGO	5	Food & Drinks	Basic	Easy	มะม่วง	A sweet tropical fruit with golden flesh often eaten with sticky rice.	ผลไม้หน้าร้อนเนื้อสีเหลืองทอง นิยมทานคู่กับข้าวเหนียวมูนราดกะทิ
+PAPAYA	6	Food & Drinks	Basic	Easy	มะละกอ	An elongated tropical fruit with orange flesh, also used in spicy salad.	ผลไม้ผลยาว หากสุกเนื้อจะเป็นสีส้ม แต่ถ้าดิบจะนำมาสับทำส้มตำรสแซ่บ
+CHERRY	6	Food & Drinks	Basic	Easy	เชอร์รี่	A small round red stone fruit with a slender green stem.	ผลไม้ลูกกลมสีแดงสดขนาดกะทัดรัด มีก้านเรียวยาว นิยมประดับบนหน้าเค้กวันเกิด
+GRAPE	5	Food & Drinks	Basic	Easy	องุ่น	A small round juicy fruit growing in clusters used to make wine.	ผลไม้ลูกกลมฉ่ำน้ำที่ออกผลเป็นพวง มีทั้งพันธุ์สีเขียวและสีม่วง ใช้หมักไวน์
+MELON	5	Food & Drinks	Basic	Easy	เมลอน	A sweet juicy fruit with thick rind and fragrant green or orange flesh.	ผลไม้เปลือกลายตาข่าย เนื้อด้านในฉ่ำหวานหอมสดชื่น ดับร้อนได้ดี
+LEMON	5	Food & Drinks	Basic	Easy	เลมอน	A sour yellow citrus fruit commonly squeezed into iced tea or lemonade.	ผลไม้เปลือกสีเหลืองสด รสชาติเปรี้ยวจี๊ด นิยมนำน้ำมาปรุงรสเครื่องดื่มสดชื่น
+PEACH	5	Food & Drinks	Intermediate	Medium	พีช	A soft fuzzy fruit with sweet pinkish-yellow flesh and a central stone.	ผลไม้ผิวนุ่มมีขนอ่อนบางๆ กลิ่นหอมหวานละมุน โทนสีชมพูอมส้มสุดน่ารัก
+BREAD	5	Food & Drinks	Basic	Easy	ขนมปัง	A staple baked food made of flour, water, and yeast.	อาหารหลักยามเช้าทำจากแป้งสาลีอบจนพองฟู หอมกรุ่น ใช้ทาแยมหรือเนย
+CHEESE	6	Food & Drinks	Basic	Easy	ชีส	A dairy product made from pressed milk curds with rich savory flavor.	ผลิตภัณฑ์แปรรูปจากน้ำนมวัว สีเหลืองนวล รสเค็มมันกลมกล่อม ยืดเยิ้มบนพิซซ่า
+BUTTER	6	Food & Drinks	Basic	Easy	เนย	A solid yellow fatty food made by churning fresh cream.	ไขมันสีเหลืองที่ได้จากการตีครีมนม ละลายง่ายในกระทะ ใช้ทำเบเกอรี่กลิ่นหอมฟุ้ง
+YOGURT	6	Food & Drinks	Basic	Easy	โยเกิร์ต	A thick creamy food made by fermenting milk with healthy bacteria.	ของว่างเนื้อครีมข้นรสเปรี้ยวกลมกล่อม ทำจากนมหมักจุลินทรีย์ดีต่อลำไส้
+NOODLE	6	Food & Drinks	Basic	Easy	ก๋วยเตี๋ยว	Long thin strips of dough cooked in boiling broth or stir-fried.	อาหารเส้นยาวนุ่มที่ต้มในน้ำซุปร้อนๆ หรือนำมาผัด รับประทานด้วยตะเกียบ
+PIZZA	5	Food & Drinks	Basic	Easy	พิซซ่า	An Italian dish of flat round dough topped with tomato sauce and cheese.	อาหารอิตาเลียนถาดกลมราดซอสมะเขือเทศ โรยหน้าด้วยเครื่องและชีสเยิ้มๆ อบจนเกรียม
+BURGER	6	Food & Drinks	Basic	Easy	เบอร์เกอร์	A grilled patty placed between halves of a round sesame bun.	อาหารฟาสต์ฟู้ดยอดนิยม มีเนื้อบดกริลล์ประกบด้วยก้อนแป้งกลมโรยงา
+SANDWICH	8	Food & Drinks	Basic	Medium	แซนด์วิช	Two slices of bread with meat, vegetables, or cheese between them.	อาหารจานด่วนที่สอดไส้แฮม ผักสลัด และซอส ไว้ตรงกลางระหว่างแผ่นแป้งสองแผ่น
+SALAD	5	Food & Drinks	Basic	Easy	สลัด	A cold dish of mixed fresh raw vegetables served with dressing.	จานผักสดกรุบกรอบหลากสี คลุกเคล้าด้วยน้ำปรุงรสเพื่อสุขภาพที่ดี
+SOUP	4	Food & Drinks	Basic	Easy	ซุป	A liquid dish prepared by boiling vegetables, meat, or fish in water.	อาหารประเภทน้ำต้มเคี่ยววัตถุดิบจนกลมกล่อม ซดคล่องคอร้อนๆ ในถ้วย
+STEAK	5	Food & Drinks	Basic	Easy	สเต๊ก	A high-quality slice of meat or fish grilled or fried at high heat.	ชิ้นเนื้อสันเกรดพรีเมียมย่างบนเตาร้อน เลือกระดับความสุกอย่างมีเดียมแรร์ได้
+SAUSAGE	7	Food & Drinks	Basic	Medium	ไส้กรอก	Minced meat packed into a cylindrical skin and cooked.	เนื้อสัตว์บกบดละเอียดปรุงรส บรรจุในปลอกทรงกระบอกยาวแล้วนำไปรมควันหรือทอด
+BACON	5	Food & Drinks	Basic	Easy	เบคอน	Cured pork belly cut into thin strips and fried until crispy.	เนื้อหมูสามชั้นรมควันหั่นแผ่นบาง ทอดในกระทะจนกรอบและส่งกลิ่นหอมยั่วน้ำลาย
+PANCAKE	7	Food & Drinks	Basic	Medium	แพนเค้ก	A flat round cake made on a griddle and topped with maple syrup.	แป้งกลมแบนทอดบนกระทะจนเป็นสีน้ำตาลทอง ราดด้วยน้ำเชื่อมเมเปิ้ลยามเช้า
+WAFFLE	6	Food & Drinks	Basic	Easy	วาฟเฟิล	A crisp batter cake baked in an iron patterned with square grids.	ขนมอบลายตารางสี่เหลี่ยม กรอบนอกนุ่มใน เสิร์ฟคู่กับไอศกรีมหรือผลไม้สด
+COOKIE	6	Food & Drinks	Basic	Easy	คุกกี้	A small sweet baked biscuit often filled with chocolate chips.	ขนมอบชิ้นกลมกรอบ หวานมัน นิยมโรยหน้าด้วยเม็ดช็อกโกแลตชิป
+BISCUIT	7	Food & Drinks	Intermediate	Hard	บิสกิต	A crisp, dry, unleavened baked bread cake.	ขนมอบเนื้อร่วนแห้ง รสชาติเค็มมัน ทานคู่กับชายามบ่ายสไตล์อังกฤษ
+COFFEE	6	Food & Drinks	Basic	Easy	กาแฟ	A popular dark brewed beverage made from roasted beans.	เครื่องดื่มสีเข้มกลิ่นหอมกรุ่น สกัดจากเมล็ดคั่ว มีคาเฟอีนช่วยให้ตื่นตัว
+PASTA	5	Food & Drinks	Basic	Easy	พาสต้า	Italian food made from durum wheat dough shaped into noodles or tubes.	อาหารแป้งสาลีสัญชาติอิตาลีรูปทรงเส้นหรือเกลียว คลุกเคล้ากับซอสมะเขือเทศหรือคาโบนารา
+JUICE	5	Food & Drinks	Basic	Easy	น้ำผลไม้	The natural liquid contained in fruit or vegetables.	เครื่องดื่มคั้นสดจากสวน รสชาติหวานสดชื่น ดื่มแก้กระหายได้ดี
+MILK	4	Food & Drinks	Basic	Easy	นม	A white liquid produced by female mammals to feed their young.	ของเหลวสีขาวอุดมด้วยแคลเซียม ดื่มทุกวันช่วยให้กระดูกและฟันแข็งแรง
+WATER	5	Food & Drinks	Basic	Easy	น้ำเปล่า	The clear liquid without taste or smell essential for all living things.	ของเหลวใสสะอาดไร้กลิ่น ไร้รสชาติ ขาดไม่ได้ต่อการดำรงชีวิตของสิ่งมีชีวิตทุกชนิด
+BEER	4	Food & Drinks	Basic	Easy	เบียร์	An alcoholic drink brewed from malted barley and hops with foamy head.	เครื่องดื่มแอลกอฮอล์ฟองหนานุ่มที่หมักจากข้าวบาร์เลย์และฮอปส์ รสขมนิดๆ
+WINE	4	Food & Drinks	Basic	Easy	ไวน์	An alcoholic drink made from fermented grapes served in a stemmed glass.	เครื่องดื่มแอลกอฮอล์ระดับพรีเมียม หมักจากพวงผลไม้สีม่วงหรือเขียว เสิร์ฟในแก้วก้านสูง
+HONEY	5	Food & Drinks	Basic	Easy	น้ำผึ้ง	A sweet golden liquid made by bees from flower nectar.	ของเหลวสีอำพันรสหวานเจี๊ยบที่แมลงตัวลายสร้างขึ้นจากเกสรดอกไม้
+SUGAR	5	Food & Drinks	Basic	Easy	น้ำตาล	A sweet crystalline substance obtained from sugarcane or sugar beet.	เกล็ดสีขาวละเอียดรสหวาน ได้จากการเคี่ยวน้ำอ้อย ใช้ปรุงรสอาหารและขนม
+PEPPER	6	Food & Drinks	Basic	Easy	พริกไทย	A pungent hot spice made from dried crushed peppercorns.	เครื่องเทศเม็ดกลมกลิ่นฉุน รสเผ็ดร้อน นิยมบดโรยหน้าไข่ดาวหรือสเต๊ก
+GARLIC	6	Food & Drinks	Basic	Easy	กระเทียม	A strong-smelling bulb used in cooking with segmented cloves.	พืชหัวกลิ่นฉุนเป็นกลีบสีขาว ใช้เจียวในน้ำมันเพื่อเพิ่มความหอมให้อาหารคาว
+ONION	5	Food & Drinks	Basic	Easy	หอมใหญ่	A round vegetable with pungent layers that often makes you cry when cut.	พืชทรงกลมมีเปลือกสีน้ำตาล ซอยเป็นชั้นๆ แล้วชอบทำให้แสบตาจนน้ำตาไหล
+GINGER	6	Food & Drinks	Intermediate	Medium	ขิง	A spicy pungent root used as a spice and herbal medicine.	พืชเหง้าใต้ดินรสเผ็ดซ่า นิยมนำมาต้มเป็นน้ำสมุนไพรร้อนช่วยขับลมในกระเพาะ
+DOCTOR	6	Occupations	Basic	Easy	แพทย์	A qualified healthcare professional who diagnoses and treats patients.	ผู้เชี่ยวชาญสวมเสื้อกาวน์สีขาว มีหูฟังคอยตรวจรักษาอาการเจ็บป่วยในโรงพยาบาล
+NURSE	5	Occupations	Basic	Easy	พยาบาล	A trained person who cares for the sick or injured in hospitals.	บุคลากรชุดขาวคอยดูแลผู้ป่วยอย่างใกล้ชิด วัดความดัน และฉีดยาตามคำสั่งรักษา
+DENTIST	7	Occupations	Basic	Medium	ทันตแพทย์	A specialist who cares for teeth and gums.	ผู้ดูแลรักษาช่องปาก อุดฟัน ถอนฟัน และขูดหินปูนให้คนไข้
+TEACHER	7	Occupations	Basic	Medium	ครู	A person who educates students in a school or classroom.	ผู้อบรมสั่งสอนและถ่ายทอดวิชาความรู้ให้แก่นักเรียนหน้ากระดานดำ
+LAWYER	6	Occupations	Basic	Easy	ทนายความ	A professional licensed to represent clients in legal matters.	ผู้ให้คำปรึกษาด้านกฎหมายและเป็นตัวแทนว่าความต่อสู้คดีในศาล
+JUDGE	5	Occupations	Intermediate	Medium	ผู้พิพากษา	A public official appointed to decide cases in a court of law.	ผู้เคาะค้อนในบัลลังก์ศาลเพื่อตัดสินชี้ขาดคดีความตามตัวบทกฎหมายอย่างเป็นธรรม
+PILOT	5	Occupations	Basic	Easy	นักบิน	A person qualified to operate the controls of an aircraft.	ผู้ควบคุมคันบังคับในห้องค็อกพิทเพื่อพานกเหล็กบินข้ามทวีปบนท้องฟ้า
+CHEF	4	Occupations	Basic	Easy	พ่อครัว	A professional cook in charge of a restaurant kitchen.	หัวหน้าผู้ควบคุมเตาและรังสรรค์เมนูเลิศรสในภัตตาคารชั้นนำ
+BAKER	5	Occupations	Basic	Easy	คนทำขนมปัง	Someone who bakes and sells bread and pastries.	ผู้คลุกแป้ง นวดแป้ง และควบคุมเตาอบหอมฟุ้งในร้านเบเกอรี่ยามเช้า
+WAITER	6	Occupations	Basic	Easy	บริกร	A person who serves food and drinks to customers at tables.	ผู้ถือสมุดจดออเดอร์และยกจานอาหารมาเสิร์ฟให้ลูกค้าถึงโต๊ะในร้าน
+ARTIST	6	Occupations	Basic	Easy	ศิลปิน	A person who creates paintings, drawings, or sculpture.	ผู้ถือจานสีและพู่กันถ่ายทอดจินตนาการความงามลงบนผืนผ้าใบ
+SINGER	6	Occupations	Basic	Easy	นักร้อง	A musical performer who produces melodious sounds with voice.	ผู้จับไมโครโฟนเปล่งเสียงขับขานบทเพลงไพเราะสะกดใจผู้ฟังบนเวทีคอนเสิร์ต
+DANCER	6	Occupations	Basic	Easy	นักเต้น	A performer who moves their body rhythmically to music.	ผู้ขยับสรีระร่างกายพลิ้วไหวตามจังหวะเสียงดนตรีอย่างมีเสน่ห์
+WRITER	6	Occupations	Basic	Easy	นักเขียน	An author who produces novels, articles, or books.	ผู้จรดปากกาหรือพิมพ์แป้นพิมพ์เพื่อแต่งเรื่องราวนิยายสู่โลกวรรณกรรม
+ACTOR	5	Occupations	Basic	Easy	นักแสดง	A performer portraying a fictional character in films or theatre.	ผู้สวมบทบาทเป็นตัวละครต่างๆ หน้ากล้องถ่ายทำภาพยนตร์หรือละครเวที
+POLICE	6	Occupations	Basic	Easy	ตำรวจ	Officers responsible for maintaining law and order in society.	เจ้าหน้าที่ผู้พิทักษ์สันติราษฎร์ คอยจับกุมผู้กระทำผิดและดูแลความสงบเรียบร้อย
+SOLDIER	7	Occupations	Basic	Medium	ทหาร	A person serving in the armed forces defending a nation.	ผู้สวมเครื่องแบบลายพรางถืออาวุธปกป้องอธิปไตยของประเทศชาติ
+FARMER	6	Occupations	Basic	Easy	เกษตรกร	A person who operates a farm growing crops and raising livestock.	กระดูกสันหลังของชาติผู้ปลูกพืชพันธุ์ธัญญาหารและเลี้ยงปศุสัตว์กลางท้องทุ่ง
+DRIVER	6	Occupations	Basic	Easy	คนขับรถ	A person who steers a motor vehicle.	ผู้จับพวงมาลัยพายานพาหนะเดินทางไปยังจุดหมายปลายทางอย่างปลอดภัย
+PLUMBER	7	Occupations	Intermediate	Hard	ช่างประปา	A tradesperson who installs and repairs pipes for water supply.	ช่างผู้ชำนาญการซ่อมท่อระบายน้ำ ก๊อกน้ำรั่ว และระบบสุขภัณฑ์
+TAILOR	6	Occupations	Intermediate	Medium	ช่างตัดเสื้อ	A person whose occupation is making or altering garments.	ช่างผู้ใช้สายวัดตัว กรรไกร และเข็มด้ายเพื่อเย็บสูทหรือชุดตามสั่ง
+BARBER	6	Occupations	Intermediate	Medium	ช่างตัดผม	A person whose business is trimming hair and shaving beards.	ช่างผู้ใช้ปัตตาเลี่ยน กรรไกรซอย และมีดโกนหนวดในร้านที่มีไฟหมุนหน้าร้าน
+CARPENTER	9	Occupations	Intermediate	Hard	ช่างไม้	A person who builds or repairs wooden structures and furniture.	ช่างฝีมือผู้ใช้เลื่อย ตะปู ค้อน และกบไสสร้างโต๊ะตู้เตียงจากท่อนซุง
+MECHANIC	8	Occupations	Intermediate	Hard	ช่างยนต์	A skilled worker who repairs and maintains vehicle engines.	ช่างเปื้อนคราบน้ำมันเครื่อง ผู้ถือประแจขันน็อตซ่อมแซมเครื่องยนต์ยานพาหนะ
+ELECTRIC	8	Occupations	Intermediate	Hard	ช่างไฟฟ้า	A tradesperson specializing in wiring buildings and power systems.	ช่างผู้มีความรู้เรื่องสายไฟ เบรกเกอร์ และวงจรกระแสไฟในบ้านเรือน
+PAINTER	7	Occupations	Basic	Medium	ช่างทาสี	An artisan who applies coat of paint to walls and buildings.	ผู้ใช้ลูกกลิ้งและแปรงแต่งแต้มเฉดสีสันสดใหม่ลงบนผนังอาคารบ้านเรือน
+SCIENTIST	9	Occupations	Intermediate	Hard	นักวิทยาศาสตร์	An expert conducting systematic research and laboratory experiments.	ผู้ทำการทดลองในหลอดแก้วเพื่อค้นคว้าหลักความจริงทางธรรมชาติในห้องแล็บ
+ENGINEER	8	Occupations	Intermediate	Hard	วิศวกร	A professional who designs, builds, and maintains complex machinery or structures.	ผู้สวมหมวกนิรภัยคุมงานก่อสร้างและออกแบบระบบโครงสร้างทางเทคโนโลยี
+BANKER	6	Occupations	Intermediate	Medium	นายธนาคาร	A senior officer or manager working in financial institution.	ผู้เชี่ยวชาญการบริหารจัดการเงินทุน ฝากถอน และสินเชื่อในสถาบันการเงิน
+ARCHITECT	9	Occupations	Intermediate	Hard	สถาปนิก	A professional who designs buildings and oversees their construction.	ผู้วาดแปลนและสร้างสรรค์รูปทรงโครงสร้างตึกระฟ้าให้สวยงามและปลอดภัย
+ASTRONAUT	9	Occupations	Intermediate	Hard	นักบินอวกาศ	A person trained to travel and work in outer space spacecraft.	ผู้สวมชุดสูทป้องกันแรงดันลอยตัวในสภาวะไร้น้ำหนักนอกชั้นบรรยากาศโลก
+DETECTIVE	9	Occupations	Intermediate	Hard	นักสืบ	An investigator searching for hidden clues to solve criminal mysteries.	ผู้ถือแว่นขยายสะกดรอยตามหาเบาะแสเพื่อคลี่คลายคดีปริศนาอันซับซ้อน
+JOURNAL	7	Occupations	Intermediate	Hard	นักข่าว	A media reporter who gathers news and interviews sources.	ผู้ถือไมโครโฟนลงพื้นที่สัมภาษณ์แหล่งข่าวและรายงานเหตุการณ์สดแก่ประชาชน
+CAPTAIN	7	Occupations	Intermediate	Hard	กัปตัน	The commanding officer of a ship or commercial aircraft.	ผู้บัญชาการสูงสุดที่มีอำนาจสั่งการบนเรือเดินสมุทรหรือเครื่องบินโดยสาร
+GUARD	5	Occupations	Basic	Easy	รปภ	A person who protects a place or people from danger.	เจ้าหน้าที่ตรวจตราความปลอดภัย ยืนเฝ้าหน้าทางเข้าออกเพื่อป้องกันเหตุร้าย
+COACH	5	Occupations	Basic	Easy	ผู้ฝึกสอน	An instructor who trains an athletic team or individual sport player.	ผู้เป่านกหวีดคอยวางแผนกลยุทธ์และเคี่ยวเข็ญฝีมือนักกีฬาข้างสนาม
+PRIEST	6	Occupations	Intermediate	Medium	นักบวช	An ordained minister having authority to perform religious rites.	ผู้นำประกอบพิธีกรรมทางศาสนาและเทศนาสั่งสอนธรรมะในโบสถ์หรือวิหาร
+SAILOR	6	Occupations	Intermediate	Medium	กะลาสี	A person whose work is navigating or working on a sea vessel.	ลูกเรือผู้ร่วมออกเดินทางรอนแรมฟันฝ่าเกลียวคลื่นกลางมหาสมุทรอันกว้างใหญ่
+CASHIER	7	Occupations	Basic	Medium	พนักงานแคชเชียร์	A worker handling payments and giving receipts in a store.	ผู้ยืนอยู่หลังเคาน์เตอร์ ยิงบาร์โค้ดสินค้า รับชำระเงิน และทอนเงินสดให้ลูกค้า
+VENDOR	6	Occupations	Intermediate	Medium	พ่อค้าแม่ค้า	A person who sells goods, especially on the street or market stall.	ผู้เปิดแผงขายของริมทางหรือในตลาดนัด คอยร้องเรียกลูกค้ามาอุดหนุนสินค้า
+CHAIR	5	Everyday Items	Basic	Easy	เก้าอี้	A piece of furniture with four legs and a backrest for one person.	เฟอร์นิเจอร์สี่ขามีพนักพิง สำหรับให้คนหย่อนก้นลงนั่งพักผ่อน
+TABLE	5	Everyday Items	Basic	Easy	โต๊ะ	A piece of furniture with a flat top and one or more legs.	เฟอร์นิเจอร์พื้นผิวราบเรียบมีขาตั้ง ใช้สำหรับวางสิ่งของหรือนั่งรับประทานอาหาร
+MIRROR	6	Everyday Items	Basic	Easy	กระจกเงา	A reflective surface that bounces light to show your reflection.	แผ่นผิวสะท้อนแสงสำหรับส่องตรวจดูความเรียบร้อยของใบหน้าและการแต่งตัว
+CLOCK	5	Everyday Items	Basic	Easy	นาฬิกาแขวน	An instrument hung on a wall to measure and indicate the time.	เครื่องบอกเวลาทรงกลมหรือเหลี่ยมที่ติดอยู่บนฝาผนังบ้าน มีเข็มสั้นเข็มยาว
+WATCH	5	Everyday Items	Basic	Easy	นาฬิกาข้อมือ	A small timepiece strapped to a person's wrist.	เครื่องบอกเวลาเรือนกะทัดรัดที่สวมรัดไว้รอบแขน สะดวกต่อการก้มมองเวลา
+WALLET	6	Everyday Items	Basic	Easy	กระเป๋าสตางค์	A small flat folding case used for carrying money and bank cards.	กระเป๋าพกพาขนาดพับได้ ใช้เก็บธนบัตร เหรียญ และบัตรประชาชนในกระเป๋ากางเกง
+PURSE	5	Everyday Items	Intermediate	Medium	กระเป๋าถือ	A small bag carried by hand used especially by women.	เครื่องประดับกระเป๋าใบย่อมสำหรับสุภาพสตรีใช้พกพาเครื่องสำอางและของจุกจิก
+UMBRELLA	8	Everyday Items	Basic	Medium	ร่ม	A folding canopy mounted on a central rod used for rain or sun.	อุปกรณ์พับกางได้ มีด้ามจับและผืนผ้าโค้งป้องกันละอองหยดน้ำฟ้าและแสงแดดแผดเผา
+BOTTLE	6	Everyday Items	Basic	Easy	ขวดน้ำ	A container with a narrow neck used for storing liquids.	ภาชนะทรงกระบอกคอดแคบ มีฝาเกลียวปิด ใช้บรรจุเครื่องดื่มพกพาไปดื่มระหว่างวัน
+GLASS	5	Everyday Items	Basic	Easy	แก้วน้ำ	A drinking vessel made of transparent brittle material.	ภาชนะโปร่งใสเปราะบาง ตกแตกง่าย ใช้รินเครื่องดื่มเย็นๆ ดื่มดับกระหาย
+PLATE	5	Everyday Items	Basic	Easy	จาน	A flat round dish from which food is served or eaten.	ภาชนะก้นแบนทรงกลมสำหรับตักอาหารคาวหวานใส่ไว้รับประทานบนโต๊ะ
+SPOON	5	Everyday Items	Basic	Easy	ช้อน	A utensil with a small shallow bowl used for eating or stirring.	เครื่องใช้บนโต๊ะอาหารปลายมนทรงเว้า ใช้ตักของเหลวหรือกับข้าวเข้าปาก
+FORK	4	Everyday Items	Basic	Easy	ส้อม	An eating utensil with two or more prongs used for lifting food.	อุปกรณ์ทานอาหารที่มีซี่แหลม ใช้จิ้มเส้นหรือเนื้อสัตว์คู่กับช้อน
+KNIFE	5	Everyday Items	Basic	Easy	มีด	A cutting tool consisting of a sharp blade attached to a handle.	อุปกรณ์โลหะคมกริบมีที่จับกระชับมือ ใช้หั่น ซอย หรือแล่เนื้อสัตว์ในครัว
+TOWEL	5	Everyday Items	Basic	Easy	ผ้าขนหนู	An absorbent cloth used for drying or wiping the body.	ผืนผ้าเนื้อนุ่มซึมซับน้ำได้ดี ใช้เช็ดหยดน้ำตามตัวและผมให้แห้งหลังอาบน้ำ
+BLANKET	7	Everyday Items	Basic	Medium	ผ้าห่ม	A large piece of thick fabric used on a bed for warmth.	ผืนผ้าหนานุ่มขนาดใหญ่ที่คลุมตัวเวลานอนเพื่อสร้างความอบอุ่นสบายยามค่ำคืน
+PILLOW	6	Everyday Items	Basic	Easy	หมอน	A soft cushion used to support the head while sleeping.	เครื่องนอนนุ่มฟูสำหรับหนุนศีรษะและลำคอให้หลับสบายตลอดคืน
+CANDLE	6	Everyday Items	Basic	Easy	เทียนไข	A cylinder of wax with an embedded wick that gives light when burned.	แท่งขี้ผึ้งมีไส้อยู่ตรงกลาง จุดไฟแล้วให้แสงสว่างสีส้มอบอุ่นยามไฟดับ
+SCISSORS	8	Everyday Items	Basic	Medium	กรรไกร	An instrument with two pivoted cutting blades operated by hand.	อุปกรณ์ตัดวัสดุมีสองคมประกบกัน ขยับด้ามจับเข้าออกเพื่อตัดกระดาษหรือผ้า
+COMB	4	Everyday Items	Basic	Easy	หวี	A strip of plastic with a row of teeth used for untangling hair.	อุปกรณ์มีซี่เรียงเป็นแถว ใช้สางเส้นผมไม่ให้พันกันและจัดทรงให้เรียบสวย
+BRUSH	5	Everyday Items	Basic	Easy	แปรง	An implement with bristles used for cleaning, painting, or grooming.	ด้ามจับติดขนแข็ง ใช้ขัดถูทำความสะอาดคราบสกปรกหรือปัดฝุ่น
+SOAP	4	Everyday Items	Basic	Easy	สบู่	A substance used with water for washing and cleansing the skin.	ก้อนมีฟองนุ่มละมุนกลิ่นหอม ชโลมฟอกผิวกายเพื่อชำระล้างสิ่งสกปรกเวลาอาบน้ำ
+SHAMPOO	7	Everyday Items	Basic	Medium	แชมพู	A liquid soap preparation for washing the hair.	น้ำยาทำความสะอาดเส้นผมและหนังศีรษะ ชโลมแล้วเกิดฟองหนานุ่มและกลิ่นหอม
+ERASER	6	Everyday Items	Basic	Easy	ยางลบ	A piece of rubber used for removing pencil marks from paper.	ก้อนเนื้อหยุ่นใช้ถูขจัดรอยขีดเขียนสีดำออกจากหน้าสมุดเมื่อเขียนผิด
+PENCIL	6	Everyday Items	Basic	Easy	ดินสอ	An instrument for writing with a graphite shaft inside wood.	แท่งไม้เหลาไส้คาร์บอนสีเทาดำ ใช้ขีดเขียนหรือวาดรูปลบออกง่าย
+NOTEBOOK	8	Everyday Items	Basic	Medium	สมุดบันทึก	A book of blank or ruled pages for writing notes.	เล่มกระดาษมีเส้นบรรทัดเข้าเล่มสวยงาม ใช้จดเนื้อหาบทเรียนหรือข้อความสำคัญ
+BACKPACK	8	Everyday Items	Basic	Medium	กระเป๋าเป้	A bag with shoulder straps carried on a person's back.	กระเป๋าสะพายหลังสองสาย เหมาะสำหรับใส่อุปกรณ์การเรียนหรือสัมภาระเดินป่า
+KEYBOARD	8	Everyday Items	Basic	Medium	คีย์บอร์ด	A panel of keys used to operate and input letters into a computer.	แผงปุ่มกดตัวอักษรและตัวเลข ใช้เคาะป้อนข้อมูลเข้าสู่หน้าจอคอมพิวเตอร์
+MOUSE	5	Everyday Items	Basic	Easy	เมาส์	A hand-operated electronic device that controls the computer cursor.	อุปกรณ์จับกระชับมือ เลื่อนไปมาบนแผ่นรองเพื่อคลิกเลือกสิ่งต่างๆ บนจอคอมพิวเตอร์
+SCREEN	6	Everyday Items	Basic	Easy	หน้าจอ	The flat display surface of a television, monitor, or phone.	แผ่นกระจกแสดงภาพดิจิทัลและตัวหนังสือของโทรทัศน์หรือโทรศัพท์มือถือ
+CAMERA	6	Everyday Items	Basic	Easy	กล้องถ่ายรูป	A device for recording visual images in the form of photographs.	อุปกรณ์บันทึกความทรงจำ มีเลนส์และปุ่มชัตเตอร์กดเพื่อเก็บภาพนิ่ง
+HEADSET	7	Everyday Items	Basic	Medium	หูฟังพร้อมไมค์	A pair of headphones combined with a microphone.	อุปกรณ์ครอบหูสองข้างมีก้านไมโครโฟนยื่นออกมา ใช้ฟังและคุยสายเล่นเกม
+SPEAKER	7	Everyday Items	Basic	Medium	ลำโพง	An apparatus that converts electrical impulses into sound.	กล่องขยายเสียงขับกระแสเบสและเมโลดี้ให้ดังกังวานทั่วห้อง
+CHARGER	7	Everyday Items	Basic	Medium	ที่ชาร์จแบต	A device used to put energy into a secondary cell or rechargeable battery.	หัวปลั๊กพร้อมสายเสียบเข้าเต้ารับ เพื่อเติมประจุพลังงานให้อุปกรณ์สื่อสาร
+BATTERY	7	Everyday Items	Basic	Medium	แบตเตอรี่	A container consisting of cells producing an electric current.	แหล่งกักเก็บพลังงานไฟฟ้าเคมีขนาดพกพา มีขั้วบวกและขั้วลบ
+REMOTE	6	Everyday Items	Basic	Easy	รีโมตคอนโทรล	A handheld wireless device used to control an appliance from a distance.	แท่งกดปุ่มไร้สาย ใช้ยิงสัญญาณอินฟราเรดเพื่อเปิดปิดแอร์หรือเปลี่ยนช่องทีวี
+HEATER	6	Everyday Items	Intermediate	Medium	เครื่องทำความร้อน	A device that produces heat to warm a room in cold weather.	เครื่องใช้ไฟฟ้าปล่อยไอร้อนช่วยคลายความเหน็บหนาวในบ้านช่วงฤดูหิมะตก
+FRIDGE	6	Everyday Items	Basic	Easy	ตู้เย็น	An appliance kept cold inside to preserve food and drinks.	ตู้สี่เหลี่ยมปล่อยไอเย็นฉ่ำเพื่อถนอมความสดของผักผลไม้และแช่น้ำดื่ม
+KETTLE	6	Everyday Items	Basic	Easy	กาต้มน้ำ	A metal or plastic vessel with a spout used for boiling water.	หม้อทรงก้นกลมมีพวยกา เสียบปลั๊กแล้วต้มน้ำจนเดือดปุดๆ ภายในไม่กี่นาที
+TOASTER	7	Everyday Items	Basic	Medium	เครื่องปิ้งขนมปัง	An electrical appliance for toasting bread slices until brown.	เครื่องเสียบแผ่นแป้งสองช่อง พอสุกกรอบเกรียมสีทองแล้วจะดีดตัวขึ้นมาอัตโนมัติ
+CLIMB	5	Action Verbs	Basic	Easy	ปีนป่าย	To go up or ascend using feet and hands.	ออกแรงใช้สองมือและเท้าไต่ระดับความสูงขึ้นไปสู่ยอดผาหรือกิ่งไม้
+CRAWL	5	Action Verbs	Basic	Easy	คลาน	To move forward on hands and knees or with body close to ground.	กิริยาของทารกแรกเริ่มเคลื่อนไหวโดยใช้ฝ่ามือและหัวเข่าแนบระนาบไปกับพื้น
+JUMP	4	Action Verbs	Basic	Easy	กระโดด	To push oneself off the surface and into the air by using muscles.	ย่อเข่าแล้วสปริงตัวให้สองเท้าลอยพ้นพื้นขึ้นไปในอากาศชั่วครู่
+SPRINT	6	Action Verbs	Intermediate	Medium	วิ่งเต็มฝีเท้า	To run at full speed over a short distance.	เร่งสปีดฝีเท้าอย่างสุดกำลังในช่วงระยะทางสั้นๆ เพื่อเข้าเส้นชัยเป็นคนแรก
+BOUNCE	6	Action Verbs	Intermediate	Medium	เด้งดึ๋ง	To rebound off a surface after striking it.	ลักษณะของลูกบอลยางที่ตกกระทบพื้นแข็งแล้วดีดตัวลอยกลับขึ้นมาทันที
+ESCAPE	6	Action Verbs	Basic	Easy	หลบหนี	To break free from confinement or avoid danger.	เอาตัวรอดพาตนเองพ้นจากกรงขังหรือสถานการณ์คับขันสู่อิสรภาพ
+CHASE	5	Action Verbs	Basic	Easy	ไล่ตาม	To pursue in order to catch or overtake.	เร่งฝีเท้ากวดตามหลังเป้าหมายที่อยู่ข้างหน้าเพื่อคว้าตัวให้ทัน
+ATTACK	6	Action Verbs	Basic	Easy	จู่โจม	To take aggressive military or physical action against someone.	บุกเข้าเปิดฉากปะทะใส่ฝ่ายตรงข้ามอย่างฉับพลันด้วยกำลังหรืออาวุธ
+DEFEND	6	Action Verbs	Basic	Easy	ปกป้อง	To resist an attack made on someone or protect from harm.	ยกโล่หรือตั้งการ์ดสกัดกั้นการรุกรานเพื่อคุ้มภัยให้เพื่อนร่วมทีม
+SEARCH	6	Action Verbs	Basic	Easy	ค้นหา	To look through or explore carefully in order to find something.	กวาดสายตามองและพลิกแผ่นดินเสาะหาสิ่งของที่ทำหล่นหายไป
+DISCOVER	8	Action Verbs	Basic	Medium	ค้นพบ	To find something unexpectedly or gain sight of for the first time.	บังเอิญได้เจอดินแดนใหม่หรือข้อเท็จจริงที่ไม่เคยมีใครรู้มาก่อนเป็นคนแรก
+CREATE	6	Action Verbs	Basic	Easy	สร้างสรรค์	To bring something new into existence.	เนรมิตชิ้นงานศิลปะหรือประดิษฐ์สิ่งใหม่ขึ้นมาจากจินตนาการ
+DESTROY	7	Action Verbs	Basic	Medium	ทำลาย	To end the existence of something by damaging or breaking it completely.	ทุบหรือเผาสิ่งก่อสร้างจนแหลกละเอียดเป็นจุลไม่เหลือซากเดิม
+REPAIR	6	Action Verbs	Basic	Easy	ซ่อมแซม	To fix or restore something damaged or broken to good condition.	กวดขันน็อตและแก้ไขชิ้นส่วนที่ชำรุดเสียหายให้กลับมาใช้งานได้ดังเดิม
+BORROW	6	Action Verbs	Basic	Easy	หยิบยืม	To take and use something belonging to someone with the intention of returning it.	ขอเอาของผู้อื่นมาใช้งานชั่วคราวแล้วมีสัญญาใจว่าจะนำมาส่งคืนในภายหลัง
+DONATE	6	Action Verbs	Intermediate	Medium	บริจาค	To give money or goods to help a person or charity organization.	มอบทรัพย์สิน เงินทอง หรือสิ่งของเครื่องใช้เพื่อช่วยเหลือสังคมด้วยจิตกุศล
+FORGIVE	7	Action Verbs	Basic	Medium	ให้อภัย	To stop feeling angry or resentful towards someone for an offense.	ยกโทษให้และปล่อยวางความเคืองแค้นในใจเมื่ออีกฝ่ายกล่าวคำขอโทษ
+PROMISE	7	Action Verbs	Basic	Medium	ให้สัญญา	To declare firmly that something will be done or will happen.	เกี่ยว้อยตกลงกันด้วยวาจาว่าจะทำตามข้อตกลงอย่างแน่นอนไม่คืนคำ
+WHISPER	7	Action Verbs	Intermediate	Hard	กระซิบ	To speak very softly using breath rather than vocal cords.	ป้องปากพูดเบาๆ ข้างใบหูเพื่อไม่ให้ผู้อื่นที่อยู่ใกล้ได้ยินความลับ
+SCREAM	6	Action Verbs	Basic	Easy	กรีดร้อง	To give a long, loud, piercing cry from fear or excitement.	เปล่งเสียงแหลมสูงดังก้องออกมาจากลำคอด้วยความตกใจกลัวอย่างสุดขีด
+LAUGH	5	Action Verbs	Basic	Easy	หัวเราะ	To make sounds and facial movements expressing amusement.	อ้าปากส่งเสียงเอิ๊กอ๊ากพร้อมรอยยิ้มเบิกบานเมื่อได้ฟังมุกตลกขบขัน
+SMILE	5	Action Verbs	Basic	Easy	ยิ้ม	To form one's features into a pleased or friendly expression with lips upturned.	ยกมุมปากทั้งสองข้างขึ้นเพื่อแสดงความเป็นมิตรและความสุขใจแก่ผู้พบเห็น
+GLANCE	6	Action Verbs	Intermediate	Medium	ชำเลืองมอง	To take a brief or hurried look at something.	เหลือบสายตาไปดูเพียงแวบเดียวอย่างรวดเร็วแล้วหันกลับมาทันที
+OBSERVE	7	Action Verbs	Intermediate	Hard	สังเกตการณ์	To watch someone or something carefully and attentively.	จับจ้องเฝ้าดูความเคลื่อนไหวอย่างละเอียดรอบคอบเพื่อจดบันทึกผลการทดลอง
+LISTEN	6	Action Verbs	Basic	Easy	ตั้งใจฟัง	To give one's attention to a sound or advice.	เงี่ยหูสดับเสียงดนตรีหรือถ้อยคำตักเตือนด้วยสมาธิอย่างจดจ่อ
+BREATHE	7	Action Verbs	Basic	Medium	หายใจ	To take air into the lungs and expel it.	สูดออกซิเจนเข้าปอดและปล่อยก๊าซคาร์บอนไดออกไซด์ออกมาเพื่อดำรงชีวิต
+SWALLOW	7	Action Verbs	Intermediate	Hard	กลืน	To cause food or drink to pass down the throat.	ลำเลียงอาหารที่เคี้ยวแล้วให้ไหลผ่านลำคอลงสู่กระเพาะอาหาร
+GATHER	6	Action Verbs	Intermediate	Medium	รวบรวม	To bring together into one group, collection, or place.	กวาดเอาสิ่งของที่กระจัดกระจายมารวมเข้าไว้เป็นกองเดียวกัน ณ จุดเดียว
+SCATTER	7	Action Verbs	Intermediate	Hard	โปรยหว่าน	To throw in various random directions.	สลัดมือสะบัดเมล็ดพันธุ์พืชให้กระจายตัวไปทั่วผืนดินแปลงเกษตร
+EXPAND	6	Action Verbs	Intermediate	Medium	ขยายตัว	To become or make larger or more extensive.	การพองโตขึ้นของลูกโป่งเมื่อถูกอัดก๊าซ หรือสาขาธุรกิจที่เติบโตเพิ่มจำนวน
+SHRINK	6	Action Verbs	Intermediate	Medium	หดตัว	To become smaller in size or amount, especially due to cold.	ขนาดเล็กลงของเนื้อผ้าเมื่อซักด้วยน้ำร้อนจัด หรือการลีบเล็กลงตามกาลเวลา
+TRAVEL	6	Action Verbs	Basic	Easy	ท่องเที่ยว	To make a journey across different places or countries.	สะพายกระเป๋าออกเดินทางสำรวจโลกกว้างและเปิดประสบการณ์ใหม่ในแดนไกล
+DELIVER	7	Action Verbs	Basic	Medium	จัดส่ง	To bring and hand over letters or goods to a destination.	ขี่มอเตอร์ไซค์ขนกล่องพัสดุหรือกล่องอาหารไปยื่นให้ผู้รับถึงประตูบ้าน
+RECEIVE	7	Action Verbs	Basic	Medium	รับมอบ	To be given, presented with, or paid something.	ยื่นมือออกไปรับซองจดหมาย กล่องของขวัญ หรือรางวัลเกียรติยศมาไว้ในมือ
+CELEBRATE	9	Action Verbs	Basic	Medium	เฉลิมฉลอง	To acknowledge a significant happy day or event with social festivities.	เปิดแชมเปญ จุดพลุ และจัดงานรื่นเริงร่วมกับเพื่อนฝูงในวาระโอกาสพิเศษ
+PRACTICE	8	Action Verbs	Basic	Medium	ฝึกซ้อม	To perform an exercise repeatedly to improve proficiency.	ลงมือทำซ้ำๆ บ่อยๆ ทุกวันเพื่อให้เกิดความชำนาญและเก่งกาจขึ้นเรื่อยๆ
+COMPETE	7	Action Verbs	Intermediate	Hard	แข่งขัน	To strive against another or others to attain a goal or victory.	ประลองฝีมือกับคู่ต่อสู้ในสนามเพื่อช่วงชิงถ้วยรางวัลอันดับหนึ่ง
+MEASURE	7	Action Verbs	Basic	Medium	วัดขนาด	To ascertain the size, amount, or degree of something using a tool.	ทาบตลับเมตรหรือไม้บรรทัดเพื่อดูความยาว ความกว้าง หรือส่วนสูงที่แน่ชัด
+CALCULATE	9	Action Verbs	Intermediate	Hard	คำนวณ	To determine mathematically using numbers.	กดเครื่องคิดเลขบวกลบคูณหารตัวเลขเพื่อหาผลลัพธ์ทางคณิตศาสตร์
+ACHIEVE	7	Action Verbs	Intermediate	Hard	บรรลุเป้าหมาย	To successfully bring about or reach a desired objective through effort.	ฟันฝ่าอุปสรรคจนคว้าความสำเร็จตามความฝันที่ตั้งใจไว้ได้ในที่สุด
+HAPPY	5	Emotions & Traits	Basic	Easy	มีความสุข	Feeling or showing pleasure, contentment, or joy.	อารมณ์เบิกบานใจ ไร้ความกังวล รอยยิ้มผุดขึ้นเต็มใบหน้า
+ANGRY	5	Emotions & Traits	Basic	Easy	โกรธเคือง	Having a strong feeling of annoyance, displeasure, or hostility.	อาการควันออกหู หน้าแดงก่ำ หัวร้อนเมื่อถูกขัดใจหรือไม่ได้รับความเป็นธรรม
+NERVOUS	7	Emotions & Traits	Basic	Medium	ประหม่า	Easily agitated or alarmed; apprehensive about something.	มือเย็นเฉียบ ใจสั่นตุ๊มๆ ต่อมๆ เหงื่อซึมเมื่อต้องขึ้นไปพูดบนเวทีต่อหน้าคนเยอะๆ
+EXCITED	7	Emotions & Traits	Basic	Medium	ตื่นเต้นดีใจ	Very enthusiastic and eager about something wonderful.	หัวใจเต้นรัวด้วยความกระตือรือร้น นั่งไม่ติดเก้าอี้เพราะรอคอยทริปสนุกในวันรุ่งขึ้น
+JEALOUS	7	Emotions & Traits	Basic	Medium	อิจฉาริษยา	Feeling resentment towards someone because of their success or advantages.	ตามองค้อน รู้สึกตาร้อนผ่าวเมื่อเห็นคนอื่นได้ดี มีของเล่นใหม่ หรือเด่นกว่าตน
+CURIOUS	7	Emotions & Traits	Intermediate	Hard	ใคร่รู้	Eager to know or learn something new.	แววตาเป็นประกาย ชอบซักถามว่าทำไม เพราะอยากเข้าใจความเป็นไปของสิ่งรอบตัว
+BRAVE	5	Emotions & Traits	Basic	Easy	กล้าหาญ	Ready to face and endure danger or pain without fear.	จิตใจเด็ดเดี่ยว ไม่หวั่นเกรงต่ออันตราย พร้อมเผชิญหน้ากับความยากลำบาก
+COWARD	6	Emotions & Traits	Intermediate	Medium	ขี้ขลาด	A person who lacks the courage to face danger or difficulty.	คนใจเสาะ พอมีเรื่องน่ากลัวนิดหน่อยก็วิ่งหนีเตลิดไปหลบอยู่หลังเพื่อน
+PATIENT	7	Emotions & Traits	Intermediate	Hard	อดทนใจเย็น	Able to accept or tolerate delays or suffering without becoming annoyed.	นิ่งสงบ สามารถยืนต่อแถวเป็นชั่วโมงได้โดยไม่ปริปากบ่นหรือหงุดหงิด
+GREEDY	6	Emotions & Traits	Intermediate	Medium	ละโมบโลภมาก	Having an excessive desire for food, wealth, or power.	กวาดต้อนทุกอย่างเข้ากระเป๋าตัวเอง ได้เท่าไหร่ก็ไม่เคยรู้สึกพอใจ
+HONEST	6	Emotions & Traits	Basic	Easy	ซื่อสัตย์	Free of deceit and untruthfulness; sincere.	เก็บกระเป๋าเงินตกได้ก็นำส่งตำรวจ พูดแต่ความจริงเสมอไม่เคยหลอกลวงใคร
+POLITE	6	Emotions & Traits	Basic	Easy	สุภาพอ่อนน้อม	Having or showing behavior that is respectful and considerate of other people.	กิริยาวาจาอ่อนหวาน ยกมือไหว้ทักทายและกล่าวขอบคุณทุกครั้งที่ได้รับสิ่งของ
+HUMBLE	6	Emotions & Traits	Intermediate	Medium	ถ่อมตน	Having or showing a modest or low estimate of one's own importance.	เก่งกาจมีความสามารถสูงแต่ไม่เคยอวดเบ่ง ให้เกียรติผู้อื่นเสมอเหมือนรวงข้าวที่น้อมลงดิน
+PROUD	5	Emotions & Traits	Basic	Easy	ภาคภูมิใจ	Feeling deep pleasure or satisfaction as a result of one's achievements.	ยืดอกยิ้มกว้างด้วยความปลื้มปีติในผลงานและหยาดเหงื่อที่ตนเองทุ่มเทลงไป
+GENEROUS	8	Emotions & Traits	Intermediate	Hard	ใจกว้างเอื้อเฟื้อ	Showing a readiness to give more of something than is strictly necessary.	มีน้ำใจแบ่งปันขนมและสิ่งของให้คนรอบข้างเสมอโดยไม่หวังผลตอบแทน
+CRUEL	5	Emotions & Traits	Intermediate	Medium	โหดร้ายใจดำ	Willfully causing pain or suffering to others, or feeling no concern about it.	ไร้ความเมตตา ชอบรังแกผู้อื่นและมีความสุขบนความทุกข์ทรมานของสิ่งมีชีวิตอื่น
+GENTLE	6	Emotions & Traits	Intermediate	Medium	นุ่มนวลอ่อนโยน	Having or showing a mild, kind, or tender temperament.	สัมผัสเบามือ ราวกับลูบขนนก ไม่รุนแรงหรือก้าวร้าวต่อใคร
+CLUMSY	6	Emotions & Traits	Intermediate	Medium	ซุ่มซ่าม	Awkward in movement or in handling things; prone to dropping items.	เดินสะดุดขาตัวเองบ่อยๆ ทำแก้วน้ำหลุดมือหล่นแตกเป็นประจำเพราะความเงอะงะ
+CLEVER	6	Emotions & Traits	Basic	Easy	เฉลียวฉลาด	Quick to understand, learn, and devise or apply ideas.	หัวไว แก้ไขโจทย์ปัญหาเฉพาะหน้าได้อย่างแยบยลและรวดเร็วกว่าใครเพื่อน
+STUBBORN	8	Emotions & Traits	Intermediate	Hard	ดื้อรั้น	Having determination not to change one's attitude or position.	หัวแข็ง ใครตักเตือนอะไรก็ไม่ยอมฟัง ยึดมั่นแต่ความคิดของตนเองฝ่ายเดียว
+CHEERFUL	8	Emotions & Traits	Basic	Medium	ร่าเริงแจ่มใส	Noticeably happy and optimistic, spreading positive energy.	ส่งพลังบวกให้คนรอบข้าง ยิ้มแย้มสดชื่นดั่งดอกทานตะวันรับแสงแดดแรกของวัน
+GLOOMY	6	Emotions & Traits	Intermediate	Medium	หม่นหมอง	Feeling distressed or pessimistic; dark and depressing.	บรรยากาศอึมครึม สีหน้าเศร้าซึมเหมือนมีเมฆฝนสีเทาครึ้มลอยอยู่เหนือศีรษะ
+ANXIOUS	7	Emotions & Traits	Intermediate	Hard	วิตกกังวล	Experiencing worry, unease, or nervousness about an uncertain outcome.	คิดวนเวียน นั่งไม่เป็นสุข หวาดระแวงว่าจะมีเรื่องร้ายๆ เกิดขึ้นตามมา
+TIRED	5	Emotions & Traits	Basic	Easy	เหน็ดเหนื่อย	In need of sleep or rest; weary after hard labor.	เรี่ยวแรงหดหาย หนังตาหย่อน อยากทิ้งตัวลงบนเตียงนอนนุ่มๆ หลับยาวข้ามวัน
+BORED	5	Emotions & Traits	Basic	Easy	เซ็งเบื่อหน่าย	Feeling weary and restless through lack of interest.	นั่งทอดถอนใจ เท้าคางมองเพดาน ไม่มีอะไรน่าสนใจทำในยามบ่ายที่แสนว่างเปล่า
+CONFUSED	8	Emotions & Traits	Basic	Medium	สับสนมึนงง	Unable to think clearly or understand what is happening.	เกาหัวแกรกๆ คิ้วขมวดเข้าหากัน จับต้นชนปลายไม่ถูกว่าต้องทำอะไรก่อนหลัง
+RELIEVED	8	Emotions & Traits	Intermediate	Hard	โล่งอกโล่งใจ	Experiencing ease after distress or pain has ended.	ถอนหายใจเฮือกใหญ่ ปลดล็อกความอึดอัด เหมือนยกภูเขาออกจากทรวงอก
+FRIENDLY	8	Emotions & Traits	Basic	Medium	เป็นมิตร	Kind, pleasant, and easy to talk to.	เข้ากับผู้คนได้ง่าย อัธยาศัยดี มีไมตรีจิตชวนให้ทุกคนอยากเข้ามาผูกสัมพันธ์
+HOSTILE	7	Emotions & Traits	Intermediate	Hard	เป็นปฏิปักษ์	Unfriendly, aggressive, or antagonistic towards others.	ตั้งแง่รังเกียจ แสดงท่าทางต่อต้านและจ้องจะหาเรื่องทะเลาะวิวาทตลอดเวลา
+LAZY	4	Emotions & Traits	Basic	Easy	เกียจคร้าน	Unwilling to work or use energy; inactive.	เอาแต่นอนอืดอยู่บนโซฟาทั้งวัน ไม่ยอมหยิบจับทำงานบ้านหรือลุกขึ้นมาอ่านหนังสือ
+DILIGENT	8	Emotions & Traits	Intermediate	Hard	ขยันขันแข็ง	Having or showing care and conscientiousness in one's work.	ตั้งหน้าตั้งตาทำงานอย่างไม่ย่อท้อ มาเช้ากลับดึก ทำหน้าที่อย่างสม่ำเสมอ
+LOYAL	5	Emotions & Traits	Intermediate	Medium	จงรักภักดี	Giving or showing firm and constant support or allegiance.	ซื่อตรงต่อมิตรภาพและองค์กร ไม่เคยคิดคดทรยศหักหลังแม้ในยามลำบาก
+SINCERE	7	Emotions & Traits	Intermediate	Hard	จริงใจบริสุทธิ์	Free from pretense or deceit; proceeding from genuine feelings.	แสดงออกตรงไปตรงมา ปราศจากการเสแสร้งแกล้งทำ มีแต่ความโปร่งใสในใจ
+CAUTIOUS	8	Emotions & Traits	Intermediate	Hard	รอบคอบระมัดระวัง	Careful to avoid potential problems or dangers.	ตรวจเช็กรายละเอียดซ้ำแล้วซ้ำเล่าก่อนลงมือ เพื่อป้องกันไม่ให้เกิดข้อผิดพลาด
+RECKLESS	8	Emotions & Traits	Intermediate	Hard	บุ่มบ่ามประมาท	Without thinking or caring about the consequences of an action.	ซิ่งรถฝ่าไฟแดงโดยไม่สนใจความปลอดภัยของตนเองและคนอื่นบนท้องถนน
+LONELY	6	Emotions & Traits	Basic	Easy	โดดเดี่ยวอ้างว้าง	Sad because one has no friends or company.	ความรู้สึกเคว้งคว้าง นั่งทานข้าวคนเดียวไร้เงาเพื่อนฝูงเคียงข้าง
+GUILTY	6	Emotions & Traits	Intermediate	Medium	รู้สึกผิด	Feeling responsible for a specified wrongdoing.	ความรู้สึกไม่สบายใจติดค้างในมโนธรรมหลังจากที่ได้พลั้งเผลอทำเรื่องไม่ดีลงไป
+HOPEFUL	7	Emotions & Traits	Intermediate	Hard	เปี่ยมด้วยความหวัง	Feeling or inspiring optimism about a future event.	มีแสงสว่างส่องนำทางในใจ เชื่อมั่นอย่างลึกซึ้งว่าวันพรุ่งนี้จะดีกว่าวันนี้
+GRATEFUL	8	Emotions & Traits	Intermediate	Hard	กตัญญูรู้คุณ	Feeling or showing an appreciation of kindness; thankful.	ซาบซึ้งในน้ำใจของผู้มีพระคุณและตั้งใจจะหาโอกาสตอบแทนบุญคุณเสมอ
+CALM	4	Emotions & Traits	Basic	Easy	สงบเยือกเย็น	Not showing or feeling nervousness, anger, or other strong emotions.	จิตใจนิ่งดั่งผิวน้ำในสระ ไร้คลื่นลมรบกวน ควบคุมอารมณ์ได้ดีเยี่ยม
+SCHOOL	6	Places & Buildings	Basic	Easy	โรงเรียน	An institution for educating children with classrooms and playgrounds.	สถานที่ซึ่งเด็กๆ สวมเครื่องแบบไปเข้าแถวเคารพธงชาติและเข้าชั้นเรียน
+HOSPITAL	8	Places & Buildings	Basic	Medium	โรงพยาบาล	An institution providing medical treatment and nursing care for sick people.	สถานพยาบาลขนาดใหญ่ที่มีเตียงคนไข้ ห้องผ่าตัด และรถพยาบาลไซเรนเข้าออกตลอด 24 ชม.
+LIBRARY	7	Places & Buildings	Basic	Medium	ห้องสมุด	A quiet building containing collections of books and periodicals for reading.	สถานที่เงียบสงบ มีชั้นวางตำรานับหมื่นเล่มให้ยืมอ่านและค้นคว้าความรู้
+MUSEUM	6	Places & Buildings	Basic	Easy	พิพิธภัณฑ์	A building where historical, scientific, or artistic objects are exhibited.	อาคารจัดแสดงโบราณวัตถุ โครงกระดูกไดโนเสาร์ และสมบัติล้ำค่าทางประวัติศาสตร์
+AIRPORT	7	Places & Buildings	Basic	Medium	สนามบิน	A complex with runways and terminals for passenger aircraft to take off and land.	ท่าเทียบอากาศยานขนาดใหญ่ มีทางวิ่งรันเวย์ หอบังคับการบิน และสายพานรับกระเป๋าเดินทาง
+STATION	7	Places & Buildings	Basic	Medium	สถานีรถไฟ	A regular stopping place along a rail route with passenger platforms.	จุดจอดรับส่งผู้โดยสารตามแนวรางเหล็ก มีชานชาลาและตารางเวลาขบวนรถเทียบท่า
+HOTEL	5	Places & Buildings	Basic	Easy	โรงแรม	An establishment providing paid lodging for travelers.	ที่พักแรมชั่วคราว มีล็อบบี้ต้อนรับ คีย์การ์ดเปิดห้องนอน และพนักงานเปิดประตู
+RESORT	6	Places & Buildings	Basic	Easy	รีสอร์ต	A vacation place designed for relaxation with leisure amenities.	ที่พักตากอากาศบรรยากาศธรรมชาติริมชายหาดหรือเชิงเขา มีสระว่ายน้ำให้พักผ่อนหย่อนใจ
+TEMPLE	6	Places & Buildings	Basic	Easy	วัดวาอาราม	A building devoted to the worship or religious ceremonies.	ศาสนสถานที่มีโบสถ์ พระประธาน เจดีย์ และเป็นที่จำพรรษาของสงฆ์
+CHURCH	6	Places & Buildings	Basic	Easy	โบสถ์คริสต์	A building used for public Christian worship with a bell tower.	ศาสนสถานที่มีหอระฆัง ไม้กางเขน และกระจกสีสเตนกลาสสำหรับประกอบพิธีมิสซา
+CASTLE	6	Places & Buildings	Basic	Easy	ปราสาท	A large fortified medieval building with defensive towers and moat.	ป้อมปราการหินโบราณยุคกลาง มีคูน้ำล้อมรอบและยอดหอคอยสูงของกษัตริย์ในเทพนิยาย
+PALACE	6	Places & Buildings	Basic	Easy	พระราชวัง	The grand official residence of a sovereign ruler or monarch.	ที่ประทับอันโอ่อ่าหรูหราของพระมหากษัตริย์และพระบรมวงศานุวงศ์
+FACTORY	7	Places & Buildings	Basic	Medium	โรงงานอุตสาหกรรม	A building or group of buildings where goods are manufactured by machines.	สถานประกอบการที่มีปล่องควันและสายพานการผลิตสินค้าเป็นจำนวนมากด้วยเครื่องจักร
+WAREHOUSE	9	Places & Buildings	Intermediate	Hard	โกดังเก็บสินค้า	A large building where raw materials or manufactured goods may be stored.	อาคารทรงโปร่งเพดานสูงสำหรับสต็อกกล่องพัสดุและลังสินค้าด้วยรถโฟล์กลิฟต์
+THEATER	7	Places & Buildings	Basic	Medium	โรงละคร	A building designed for the performance of plays and dramatic shows.	ห้องโถงใหญ่มีม่านกำมะหยี่สีแดง เวทีการแสดงสด และที่นั่งเรียงเป็นชั้นโค้ง
+CINEMA	6	Places & Buildings	Basic	Easy	โรงภาพยนตร์	A venue where movies are shown on a large screen for public.	ห้องมืดติดแอร์ฉายหนังจอเงินขนาดยักษ์ มีกลิ่นป๊อปคอร์นหอมกรุ่นชวนรับประทาน
+STADIUM	7	Places & Buildings	Basic	Medium	สนามกีฬา	A sports arena with tiered seating for spectators surrounding a field.	ลานกว้างปูหญ้าล้อมรอบด้วยอัฒจันทร์จุผู้ชมเรือนหมื่นสำหรับเชียร์ฟุตบอล
+MARKET	6	Places & Buildings	Basic	Easy	ตลาดสด	A regular gathering of people for the purchase and sale of provisions.	แหล่งรวมแผงลอยขายผักสด เนื้อปลา และของกิน มีเสียงพ่อค้าแม่ค้าต่อราคากันคึกคัก
+HARBOR	6	Places & Buildings	Intermediate	Medium	ท่าเรือ	A sheltered port area where watercraft can moor safely.	เวิ้งน้ำริมฝั่งทะเลที่มีเสาผูกเรือและสะพานเทียบ สำหรับจอดเรือหลบคลื่นลม
+BRIDGE	6	Places & Buildings	Basic	Easy	สะพานข้าม	A structure carrying a road or path across a river or ravine.	สิ่งก่อสร้างทอดข้ามลำน้ำหรือหุบเหว เพื่อให้รถยนต์และผู้คนสัญจรข้ามฟาก
+TUNNEL	6	Places & Buildings	Intermediate	Medium	อุโมงค์	An underground or underwater passageway dug through a mountain.	ช่องทางสัญจรที่เจาะทะลุผ่านใต้ภูเขาหรือลอดใต้ก้นแม่น้ำลึก
+PRISON	6	Places & Buildings	Intermediate	Medium	เรือนจำ	A secure facility for the confinement of convicted criminals.	สถานที่คุมขังผู้กระทำความผิด มีกรงเหล็ก กำแพงสูง และรั้วลวดหนามแน่นหนา
+PHARMACY	8	Places & Buildings	Basic	Medium	ร้านขายยา	A store where medicinal drugs are prepared and dispensed.	ร้านค้าที่มีเภสัชกรคอยจ่ายยาเม็ด ยาน้ำ และให้คำแนะนำเรื่องสุขภาพ
+BAKERY	6	Places & Buildings	Basic	Easy	ร้านเบเกอรี่	A shop where bread, cakes, and pastries are baked and sold.	ร้านอบขนมที่มีตู้กระจกโชว์ครัวซองต์ พาย และเค้กส่งกลิ่นเนยหอมตลบอบอวล
+EMBASSY	7	Places & Buildings	Intermediate	Hard	สถานเอกอัครราชทูต	The official residence or offices of an ambassador in foreign country.	ที่ทำการตัวแทนรัฐบาลต่างประเทศ สำหรับติดต่อขอวีซ่าและคุ้มครองพลเมืองในแดนไกล
+COLLEGE	7	Places & Buildings	Basic	Medium	วิทยาลัย	An educational institution or establishment providing higher education.	สถาบันการศึกษาระดับอุดมศึกษาเปิดสอนหลักสูตรประกาศนียบัตรวิชาชีพและปริญญาตรี
+STABLE	6	Places & Buildings	Intermediate	Medium	คอกม้า	A building in which livestock, especially horses, are kept and fed.	โรงเรือนปูด้วยฟางแห้ง สำหรับเป็นที่หลับนอนและให้อาหารสัตว์สี่เท้าแสนสง่างาม
+MONUMENT	8	Places & Buildings	Intermediate	Hard	อนุสาวรีย์	A statue or structure erected to commemorate a notable person or event.	รูปปั้นหรือสิ่งก่อสร้างทางประวัติศาสตร์ใจกลางวงเวียนเพื่อรำลึกถึงวีรชนผู้กล้า
+GARDEN	6	Places & Buildings	Basic	Easy	สวนดอกไม้	A piece of ground adjoining a house used for growing flowers and plants.	บริเวณแปลงดินที่ปลูกไม้ประดับ กุหลาบ และกล้วยไม้สวยงามสดชื่นรอบตัวบ้าน
+PARK	4	Places & Buildings	Basic	Easy	สวนสาธารณะ	A large public green area in a town used for recreation.	พื้นที่สีเขียวกลางเมือง มีต้นไม้ร่มรื่น สระน้ำ และทางวิ่งออกกำลังกายสำหรับทุกคน
+CLINIC	6	Places & Buildings	Basic	Easy	คลินิก	An establishment or hospital department where outpatients are given medical advice.	สถานพยาบาลขนาดย่อมตามตึกแถว สำหรับตรวจรักษาไข้หวัดทั่วไปแบบไม่ต้องนอนค้าง
+VILLAGE	7	Places & Buildings	Basic	Medium	หมู่บ้าน	A group of houses and associated buildings situated in rural area.	ชุมชนบ้านเรือนขนาดเล็กแถบชนบทที่มีผู้ใหญ่บ้านคอยดูแลความเป็นอยู่
+SUBURB	6	Places & Buildings	Intermediate	Medium	ชานเมือง	An outlying district of a city, especially a residential one.	ย่านที่พักอาศัยแถบนอกเมืองใหญ่ หลีกหนีความแออัดของศูนย์กลางเศรษฐกิจ
+DORMITORY	9	Places & Buildings	Intermediate	Hard	หอพักนักศึกษา	A large bedroom for a number of people in a school or institution.	อาคารที่พักอาศัยร่วมกันของนักเรียนหรือนิสิตภายในรั้วมหาวิทยาลัย
+CANYON	6	Places & Buildings	Intermediate	Medium	หุบโกรกผา	A deep gorge, typically one with a river flowing through it.	ซอกผาหินลึกชันที่เกิดจากกระแสน้ำกัดเซาะมานานนับล้านปี เช่น แกรนด์แคนยอน
+ISLAND	6	Places & Buildings	Basic	Easy	เกาะกลางทะเล	A piece of land surrounded entirely by water.	ผืนแผ่นดินที่มีน้ำทะเลล้อมรอบทุกทิศทาง มีหาดทรายขาวและต้นมะพร้าว
+MOTEL	5	Places & Buildings	Intermediate	Medium	โรงแรมริมทางหลวง	A roadside hotel designed primarily for motorists, having parking near rooms.	ที่พักค้างแรมริมถนนหลวง มีช่องจอดรถอยู่ตรงหน้าประตูห้องพักแต่ละห้อง
+GALLERY	7	Places & Buildings	Intermediate	Hard	หอศิลป์	A room or building for the display or sale of works of art.	ห้องโถงไฟสลัวสำหรับแขวนภาพวาดและจัดแสดงผลงานประติมากรรมร่วมสมัย
+RESIDENCE	9	Places & Buildings	Intermediate	Hard	คฤหาสน์ที่พัก	A person's home; the place where someone lives, especially large house.	บ้านพักอาศัยหลังใหญ่โตโอ่อ่า มีรั้วรอบขอบชิดสำหรับครอบครัวตระกูลดัง
+FORTRESS	8	Places & Buildings	Intermediate	Hard	ป้อมปราการ	A heavily protected stronghold designed for military defense.	แนวค่ายกำแพงหินหนาทึบสำหรับตั้งรับการรุกรานจากข้าศึกในศึกสงคราม
+FOREST	6	Nature & Weather	Basic	Easy	ป่าไม้	A large area covered chiefly with trees and undergrowth.	อาณาเขตดงพงไพรที่มีต้นไม้ใหญ่เขียวชอุ่มขึ้นหนาทึบ เป็นแหล่งอาศัยของสัตว์ป่า
+JUNGLE	6	Nature & Weather	Basic	Easy	ป่าดงดิบ	An area of land overgrown with dense tropical forest and tangled vegetation.	พงพีเขตร้อนชื้น มีเถาวัลย์ระโยงระยางและพืชพรรณรกชัฏ แสงแดดส่องแทบไม่ถึงพื้น
+DESERT	6	Nature & Weather	Basic	Easy	ทะเลทราย	A barren, dry area of land with little water and sparse vegetation.	เวิ้งผืนทรายกว้างใหญ่สุดลูกหูลูกตา อากาศร้อนจัด มีต้นกระบองเพชรขึ้นประปราย
+MOUNTAIN	8	Nature & Weather	Basic	Medium	ภูเขาสูง	A large natural elevation of the earth's surface rising abruptly from level.	ยอดหินธรรมชาติที่ยกตัวสูงเสียดฟ้า มีอากาศหนาวเย็นและปกคลุมด้วยทะเลหมอก
+VOLCANO	7	Nature & Weather	Intermediate	Hard	ภูเขาไฟ	A mountain or hill having a crater through which lava and gas erupt.	ปล่องธรณีที่มีแมกมาร้อนระอุและพ่นลาวาสีแดงเพลิงออกมาเมื่อเกิดการปะทุ
+VALLEY	6	Nature & Weather	Intermediate	Medium	หุบเขา	A low area of land between hills or mountains, typically with a river.	ที่ราบลุ่มแอ่งกระทะที่ขนาบข้างด้วยทิวเขาสูง มีสายน้ำไหลผ่านตรงกลาง
+RIVER	5	Nature & Weather	Basic	Easy	แม่น้ำ	A large natural stream of water flowing in a channel to the sea.	สายน้ำธรรมชาติขนาดใหญ่ที่ไหลคดเคี้ยวจากยอดเขาสูงลงสู่ปากอ่าวในทะเล
+STREAM	6	Nature & Weather	Basic	Easy	ลำธาร	A small, narrow river of clear fresh water.	สายน้ำใสไหลเอื่อยๆ ไหลผ่านโขดหินในป่า มีเสียงน้ำกระทบหินดังกังวาน
+WATERFALL	9	Nature & Weather	Basic	Medium	น้ำตก	A cascade of water falling from a height, formed when a stream flows over a precipice.	มวลน้ำธรรมชาติที่ไหลทิ้งตัวลงมาจากหน้าผาสูงสู่แอ่งน้ำด้านล่างจนเกิดละอองฟุ้ง
+OCEAN	5	Nature & Weather	Basic	Easy	มหาสมุทร	A very large expanse of sea, in particular each of the main areas.	ผืนน้ำเค็มเวิ้งว้างอันกว้างใหญ่ไพศาลที่ครอบคลุมพื้นที่ส่วนใหญ่ของดาวโลก
+GLACIER	7	Nature & Weather	Intermediate	Hard	ธารน้ำแข็ง	A slowly moving mass or river of compacted ice on high ground.	ก้อนหิมะอัดแน่นขนาดยักษ์สีฟ้าครามที่ค่อยๆ ไถลตัวเคลื่อนที่ช้าๆ ในแถบขั้วโลก
+BREEZE	6	Nature & Weather	Intermediate	Medium	สายลมเอื่อย	A gentle, refreshing light wind.	กระแสลมพัดเบาๆ เย็นชื่นใจริมชายทะเล ช่วยให้รู้สึกผ่อนคลายสบายตัว
+STORM	5	Nature & Weather	Basic	Easy	พายุฝน	A violent disturbance of the atmosphere with strong winds and heavy rain.	สภาพอากาศแปรปรวน ลมกรรโชกแรง ฝนตกกระหน่ำ และท้องฟ้ามืดครึ้มมัวมน
+THUNDER	7	Nature & Weather	Basic	Medium	ฟ้าร้อง	A loud rumbling noise heard after a flash of lightning.	เสียงคำรามดังกึกก้องกัมปนาทสะเทือนเลื่อนลั่นบนท้องฟ้าหลังประกายแสงสว่างวาบ
+LIGHTNING	9	Nature & Weather	Basic	Medium	ฟ้าผ่า	The occurrence of a natural electrical discharge of very short duration between clouds.	เส้นประกายแสงไฟฟ้าสีเงินฟาดเปรี้ยงลงมาจากเมฆดำสู่ยอดต้นไม้หรือตึกสูง
+TORNADO	7	Nature & Weather	Intermediate	Hard	พายุงวงช้าง	A destructive vortex of violently rotating winds having the appearance of a funnel.	เกลียวลมหมุนทรงกรวยคว่ำที่ดูดเอาหลังคาบ้านและสิ่งของลอยขึ้นสู่อากาศ
+HURRICANE	9	Nature & Weather	Intermediate	Hard	พายุไซโคลน	A storm with a violent wind, in particular a tropical cyclone in the Caribbean.	มหาวาตภัยหมุนวนขนาดมหึมาในมหาสมุทร มีตาพายุอยู่ตรงกลางและคลื่นซัดฝั่งรุนแรง
+RAINBOW	7	Nature & Weather	Basic	Medium	รุ้งกินน้ำ	An arch of colors formed in the sky in caused by the refraction of sunlight.	แถบโค้งเจ็ดสีพาดผ่านท้องฟ้าหลังละอองฝนสลายตัวเมื่อโดนแสงแดดส่องกระทบ
+SUNSHINE	8	Nature & Weather	Basic	Medium	แสงแดด	Direct sunlight unbroken by cloud, giving warmth and light.	ไออุ่นและลำแสงสีทองเจิดจ้าที่ส่องลงมาจากดวงอาทิตย์ในยามกลางวัน
+DROUGHT	7	Nature & Weather	Intermediate	Hard	ความแห้งแล้ง	A prolonged period of abnormally low rainfall leading to a shortage of water.	ผืนดินแตกระแหง ฝนทิ้งช่วงเป็นเวลานานจนลำน้ำและเขื่อนเหือดแห้งขอด
+BLIZZARD	8	Nature & Weather	Intermediate	Hard	พายุหิมะ	A severe snowstorm with high winds and low visibility.	เกล็ดน้ำแข็งสีขาวพัดกระหน่ำด้วยลมแรงจัดจนมองไม่เห็นทางข้างหน้าและหนาวจับใจ
+FOGGY	5	Nature & Weather	Basic	Easy	หมอกลงจัด	Full of thick fog obscuring visibility.	ละอองน้ำลอยคลุมพื้นผิวถนนในตอนเช้าตรู่ ขาวโพลนจนต้องเปิดไฟหน้ารถระวังภัย
+CLOUDY	6	Nature & Weather	Basic	Easy	มีเมฆมาก	Covered with or characterized by clouds in the sky.	ท้องฟ้าถูกปกคลุมไปด้วยก้อนปุยสีขาวหรือสีเทาเต็มผืนฟ้า บดบังแสงดวงตะวัน
+SUNSET	6	Nature & Weather	Basic	Easy	พระอาทิตย์ตกดิน	The time in the evening when the sun disappears below the western horizon.	ช่วงเวลาพลบค่ำที่ดวงตะวันสีส้มกลมโตค่อยๆ ลับขอบฟ้าไปทางทิศตะวันตก
+SUNRISE	7	Nature & Weather	Basic	Medium	พระอาทิตย์ขึ้น	The time in the morning when the sun appears above the eastern horizon.	แสงแรกแห่งรุ่งอรุณที่โผล่พ้นทิวเขาทางทิศตะวันออกเพื่อเริ่มต้นวันใหม่
+HORIZON	7	Nature & Weather	Intermediate	Hard	เส้นขอบฟ้า	The line at which the earth's surface and the sky appear to meet.	แนวเส้นนำสายตาตรงจุดบรรจบระหว่างแผ่นน้ำทะเลกับผืนฟ้ายามมองไปไกลๆ
+TSUNAMI	7	Nature & Weather	Intermediate	Hard	สึนามิ	A long high sea wave caused by an earthquake underwater.	คลื่นยักษ์ใต้ทะเลสูงเสียดฟ้า ซัดถล่มชายฝั่งอย่างรุนแรงหลังเกิดแผ่นดินไหวใต้สมุทร
+MEADOW	6	Nature & Weather	Intermediate	Medium	ทุ่งหญ้า	A piece of grassland, especially one used for hay or pasture.	ลานหญ้าเขียวขจีแซมด้วยดอกไม้ป่า มีฝูงวัวแกะเล็มหญ้าอย่างสงบสุข
+SWAMP	5	Nature & Weather	Intermediate	Medium	หนองบึง	An area of low-lying, uncultivated ground where water collects.	พื้นที่ชุ่มน้ำดินโคลนแฉะ มีต้นกกขึ้นรกชัฏและเป็นแหล่งอาศัยของจระเข้
+CLIFF	5	Nature & Weather	Basic	Easy	หน้าผาสูงชัน	A steep rock face, especially at the edge of the sea.	แนวหินตั้งตรงดิ่งตัดฉากริมทะเล มองลงไปข้างล่างแล้วชวนให้รู้สึกหวาดเสียว
+REEF	4	Nature & Weather	Intermediate	Medium	แนวปะการัง	A ridge of jagged rock, coral, or sand just above or below the water surface.	ดงสิ่งมีชีวิตใต้ทะเลหลากสีสันสดใส เป็นที่หลบภัยของฝูงปลาการ์ตูนตัวจิ๋ว
+SHORE	5	Nature & Weather	Basic	Easy	ชายฝั่ง	The land along the edge of a sea, lake, or other large body of water.	แนวขอบดินหรือทรายที่เกลียวคลื่นขาวซัดสาดเข้ามาสัมผัสตลอดเวลา
+COAST	5	Nature & Weather	Basic	Easy	ชายทะเล	The part of the land near the sea; the edge of the land.	บริเวณรอยต่อระหว่างแผ่นดินกับมหาสมุทร มีลมพัดและกลิ่นไอเกลือทะเล
+GALAXY	6	Nature & Weather	Intermediate	Medium	ดาราจักร	A system of millions or billions of stars, together with gas and dust.	กลุ่มดาวฤกษ์นับแสนล้านดวงหมุนวนเป็นเกลียวในห้วงอวกาศ เช่น ทางช้างเผือก
+METEOR	6	Nature & Weather	Intermediate	Medium	ดาวตก	A small body of matter from outer space that enters the earth's atmosphere.	สะเก็ดหินอวกาศที่เสียดสีกับชั้นบรรยากาศจนลุกไหม้เป็นเส้นแสงวาบบนท้องฟ้ายามค่ำคืน
+PLANET	6	Nature & Weather	Basic	Easy	ดาวเคราะห์	A celestial body moving in an elliptical orbit around a star.	วัตถุท้องฟ้าทรงกลมขนาดใหญ่ที่โคจรรอบดวงอาทิตย์ เช่น ดาวอังคารและดาวพฤหัสบดี
+LAGOON	6	Nature & Weather	Intermediate	Medium	ลากูน	A stretch of salt water separated from the sea by a low sandbank or coral reef.	เวิ้งทะเลสาบน้ำเค็มสีเขียวมรกตนิ่งสงบ ถูกโอบล้อมด้วยแนวสันทรายหรือแนวหินปะการัง
+VOLCANIC	8	Nature & Weather	Intermediate	Hard	เถ้าภูเขาไฟ	Relating to or produced by a volcano or its eruption.	หินและตะกอนสีดำสนิทที่เกิดจากการเย็นตัวลงของลาวาใต้พิภพ
+ICEBERG	7	Nature & Weather	Intermediate	Hard	ภูเขาน้ำแข็ง	A large floating mass of ice detached from a glacier carried out to sea.	ก้อนน้ำแข็งมหึมาลอยกลางทะเล ส่วนใหญ่มักจมอยู่ใต้น้ำ เคยชนเรือไททานิคอับปาง
+EARTHQUAKE	10	Nature & Weather	Intermediate	Hard	แผ่นดินไหว	A sudden and violent shaking of the ground, sometimes causing great destruction.	ภัยธรรมชาติใต้พิภพที่แผ่นเปลือกโลกเคลื่อนตัวชนกันจนอาคารบ้านเรือนสั่นสะเทือนโยกคลอน
+SHOULDER	8	Body & Health	Basic	Medium	หัวไหล่	The joint connecting the arm with the torso of the body.	ส่วนของร่างกายระหว่างลำคอกับต้นแขน ใช้สะพายสายกระเป๋าเป้
+ELBOW	5	Body & Health	Basic	Easy	ข้อศอก	The flexible joint between the forearm and the upper arm.	จุดพับตรงกึ่งกลางแขนที่มีปุ่มกระดูกแหลม ใช้ค้ำโต๊ะเวลาเท้าคาง
+WRIST	5	Body & Health	Basic	Easy	ข้อมือ	The joint connecting the hand with the forearm.	ส่วนเชื่อมต่อระหว่างแขนกับฝ่ามือ นิยมสวมกำไลหรือนาฬิกาเรือนโปรด
+FINGER	6	Body & Health	Basic	Easy	นิ้วมือ	Each of the four slender jointed digits of the human hand.	รยางค์เรียวยาวทั้งห้าที่ยื่นออกจากฝ่ามือ ใช้ชี้ทิศทางและพิมพ์แป้นพิมพ์
+THUMB	5	Body & Health	Basic	Easy	นิ้วหัวแม่มือ	The short, thick first digit of the human hand, set apart from others.	นิ้วสั้นป้อมที่อยู่ด้านข้างฝ่ามือ ใช้ยกชูขึ้นเพื่อแสดงสัญลักษณ์ยอดเยี่ยม
+ANKLE	5	Body & Health	Basic	Easy	ข้อเท้า	The joint connecting the foot with the leg.	รอยต่อเหนือบั้นท้ายฝ่าเท้า มีตาตุ่มปูดนูนอยู่สองข้าง มักเกิดอาการพลิกเวลาสะดุด
+KNEE	4	Body & Health	Basic	Easy	หัวเข่า	The joint between the thigh and the lower leg in humans.	จุดพับขาที่มีกระดูกสะบ้าทรงกลม ใช้ย่อตัวหรือคุกเข่าลงกับพื้น
+MUSCLE	6	Body & Health	Basic	Easy	กล้ามเนื้อ	A band or bundle of fibrous tissue in a human body that contracts to produce movement.	มัดเส้นใยใต้ผิวหนังที่ออกแรงหดตัวเพื่อยกของหนัก มักโตขึ้นเมื่อออกกำลังกายสม่ำเสมอ
+BONE	4	Body & Health	Basic	Easy	กระดูก	Any of the pieces of hard, whitish tissue making up the skeleton.	โครงสร้างสีขาวแข็งแกร่งภายในร่างกาย มีแคลเซียมเป็นองค์ประกอบหลักช่วยพยุงร่าง
+BRAIN	5	Body & Health	Basic	Easy	สมอง	The organ of soft nervous tissue contained in the skull of vertebrates.	อวัยวะที่มีรอยหยักอยู่ภายในกะโหลกศีรษะ ทำหน้าที่คิด จดจำ และสั่งการระบบประสาท
+HEART	5	Body & Health	Basic	Easy	หัวใจ	A hollow muscular organ that pumps blood through the circulatory system.	อวัยวะที่เต้นตุบๆ อยู่ในทรวงอกซ้าย คอยสูบฉีดโลหิตสีแดงไปหล่อเลี้ยงทั่วสรีระ
+LUNGS	5	Body & Health	Basic	Easy	ปอด	Each of the pair of organs situated within the rib cage for breathing.	อวัยวะคู่ภายในทรวงอก มีถุงลมเล็กๆ คอยฟอกก๊าซออกซิเจนให้บริสุทธิ์
+STOMACH	7	Body & Health	Basic	Medium	กระเพาะอาหาร	The internal organ in which the first part of digestion occurs.	อวัยวะรูปตัวเจในช่องท้อง หลั่งกรดย่อยอาหาร ส่งเสียงร้องจ๊อกๆ ยามหิวโซ
+KIDNEY	6	Body & Health	Intermediate	Medium	ไต	Each of a pair of organs in the abdominal cavity that filter blood and excrete urine.	อวัยวะคู่รูปทรงคล้ายเมล็ดถั่วแดงด้านหลังเอว กรองของเสียและขับปัสสาวะ
+LIVER	5	Body & Health	Intermediate	Medium	ตับ	A large lobed glandular organ in the abdomen, involved in metabolism and detox.	อวัยวะภายในขนาดใหญ่ที่สุดในช่องท้อง มีหน้าที่ขับสารพิษและสร้างน้ำดี
+THROAT	6	Body & Health	Basic	Easy	ลำคอ	The passage which leads from the back of the mouth of a person to the stomach and lungs.	ช่องทางเดินอาหารและอากาศ มักรู้สึกแห้งผากและระคายเคืองเมื่อเป็นหวัดไอ
+TONGUE	6	Body & Health	Basic	Easy	ลิ้น	The fleshy muscular organ in the mouth used for tasting, licking, and swallowing.	อวัยวะรับรสชาติ เปรี้ยว หวาน เค็ม เผ็ด ภายในช่องปากและช่วยในการออกเสียงพูด
+TEETH	5	Body & Health	Basic	Easy	ฟัน	Hard, white structures rooted in the jaws used for biting and chewing food.	ซี่สีขาวเรียงเป็นแถวในเหงือก ใช้บดเคี้ยวอาหารให้ละเอียดก่อนกลืนลงท้อง
+FOREHEAD	8	Body & Health	Basic	Medium	หน้าผาก	The part of the face above the eyebrows and below the hairline.	พื้นที่ราบเรียบส่วนบนสุดของใบหน้า อยู่ระหว่างแนวไรผมกับแนวคิ้วสองข้าง
+CHEEK	5	Body & Health	Basic	Easy	แก้ม	Either side of the face below the eye and to the side of the nose.	ผิวเนียนนุ่มสองข้างใบหน้า มักขึ้นสีชมพูระเรื่อเวลาเขินอายหรือโดนหยิกเบาๆ
+EYEBROW	7	Body & Health	Basic	Medium	คิ้ว	The strip of hair growing above the eye socket.	แนวเส้นขนรูปทรงคันศรเหนือเบ้าตา มงกุฎของใบหน้าขมวดเข้าหากันเมื่อสงสัย
+EYELASH	7	Body & Health	Basic	Medium	ขนตา	Each of the short curved hairs growing on the edges of the eyelids.	เส้นขนเรียงตัวตามแนวขอบเปลือกตา คอยปัดละอองฝุ่นไม่ให้เข้าดวงตา
+SPINE	5	Body & Health	Intermediate	Medium	กระดูกสันหลัง	The series of vertebrae extending from the skull to the small of the back.	แนวกระดูกแกนกลางลำตัวทอดยาวตามแนวด้านหลัง ช่วยให้มนุษย์ยืนตัวตรงได้
+SKULL	5	Body & Health	Intermediate	Medium	กะโหลกศีรษะ	A framework of bone enclosing the brain and supporting the face.	โครงสร้างกระดูกแข็งทรงกลม ทำหน้าที่เสมือนหมวกกันน็อกห่อหุ้มสมองส่วนบน
+FEVER	5	Body & Health	Basic	Easy	ไข้ตัวร้อน	An abnormally high body temperature, usually accompanied by shivering.	อุณหภูมิร่างกายพุ่งสูงเกิน 37.5 องศาเซลเซียส หน้าผากร้อนผ่าวจนต้องแปะเจลลดอุณหภูมิ
+COUGH	5	Body & Health	Basic	Easy	อาการไอ	Expelling air from the lungs with a sudden sharp sound.	การขับลมออกจากลำคอเสียงดัง ค่อกๆ แค่กๆ เมื่อมีเสมหะหรือสิ่งระคายเคืองติดหลอดลม
+SNEEZE	6	Body & Health	Basic	Easy	การจาม	Making a sudden involuntary expulsion of air through the nose and mouth.	อาการพ่นลมหายใจออกทางจมูกอย่างกะทันหันเสียงดังฮัดชิ่วเมื่อสูดโดนละอองเกสร
+HEADACHE	8	Body & Health	Basic	Medium	อาการปวดหัว	A continuous pain in the head.	ความรู้สึกตึงขมับสองข้าง ปวดตุบๆ ในกะโหลกศีรษะจากความเครียดหรือนอนน้อย
+BRUISE	6	Body & Health	Intermediate	Medium	รอยฟกช้ำ	An injury appearing as an area of discolored skin on the body, caused by a blow.	รอยคล้ำสีม่วงอมเขียวใต้ผิวหนังที่เกิดจากการเดินชนขอบโต๊ะหรือถูกกระแทก
+WOUND	5	Body & Health	Basic	Easy	บาดแผล	An injury to living tissue caused by a cut, blow, or other impact.	รอยฉีกขาดของผิวหนังมีเลือดซึมออกมา ต้องทำความสะอาดด้วยแอลกอฮอล์และปิดพลาสเตอร์
+ALLERGY	7	Body & Health	Intermediate	Hard	โรคภูมิแพ้	A damaging immune response by the body to a substance, especially pollen or food.	ปฏิกิริยาของร่างกายที่ไวต่อฝุ่น ขนสัตว์ หรืออาหารทะเล จนเกิดผื่นคันและน้ำมูกไหล
+ASTHMA	6	Body & Health	Intermediate	Medium	โรคหอบหืด	A respiratory condition marked by spasms in the bronchi of the lungs.	ภาวะหลอดลมตีบ หายใจมีเสียงวี้ด ต้องพกกระบอกยาพ่นขยายหลอดลมติดตัว
+INFECTION	9	Body & Health	Intermediate	Hard	การติดเชื้อ	The invasion and growth of germs in the body.	การที่เชื้อแบคทีเรียหรือไวรัสเข้าสู่ร่างกายจนทำให้แผลอักเสบ บวมแดง และมีหนอง
+FATIGUE	7	Body & Health	Intermediate	Hard	ความอ่อนเพลีย	Extreme tiredness resulting from mental or physical exertion or illness.	สภาวะหมดเรี่ยวแรง ล้าไปทั้งตัว แม้จะนอนพักผ่อนแล้วก็ยังรู้สึกไม่สดชื่น
+DIZZY	5	Body & Health	Basic	Easy	หน้ามืดเวียนหัว	Having a sensation of spinning around and losing one's balance.	อาการบ้านหมุน ทรงตัวไม่อยู่ สายตาพร่ามัว คล้ายจะเป็นลมกลางแดด
+SHIRT	5	Clothing & Fashion	Basic	Easy	เสื้อเชิ้ต	A garment for the upper body made of cotton, with a collar and buttons down the front.	อาภรณ์ท่อนบนมีปกคอและแถวกระดุมผ่าหน้า ใส่ทำงานในออฟฟิศอย่างสุภาพ
+JACKET	6	Clothing & Fashion	Basic	Easy	เสื้อแจ็กเก็ต	An outer garment extending either to the waist or the hips, typically having sleeves.	เครื่องแต่งกายสวมทับตัวนอก มีซิปรูดด้านหน้า ช่วยกันลมเย็นเวลาขี่มอเตอร์ไซค์
+COAT	4	Clothing & Fashion	Basic	Easy	เสื้อโค้ต	An outer garment worn outdoors, having sleeves and typically extending below the hips.	เสื้อคลุมตัวยาวหนานุ่มสำหรับสวมทับเมื่อต้องเดินทางไปเมืองหนาวที่มีหิมะตก
+SWEATER	7	Clothing & Fashion	Basic	Medium	เสื้อไหมพรม	A knitted garment worn on the upper body, typically with long sleeves, put on over head.	อาภรณ์ถักจากเส้นด้ายหนานุ่ม สวมทางศีรษะ ให้ความอบอุ่นสบายในห้องแอร์
+HOODIE	6	Clothing & Fashion	Basic	Easy	เสื้อมีฮู้ด	A hooded sweatshirt with drawstring and a large front pouch pocket.	เสื้อกันหนาวสไตล์สตรีทที่มีหมวกติดอยู่ด้านหลังคอและมีกระเป๋าหน้าใบใหญ่
+TROUSERS	8	Clothing & Fashion	Basic	Medium	กางเกงขายาว	An outer garment covering the body from the waist to the ankles, with separate legs.	เครื่องแต่งกายท่อนล่างมีสองขาสวมยาวคลุมถึงข้อเท้า สวมใส่คู่กับเข็มขัด
+JEANS	5	Clothing & Fashion	Basic	Easy	กางเกงยีนส์	Hard-wearing casual trousers made of denim fabric, often with rivets.	เครื่องแต่งกายผ้ายีนส์เดนิมสีน้ำเงินคลาสสิก ทนทาน ใส่ลุยได้ทุกสถานการณ์
+SHORTS	6	Clothing & Fashion	Basic	Easy	กางเกงขาสั้น	Short trousers reaching only to the knees or higher.	เครื่องแต่งกายท่อนล่างความยาวไม่เกินหัวเข่า สวมใส่สบายในวันหยุดพักผ่อนหน้าร้อน
+SKIRT	5	Clothing & Fashion	Basic	Easy	กระโปรง	A garment fastened around the waist and hanging down around the legs.	เครื่องแต่งกายท่อนล่างทรงบานหรือทรงสอบ ไม่มีรอยผ่าขากลาง นิยมในหมู่นักเรียนหญิง
+DRESS	5	Clothing & Fashion	Basic	Easy	ชุดเดรส	A one-piece garment for a woman consisting of a skirt with an attached bodice.	ชุดชิ้นเดียวเชื่อมต่อกันตั้งแต่ลำตัวด้านบนลงมาถึงชายกระโปรง สวยหรูออกงานเลี้ยง
+SUIT	4	Clothing & Fashion	Basic	Easy	ชุดสูท	A set of clothes made of the same fabric, consisting of a jacket and trousers.	ชุดทางการเนื้อผ้าเดียวกันเข้าเซต เสื้อนอกคัตติ้งเนี๊ยบคู่กับกางเกงสแล็คและเนกไท
+UNIFORM	7	Clothing & Fashion	Basic	Medium	เครื่องแบบ	The distinctive clothing worn by members of the same organization or school.	ชุดแต่งกายมาตรฐานที่ทุกคนในองค์กร ตำรวจ หรือโรงเรียนต้องสวมใส่ให้เหมือนกัน
+SCARF	5	Clothing & Fashion	Basic	Easy	ผ้าพันคอ	A length of fabric worn around the neck for warmth or style.	ผืนผ้าแถบยาวใช้พันรอบลำคอเพื่อป้องกันลมหนาวหรือใช้เป็นพร็อพถ่ายรูปเก๋ๆ
+GLOVES	6	Clothing & Fashion	Basic	Easy	ถุงมือ	A covering for the hand made of cloth or leather with separate parts for each finger.	สิ่งสวมใส่ครอบฝ่ามือและแยกออกเป็นห้านิ้ว ใช้กันหนาวหรือจับของร้อนในครัว
+SOCKS	5	Clothing & Fashion	Basic	Easy	ถุงเท้า	A garment for the foot made of knitted fabric, worn inside shoes.	ผ้ายืดสวมหุ้มฝ่าเท้าก่อนใส่รองเท้าผ้าใบ ช่วยซับเหงื่อและป้องกันการเสียดสี
+SHOES	5	Clothing & Fashion	Basic	Easy	รองเท้า	A covering for the foot, typically made of leather, having a sturdy sole.	อุปกรณ์สวมใส่ใต้ฝ่าเท้า มีพื้นยางหนาช่วยรองรับน้ำหนักและป้องกันเศษหินตำ
+BOOTS	5	Clothing & Fashion	Basic	Easy	รองเท้าบูท	A sturdy footwear covering the foot and part of the leg, made of leather or rubber.	รองเท้าหุ้มข้อหรือสูงถึงน่อง ทำจากหนังหรือยาง ใช้ลุยน้ำท่วมหรือเดินหิมะ
+SNEAKERS	8	Clothing & Fashion	Basic	Medium	รองเท้าผ้าใบ	A soft sports shoe with a flexible rubber sole suitable for athletic wear.	รองเท้าลำลองพื้นยางนุ่ม มีเชือกผูกกระชับ เหมาะสำหรับใส่วิ่งออกกำลังกายหรือเดินห้าง
+SANDALS	7	Clothing & Fashion	Basic	Medium	รองเท้าแตะรัดส้น	A shoe consisting of a sole fastened by straps to the foot.	รองเท้าโปร่งระบายอากาศ มีสายรัดด้านหลัง เหมาะสำหรับสวมใส่เดินริมชายหาด
+SLIPPERS	8	Clothing & Fashion	Basic	Medium	รองเท้าใส่ในบ้าน	A comfortable slip-on shoe that is worn indoors.	รองเท้าพื้นนุ่มสวมใส่ง่าย สำหรับเดินเหยียบบนพื้นกระเบื้องหรือพรมในห้องนอน
+BELT	4	Clothing & Fashion	Basic	Easy	เข็มขัด	A strip of leather or fabric worn around the waist to support trousers.	สายหนังมีหัวล็อกโลหะ ใช้รัดกระชับรอบเอวไม่ให้กางเกงหลุดร่วง
+NECKTIE	7	Clothing & Fashion	Basic	Medium	เนกไท	A narrow strip of cloth tied around the neck under a collar.	ผ้าแถบยาวผูกเป็นปมสามเหลี่ยมใต้ปกเสื้อเชิ้ต ปล่อยชายห้อยลงมาแนบอก
+FEDORA	6	Clothing & Fashion	Intermediate	Medium	หมวกปีกกว้าง	A low, soft felt hat with a curled brim and the crown creased lengthwise.	เครื่องสวมศีรษะทำจากผ้าสักหลาด มีปีกรอบและรอยบุบตรงกลาง เสริมลุคมาดเท่
+BERET	5	Clothing & Fashion	Intermediate	Medium	หมวกเบเร่ต์	A round flattish cap of felt or cloth.	หมวกทรงกลมแบนไร้ปีก ทำจากผ้าสักหลาด นิยมสวมเอียงข้างสไตล์จิตรกรฝรั่งเศส
+HELMET	6	Clothing & Fashion	Basic	Easy	หมวกกันน็อก	A hard protective hat worn by motorcycle riders and construction workers.	เครื่องครอบศีรษะเปลือกแข็งมีกระจกบังลม สวมล็อกใต้คางเพื่อความปลอดภัยเวลาซ้อนมอเตอร์ไซค์
+GLASSES	7	Clothing & Fashion	Basic	Medium	แว่นสายตา	A pair of lenses set in a frame resting on the nose and ears used to correct vision.	กรอบพลาสติกหรือโลหะติดเลนส์ใส สวมเกี่ยวใบหูสองข้างช่วยให้มองภาพคมชัดขึ้น
+RING	4	Clothing & Fashion	Basic	Easy	แหวน	A small circular band of precious metal worn on a finger as an ornament.	โลหะทองคำหรือเงินทรงกลมเกลี้ยง ประดับเพชรเม็ดงาม สวมที่นิ้วนางข้างซ้ายในวันแต่งงาน
+NECKLACE	8	Clothing & Fashion	Basic	Medium	สร้อยคอ	An ornamental chain or string of beads, jewels, or links worn around the neck.	สายโซ่ทองคำหรือมุกร้อยเป็นเส้นสวมคล้องรอบลำคอ มีจี้สวยงามห้อยตรงกลาง
+BRACELET	8	Clothing & Fashion	Basic	Medium	สร้อยข้อมือ	An ornamental band, hoop, or chain worn on the wrist.	เครื่องประดับสายโซ่หรือกำไลลูกปัด สวมใส่ประดับไว้รอบแขนส่วนล่าง
+EARRING	7	Clothing & Fashion	Basic	Medium	ต่างหู	A piece of jewelry worn on the lobe of the ear.	เครื่องประดับชิ้นเล็กเจาะติดไว้ที่ติ่งหู ระย้าเป็นประกายแวววาวเวลากระทบแสง
+ZIPPER	6	Clothing & Fashion	Basic	Easy	ซิปรูด	A device consisting of two flexible strips of metal or plastic with interlocking teeth.	แนวฟันพลาสติกหรือโลหะสองแถว รูดหัวเลื่อนขึ้นลงเพื่อเปิดปิดกระเป๋าหรือกางเกง
+BUTTON	6	Clothing & Fashion	Basic	Easy	กระดุม	A small disc or knob sewn on to a garment, used to fasten it by being pushed through a slit.	เม็ดกลมแบนมีสี่รู ใช้กลัดสอดผ่านรังดุมเพื่อยึดสาบเสื้อสองข้างเข้าด้วยกัน
+POCKET	6	Clothing & Fashion	Basic	Easy	กระเป๋าเสื้อ	A small bag sewn into or on clothing so as to form a pouch for small items.	ช่องผ้าเย็บติดตรงอกเสื้อหรือข้างกางเกง สำหรับล้วงใส่มือถือหรือเศษเหรียญ
+APRON	5	Clothing & Fashion	Basic	Easy	ผ้ากันเปื้อน	A protective garment worn over the front of one's clothes and tied at the back.	ผืนผ้าผูกเชือกคล้องคอและเอว ใช้สวมทับเวลาเข้าครัวทำกับข้าวเพื่อกันคราบน้ำมันกระเด็น
+PAJAMAS	7	Clothing & Fashion	Basic	Medium	ชุดนอน	A suit of loose trousers and jacket, or one-piece, worn for sleeping in.	ชุดผ้าเนื้อนิ่มทรงหลวม สวมใส่สบายตัวเวลาเอนกายหลับใหลบนเตียงนอนตลอดคืน
+SOCCER	6	Sports & Hobbies	Basic	Easy	กีฬาฟุตบอล	A game played by two teams of eleven players with a spherical ball on grass field.	เกมชิงชัยผู้เล่น 11 คน วิ่งแย่งลูกหนังกลมๆ ลายหกเหลี่ยมเพื่อเตะเข้าตาข่ายฝั่งตรงข้าม
+TENNIS	6	Sports & Hobbies	Basic	Easy	กีฬาเทนนิส	A racket sport played individually against a single opponent or between two teams of two.	กีฬาหวดลูกกลมสีเขียวสะท้อนแสงข้ามตาข่ายด้วยไม้แร็กเกตบนคอร์ตดินหรือคอร์ตหญ้า
+BASEBALL	8	Sports & Hobbies	Basic	Medium	กีฬาเบสบอล	A bat-and-ball game played between two opposing teams who take turns batting and fielding.	กีฬาใช้ไม้ท่อนกลมฟาดลูกที่ขว้างมา แล้ววิ่งวนแตะเบสทั้งสี่รอบสนามเพื่อทำโฮมรัน
+BASKETBALL	10	Sports & Hobbies	Basic	Medium	กีฬาบาสเกตบอล	A game played between two teams of five players who score points by tossing a ball through a hoop.	กีฬาเลี้ยงลูกบอลสีส้มกระดอนพื้น แล้วกระโดดดังก์ยัดลงห่วงตาข่ายที่มีแป้นรองรับ
+CRICKET	7	Sports & Hobbies	Intermediate	Hard	กีฬาคริกเกต	An open-air game played on a large grass pitch with bats and wickets.	กีฬาใช้ไม้กระบองแบนตีลูกบอลหนังสีแดงเพื่อปกป้องเสาวิคเก็ตสามต้นบนลานหญ้า
+RUGBY	5	Sports & Hobbies	Intermediate	Medium	กีฬารักบี้	A team game played with an oval ball that may be kicked, carried, and passed.	กีฬาปะทะหนักหน่วง กอดลูกบอลทรงไข่แล้ววิ่งฝ่าด่านคู่แข่งไปวางทรัยหลังเส้นประตู
+HOCKEY	6	Sports & Hobbies	Intermediate	Medium	กีฬาฮอกกี้	A game played on ice or a field with curved sticks used to drive a puck into a goal.	กีฬาใช้ไม้ปลายงอเขี่ยลูกแพ็กยางสีดำแล่นฉิวบนลานน้ำแข็งเข้าประตู
+BOXING	6	Sports & Hobbies	Basic	Easy	กีฬามวยสากล	The sport or practice of fighting with the fists, especially with padded gloves.	ศิลปะการต่อสู้สวมนวมหนังขึ้นสังเวียนผ้าใบแลกหมัดแย็บและฮุกเพื่อนน็อกคู่ต่อสู้
+KARATE	6	Sports & Hobbies	Basic	Easy	คาราเต้	An oriental system of unarmed combat using the hands and feet to deliver strikes.	ศิลปะป้องกันตัวสายเลือดซามูไร สวมชุดกิสีขาวคาดสายดำ ใช้สันมือและฝ่าเท้าออกอาวุธ
+JUDO	4	Sports & Hobbies	Basic	Easy	ยูโด	A martial art developed in Japan, emphasizing throws and grappling holds.	วิชาต่อสู้ป้องกันตัวจากแดนอาทิตย์อุทัย เน้นการจับทุ่มคู่แข่งลงบนเบาะทาทามิและล็อกตัว
+SURFING	7	Sports & Hobbies	Basic	Medium	การโต้คลื่น	The sport of riding on the forward or face of a moving wave on a board.	กิจกรรมทรงตัวบนกระดานแบนยาวทะยานไปตามเกลียวคลื่นยักษ์ม้วนตัวในทะเล
+SAILING	7	Sports & Hobbies	Intermediate	Hard	การแล่นเรือใบ	The sport of using wind power to propel a boat across water.	การกางผืนผ้าใบดักทิศทางลมเพื่อขับเคลื่อนลำเรือฝ่าคลื่นลมกลางท้องทะเลกว้าง
+SKATING	7	Sports & Hobbies	Basic	Medium	การเล่นสเก็ต	The action of gliding on skates as a sport or pastime.	การสวมรองเท้าติดใบมีดหรือล้อเรียงแถว ไถลตัวเลื่อนไหลไปตามลานอย่างสง่างาม
+SKIING	6	Sports & Hobbies	Basic	Easy	การเล่นสกี	The action of traveling over snow on pairs of long flat runners.	การยืนบนแผ่นไม้ยาวสองแผ่น ถือไม้ค้ำไถลตัวลงมาจากเนินเขาหิมะสีขาวโพลน
+CLIMBING	8	Sports & Hobbies	Intermediate	Hard	การปีนผา	The sport of ascending cliffs or artificial rock walls with ropes and harnesses.	กิจกรรมผจญภัยผูกเชือกเซฟตี้ สวมรองเท้าเกาะหิน แล้วเกาะปุ่มหินไต่ขึ้นสู่ที่สูง
+HIKING	6	Sports & Hobbies	Basic	Easy	การเดินป่า	The activity of going for long walks, especially in the country across trails.	การสะพายเป้เดินเท้าสำรวจเส้นทางธรรมชาติ ลัดเลาะลำธารและขึ้นสู่สันเขา
+CAMPING	7	Sports & Hobbies	Basic	Medium	การตั้งแคมป์	The activity of spending a holiday living in a tent outdoors.	การกางเต็นท์นอนดูดาวยามค่ำคืน ก่อกองไฟปิ้งมาร์ชแมลโลว์ท่ามกลางสายลมหนาว
+FISHING	7	Sports & Hobbies	Basic	Medium	การตกปลา	The activity of catching aquatic creatures with a hook, line, and rod.	การเหวี่ยงคันเบ็ดใส่เหยื่อลงน้ำ แล้วนั่งรอให้ทุ่นจมเมื่อมีสัตว์น้ำมาฮุบเหยื่อ
+HUNTING	7	Sports & Hobbies	Intermediate	Hard	การล่าสัตว์	The activity of pursuing wild animals for food or sport.	การแกะรอยฝีเท้าสิ่งมีชีวิตในพงไพรด้วยธนูหรือปืนเพื่อยังชีพ
+DIVING	6	Sports & Hobbies	Basic	Easy	การดำน้ำ	The sport of descending below the water's surface, using scuba apparatus or free.	การสวมแว่นตาดำน้ำ แบกถังอากาศ แล้วแหวกว่ายสำรวจโลกใต้ท้องทะเลลึก
+RUNNING	7	Sports & Hobbies	Basic	Medium	การวิ่ง	The action or movement of a runner in a race or physical conditioning.	การก้าวเท้าสลับไปข้างหน้าอย่างรวดเร็วต่อเนื่องเพื่อเสริมสร้างความฟิตของหัวใจ
+CYCLING	7	Sports & Hobbies	Basic	Medium	การปั่นจักรยาน	The sport or activity of riding a bicycle.	การควงขาถีบบันไดสองล้อให้หมุนพาตัวรถแล่นไปตามเลนสีเขียวรับลมเย็น
+JOGGING	7	Sports & Hobbies	Basic	Medium	การวิ่งเหยาะๆ	The activity of running at a steady, gentle pace as a form of physical exercise.	การวิ่งก้าวช้าๆ ไปเรื่อยๆ ยามเช้าในสวนสาธารณะเพื่อสุขภาพที่ดี
+DANCING	7	Sports & Hobbies	Basic	Medium	การเต้นรำ	The movement of the body in a rhythmic way, usually to music and within a given space.	การวาดลวดลายขยับเอวและแขนขาไปตามเสียงบีตดนตรีในฟลอร์เต้นรำ
+PAINTING	8	Sports & Hobbies	Basic	Medium	การวาดภาพระบายสี	The action of using paint to produce pictures as an artistic hobby.	งานอดิเรกจุ่มพู่กันลงในถ้วยสีน้ำแล้วปาดเกลี่ยลงบนผืนผ้าใบเพื่อสร้างงานศิลป์
+DRAWING	7	Sports & Hobbies	Basic	Medium	การวาดเส้น	The art or activity of making pictures with a pencil, pen, or crayon.	การจับแท่งกราไฟต์ร่างเค้าโครงและแรเงารายละเอียดลงบนสมุดสเก็ตช์ภาพ
+CHESS	5	Sports & Hobbies	Basic	Easy	หมากรุกสากล	A strategic board game of tactical skill for two players with kings and queens.	เกมประลองปัญญาบนกระดานตาราง 64 ช่อง มีตัวม้า เรือ และคิง เดินไล่รุกฆาตกัน
+GAMING	6	Sports & Hobbies	Basic	Easy	การเล่นวิดีโอเกม	The action or practice of playing interactive video games on PC or consoles.	การจับจอยคอนโทรลเลอร์ควบคุมตัวละครในโลกเสมือนบนจอคอมพิวเตอร์
+COOKING	7	Sports & Hobbies	Basic	Medium	การทำอาหาร	The practice or skill of preparing food by combining ingredients and heating them.	กิจกรรมปรุงเมนูคาวหวานหน้าเตาไฟ หั่นผัก ผัดเครื่องเทศให้หอมอร่อย
+READING	7	Sports & Hobbies	Basic	Medium	การอ่านหนังสือ	The action or skill of reading written or printed matter silently or aloud.	การเปิดทีละหน้ากระดาษ กวาดสายตาไล่ตามตัวอักษรเพื่อรับรู้เรื่องราวและจินตนาการ
+KNITTING	8	Sports & Hobbies	Intermediate	Hard	การถักนิตติ้ง	The craft of making garments or fabric by interlocking loops of wool with needles.	งานฝีมือใช้ไม้นิตคู่สอดคล้องไหมพรมเป็นแถวๆ เพื่อสร้างผ้าพันคอหรือหมวก
+SEWING	6	Sports & Hobbies	Intermediate	Medium	การเย็บปักถักร้อย	The craft of fastening or joining together objects using stitches made with a needle and thread.	การร้อยด้ายเข้ารูเข็มแล้วกดเย็บซ่อมแซมรอยขาดของเสื้อผ้าด้วยมือหรือจักร
+ARCHERY	7	Sports & Hobbies	Intermediate	Hard	กีฬายิงธนู	The sport or skill of shooting with a bow and arrows, especially at a target.	กีฬาเหนี่ยวน้าวสายเอ็น ปล่อยลูกศรพุ่งแหวกอากาศเจาะเข้ากลางเป้าตาวัวสีเหลือง
+BOWLING	7	Sports & Hobbies	Basic	Medium	กีฬาโบว์ลิ่ง	A game in which players roll a heavy ball down a lane trying to knock down ten pins.	การสอดสามนิ้วในลูกกลมหนัก กลิ้งไปตามเลนไม้ขัดมันให้ชนพินสีขาวสิบล้มเรียบเพื่อสไตรก์
+FENCING	7	Sports & Hobbies	Intermediate	Hard	กีฬาฟันดาบ	The sport of fighting with swords, especially foils, epees, or sabres.	กีฬาต่อสู้สวมหน้ากากตะแกรงเหล็ก ถือกระบี่ปลายเรียวแตะลำตัวคู่แข่งบนลานประลอง
+COMPUTER	8	Technology & Science	Basic	Medium	คอมพิวเตอร์	An electronic device for storing and processing data according to instructions.	เครื่องจักรประมวลผลอิเล็กทรอนิกส์ มีเคส ซีพียู และจอแสดงผล ใช้ทำงานเอกสารหรือท่องเว็บ
+LAPTOP	6	Technology & Science	Basic	Easy	คอมพิวเตอร์พกพา	A portable computer suitable for use while traveling, folding open like a clamshell.	อุปกรณ์ประมวลผลขนาดพกพา พับฝาเปิดปิดได้ มีแป้นพิมพ์และทัชแพดในตัว ใช้งานนอกสถานที่สะดวก
+TABLET	6	Technology & Science	Basic	Easy	แท็บเล็ต	A handheld computer with a touchscreen display, larger than a smartphone.	แผ่นจอกระจกสัมผัสไร้แป้นพิมพ์กายภาพ ใช้ปากกาสไตลัสวาดรูปหรือนอนดูซีรีส์บนเตียง
+INTERNET	8	Technology & Science	Basic	Medium	อินเทอร์เน็ต	A global computer network providing a variety of information and communication facilities.	ใยข่ายโลกไร้พรมแดนที่เชื่อมต่อคอมพิวเตอร์ทั่วโลกเข้าด้วยกัน ทำให้ส่งข้อมูลหากันได้ในเสี้ยววินาที
+NETWORK	7	Technology & Science	Intermediate	Hard	เครือข่าย	A group or system of interconnected people or things, especially computers.	ระบบการเชื่อมต่อสายสัญญาณหรือคลื่นความถี่ระหว่างอุปกรณ์หลายๆ ตัวเพื่อแชร์ทรัพยากรร่วมกัน
+ROUTER	6	Technology & Science	Intermediate	Medium	เราเตอร์	A device that forwards data packets along computer networks and distributes Wi-Fi.	กล่องปล่อยสัญญาณไวไฟในบ้าน มีเสาอากาศและไฟกะพริบ คอยกระจายสัญญาณเน็ต
+SERVER	6	Technology & Science	Intermediate	Medium	เซิร์ฟเวอร์	A central computer that provides data and services to other computers on a network.	เครื่องแม่ข่ายสมรรถนะสูงที่เปิดทำงานตลอด 24 ชั่วโมงในห้องแอร์เย็นเฉียบเพื่อให้บริการเว็บไซต์
+DATABASE	8	Technology & Science	Intermediate	Hard	ฐานข้อมูล	A structured set of data held in a computer, especially one that is accessible in various ways.	แหล่งจัดเก็บสารสนเทศดิจิทัลที่เป็นหมวดหมู่อย่างเป็นระเบียบ ค้นหาและเรียกดูได้ด้วยคำสั่ง SQL
+SOFTWARE	8	Technology & Science	Basic	Medium	ซอฟต์แวร์	The programs and other operating information used by a computer.	ชุดคำสั่งหรือโปรแกรมดิจิทัลที่มองเห็นบนหน้าจอแต่จับต้องไม่ได้ทางกายภาพ
+HARDWARE	8	Technology & Science	Basic	Medium	ฮาร์ดแวร์	The physical parts of a computer system such as the monitor, processor, and circuits.	อุปกรณ์ชิ้นส่วนอิเล็กทรอนิกส์ แผงวงจร และตัวเครื่องที่สามารถสัมผัสจับต้องได้จริง
+CODING	6	Technology & Science	Basic	Easy	การเขียนโค้ด	The process of assigning a code to something for the purpose of classification or execution.	การพิมพ์ชุดคำสั่งภาษาโปรแกรมอย่าง Python หรือ JavaScript เพื่อสั่งให้ระบบทำงานตามต้องการ
+ROBOT	5	Technology & Science	Basic	Easy	หุ่นยนต์	A machine capable of carrying out a complex series of actions automatically.	จักรกลโลหะอัตโนมัติที่มีระบบปัญญาประดิษฐ์หรือกลไกทำงานแทนมนุษย์ในโรงงาน
+SENSOR	6	Technology & Science	Intermediate	Medium	เซนเซอร์ตรวจจับ	A device which detects or measures a physical property and records, indicates, or responds to it.	อุปกรณ์ตรวจจับความเคลื่อนไหว แสง หรือความร้อน เช่น ประตูเลื่อนอัตโนมัติเมื่อคนเดินผ่าน
+ENGINE	6	Technology & Science	Basic	Easy	เครื่องยนต์	A machine with moving parts that converts power into motion.	ขุมพลังขับเคลื่อนใต้ฝากระโปรงรถยนต์ที่จุดระเบิดเชื้อเพลิงเพื่อเปลี่ยนเป็นแรงหมุนล้อ
+ROCKET	6	Technology & Science	Basic	Easy	จรวด	A cylindrical projectile that can be propelled to a great height by the combustion of fuel.	ยานทรงกระบอกยาวพ่นเปลวไฟแรงขับดันสูงมหาศาลเพื่อทะยานฝ่าชั้นบรรยากาศมุ่งสู่อวกาศ
+SATELLITE	9	Technology & Science	Intermediate	Hard	ดาวเทียม	An artificial body placed in orbit round the earth in order to collect information.	สิ่งประดิษฐ์ที่มีแผงโซลาร์เซลล์โคจรรอบโลกเพื่อถ่ายภาพสภาพอากาศและยิงสัญญาณจีพีเอส
+RADAR	5	Technology & Science	Intermediate	Medium	เรดาร์	A system for detecting the presence, direction, and speed of aircraft and ships using radio waves.	ระบบตรวจจับคลื่นวิทยุสะท้อนกลับ แสดงจุดกะพริบบนจอเขียวเพื่อระบุตำแหน่งเครื่องบินข้าศึก
+LASER	5	Technology & Science	Basic	Easy	แสงเลเซอร์	A device that generates an intense beam of coherent monochromatic light.	ลำแสงเข้มข้นเส้นตรงสีแดงหรือเขียว มีความถี่เดียว ใช้ยิงพอยเตอร์ชี้พรีเซนต์หรือผ่าตัดตา
+VOLTAGE	7	Technology & Science	Intermediate	Hard	แรงดันไฟฟ้า	An electromotive force or potential difference expressed in volts.	ความต่างศักย์ของพลังงานไฟฟ้า มีหน่วยวัดเป็นโวลต์ เช่น ปลั๊กไฟบ้านทั่วไป 220V
+MAGNET	6	Technology & Science	Basic	Easy	แม่เหล็ก	A piece of iron or other material which has its component atoms so ordered that it exhibits properties of magnetism.	วัตถุที่มีขั้วเหนือและขั้วใต้ สามารถดูดเศษตะปูหรือยึดติดบนประตูตู้เย็นได้แน่นหนา
+GRAVITY	7	Technology & Science	Basic	Medium	แรงโน้มถ่วง	The force that attracts a body towards the centre of the earth or towards any other physical body.	พลังดึงดูดของโลกที่เซอร์ไอแซก นิวตัน ค้นพบเมื่อลูกแอปเปิ้ลร่วงหล่นลงสู่พื้นดิน
+ATOM	4	Technology & Science	Basic	Easy	อะตอม	The basic unit of a chemical element consisting of protons, neutrons, and electrons.	อนุภาคพื้นฐานขนาดเล็กจิ๋วของสสาร มีนิวเคลียสอยู่ตรงกลางและอิเล็กตรอนวิ่งวนรอบๆ
+MOLECULE	8	Technology & Science	Intermediate	Hard	โมเลกุล	A group of atoms bonded together, representing the smallest fundamental unit of a chemical compound.	กลุ่มอนุภาคที่ยึดเหนี่ยวกันด้วยพันธะเคมี เช่น ไฮโดรเจน 2 ตัวรวมกับออกซิเจน 1 ตัวกลายเป็นน้ำ
+ELEMENT	7	Technology & Science	Intermediate	Hard	ธาตุเคมี	Each of more than one hundred substances that cannot be chemically broken down into simpler substances.	สสารบริสุทธิ์ที่ไม่สามารถแยกย่อยทางเคมีได้ ถูกจัดเรียงอย่างเป็นระเบียบในตารางธาตุ
+CHEMICAL	8	Technology & Science	Basic	Medium	สารเคมี	A distinct compound or substance, especially one which has been artificially prepared.	วัตถุธาตุที่เกิดจากปฏิกิริยาในหลอดทดลอง มักมีฉลากเตือนความปลอดภัยติดบนขวดแก้ว
+GENETICS	8	Technology & Science	Intermediate	Hard	พันธุศาสตร์	The study of heredity and the variation of inherited characteristics.	วิชาการศึกษาการถ่ายทอดลักษณะทางดีเอ็นเอและยีนจากรุ่นพ่อแม่สู่รุ่นลูกหลาน
+BACTERIA	8	Technology & Science	Intermediate	Hard	แบคทีเรีย	Members of a large group of unicellular microorganisms which have cell walls but lack an organized nucleus.	จุลินทรีย์เซลล์เดียวขนาดจิ๋ว มีทั้งชนิดที่มีประโยชน์ในนมเปรี้ยวและชนิดที่ทำให้เกิดโรค
+VIRUS	5	Technology & Science	Basic	Easy	ไวรัส	An infective agent that typically consists of a nucleic acid molecule in a protein coat.	อนุภาคก่อโรคขนาดเล็กมาก ต้องอาศัยเซลล์สิ่งมีชีวิตอื่นในการเพิ่มจำนวน เช่น ไข้หวัดใหญ่
+VACCINE	7	Technology & Science	Basic	Medium	วัคซีน	A substance used to stimulate the production of antibodies and provide immunity against disease.	สารสกัดจากเชื้อโรคที่ทำให้อ่อนฤทธิ์ ฉีดเข้าต้นแขนเพื่อสร้างภูมิคุ้มกันป้องกันโรค
+FOSSIL	6	Technology & Science	Intermediate	Medium	ซากดึกดำบรรพ์	The remains or impression of a prehistoric plant or animal embedded in rock.	รอยประทับของใบไม้หรือโครงกระดูกสัตว์โบราณที่กลายสภาพเป็นหินแข็งตามกาลเวลา
+SOLAR	5	Technology & Science	Basic	Easy	พลังงานแสงอาทิตย์	Relating to or derived from the sun's rays.	ระบบผลิตกระแสไฟฟ้าสะอาดโดยการติดตั้งแผงเซลล์รับรังสีความร้อนบนหลังคาบ้าน
+ENERGY	6	Technology & Science	Basic	Easy	พลังงาน	The strength and vitality required for sustained physical or mental activity; power derived from resources.	ความสามารถในการทำงานของวัตถุ ไม่สูญหายแต่เปลี่ยนรูปได้ เช่น ความร้อน หรือไฟฟ้า
+CIRCUIT	7	Technology & Science	Intermediate	Hard	วงจรไฟฟ้า	A roughly circular line, route, or movement that starts and finishes at the same place.	เส้นทางการไหลของกระแสไฟผ่านตัวต้านทานและทรานซิสเตอร์บนแผ่นปริ้นสีเขียว
+DISPLAY	7	Technology & Science	Basic	Medium	จอแสดงผล	An electronic device for the visual presentation of data or images.	ส่วนแสดงภาพแบบ OLED หรือ LCD ที่ฉายแสงพิกเซลสีสันสดใสให้ผู้ใช้งานมองเห็น
+SIGNAL	6	Technology & Science	Basic	Easy	สัญญาณ	An electrical impulse or radio wave transmitted or received.	คลื่นความถี่ไร้สายที่แสดงเป็นขีดความแรงบนมุมขวาบนของหน้าจอมือถือ
+AIRPLANE	8	Travel & Transport	Basic	Medium	เครื่องบิน	A powered flying vehicle with fixed wings and a weight greater than that of the air it displaces.	ยานพาหนะติดปีกสองข้าง บินอยู่เหนือเมฆ พานักเดินทางข้ามน้ำข้ามทะเล
+HELICOPTER	10	Travel & Transport	Intermediate	Hard	เฮลิคอปเตอร์	A type of aircraft which derives both lift and propulsion from horizontally revolving rotors.	อากาศยานที่มีใบพัดหมุนวนอยู่บนหลังคา สามารถบินขึ้นลงในแนวดิ่งได้โดยไม่ต้องใช้รันเวย์
+TRAIN	5	Travel & Transport	Basic	Easy	ขบวนรถไฟ	A series of connected railway carriages or wagons moved by a locomotive.	โบกี้โดยสารหลายตู้พ่วงต่อกัน วิ่งบนรางเหล็กคู่ขนาน ส่งเสียงฉึกฉักและเปิดหวูดเตือน
+SUBWAY	6	Travel & Transport	Basic	Easy	รถไฟใต้ดิน	An underground electric railroad system in a metropolitan city.	ยานพาหนะระบบรางที่วิ่งลอดผ่านอุโมงค์มืดใต้พื้นผิวถนนในเมืองหลวงเพื่อเลี่ยงรถติด
+BICYCLE	7	Travel & Transport	Basic	Medium	จักรยานสองล้อ	A vehicle composed of two wheels held in a frame one behind the other, propelled by pedals.	พาหนะสองล้อไร้เครื่องยนต์ ขับเคลื่อนด้วยแรงสองขาปั่นบันไดและมีกระดิ่งกริ๊งๆ บนแฮนด์
+MOTORBIKE	9	Travel & Transport	Basic	Medium	รถมอเตอร์ไซค์	A motorcycle or lightweight motorcycle with two wheels driven by an engine.	ยานพาหนะสองล้อติดเครื่องยนต์ บิดคันเร่งแล่นฉิวซอกแซกฝ่าการจราจรติดขัดได้อย่างคล่องตัว
+SCOOTER	7	Travel & Transport	Basic	Medium	สกู๊ตเตอร์	A light two-wheeled motor vehicle with a step-through frame and a platform for feet.	ยานพาหนะสองล้อขนาดกะทัดรัด มีแผ่นวางเท้าด้านล่าง นิยมใช้ขี่เที่ยวรอบเกาะหรือในเมืองเก่า
+TRUCK	5	Travel & Transport	Basic	Easy	รถบรรทุก	A large, heavy motor vehicle for transporting goods, materials, or troops.	ยานยนต์ขนาดใหญ่หลายล้อ มีกระบะท้ายสำหรับขนส่งสินค้า ทราย หรือตู้คอนเทนเนอร์
+TRACTOR	7	Travel & Transport	Intermediate	Hard	รถแทรกเตอร์	A powerful motor vehicle with large rear wheels, used for pulling farm machinery.	ยานยนต์ล้อหลังยักษ์ดอกยางหนา ใช้ลากคันไถพลิกหน้าดินในไร่นาของเกษตรกร
+AMBULANCE	9	Travel & Transport	Basic	Medium	รถพยาบาลฉุกเฉิน	A vehicle equipped for taking sick or injured people to and from hospital, especially in emergencies.	รถตู้สีขาวติดสัญญาณไฟฉุกเฉินสีแดงและเสียงหวอขอทางเพื่อรีบนำผู้ป่วยส่งห้องฉุกเฉิน
+CRUISER	7	Travel & Transport	Intermediate	Hard	เรือสำราญ	A large passenger ship used for pleasure voyages along scenic coastlines.	เรือเดินสมุทรขนาดยักษ์ดั่งโรงแรมลอยน้ำ มีคาสิโน สระว่ายน้ำ และห้องอาหารหรูหรา
+YACHT	5	Travel & Transport	Intermediate	Medium	เรือยอชต์	A medium-sized sailboat or motorboat used for private cruising, racing, or other recreation.	พาหนะทางน้ำสุดหรูหราสำหรับมหาเศรษฐี จอดลอยลำตากอากาศจิบไวน์กลางทะเลสีคราม
+FERRY	5	Travel & Transport	Basic	Easy	เรือข้ามฟาก	A boat or ship for conveying passengers and goods, especially over a relatively short distance and regular route.	ยานพาหนะทางน้ำลำใหญ่ที่คอยวิ่งรับส่งผู้คนและรถยนต์ข้ามระหว่างฝั่งแม่น้ำหรือข้ามเกาะ
+CANOE	5	Travel & Transport	Intermediate	Medium	เรือแคนู	A narrow boat with pointed ends, propelled with a paddle or paddles.	เรือลำเรียวยาวหัวท้ายแหลม ทำจากไม้หรือไฟเบอร์กลาส ใช้ไม้พายใบเดี่ยวจ้วงน้ำพายล่องแก่ง
+SUBMARINE	9	Travel & Transport	Intermediate	Hard	เรือดำน้ำ	A warship with a streamlined hull designed to operate completely submerged in the sea.	ยานรบทางทหารทรงซิการ์ที่สามารถมุดดำดิ่งลงไปปฏิบัติการลับใต้ผิวน้ำทะเลลึก
+LUGGAGE	7	Travel & Transport	Basic	Medium	กระเป๋าเดินทาง	Suitcases or other bags in which to pack personal belongings for traveling.	สัมภาระเสื้อผ้าและของใช้ส่วนตัวที่แพ็กใส่ไว้ล่วงหน้าเพื่อโหลดใต้ท้องเครื่องบิน
+SUITCASE	8	Travel & Transport	Basic	Medium	กระเป๋าเดินทางล้อลาก	A rectangular case with a handle and wheels for carrying clothes and possessions while traveling.	กล่องทรงสี่เหลี่ยมมีคันชักและล้อเลื่อนสี่ล้อ ใช้ลากเดินผ่านเกตผู้โดยสารในสนามบิน
+PASSPORT	8	Travel & Transport	Basic	Medium	หนังสือเดินทาง	An official government document certifying identity and citizenship, permitting travel abroad.	สมุดเล่มเล็กสีเลือดหมูที่มีตราครุฑและชิปไบโอเมตริก ใช้ยื่นปั๊มตราตรวจคนเข้าเมือง
+TICKET	6	Travel & Transport	Basic	Easy	ตั๋วโดยสาร	A certificate or token showing that a fare or admission has been paid.	กระดาษพิมพ์บาร์โค้ดหรือคิวอาร์โค้ด ใช้แตะผ่านประตูสแกนเข้าชานชาลาหรือโรงหนัง
+JOURNEY	7	Travel & Transport	Intermediate	Hard	การเดินทางไกล	An act of traveling from one place to another, especially over a distance.	การก้าวเท้าออกจากจุดเริ่มต้นรอนแรมข้ามผ่านเมืองต่างๆ เพื่อไปให้ถึงจุดหมายปลายทาง
+VOYAGE	6	Travel & Transport	Intermediate	Medium	การเดินเรือทะเล	A long journey involving travel by sea or in space.	การล่องเรือออกสู่มหาสมุทรอันกว้างใหญ่เป็นเวลาหลายสัปดาห์ดั่งนักสำรวจในอดีต
+CRUISE	6	Travel & Transport	Intermediate	Medium	การล่องเรือท่องเที่ยว	A voyage on a ship or boat taken for pleasure or as a holiday.	ทริปพักผ่อนกินหรูอยู่สบายบนเรือที่แวะเทียบท่าตามเกาะต่างๆ เพื่อชมทิวทัศน์ริมฝั่ง
+HIGHWAY	7	Travel & Transport	Basic	Medium	ทางหลวงแผ่นดิน	A main road, especially one connecting major towns or cities.	ถนนแอสฟัลต์หลายช่องจราจรที่เชื่อมต่อระหว่างจังหวัด มีป้ายบอกหลักกิโลเมตรชัดเจน
+RAILWAY	7	Travel & Transport	Basic	Medium	ทางรถไฟ	A track made of steel rails along which trains run.	รางเหล็กคู่ขนานวางทอดบนหมอนคอนกรีตและหินโรยทาง สำหรับขบวนรถจักรแล่นผ่าน
+RUNWAY	6	Travel & Transport	Intermediate	Medium	ทางวิ่งเครื่องบิน	A leveled strip of smooth ground on which aircraft take off and land.	ลานคอนกรีตเส้นยาวมีเส้นประสีขาวและไฟนำทาง สำหรับให้อากาศยานเร่งสปีดเทกออฟขึ้นฟ้า
+PLATFORM	8	Travel & Transport	Basic	Medium	ชานชาลา	A raised level surface on which people stand to board or alight from a train.	ลานยืนรอริมทางรถไฟที่มีเส้นสีเหลืองเตือนความปลอดภัย ห้ามก้าวล้ำออกไปก่อนรถจอดสนิท
+COMPASS	7	Travel & Transport	Basic	Medium	เข็มทิศ	An instrument containing a magnetized pointer showing the direction of magnetic north.	อุปกรณ์ตลับพกพามีเข็มแม่เหล็กปลายสีแดงชี้ตรงไปยังทิศเหนือเสมอ ช่วยป้องกันการหลงป่า
+TRAFFIC	7	Travel & Transport	Basic	Medium	การจราจร	Vehicles moving on a road or public highway.	แถวยวดยานพาหนะที่สัญจรไปมาบนท้องถนน มักติดขัดยาวเหยียดในช่วงชั่วโมงเร่งด่วน
+COMMUTE	7	Travel & Transport	Intermediate	Hard	การเดินทางไปกลับทำงาน	To travel some distance to and from one's place of work on a regular basis.	กิจวัตรการนั่งรถเมล์หรือรถไฟฟ้าไปออฟฟิศในตอนเช้าแล้วเดินทางกลับบ้านในตอนเย็น
+PASSENGER	9	Travel & Transport	Basic	Medium	ผู้โดยสาร	A traveler on a public or private conveyance other than the driver, pilot, or crew.	บุคคลที่ซื้อตั๋วขึ้นไปนั่งบนรถหรือเครื่องบินเพื่อเดินทางไปยังปลายทางโดยไม่ได้เป็นคนขับ
+TOURIST	7	Travel & Transport	Basic	Medium	นักท่องเที่ยว	A person who is visiting a place for pleasure and interest, especially when on holiday.	ผู้สะพายกล้องถ่ายรูป สวมแว่นกันแดด ถือแผนที่เดินทางมาสัมผัสสถานที่ใหม่ๆ ในช่วงวันหยุด
+ARRIVAL	7	Travel & Transport	Basic	Medium	ขาเข้าเที่ยวบิน	The action or process of arriving at a destination; the designated area at an airport.	ป้ายบอกทางในสนามบินสำหรับต้อนรับผู้โดยสารที่เพิ่งลงจากเครื่องบินมาถึงจุดหมาย
+DEPARTURE	9	Travel & Transport	Basic	Medium	ขาออกเที่ยวบิน	The action of leaving, especially to start a journey; the area for leaving passengers.	โซนเช็กอินในสนามบินสำหรับผู้โดยสารที่กำลังจะออกเดินทางขึ้นเครื่องบินไปยังเมืองอื่น
+CUSTOMS	7	Travel & Transport	Intermediate	Hard	ด่านศุลกากร	The official department that administers and collects duties on imported goods.	จุดตรวจสิ่งของต้องห้ามและเก็บภาษีสินค้านำเข้าตรงด่านข้ามพรมแดนระหว่างประเทศ
+BAGGAGE	7	Travel & Transport	Basic	Medium	สัมภาระเดินทาง	Personal belongings packed in suitcases for traveling.	กล่องและกระเป๋าข้าวของที่ผู้โดยสารโหลดไว้ใต้ท้องเครื่องบิน แล้วมารอรับที่สายพานหมุน
+STUDENT	7	Education & Office	Basic	Medium	นักเรียนนักศึกษา	A person who is studying at a school, college, or university.	ผู้สวมชุดสถาบันสะพายเป้เข้าห้องเรียนเพื่อศึกษาหาความรู้และทำข้อสอบ
+PROFESSOR	9	Education & Office	Intermediate	Hard	ศาสตราจารย์	A teacher of the highest rank in a college or university department.	อาจารย์ตำแหน่งวิชาการระดับสูงสุดในมหาวิทยาลัย ผู้บรรยายเนื้อหาขั้นสูงและทำงานวิจัย
+CLASSROOM	9	Education & Office	Basic	Medium	ห้องเรียน	A room in a school or college in which classes are held.	ห้องที่มีโต๊ะเก้าอี้เรียงเป็นแถว มีกระดานไวท์บอร์ดด้านหน้าสำหรับทำการเรียนการสอน
+HOMEWORK	8	Education & Office	Basic	Medium	การบ้าน	Schoolwork that a pupil is required to do at home outside school hours.	แบบฝึกหัดที่ครูมอบหมายให้นำกลับไปทำที่บ้านในตอนเย็นเพื่อทบทวนบทเรียน
+EXAM	4	Education & Office	Basic	Easy	การสอบวัดผล	A formal test of a person's knowledge or proficiency in a subject.	การนั่งทำกระดาษคำถามปรนัยหรืออัตนัยในห้องที่เงียบกริบเพื่อวัดระดับคะแนน
+DEGREE	6	Education & Office	Intermediate	Medium	ปริญญาบัตร	An academic rank conferred by a college or university after examination.	วุฒิการศึกษาระดับมหาวิทยาลัย เช่น ปริญญาตรี ที่ได้รับในพิธีสำเร็จการศึกษา
+DIPLOMA	7	Education & Office	Intermediate	Hard	ประกาศนียบัตร	A certificate awarded by an educational establishment to show that someone has passed a course.	เอกสารใบรับรองที่ใส่กรอบรูปติดผนัง แสดงว่าได้ผ่านการฝึกอบรมหลักสูตรวิชาชีพแล้ว
+PROJECT	7	Education & Office	Basic	Medium	โครงการชิ้นงาน	An individual or collaborative enterprise that is planned to achieve a particular aim.	งานชิ้นใหญ่ที่ต้องร่วมมือกันวางแผนเป็นทีม มีกำหนดเวลาส่ง และต้องนำเสนอหน้าชั้นเรียน
+REPORT	6	Education & Office	Basic	Easy	รายงานสรุป	An account given of a particular matter, especially in the form of an official document.	เอกสารเข้าเล่มเย็บสันปกใส รวบรวมข้อมูลผลการทดลองหรือยอดขายเสนอต่อหัวหน้างาน
+MEETING	7	Education & Office	Basic	Medium	การประชุม	An assembly of people for a particular purpose, especially for formal discussion.	การรวมตัวกันของเพื่อนร่วมงานรอบโต๊ะยาวเพื่อปรึกษาหารือทิศทางของบริษัท
+CONTRACT	8	Education & Office	Intermediate	Hard	สัญญาข้อตกลง	A written or spoken agreement, especially one concerning employment, sales, or tenancy.	เอกสารทางกฎหมายที่มีข้อความระบุเงื่อนไขและมีลายเซ็นสองฝ่ายกำกับเป็นลายลักษณ์อักษร
+SIGNATURE	9	Education & Office	Basic	Medium	ลายมือชื่อ	A person's name written in a distinctive way as a form of identification in authorizing a check.	รอยตวัดปลายปากกาเป็นชื่อตนเองอย่างมีเอกลักษณ์ตรงท้ายเอกสารเพื่อยืนยันข้อตกลง
+SCHEDULE	8	Education & Office	Basic	Medium	ตารางเวลา	A plan that gives a list of events or tasks and the times at which each one should happen.	แผนการจัดสรรกิจกรรมในแต่ละช่วงโมงเพื่อไม่ให้งานชนกันและจัดการเวลาได้อย่างมีประสิทธิภาพ
+DEADLINE	8	Education & Office	Basic	Medium	กำหนดเวลาส่งงาน	The latest time or date by which something should be completed.	เส้นตายวันสุดท้ายและเวลาเป๊ะๆ ที่ทุกคนต้องกดส่งไฟล์งานให้ทันก่อนโดนหักคะแนน
+SALARY	6	Education & Office	Basic	Easy	เงินเดือน	A fixed regular payment, typically paid on a monthly basis, by an employer to an employee.	ค่าตอบแทนการทำงานที่โอนเข้าบัญชีธนาคารของพนักงานประจำทุกๆ สิ้นเดือน
+BONUS	5	Education & Office	Basic	Easy	เงินโบนัสพิเศษ	A sum of money added to a person's wages as a reward for good performance.	เงินก้อนพิเศษนอกเหนือจากค่าจ้างปกติที่บริษัทแจกให้พนักงานในช่วงสิ้นปีเมื่อผลประกอบการดีเยี่ยม
+BUDGET	6	Education & Office	Intermediate	Medium	งบประมาณ	An estimate of income and expenditure for a set period of time.	วงเงินจัดสรรที่ตั้งไว้ล่วงหน้าสำหรับใช้จ่ายในโครงการ ไม่ให้ใช้เงินเกินงบที่วางไว้
+EXPENSE	7	Education & Office	Intermediate	Hard	ค่าใช้จ่าย	The cost required for something; the money spent on something.	เงินทองที่ต้องจ่ายออกไปในการดำเนินธุรกิจ เช่น ค่าเช่าออฟฟิศและค่าน้ำมันรถ
+INVOICE	7	Education & Office	Intermediate	Hard	ใบแจ้งหนี้	A list of goods sent or services provided, with a statement of the sum due for these.	เอกสารเรียกเก็บเงินจากคู่ค้า ระบุรายการสินค้าและยอดเงินรวมที่ต้องชำระตามกำหนด
+CALENDAR	8	Education & Office	Basic	Medium	ปฏิทินตั้งโต๊ะ	A chart or series of pages showing the days, weeks, and months of a particular year.	ตารางสิบสองเดือนบอกวันสำคัญ มีช่องสี่เหลี่ยมวันที่ให้จดเตือนความจำนัดหมาย
+STAPLER	7	Education & Office	Basic	Medium	ที่เย็บกระดาษ	A device used for fastening together sheets of paper with a staple.	เครื่องมือกดสปริงใส่ลวดโลหะ ใช้หนีบแผ่นชีทเอกสารหลายๆ แผ่นให้ยึดติดกันเป็นชุด
+FOLDER	6	Education & Office	Basic	Easy	แฟ้มเอกสาร	A folding cover or holder for loose papers.	ซองพลาสติกหรือกระดาษแข็งมีสัน ใช้เก็บแผ่นกระดาษเอกสารให้เรียบร้อยไม่ยับยู่ยี่
+CLIPBOARD	9	Education & Office	Intermediate	Hard	กระดานหนีบเอกสาร	A small board with a spring clip at the top, used for holding papers and providing support.	แผ่นรองเขียนแข็งมีคลิปสปริงหนีบกระดาษอยู่ด้านบน ใช้เวลาเดินตรวจงานนอกสถานที่
+ENVELOPE	8	Education & Office	Basic	Medium	ซองจดหมาย	A flat paper container, usually rectangular with a flap, used to enclose a letter or document.	ซองกระดาษสีขาวหรือสีน้ำตาล มีฝาสามเหลี่ยมทากาวปิดผนึกสำหรับส่งทางไปรษณีย์
+STAMP	5	Education & Office	Basic	Easy	ดวงตราไปรษณียากร	A small adhesive piece of paper stuck to something to show that an amount of money has been paid.	แผ่นกระดาษรูปภาพดวงจิ๋วมีรอยปรุรอบขอบ ทาน้ำติดที่มุมขวาบนของซองพัสดุก่อนส่ง
+CALCULATOR	10	Education & Office	Basic	Medium	เครื่องคิดเลข	Something used for making mathematical calculations, in particular a small electronic device.	อุปกรณ์พกพามีหน้าจอดิจิทัลและปุ่มตัวเลข ใช้กดคิดยอดเงินและเปอร์เซ็นต์อย่างแม่นยำ
+PRESENT	7	Education & Office	Basic	Medium	นำเสนอผลงาน	To give a formal speech or presentation about a topic to an audience.	การยืนพูดหน้าห้องเปิดสไลด์อธิบายแนวคิดและแผนงานให้เจ้านายและลูกค้าฟัง
+SEMINAR	7	Education & Office	Intermediate	Hard	การสัมมนาวิชาการ	A conference or other meeting for discussion or training on a specific topic.	งานประชุมอบรมเชิงลึกในโรงแรม มีวิทยากรผู้เชี่ยวชาญมาบรรยายแลกเปลี่ยนความรู้
+WORKSHOP	8	Education & Office	Intermediate	Hard	การอบรมเชิงปฏิบัติการ	A meeting at which a group of people engage in intensive discussion and activity on a subject.	คลาสเรียนรู้ที่ไม่ได้แค่นั่งฟัง แต่ผู้เรียนต้องลงมือจับอุปกรณ์ทำชิ้นงานจริง
+ACADEMY	7	Education & Office	Intermediate	Hard	สถาบันการศึกษา	A place of study or training in a special field, such as arts or military.	สำนักอบรมความรู้เฉพาะทาง เช่น สถาบันสอนการบิน สถาบันดนตรี หรือโรงเรียนเตรียมทหาร
+CAMPUS	6	Education & Office	Basic	Easy	วิทยาเขต	The grounds and buildings of a university or college.	อาณาเขตบริเวณมหาวิทยาลัยอันกว้างขวาง ประกอบด้วยตึกคณะ โรงอาหาร และหอพัก
+FACULTY	7	Education & Office	Intermediate	Hard	คณะวิชา	A group of university departments concerned with a major division of knowledge.	หน่วยงานหลักในมหาวิทยาลัยที่รวมสาขาวิชาเดียวกัน เช่น คณะแพทย์ หรือคณะวิศวะ
+LECTURE	7	Education & Office	Basic	Medium	การบรรยายในห้องเรียน	An educational talk to an audience, especially to students in a university.	การสอนทฤษฎีในห้องเรียนรวมขนาดใหญ่ นิสิตนักศึกษานั่งฟังและจดโน้ตตามอาจารย์
+LESSON	6	Education & Office	Basic	Easy	บทเรียน	A period of learning or teaching about a particular subject.	เนื้อหาวิชาการแต่ละคาบเรียนในสมุดแบบเรียน หรือประสบการณ์ชีวิตที่สอนใจเรา
+RESEARCH	8	Education & Office	Intermediate	Hard	งานวิจัยค้นคว้า	The systematic investigation into and study of materials and sources in order to establish facts.	การศึกษาค้นคว้าทดลองอย่างเป็นระบบเพื่อหาข้อสรุปองค์ความรู้ใหม่และตีพิมพ์ลงวารสาร

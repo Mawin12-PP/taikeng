@@ -1,0 +1,5773 @@
+[
+  {
+    "station_id": "TR_BTS_SKV_01",
+    "station_name_th": "สถานีคูคต",
+    "station_name_en": "Khu Khot Station",
+    "raw_name_th": "คูคต",
+    "line_name": "BTS สายสุขุมวิท",
+    "line_color": "สายสีเขียว",
+    "line_color_hex": "#75B828",
+    "sequence_order": 1,
+    "prev_station": null,
+    "next_station": "สถานีแยก คปอ.",
+    "interchanges": [],
+    "latitude": 13.9317,
+    "longitude": 100.6457,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "bts",
+      "mode-next-station",
+      "mode-radar",
+      "terminal-station",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_BTS_SKV_02",
+    "station_name_th": "สถานีแยก คปอ.",
+    "station_name_en": "Yaek Kor Por Aor Station",
+    "raw_name_th": "แยก คปอ.",
+    "line_name": "BTS สายสุขุมวิท",
+    "line_color": "สายสีเขียว",
+    "line_color_hex": "#75B828",
+    "sequence_order": 2,
+    "prev_station": "สถานีคูคต",
+    "next_station": "สถานีพิพิธภัณฑ์กองทัพอากาศ",
+    "interchanges": [],
+    "latitude": 13.9135,
+    "longitude": 100.6277,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "bts",
+      "mode-next-station",
+      "mode-radar",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_BTS_SKV_03",
+    "station_name_th": "สถานีพิพิธภัณฑ์กองทัพอากาศ",
+    "station_name_en": "Royal Thai Air Force Museum Station",
+    "raw_name_th": "พิพิธภัณฑ์กองทัพอากาศ",
+    "line_name": "BTS สายสุขุมวิท",
+    "line_color": "สายสีเขียว",
+    "line_color_hex": "#75B828",
+    "sequence_order": 3,
+    "prev_station": "สถานีแยก คปอ.",
+    "next_station": "สถานีโรงพยาบาลภูมิพลอดุลยเดช",
+    "interchanges": [],
+    "latitude": 13.9038,
+    "longitude": 100.6208,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "bts",
+      "mode-next-station",
+      "mode-radar",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_BTS_SKV_04",
+    "station_name_th": "สถานีโรงพยาบาลภูมิพลอดุลยเดช",
+    "station_name_en": "Bhumibol Adulyadej Hospital Station",
+    "raw_name_th": "โรงพยาบาลภูมิพลอดุลยเดช",
+    "line_name": "BTS สายสุขุมวิท",
+    "line_color": "สายสีเขียว",
+    "line_color_hex": "#75B828",
+    "sequence_order": 4,
+    "prev_station": "สถานีพิพิธภัณฑ์กองทัพอากาศ",
+    "next_station": "สถานีสะพานใหม่",
+    "interchanges": [],
+    "latitude": 13.8961,
+    "longitude": 100.6153,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "bts",
+      "mode-next-station",
+      "mode-radar",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_BTS_SKV_05",
+    "station_name_th": "สถานีสะพานใหม่",
+    "station_name_en": "Saphan Mai Station",
+    "raw_name_th": "สะพานใหม่",
+    "line_name": "BTS สายสุขุมวิท",
+    "line_color": "สายสีเขียว",
+    "line_color_hex": "#75B828",
+    "sequence_order": 5,
+    "prev_station": "สถานีโรงพยาบาลภูมิพลอดุลยเดช",
+    "next_station": "สถานีสายหยุด",
+    "interchanges": [],
+    "latitude": 13.8828,
+    "longitude": 100.6067,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "bts",
+      "mode-next-station",
+      "mode-radar",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_BTS_SKV_06",
+    "station_name_th": "สถานีสายหยุด",
+    "station_name_en": "Sai Yud Station",
+    "raw_name_th": "สายหยุด",
+    "line_name": "BTS สายสุขุมวิท",
+    "line_color": "สายสีเขียว",
+    "line_color_hex": "#75B828",
+    "sequence_order": 6,
+    "prev_station": "สถานีสะพานใหม่",
+    "next_station": "สถานีพหลโยธิน 59",
+    "interchanges": [],
+    "latitude": 13.8744,
+    "longitude": 100.6009,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "bts",
+      "mode-next-station",
+      "mode-radar",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_BTS_SKV_07",
+    "station_name_th": "สถานีพหลโยธิน 59",
+    "station_name_en": "Phahon Yothin 59 Station",
+    "raw_name_th": "พหลโยธิน 59",
+    "line_name": "BTS สายสุขุมวิท",
+    "line_color": "สายสีเขียว",
+    "line_color_hex": "#75B828",
+    "sequence_order": 7,
+    "prev_station": "สถานีสายหยุด",
+    "next_station": "สถานีวัดพระศรีมหาธาตุ",
+    "interchanges": [],
+    "latitude": 13.88,
+    "longitude": 100.598,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "bts",
+      "mode-next-station",
+      "mode-radar",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_BTS_SKV_08",
+    "station_name_th": "สถานีวัดพระศรีมหาธาตุ",
+    "station_name_en": "Wat Phra Sri Mahathat Station",
+    "raw_name_th": "วัดพระศรีมหาธาตุ",
+    "line_name": "BTS สายสุขุมวิท",
+    "line_color": "สายสีเขียว",
+    "line_color_hex": "#75B828",
+    "sequence_order": 8,
+    "prev_station": "สถานีพหลโยธิน 59",
+    "next_station": "สถานีกรมทหารราบที่ 11",
+    "interchanges": [
+      "MRT สายสีชมพู"
+    ],
+    "latitude": 13.8752,
+    "longitude": 100.597,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "bts",
+      "interchange-hub",
+      "mode-interchange",
+      "mode-next-station",
+      "mode-radar",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_BTS_SKV_09",
+    "station_name_th": "สถานีกรมทหารราบที่ 11",
+    "station_name_en": "11th Infantry Regiment Station",
+    "raw_name_th": "กรมทหารราบที่ 11",
+    "line_name": "BTS สายสุขุมวิท",
+    "line_color": "สายสีเขียว",
+    "line_color_hex": "#75B828",
+    "sequence_order": 9,
+    "prev_station": "สถานีวัดพระศรีมหาธาตุ",
+    "next_station": "สถานีบางบัว",
+    "interchanges": [],
+    "latitude": 13.8631,
+    "longitude": 100.5898,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "bts",
+      "mode-next-station",
+      "mode-radar",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_BTS_SKV_10",
+    "station_name_th": "สถานีบางบัว",
+    "station_name_en": "Bang Bua Station",
+    "raw_name_th": "บางบัว",
+    "line_name": "BTS สายสุขุมวิท",
+    "line_color": "สายสีเขียว",
+    "line_color_hex": "#75B828",
+    "sequence_order": 10,
+    "prev_station": "สถานีกรมทหารราบที่ 11",
+    "next_station": "สถานีกรมป่าไม้",
+    "interchanges": [],
+    "latitude": 13.855,
+    "longitude": 100.5842,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "bts",
+      "mode-next-station",
+      "mode-radar",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_BTS_SKV_11",
+    "station_name_th": "สถานีกรมป่าไม้",
+    "station_name_en": "Royal Forest Department Station",
+    "raw_name_th": "กรมป่าไม้",
+    "line_name": "BTS สายสุขุมวิท",
+    "line_color": "สายสีเขียว",
+    "line_color_hex": "#75B828",
+    "sequence_order": 11,
+    "prev_station": "สถานีบางบัว",
+    "next_station": "สถานีมหาวิทยาลัยเกษตรศาสตร์",
+    "interchanges": [],
+    "latitude": 13.8475,
+    "longitude": 100.5794,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "bts",
+      "mode-next-station",
+      "mode-radar",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_BTS_SKV_12",
+    "station_name_th": "สถานีมหาวิทยาลัยเกษตรศาสตร์",
+    "station_name_en": "Kasetsart University Station",
+    "raw_name_th": "มหาวิทยาลัยเกษตรศาสตร์",
+    "line_name": "BTS สายสุขุมวิท",
+    "line_color": "สายสีเขียว",
+    "line_color_hex": "#75B828",
+    "sequence_order": 12,
+    "prev_station": "สถานีกรมป่าไม้",
+    "next_station": "สถานีเสนานิคม",
+    "interchanges": [],
+    "latitude": 13.8394,
+    "longitude": 100.5746,
+    "nearby_landmarks": [
+      {
+        "landmark_name": "มหาวิทยาลัยเกษตรศาสตร์ บางเขน",
+        "landmark_type": "university",
+        "distance_m": 50,
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Kasetsart_University_Main_Auditorium.jpg/960px-Kasetsart_University_Main_Auditorium.jpg",
+        "description": "มหาวิทยาลัยเกษตรศาสตร์แห่งแรกของไทย ศูนย์กลางจัดงานเกษตรแฟร์ประจำปี",
+        "clue_hint": "มหาวิทยาลัยสีเขียวชื่อดัง แหล่งจัดงาน 'เกษตรแฟร์' ที่ผู้คนหลั่งไหลมานับแสน"
+      }
+    ],
+    "landmark_count": 1,
+    "game_clues": {
+      "landmark_to_station": {
+        "question": "สถานที่ในภาพคือ 'มหาวิทยาลัยเกษตรศาสตร์ บางเขน' สถานีรถไฟฟ้าที่ใกล้ที่สุดคือสถานีใด?",
+        "target_landmark": "มหาวิทยาลัยเกษตรศาสตร์ บางเขน",
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Kasetsart_University_Main_Auditorium.jpg/960px-Kasetsart_University_Main_Auditorium.jpg",
+        "correct_station_th": "สถานีมหาวิทยาลัยเกษตรศาสตร์",
+        "correct_station_en": "Kasetsart University Station",
+        "line_color": "สายสีเขียว",
+        "distance_m": 50,
+        "hint": "มหาวิทยาลัยสีเขียวชื่อดัง แหล่งจัดงาน 'เกษตรแฟร์' ที่ผู้คนหลั่งไหลมานับแสน"
+      }
+    },
+    "tags": [
+      "bts",
+      "mode-landmark-to-station",
+      "mode-next-station",
+      "mode-radar",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_BTS_SKV_13",
+    "station_name_th": "สถานีเสนานิคม",
+    "station_name_en": "Sena Nikhom Station",
+    "raw_name_th": "เสนานิคม",
+    "line_name": "BTS สายสุขุมวิท",
+    "line_color": "สายสีเขียว",
+    "line_color_hex": "#75B828",
+    "sequence_order": 13,
+    "prev_station": "สถานีมหาวิทยาลัยเกษตรศาสตร์",
+    "next_station": "สถานีรัชโยธิน",
+    "interchanges": [],
+    "latitude": 13.8322,
+    "longitude": 100.5714,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "bts",
+      "mode-next-station",
+      "mode-radar",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_BTS_SKV_14",
+    "station_name_th": "สถานีรัชโยธิน",
+    "station_name_en": "Ratchayothin Station",
+    "raw_name_th": "รัชโยธิน",
+    "line_name": "BTS สายสุขุมวิท",
+    "line_color": "สายสีเขียว",
+    "line_color_hex": "#75B828",
+    "sequence_order": 14,
+    "prev_station": "สถานีเสนานิคม",
+    "next_station": "สถานีพหลโยธิน 24",
+    "interchanges": [],
+    "latitude": 13.8267,
+    "longitude": 100.5686,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "bts",
+      "mode-next-station",
+      "mode-radar",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_BTS_SKV_15",
+    "station_name_th": "สถานีพหลโยธิน 24",
+    "station_name_en": "Phahon Yothin 24 Station",
+    "raw_name_th": "พหลโยธิน 24",
+    "line_name": "BTS สายสุขุมวิท",
+    "line_color": "สายสีเขียว",
+    "line_color_hex": "#75B828",
+    "sequence_order": 15,
+    "prev_station": "สถานีรัชโยธิน",
+    "next_station": "สถานีห้าแยกลาดพร้าว",
+    "interchanges": [],
+    "latitude": 13.8183,
+    "longitude": 100.5644,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "bts",
+      "mode-next-station",
+      "mode-radar",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_BTS_SKV_16",
+    "station_name_th": "สถานีห้าแยกลาดพร้าว",
+    "station_name_en": "Ha Yaek Lat Phrao Station",
+    "raw_name_th": "ห้าแยกลาดพร้าว",
+    "line_name": "BTS สายสุขุมวิท",
+    "line_color": "สายสีเขียว",
+    "line_color_hex": "#75B828",
+    "sequence_order": 16,
+    "prev_station": "สถานีพหลโยธิน 24",
+    "next_station": "สถานีหมอชิต",
+    "interchanges": [
+      "MRT พหลโยธิน"
+    ],
+    "latitude": 13.815,
+    "longitude": 100.5606,
+    "nearby_landmarks": [
+      {
+        "landmark_name": "เซ็นทรัล ลาดพร้าว (Central Ladprao)",
+        "landmark_type": "shopping_mall",
+        "distance_m": 80,
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/CentralPlaza_Lardprao_2021.jpg/960px-CentralPlaza_Lardprao_2021.jpg",
+        "description": "ศูนย์การค้าครบวงจรแห่งแรกของกลุ่มเซ็นทรัล ชุมทางช้อปปิ้งที่คึกคักที่สุดในกรุงเทพฯ ตอนเหนือ",
+        "clue_hint": "ห้างสรรพสินค้ายักษ์ใหญ่แห่งห้าแยกลาดพร้าว มีสกายวอล์คเชื่อมตรงจากสถานี"
+      },
+      {
+        "landmark_name": "ยูเนี่ยน มอลล์ (Union Mall)",
+        "landmark_type": "shopping_mall",
+        "distance_m": 120,
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Union_Mall_Bangkok.jpg/800px-Union_Mall_Bangkok.jpg",
+        "description": "ศูนย์การค้าแฟชั่นเสื้อผ้าวัยรุ่น สตูดิโอ และฮอลล์จัดคอนเสิร์ตแฟนมีตติ้ง",
+        "clue_hint": "ห้างแฟชั่นยอดนิยมของวัยรุ่นย่านลาดพร้าว แหล่งรวมชุดแฟชั่นและงานแฟนมีตติ้ง"
+      }
+    ],
+    "landmark_count": 2,
+    "game_clues": {
+      "landmark_to_station": {
+        "question": "สถานที่ในภาพคือ 'เซ็นทรัล ลาดพร้าว (Central Ladprao)' สถานีรถไฟฟ้าที่ใกล้ที่สุดคือสถานีใด?",
+        "target_landmark": "เซ็นทรัล ลาดพร้าว (Central Ladprao)",
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/CentralPlaza_Lardprao_2021.jpg/960px-CentralPlaza_Lardprao_2021.jpg",
+        "correct_station_th": "สถานีห้าแยกลาดพร้าว",
+        "correct_station_en": "Ha Yaek Lat Phrao Station",
+        "line_color": "สายสีเขียว",
+        "distance_m": 80,
+        "hint": "ห้างสรรพสินค้ายักษ์ใหญ่แห่งห้าแยกลาดพร้าว มีสกายวอล์คเชื่อมตรงจากสถานี"
+      }
+    },
+    "tags": [
+      "bts",
+      "interchange-hub",
+      "mode-interchange",
+      "mode-landmark-to-station",
+      "mode-next-station",
+      "mode-radar",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_BTS_SKV_17",
+    "station_name_th": "สถานีหมอชิต",
+    "station_name_en": "Mo Chit Station",
+    "raw_name_th": "หมอชิต",
+    "line_name": "BTS สายสุขุมวิท",
+    "line_color": "สายสีเขียว",
+    "line_color_hex": "#75B828",
+    "sequence_order": 17,
+    "prev_station": "สถานีห้าแยกลาดพร้าว",
+    "next_station": "สถานีสะพานควาย",
+    "interchanges": [
+      "MRT สวนจตุจักร"
+    ],
+    "latitude": 13.8025,
+    "longitude": 100.5536,
+    "nearby_landmarks": [
+      {
+        "landmark_name": "ตลาดนัดจตุจักร (Chatuchak Weekend Market)",
+        "landmark_type": "shopping_market",
+        "distance_m": 120,
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Bangkok_-_Jatujak_Market_02.JPG/960px-Bangkok_-_Jatujak_Market_02.JPG",
+        "description": "ตลาดนัดวันหยุดที่ใหญ่ที่สุดในโลก แหล่งรวมแฟชั่น สตรีทฟู้ด ของสะสม และงานศิลปะ",
+        "clue_hint": "ตลาดนัดวันหยุดระดับโลก ติดทางออก BTS หมอชิต และ MRT สวนจตุจักร"
+      },
+      {
+        "landmark_name": "สวนวชิรเบญจทัศ (สวนรถไฟ)",
+        "landmark_type": "park",
+        "distance_m": 450,
+        "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/Suan_Rot_Fai_Bangkok.jpg/800px-Suan_Rot_Fai_Bangkok.jpg",
+        "description": "สวนสาธารณะขนาดใหญ่ยอดฮิตสำหรับปั่นจักรยาน ปิกนิก และถ่ายรูปธรรมชาติ",
+        "clue_hint": "สวนสาธารณะยอดนิยมสำหรับเช่าจักรยานปั่นรับลมกลางกรุง"
+      },
+      {
+        "landmark_name": "ตึกแดง วินเทจ จตุจักร (Bangsue Junction)",
+        "landmark_type": "lifestyle_hub",
+        "distance_m": 300,
+        "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Chatuchak_Plaza_Bangkok.jpg/800px-Chatuchak_Plaza_Bangkok.jpg",
+        "description": "ศูนย์รวมสินค้ามือสอง เสื้อผ้าและเฟอร์นิเจอร์วินเทจติดแอร์ฝั่งตรงข้ามตลาดจตุจักร",
+        "clue_hint": "ตึกสีแดงสะดุดตา แหล่งรวมเสื้อผ้ามือสองและไอเทมวินเทจ"
+      }
+    ],
+    "landmark_count": 3,
+    "game_clues": {
+      "landmark_to_station": {
+        "question": "สถานที่ในภาพคือ 'ตลาดนัดจตุจักร (Chatuchak Weekend Market)' สถานีรถไฟฟ้าที่ใกล้ที่สุดคือสถานีใด?",
+        "target_landmark": "ตลาดนัดจตุจักร (Chatuchak Weekend Market)",
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Bangkok_-_Jatujak_Market_02.JPG/960px-Bangkok_-_Jatujak_Market_02.JPG",
+        "correct_station_th": "สถานีหมอชิต",
+        "correct_station_en": "Mo Chit Station",
+        "line_color": "สายสีเขียว",
+        "distance_m": 120,
+        "hint": "ตลาดนัดวันหยุดระดับโลก ติดทางออก BTS หมอชิต และ MRT สวนจตุจักร"
+      }
+    },
+    "tags": [
+      "bts",
+      "interchange-hub",
+      "mode-interchange",
+      "mode-landmark-to-station",
+      "mode-next-station",
+      "mode-radar",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_BTS_SKV_18",
+    "station_name_th": "สถานีสะพานควาย",
+    "station_name_en": "Saphan Khwai Station",
+    "raw_name_th": "สะพานควาย",
+    "line_name": "BTS สายสุขุมวิท",
+    "line_color": "สายสีเขียว",
+    "line_color_hex": "#75B828",
+    "sequence_order": 18,
+    "prev_station": "สถานีหมอชิต",
+    "next_station": "สถานีอารีย์",
+    "interchanges": [],
+    "latitude": 13.7936,
+    "longitude": 100.5497,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "bts",
+      "mode-next-station",
+      "mode-radar",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_BTS_SKV_19",
+    "station_name_th": "สถานีอารีย์",
+    "station_name_en": "Ari Station",
+    "raw_name_th": "อารีย์",
+    "line_name": "BTS สายสุขุมวิท",
+    "line_color": "สายสีเขียว",
+    "line_color_hex": "#75B828",
+    "sequence_order": 19,
+    "prev_station": "สถานีสะพานควาย",
+    "next_station": "สถานีสนามเป้า",
+    "interchanges": [],
+    "latitude": 13.7797,
+    "longitude": 100.5448,
+    "nearby_landmarks": [
+      {
+        "landmark_name": "ย่านคาเฟ่และไลฟ์สไตล์อารีย์ (Gump's Ari Community)",
+        "landmark_type": "lifestyle_hub",
+        "distance_m": 200,
+        "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/Ari_Neighborhood_Bangkok.jpg/800px-Ari_Neighborhood_Bangkok.jpg",
+        "description": "ย่านฮิปสเตอร์ คาเฟ่เก๋ และสตรีทคอมมูนิตี้สเปซใจกลางพหลโยธิน",
+        "clue_hint": "ย่านคาเฟ่สุดชิคของสายคอนเทนต์และคนทำงานครีเอทีฟ"
+      }
+    ],
+    "landmark_count": 1,
+    "game_clues": {
+      "landmark_to_station": {
+        "question": "สถานที่ในภาพคือ 'ย่านคาเฟ่และไลฟ์สไตล์อารีย์ (Gump's Ari Community)' สถานีรถไฟฟ้าที่ใกล้ที่สุดคือสถานีใด?",
+        "target_landmark": "ย่านคาเฟ่และไลฟ์สไตล์อารีย์ (Gump's Ari Community)",
+        "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/Ari_Neighborhood_Bangkok.jpg/800px-Ari_Neighborhood_Bangkok.jpg",
+        "correct_station_th": "สถานีอารีย์",
+        "correct_station_en": "Ari Station",
+        "line_color": "สายสีเขียว",
+        "distance_m": 200,
+        "hint": "ย่านคาเฟ่สุดชิคของสายคอนเทนต์และคนทำงานครีเอทีฟ"
+      }
+    },
+    "tags": [
+      "bts",
+      "mode-landmark-to-station",
+      "mode-next-station",
+      "mode-radar",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_BTS_SKV_20",
+    "station_name_th": "สถานีสนามเป้า",
+    "station_name_en": "Sanam Pao Station",
+    "raw_name_th": "สนามเป้า",
+    "line_name": "BTS สายสุขุมวิท",
+    "line_color": "สายสีเขียว",
+    "line_color_hex": "#75B828",
+    "sequence_order": 20,
+    "prev_station": "สถานีอารีย์",
+    "next_station": "สถานีอนุสาวรีย์ชัยสมรภูมิ",
+    "interchanges": [],
+    "latitude": 13.7725,
+    "longitude": 100.5414,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "bts",
+      "mode-next-station",
+      "mode-radar",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_BTS_SKV_21",
+    "station_name_th": "สถานีอนุสาวรีย์ชัยสมรภูมิ",
+    "station_name_en": "Victory Monument Station",
+    "raw_name_th": "อนุสาวรีย์ชัยสมรภูมิ",
+    "line_name": "BTS สายสุขุมวิท",
+    "line_color": "สายสีเขียว",
+    "line_color_hex": "#75B828",
+    "sequence_order": 21,
+    "prev_station": "สถานีสนามเป้า",
+    "next_station": "สถานีพญาไท",
+    "interchanges": [],
+    "latitude": 13.7644,
+    "longitude": 100.5372,
+    "nearby_landmarks": [
+      {
+        "landmark_name": "อนุสาวรีย์ชัยสมรภูมิ (Victory Monument)",
+        "landmark_type": "monument",
+        "distance_m": 50,
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Victory_Monument_Bangkok_2020.jpg/960px-Victory_Monument_Bangkok_2020.jpg",
+        "description": "อนุสรณ์สถานศูนย์กลางคมนาคมขนส่งรถเมล์และรถตู้ที่สำคัญที่สุดแห่งหนึ่งของกรุงเทพฯ",
+        "clue_hint": "วงเวียนอนุสรณ์สถานทางทหาร ศูนย์กลางต่อรถโดยสารที่พลุกพล่านที่สุด"
+      }
+    ],
+    "landmark_count": 1,
+    "game_clues": {
+      "landmark_to_station": {
+        "question": "สถานที่ในภาพคือ 'อนุสาวรีย์ชัยสมรภูมิ (Victory Monument)' สถานีรถไฟฟ้าที่ใกล้ที่สุดคือสถานีใด?",
+        "target_landmark": "อนุสาวรีย์ชัยสมรภูมิ (Victory Monument)",
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Victory_Monument_Bangkok_2020.jpg/960px-Victory_Monument_Bangkok_2020.jpg",
+        "correct_station_th": "สถานีอนุสาวรีย์ชัยสมรภูมิ",
+        "correct_station_en": "Victory Monument Station",
+        "line_color": "สายสีเขียว",
+        "distance_m": 50,
+        "hint": "วงเวียนอนุสรณ์สถานทางทหาร ศูนย์กลางต่อรถโดยสารที่พลุกพล่านที่สุด"
+      }
+    },
+    "tags": [
+      "bts",
+      "mode-landmark-to-station",
+      "mode-next-station",
+      "mode-radar",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_BTS_SKV_22",
+    "station_name_th": "สถานีพญาไท",
+    "station_name_en": "Phaya Thai Station",
+    "raw_name_th": "พญาไท",
+    "line_name": "BTS สายสุขุมวิท",
+    "line_color": "สายสีเขียว",
+    "line_color_hex": "#75B828",
+    "sequence_order": 22,
+    "prev_station": "สถานีอนุสาวรีย์ชัยสมรภูมิ",
+    "next_station": "สถานีราชเทวี",
+    "interchanges": [
+      "ARL พญาไท",
+      "BTS พญาไท"
+    ],
+    "latitude": 13.7569,
+    "longitude": 100.5349,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "bts",
+      "interchange-hub",
+      "mode-interchange",
+      "mode-next-station",
+      "mode-radar",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_BTS_SKV_23",
+    "station_name_th": "สถานีราชเทวี",
+    "station_name_en": "Ratchathewi Station",
+    "raw_name_th": "ราชเทวี",
+    "line_name": "BTS สายสุขุมวิท",
+    "line_color": "สายสีเขียว",
+    "line_color_hex": "#75B828",
+    "sequence_order": 23,
+    "prev_station": "สถานีพญาไท",
+    "next_station": "สถานีสยาม",
+    "interchanges": [],
+    "latitude": 13.7519,
+    "longitude": 100.5316,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "bts",
+      "mode-next-station",
+      "mode-radar",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_BTS_SKV_24",
+    "station_name_th": "สถานีสยาม",
+    "station_name_en": "Siam Station",
+    "raw_name_th": "สยาม",
+    "line_name": "BTS สายสุขุมวิท",
+    "line_color": "สายสีเขียว",
+    "line_color_hex": "#75B828",
+    "sequence_order": 24,
+    "prev_station": "สถานีราชเทวี",
+    "next_station": "สถานีชิดลม",
+    "interchanges": [
+      "BTS สายสีลม"
+    ],
+    "latitude": 13.7456,
+    "longitude": 100.5342,
+    "nearby_landmarks": [
+      {
+        "landmark_name": "สยามพารากอน (Siam Paragon)",
+        "landmark_type": "shopping_mall",
+        "distance_m": 50,
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Siam_Paragon_06.23.jpg/960px-Siam_Paragon_06.23.jpg",
+        "description": "ศูนย์การค้าระดับโลกใจกลางกรุงเทพฯ แหล่งช้อปปิ้งแบรนด์เนม อควาเรียมซีไลฟ์ และโรงภาพยนตร์",
+        "clue_hint": "ห้างหรูแลนด์มาร์คอันดับหนึ่ง เชื่อมต่อจุดตัดหลักของสถานีสยาม"
+      },
+      {
+        "landmark_name": "สยามสแควร์วัน & สยามสเคป (Siam Square)",
+        "landmark_type": "lifestyle_hub",
+        "distance_m": 80,
+        "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Siam_Square_Walking_Street.jpg/800px-Siam_Square_Walking_Street.jpg",
+        "description": "ย่านศูนย์รวมวัยรุ่น สตรีทแฟชั่น คาเฟ่ ร้านอาหาร และลานกิจกรรมสตรีทเพอร์ฟอร์แมนซ์",
+        "clue_hint": "ถนนคนเดินและแหล่งช้อปปิ้งแฟชั่นของวัยรุ่นไทยมาหลายยุคสมัย"
+      },
+      {
+        "landmark_name": "วัดปทุมวนารามราชวรวิหาร",
+        "landmark_type": "temple",
+        "distance_m": 220,
+        "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Wat_Pathum_Wanaram_Bangkok.jpg/800px-Wat_Pathum_Wanaram_Bangkok.jpg",
+        "description": "พระอารามหลวงอันเงียบสงบร่มรื่นท่ามกลางตึกสูงระหว่างสยามพารากอนและเซ็นทรัลเวิลด์",
+        "clue_hint": "วัดหลวงเก่าแก่ที่มีสวนป่าร่มรื่น คั่นอยู่กึ่งกลางระหว่าง 2 ห้างยักษ์"
+      }
+    ],
+    "landmark_count": 3,
+    "game_clues": {
+      "landmark_to_station": {
+        "question": "สถานที่ในภาพคือ 'สยามพารากอน (Siam Paragon)' สถานีรถไฟฟ้าที่ใกล้ที่สุดคือสถานีใด?",
+        "target_landmark": "สยามพารากอน (Siam Paragon)",
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Siam_Paragon_06.23.jpg/960px-Siam_Paragon_06.23.jpg",
+        "correct_station_th": "สถานีสยาม",
+        "correct_station_en": "Siam Station",
+        "line_color": "สายสีเขียว",
+        "distance_m": 50,
+        "hint": "ห้างหรูแลนด์มาร์คอันดับหนึ่ง เชื่อมต่อจุดตัดหลักของสถานีสยาม"
+      }
+    },
+    "tags": [
+      "bts",
+      "interchange-hub",
+      "mode-interchange",
+      "mode-landmark-to-station",
+      "mode-next-station",
+      "mode-radar",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_BTS_SKV_25",
+    "station_name_th": "สถานีชิดลม",
+    "station_name_en": "Chit Lom Station",
+    "raw_name_th": "ชิดลม",
+    "line_name": "BTS สายสุขุมวิท",
+    "line_color": "สายสีเขียว",
+    "line_color_hex": "#75B828",
+    "sequence_order": 25,
+    "prev_station": "สถานีสยาม",
+    "next_station": "สถานีเพลินจิต",
+    "interchanges": [],
+    "latitude": 13.7441,
+    "longitude": 100.543,
+    "nearby_landmarks": [
+      {
+        "landmark_name": "ศาลท้าวมหาพรหม โรงแรมเอราวัณ (Erawan Shrine)",
+        "landmark_type": "shrine",
+        "distance_m": 100,
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Erawan_statue_restored.jpg/960px-Erawan_statue_restored.jpg",
+        "description": "ศาลศักดิ์สิทธิ์สี่แยกราชประสงค์อันเลื่องชื่อที่ผู้คนทั่วโลกเดินทางมากราบไหว้ขอพร",
+        "clue_hint": "ศาลพระพรหมสี่หน้าที่โด่งดังที่สุดในประเทศไทยใจกลางสี่แยกราชประสงค์"
+      },
+      {
+        "landmark_name": "เซ็นทรัลเวิลด์ (CentralWorld)",
+        "landmark_type": "shopping_mall",
+        "distance_m": 250,
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/CentralWorld_20190825.jpg/960px-CentralWorld_20190825.jpg",
+        "description": "ศูนย์การค้าระดับโลกขนาดใหญ่ที่สุดแห่งหนึ่งในเอเชียตะวันออกเฉียงใต้ ลานจัดงานปีใหม่ระดับชาติ",
+        "clue_hint": "ห้างแลนด์มาร์คจัดงานเคานต์ดาวน์ปีใหม่ที่ใหญ่ที่สุดในกรุงเทพฯ"
+      },
+      {
+        "landmark_name": "เซ็นทรัล ชิดลม (Central Chidlom)",
+        "landmark_type": "shopping_mall",
+        "distance_m": 50,
+        "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/Central_Chidlom_2022.jpg/800px-Central_Chidlom_2022.jpg",
+        "description": "ห้างสรรพสินค้าระดับแฟล็กชิปแห่งแรกของกลุ่มเซ็นทรัล มีทางเชื่อมตรงเข้าสู่ตัวห้างจากสถานี",
+        "clue_hint": "ห้างหรูเก่าแก่คู่คนไทย มีสะพานเชื่อมตรงจากชั้นชานชาลาสถานีชิดลม"
+      }
+    ],
+    "landmark_count": 3,
+    "game_clues": {
+      "landmark_to_station": {
+        "question": "สถานที่ในภาพคือ 'ศาลท้าวมหาพรหม โรงแรมเอราวัณ (Erawan Shrine)' สถานีรถไฟฟ้าที่ใกล้ที่สุดคือสถานีใด?",
+        "target_landmark": "ศาลท้าวมหาพรหม โรงแรมเอราวัณ (Erawan Shrine)",
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Erawan_statue_restored.jpg/960px-Erawan_statue_restored.jpg",
+        "correct_station_th": "สถานีชิดลม",
+        "correct_station_en": "Chit Lom Station",
+        "line_color": "สายสีเขียว",
+        "distance_m": 100,
+        "hint": "ศาลพระพรหมสี่หน้าที่โด่งดังที่สุดในประเทศไทยใจกลางสี่แยกราชประสงค์"
+      }
+    },
+    "tags": [
+      "bts",
+      "mode-landmark-to-station",
+      "mode-next-station",
+      "mode-radar",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_BTS_SKV_26",
+    "station_name_th": "สถานีเพลินจิต",
+    "station_name_en": "Phloen Chit Station",
+    "raw_name_th": "เพลินจิต",
+    "line_name": "BTS สายสุขุมวิท",
+    "line_color": "สายสีเขียว",
+    "line_color_hex": "#75B828",
+    "sequence_order": 26,
+    "prev_station": "สถานีชิดลม",
+    "next_station": "สถานีนานา",
+    "interchanges": [],
+    "latitude": 13.7431,
+    "longitude": 100.5492,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "bts",
+      "mode-next-station",
+      "mode-radar",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_BTS_SKV_27",
+    "station_name_th": "สถานีนานา",
+    "station_name_en": "Nana Station",
+    "raw_name_th": "นานา",
+    "line_name": "BTS สายสุขุมวิท",
+    "line_color": "สายสีเขียว",
+    "line_color_hex": "#75B828",
+    "sequence_order": 27,
+    "prev_station": "สถานีเพลินจิต",
+    "next_station": "สถานีอโศก",
+    "interchanges": [],
+    "latitude": 13.7405,
+    "longitude": 100.5553,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "bts",
+      "mode-next-station",
+      "mode-radar",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_BTS_SKV_28",
+    "station_name_th": "สถานีอโศก",
+    "station_name_en": "Asok Station",
+    "raw_name_th": "อโศก",
+    "line_name": "BTS สายสุขุมวิท",
+    "line_color": "สายสีเขียว",
+    "line_color_hex": "#75B828",
+    "sequence_order": 28,
+    "prev_station": "สถานีนานา",
+    "next_station": "สถานีพร้อมพงษ์",
+    "interchanges": [
+      "MRT สุขุมวิท"
+    ],
+    "latitude": 13.7371,
+    "longitude": 100.5603,
+    "nearby_landmarks": [
+      {
+        "landmark_name": "เทอร์มินอล 21 อโศก (Terminal 21 Asok)",
+        "landmark_type": "shopping_mall",
+        "distance_m": 40,
+        "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/Terminal_21_Asok.jpg/800px-Terminal_21_Asok.jpg",
+        "description": "ศูนย์การค้าในธีมสนามบินและเมืองท่องเที่ยวระดับโลกชื่อดัง พร้อมศูนย์อาหารฟู้ดคอร์ทราคาประหยัด",
+        "clue_hint": "ห้างสรรพสินค้าธีมสนามบินนานาชาติ ตั้งอยู่ ณ จุดตัดสุขุมวิท-อโศกมนตรี"
+      },
+      {
+        "landmark_name": "สวนเบญจกิติ (Benchakitti Forest Park)",
+        "landmark_type": "park",
+        "distance_m": 400,
+        "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Benjakitti_Forest_Park_2022.jpg/800px-Benjakitti_Forest_Park_2022.jpg",
+        "description": "สวนป่าเบญจกิติ สวนสาธารณะขนาดใหญ่ใจกลางเมือง พร้อมสกายวอล์คชมธรรมชาติและบึงน้ำกว้าง",
+        "clue_hint": "สวนป่าขนาดใหญ่ใจกลางอโศก-คลองเตย จุดเช็คอินถ่ายรูปสกายวอล์คยอดนิยม"
+      }
+    ],
+    "landmark_count": 2,
+    "game_clues": {
+      "landmark_to_station": {
+        "question": "สถานที่ในภาพคือ 'เทอร์มินอล 21 อโศก (Terminal 21 Asok)' สถานีรถไฟฟ้าที่ใกล้ที่สุดคือสถานีใด?",
+        "target_landmark": "เทอร์มินอล 21 อโศก (Terminal 21 Asok)",
+        "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/Terminal_21_Asok.jpg/800px-Terminal_21_Asok.jpg",
+        "correct_station_th": "สถานีอโศก",
+        "correct_station_en": "Asok Station",
+        "line_color": "สายสีเขียว",
+        "distance_m": 40,
+        "hint": "ห้างสรรพสินค้าธีมสนามบินนานาชาติ ตั้งอยู่ ณ จุดตัดสุขุมวิท-อโศกมนตรี"
+      }
+    },
+    "tags": [
+      "bts",
+      "interchange-hub",
+      "mode-interchange",
+      "mode-landmark-to-station",
+      "mode-next-station",
+      "mode-radar",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_BTS_SKV_29",
+    "station_name_th": "สถานีพร้อมพงษ์",
+    "station_name_en": "Phrom Phong Station",
+    "raw_name_th": "พร้อมพงษ์",
+    "line_name": "BTS สายสุขุมวิท",
+    "line_color": "สายสีเขียว",
+    "line_color_hex": "#75B828",
+    "sequence_order": 29,
+    "prev_station": "สถานีอโศก",
+    "next_station": "สถานีทองหล่อ",
+    "interchanges": [],
+    "latitude": 13.7303,
+    "longitude": 100.5697,
+    "nearby_landmarks": [
+      {
+        "landmark_name": "เอ็มควอเทียร์ (The EmQuartier)",
+        "landmark_type": "shopping_mall",
+        "distance_m": 50,
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/EmQuartier_06.23.jpg/960px-EmQuartier_06.23.jpg",
+        "description": "ศูนย์การค้าระดับเวิลด์คลาสในย่านเอ็มดิสทริค พร้อมสวนลอยฟ้าและน้ำตกขนาดยักษ์",
+        "clue_hint": "ห้างหรูดีไซน์ล้ำสมัยพร้อมสวนลอยฟ้าในย่านพร้อมพงษ์"
+      },
+      {
+        "landmark_name": "เอ็มสเฟียร์ (EMSPHERE & UOB LIVE)",
+        "landmark_type": "shopping_mall",
+        "distance_m": 200,
+        "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/EMSPHERE_Bangkok_2024.jpg/800px-EMSPHERE_Bangkok_2024.jpg",
+        "description": "ศูนย์การค้าแห่งใหม่ล่าสุดของเอ็มดิสทริค ศูนย์รวมร้านอาหารชื่อดังระดับโลกและอารีน่าจัดคอนเสิร์ต UOB LIVE",
+        "clue_hint": "ห้างใหม่ล่าสุดแห่งสุขุมวิท แหล่งรวมร้านอาหารไนท์ไลฟ์และคอนเสิร์ตฮอลล์ระดับโลก"
+      },
+      {
+        "landmark_name": "สวนเบญจสิริ (Benchasiri Park)",
+        "landmark_type": "park",
+        "distance_m": 60,
+        "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Benchasiri_Park_Bangkok.jpg/800px-Benchasiri_Park_Bangkok.jpg",
+        "description": "สวนประติมากรรมสาธารณะร่มรื่นริมถนนสุขุมวิท ติดกับสถานีพร้อมพงษ์และห้างเอ็มโพเรียม",
+        "clue_hint": "สวนสาธารณะริมถนนสุขุมวิท มีบึงน้ำและการแสดงดนตรีกลางแจ้ง"
+      }
+    ],
+    "landmark_count": 3,
+    "game_clues": {
+      "landmark_to_station": {
+        "question": "สถานที่ในภาพคือ 'เอ็มควอเทียร์ (The EmQuartier)' สถานีรถไฟฟ้าที่ใกล้ที่สุดคือสถานีใด?",
+        "target_landmark": "เอ็มควอเทียร์ (The EmQuartier)",
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/EmQuartier_06.23.jpg/960px-EmQuartier_06.23.jpg",
+        "correct_station_th": "สถานีพร้อมพงษ์",
+        "correct_station_en": "Phrom Phong Station",
+        "line_color": "สายสีเขียว",
+        "distance_m": 50,
+        "hint": "ห้างหรูดีไซน์ล้ำสมัยพร้อมสวนลอยฟ้าในย่านพร้อมพงษ์"
+      }
+    },
+    "tags": [
+      "bts",
+      "mode-landmark-to-station",
+      "mode-next-station",
+      "mode-radar",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_BTS_SKV_30",
+    "station_name_th": "สถานีทองหล่อ",
+    "station_name_en": "Thong Lo Station",
+    "raw_name_th": "ทองหล่อ",
+    "line_name": "BTS สายสุขุมวิท",
+    "line_color": "สายสีเขียว",
+    "line_color_hex": "#75B828",
+    "sequence_order": 30,
+    "prev_station": "สถานีพร้อมพงษ์",
+    "next_station": "สถานีเอกมัย",
+    "interchanges": [],
+    "latitude": 13.7244,
+    "longitude": 100.5786,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "bts",
+      "mode-next-station",
+      "mode-radar",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_BTS_SKV_31",
+    "station_name_th": "สถานีเอกมัย",
+    "station_name_en": "Ekkamai Station",
+    "raw_name_th": "เอกมัย",
+    "line_name": "BTS สายสุขุมวิท",
+    "line_color": "สายสีเขียว",
+    "line_color_hex": "#75B828",
+    "sequence_order": 31,
+    "prev_station": "สถานีทองหล่อ",
+    "next_station": "สถานีพระโขนง",
+    "interchanges": [],
+    "latitude": 13.7194,
+    "longitude": 100.5852,
+    "nearby_landmarks": [
+      {
+        "landmark_name": "ท้องฟ้าจำลองกรุงเทพ (Bangkok Planetarium)",
+        "landmark_type": "museum",
+        "distance_m": 150,
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Bangkok_planetarium_%28centre%29.jpg/960px-Bangkok_planetarium_%28centre%29.jpg",
+        "description": "ศูนย์วิทยาศาสตร์เพื่อการศึกษาและห้องฉายดาวระบบดิจิทัลยอดนิยมของเด็กและเยาวชน",
+        "clue_hint": "โดมดูดาวและศูนย์การเรียนรู้วิทยาศาสตร์เก่าแก่คู่สุขุมวิท"
+      },
+      {
+        "landmark_name": "สถานีขนส่งผู้โดยสารกรุงเทพ (เอกมัย)",
+        "landmark_type": "bus_terminal",
+        "distance_m": 80,
+        "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/Eastern_Bus_Terminal_Ekkamai.jpg/800px-Eastern_Bus_Terminal_Ekkamai.jpg",
+        "description": "สถานีขนส่งสายตะวันออกสำหรับเดินทางสู่พัทยา ระยอง ชลบุรี ตราด",
+        "clue_hint": "สถานีขนส่งรถทัวร์และรถตู้สู่ภาคตะวันออก"
+      }
+    ],
+    "landmark_count": 2,
+    "game_clues": {
+      "landmark_to_station": {
+        "question": "สถานที่ในภาพคือ 'ท้องฟ้าจำลองกรุงเทพ (Bangkok Planetarium)' สถานีรถไฟฟ้าที่ใกล้ที่สุดคือสถานีใด?",
+        "target_landmark": "ท้องฟ้าจำลองกรุงเทพ (Bangkok Planetarium)",
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Bangkok_planetarium_%28centre%29.jpg/960px-Bangkok_planetarium_%28centre%29.jpg",
+        "correct_station_th": "สถานีเอกมัย",
+        "correct_station_en": "Ekkamai Station",
+        "line_color": "สายสีเขียว",
+        "distance_m": 150,
+        "hint": "โดมดูดาวและศูนย์การเรียนรู้วิทยาศาสตร์เก่าแก่คู่สุขุมวิท"
+      }
+    },
+    "tags": [
+      "bts",
+      "mode-landmark-to-station",
+      "mode-next-station",
+      "mode-radar",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_BTS_SKV_32",
+    "station_name_th": "สถานีพระโขนง",
+    "station_name_en": "Phra Khanong Station",
+    "raw_name_th": "พระโขนง",
+    "line_name": "BTS สายสุขุมวิท",
+    "line_color": "สายสีเขียว",
+    "line_color_hex": "#75B828",
+    "sequence_order": 32,
+    "prev_station": "สถานีเอกมัย",
+    "next_station": "สถานีอ่อนนุช",
+    "interchanges": [],
+    "latitude": 13.7147,
+    "longitude": 100.5911,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "bts",
+      "mode-next-station",
+      "mode-radar",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_BTS_SKV_33",
+    "station_name_th": "สถานีอ่อนนุช",
+    "station_name_en": "On Nut Station",
+    "raw_name_th": "อ่อนนุช",
+    "line_name": "BTS สายสุขุมวิท",
+    "line_color": "สายสีเขียว",
+    "line_color_hex": "#75B828",
+    "sequence_order": 33,
+    "prev_station": "สถานีพระโขนง",
+    "next_station": "สถานีบางจาก",
+    "interchanges": [],
+    "latitude": 13.7056,
+    "longitude": 100.6011,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "bts",
+      "mode-next-station",
+      "mode-radar",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_BTS_SKV_34",
+    "station_name_th": "สถานีบางจาก",
+    "station_name_en": "Bang Chak Station",
+    "raw_name_th": "บางจาก",
+    "line_name": "BTS สายสุขุมวิท",
+    "line_color": "สายสีเขียว",
+    "line_color_hex": "#75B828",
+    "sequence_order": 34,
+    "prev_station": "สถานีอ่อนนุช",
+    "next_station": "สถานีปุณณวิถี",
+    "interchanges": [],
+    "latitude": 13.6967,
+    "longitude": 100.6056,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "bts",
+      "mode-next-station",
+      "mode-radar",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_BTS_SKV_35",
+    "station_name_th": "สถานีปุณณวิถี",
+    "station_name_en": "Punnawithi Station",
+    "raw_name_th": "ปุณณวิถี",
+    "line_name": "BTS สายสุขุมวิท",
+    "line_color": "สายสีเขียว",
+    "line_color_hex": "#75B828",
+    "sequence_order": 35,
+    "prev_station": "สถานีบางจาก",
+    "next_station": "สถานีอุดมสุข",
+    "interchanges": [],
+    "latitude": 13.6894,
+    "longitude": 100.6092,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "bts",
+      "mode-next-station",
+      "mode-radar",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_BTS_SKV_36",
+    "station_name_th": "สถานีอุดมสุข",
+    "station_name_en": "Udom Suk Station",
+    "raw_name_th": "อุดมสุข",
+    "line_name": "BTS สายสุขุมวิท",
+    "line_color": "สายสีเขียว",
+    "line_color_hex": "#75B828",
+    "sequence_order": 36,
+    "prev_station": "สถานีปุณณวิถี",
+    "next_station": "สถานีบางนา",
+    "interchanges": [],
+    "latitude": 13.6806,
+    "longitude": 100.6097,
+    "nearby_landmarks": [
+      {
+        "landmark_name": "เมกาบางนา & อิเกีย บางนา (Mega Bangna & IKEA)",
+        "landmark_type": "shopping_mall",
+        "distance_m": 8500,
+        "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Mega_Bangna_2018.jpg/800px-Mega_Bangna_2018.jpg",
+        "description": "ศูนย์การค้าแนวราบขนาดยักษ์โซนกรุงเทพฯ ตะวันออก มีจุดต่อรถ Shuttle Bus ฟรีอันเลื่องชื่อที่สถานีอุดมสุข",
+        "clue_hint": "ห้างใหญ่โซนบางนา ที่ผู้คนมาต่อคิวขึ้นรถ Shuttle Bus ฟรีที่สถานีนี้เป็นประจำ"
+      },
+      {
+        "landmark_name": "วัน อุดมสุข (One Udomsuk)",
+        "landmark_type": "lifestyle_hub",
+        "distance_m": 30,
+        "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/Bangkok_Skytrain_Sukhumvit_line.jpg/800px-Bangkok_Skytrain_Sukhumvit_line.jpg",
+        "description": "คอมมูนิตี้มอลล์และศูนย์รวมสตรีทฟู้ด ปากซอยสุขุมวิท 103 ติดบันไดสถานี",
+        "clue_hint": "มอลล์ของกินสตรีทฟู้ดปากซอยอุดมสุข"
+      }
+    ],
+    "landmark_count": 2,
+    "game_clues": {
+      "landmark_to_station": {
+        "question": "สถานที่ในภาพคือ 'เมกาบางนา & อิเกีย บางนา (Mega Bangna & IKEA)' สถานีรถไฟฟ้าที่ใกล้ที่สุดคือสถานีใด?",
+        "target_landmark": "เมกาบางนา & อิเกีย บางนา (Mega Bangna & IKEA)",
+        "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Mega_Bangna_2018.jpg/800px-Mega_Bangna_2018.jpg",
+        "correct_station_th": "สถานีอุดมสุข",
+        "correct_station_en": "Udom Suk Station",
+        "line_color": "สายสีเขียว",
+        "distance_m": 8500,
+        "hint": "ห้างใหญ่โซนบางนา ที่ผู้คนมาต่อคิวขึ้นรถ Shuttle Bus ฟรีที่สถานีนี้เป็นประจำ"
+      }
+    },
+    "tags": [
+      "bts",
+      "mode-landmark-to-station",
+      "mode-next-station",
+      "mode-radar",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_BTS_SKV_37",
+    "station_name_th": "สถานีบางนา",
+    "station_name_en": "Bang Na Station",
+    "raw_name_th": "บางนา",
+    "line_name": "BTS สายสุขุมวิท",
+    "line_color": "สายสีเขียว",
+    "line_color_hex": "#75B828",
+    "sequence_order": 37,
+    "prev_station": "สถานีอุดมสุข",
+    "next_station": "สถานีแบริ่ง",
+    "interchanges": [],
+    "latitude": 13.6681,
+    "longitude": 100.6047,
+    "nearby_landmarks": [
+      {
+        "landmark_name": "ศูนย์นิทรรศการและการประชุมไบเทค (BITEC Bangna)",
+        "landmark_type": "convention_center",
+        "distance_m": 150,
+        "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/BITEC_Bangkok.jpg/800px-BITEC_Bangkok.jpg",
+        "description": "ศูนย์ประชุมและแสดงสินค้าระดับนานาชาติ มีทางเดิน Skywalk เชื่อมต่อตรงจากสถานีบางนา",
+        "clue_hint": "ฮอลล์จัดงานแสดงสินค้า มอเตอร์โชว์ และคอนเสิร์ตใหญ่ฝั่งบางนา มี Skywalk เชื่อมตรง"
+      }
+    ],
+    "landmark_count": 1,
+    "game_clues": {
+      "landmark_to_station": {
+        "question": "สถานที่ในภาพคือ 'ศูนย์นิทรรศการและการประชุมไบเทค (BITEC Bangna)' สถานีรถไฟฟ้าที่ใกล้ที่สุดคือสถานีใด?",
+        "target_landmark": "ศูนย์นิทรรศการและการประชุมไบเทค (BITEC Bangna)",
+        "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/BITEC_Bangkok.jpg/800px-BITEC_Bangkok.jpg",
+        "correct_station_th": "สถานีบางนา",
+        "correct_station_en": "Bang Na Station",
+        "line_color": "สายสีเขียว",
+        "distance_m": 150,
+        "hint": "ฮอลล์จัดงานแสดงสินค้า มอเตอร์โชว์ และคอนเสิร์ตใหญ่ฝั่งบางนา มี Skywalk เชื่อมตรง"
+      }
+    },
+    "tags": [
+      "bts",
+      "mode-landmark-to-station",
+      "mode-next-station",
+      "mode-radar",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_BTS_SKV_38",
+    "station_name_th": "สถานีแบริ่ง",
+    "station_name_en": "Bearing Station",
+    "raw_name_th": "แบริ่ง",
+    "line_name": "BTS สายสุขุมวิท",
+    "line_color": "สายสีเขียว",
+    "line_color_hex": "#75B828",
+    "sequence_order": 38,
+    "prev_station": "สถานีบางนา",
+    "next_station": "สถานีสำโรง",
+    "interchanges": [],
+    "latitude": 13.66,
+    "longitude": 100.6014,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "bts",
+      "mode-next-station",
+      "mode-radar",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_BTS_SKV_39",
+    "station_name_th": "สถานีสำโรง",
+    "station_name_en": "Samrong Station",
+    "raw_name_th": "สำโรง",
+    "line_name": "BTS สายสุขุมวิท",
+    "line_color": "สายสีเขียว",
+    "line_color_hex": "#75B828",
+    "sequence_order": 39,
+    "prev_station": "สถานีแบริ่ง",
+    "next_station": "สถานีปู่เจ้า",
+    "interchanges": [
+      "MRT สายสีเหลือง"
+    ],
+    "latitude": 13.6475,
+    "longitude": 100.596,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "bts",
+      "interchange-hub",
+      "mode-interchange",
+      "mode-next-station",
+      "mode-radar",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_BTS_SKV_40",
+    "station_name_th": "สถานีปู่เจ้า",
+    "station_name_en": "Pu Chao Station",
+    "raw_name_th": "ปู่เจ้า",
+    "line_name": "BTS สายสุขุมวิท",
+    "line_color": "สายสีเขียว",
+    "line_color_hex": "#75B828",
+    "sequence_order": 40,
+    "prev_station": "สถานีสำโรง",
+    "next_station": "สถานีช้างเอราวัณ",
+    "interchanges": [],
+    "latitude": 13.6372,
+    "longitude": 100.5917,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "bts",
+      "mode-next-station",
+      "mode-radar",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_BTS_SKV_41",
+    "station_name_th": "สถานีช้างเอราวัณ",
+    "station_name_en": "Chang Erawan Station",
+    "raw_name_th": "ช้างเอราวัณ",
+    "line_name": "BTS สายสุขุมวิท",
+    "line_color": "สายสีเขียว",
+    "line_color_hex": "#75B828",
+    "sequence_order": 41,
+    "prev_station": "สถานีปู่เจ้า",
+    "next_station": "สถานีโรงเรียนนายเรือ",
+    "interchanges": [],
+    "latitude": 13.6283,
+    "longitude": 100.5897,
+    "nearby_landmarks": [
+      {
+        "landmark_name": "พิพิธภัณฑ์ช้างเอราวัณ (The Erawan Museum)",
+        "landmark_type": "museum",
+        "distance_m": 350,
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Erawan_Museum_Elephant_Statue.jpg/960px-Erawan_Museum_Elephant_Statue.jpg",
+        "description": "ประติมากรรมช้างสามเศียรหล่อด้วยทองแดงขนาดมหึมา ภายในเป็นพิพิธภัณฑ์ศิลปะและโบราณวัตถุ",
+        "clue_hint": "ประติมากรรมช้างสามเศียรขนาดมหึมา มองเห็นได้เด่นชัดจากบนรางรถไฟฟ้า"
+      }
+    ],
+    "landmark_count": 1,
+    "game_clues": {
+      "landmark_to_station": {
+        "question": "สถานที่ในภาพคือ 'พิพิธภัณฑ์ช้างเอราวัณ (The Erawan Museum)' สถานีรถไฟฟ้าที่ใกล้ที่สุดคือสถานีใด?",
+        "target_landmark": "พิพิธภัณฑ์ช้างเอราวัณ (The Erawan Museum)",
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Erawan_Museum_Elephant_Statue.jpg/960px-Erawan_Museum_Elephant_Statue.jpg",
+        "correct_station_th": "สถานีช้างเอราวัณ",
+        "correct_station_en": "Chang Erawan Station",
+        "line_color": "สายสีเขียว",
+        "distance_m": 350,
+        "hint": "ประติมากรรมช้างสามเศียรขนาดมหึมา มองเห็นได้เด่นชัดจากบนรางรถไฟฟ้า"
+      }
+    },
+    "tags": [
+      "bts",
+      "mode-landmark-to-station",
+      "mode-next-station",
+      "mode-radar",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_BTS_SKV_42",
+    "station_name_th": "สถานีโรงเรียนนายเรือ",
+    "station_name_en": "Royal Thai Naval Academy Station",
+    "raw_name_th": "โรงเรียนนายเรือ",
+    "line_name": "BTS สายสุขุมวิท",
+    "line_color": "สายสีเขียว",
+    "line_color_hex": "#75B828",
+    "sequence_order": 42,
+    "prev_station": "สถานีช้างเอราวัณ",
+    "next_station": "สถานีปากน้ำ",
+    "interchanges": [],
+    "latitude": 13.6192,
+    "longitude": 100.5947,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "bts",
+      "mode-next-station",
+      "mode-radar",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_BTS_SKV_43",
+    "station_name_th": "สถานีปากน้ำ",
+    "station_name_en": "Pak Nam Station",
+    "raw_name_th": "ปากน้ำ",
+    "line_name": "BTS สายสุขุมวิท",
+    "line_color": "สายสีเขียว",
+    "line_color_hex": "#75B828",
+    "sequence_order": 43,
+    "prev_station": "สถานีโรงเรียนนายเรือ",
+    "next_station": "สถานีศรีนครินทร์",
+    "interchanges": [],
+    "latitude": 13.5986,
+    "longitude": 100.5981,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "bts",
+      "mode-next-station",
+      "mode-radar",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_BTS_SKV_44",
+    "station_name_th": "สถานีศรีนครินทร์",
+    "station_name_en": "Srinagarindra Station",
+    "raw_name_th": "ศรีนครินทร์",
+    "line_name": "BTS สายสุขุมวิท",
+    "line_color": "สายสีเขียว",
+    "line_color_hex": "#75B828",
+    "sequence_order": 44,
+    "prev_station": "สถานีปากน้ำ",
+    "next_station": "สถานีแพรกษา",
+    "interchanges": [],
+    "latitude": 13.5965,
+    "longitude": 100.6056,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "bts",
+      "mode-next-station",
+      "mode-radar",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_BTS_SKV_45",
+    "station_name_th": "สถานีแพรกษา",
+    "station_name_en": "Phraek Sa Station",
+    "raw_name_th": "แพรกษา",
+    "line_name": "BTS สายสุขุมวิท",
+    "line_color": "สายสีเขียว",
+    "line_color_hex": "#75B828",
+    "sequence_order": 45,
+    "prev_station": "สถานีศรีนครินทร์",
+    "next_station": "สถานีสายลวด",
+    "interchanges": [],
+    "latitude": 13.5852,
+    "longitude": 100.6128,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "bts",
+      "mode-next-station",
+      "mode-radar",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_BTS_SKV_46",
+    "station_name_th": "สถานีสายลวด",
+    "station_name_en": "Sai Luat Station",
+    "raw_name_th": "สายลวด",
+    "line_name": "BTS สายสุขุมวิท",
+    "line_color": "สายสีเขียว",
+    "line_color_hex": "#75B828",
+    "sequence_order": 46,
+    "prev_station": "สถานีแพรกษา",
+    "next_station": "สถานีเคหะฯ",
+    "interchanges": [],
+    "latitude": 13.5772,
+    "longitude": 100.6054,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "bts",
+      "mode-next-station",
+      "mode-radar",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_BTS_SKV_47",
+    "station_name_th": "สถานีเคหะฯ",
+    "station_name_en": "Kheha Station",
+    "raw_name_th": "เคหะฯ",
+    "line_name": "BTS สายสุขุมวิท",
+    "line_color": "สายสีเขียว",
+    "line_color_hex": "#75B828",
+    "sequence_order": 47,
+    "prev_station": "สถานีสายลวด",
+    "next_station": null,
+    "interchanges": [],
+    "latitude": 13.5684,
+    "longitude": 100.6111,
+    "nearby_landmarks": [
+      {
+        "landmark_name": "เมืองโบราณ สมุทรปราการ (Ancient City / Muang Boran)",
+        "landmark_type": "museum",
+        "distance_m": 4500,
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Ancient_Siam_Pavilion.jpg/960px-Ancient_Siam_Pavilion.jpg",
+        "description": "พิพิธภัณฑ์จำลองกลางแจ้งที่ใหญ่ที่สุดในโลก รวบรวมโบราณสถานสำคัญทั่วไทยไว้ในรูปทรงแผนที่ประเทศ",
+        "clue_hint": "พิพิธภัณฑ์กลางแจ้งรูปทรงแผนที่ประเทศไทย จำลองปราสาทราชวังสำคัญไว้ครบครัน"
+      },
+      {
+        "landmark_name": "สถานตากอากาศบางปู (Bangpu Recreation Center)",
+        "landmark_type": "nature",
+        "distance_m": 6000,
+        "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Bangpu_Seagulls.jpg/800px-Bangpu_Seagulls.jpg",
+        "description": "สะพานสุขตา แหล่งชมนกนางนวลอพยพริมทะเลอ่าวไทยช่วงฤดูหนาว",
+        "clue_hint": "สะพานยื่นลงทะเลอ่าวไทย แหล่งชมนกนางนวลอพยพชื่อดังของสมุทรปราการ"
+      }
+    ],
+    "landmark_count": 2,
+    "game_clues": {
+      "landmark_to_station": {
+        "question": "สถานที่ในภาพคือ 'เมืองโบราณ สมุทรปราการ (Ancient City / Muang Boran)' สถานีรถไฟฟ้าที่ใกล้ที่สุดคือสถานีใด?",
+        "target_landmark": "เมืองโบราณ สมุทรปราการ (Ancient City / Muang Boran)",
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Ancient_Siam_Pavilion.jpg/960px-Ancient_Siam_Pavilion.jpg",
+        "correct_station_th": "สถานีเคหะฯ",
+        "correct_station_en": "Kheha Station",
+        "line_color": "สายสีเขียว",
+        "distance_m": 4500,
+        "hint": "พิพิธภัณฑ์กลางแจ้งรูปทรงแผนที่ประเทศไทย จำลองปราสาทราชวังสำคัญไว้ครบครัน"
+      }
+    },
+    "tags": [
+      "bts",
+      "mode-landmark-to-station",
+      "mode-next-station",
+      "mode-radar",
+      "terminal-station",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_BTS_SLM_01",
+    "station_name_th": "สถานีสนามกีฬาแห่งชาติ",
+    "station_name_en": "National Stadium Station",
+    "raw_name_th": "สนามกีฬาแห่งชาติ",
+    "line_name": "BTS สายสีลม",
+    "line_color": "สายสีลม (เขียวแก่)",
+    "line_color_hex": "#008A56",
+    "sequence_order": 1,
+    "prev_station": null,
+    "next_station": "สถานีสยาม",
+    "interchanges": [],
+    "latitude": 13.7466,
+    "longitude": 100.5292,
+    "nearby_landmarks": [
+      {
+        "landmark_name": "หอศิลปวัฒนธรรมแห่งกรุงเทพมหานคร (BACC)",
+        "landmark_type": "museum",
+        "distance_m": 60,
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/BKK_Art_and_Culture_Centre.jpg/960px-BKK_Art_and_Culture_Centre.jpg",
+        "description": "ศูนย์กลางจัดแสดงงานศิลปะร่วมสมัย นิทรรศการ และการแสดงทางวัฒนธรรมใจกลางเมือง",
+        "clue_hint": "ตึกวงกลมสีขาวแลนด์มาร์คของสายอาร์ตและนิทรรศการภาพถ่ายใจกลางแยกปทุมวัน"
+      },
+      {
+        "landmark_name": "เอ็มบีเค เซ็นเตอร์ (MBK Center / มาบุญครอง)",
+        "landmark_type": "shopping_mall",
+        "distance_m": 80,
+        "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/MBK_Center_Bangkok_2019.jpg/800px-MBK_Center_Bangkok_2019.jpg",
+        "description": "ศูนย์การค้ายอดนิยมระดับตำนาน แหล่งรวมสินค้าไอที ของฝาก และศูนย์รวมกิจกรรมวัฒนธรรมป๊อปคัลเจอร์",
+        "clue_hint": "ห้างสรรพสินค้าระดับตำนานสี่แยกปทุมวัน แหล่งช้อปปิ้งของนักท่องเที่ยวต่างชาติ"
+      },
+      {
+        "landmark_name": "บ้านจิม ทอมป์สัน (Jim Thompson House)",
+        "landmark_type": "museum",
+        "distance_m": 350,
+        "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Jim_Thompson_House_Bangkok.jpg/800px-Jim_Thompson_House_Bangkok.jpg",
+        "description": "พิพิธภัณฑ์เรือนไทยไม้สักริมคลองแสนแสบ แหล่งจัดแสดงโบราณวัตถุและประวัติศาสตร์ผ้าไหมไทย",
+        "clue_hint": "เรือนไทยริมคลองแสนแสบ พิพิธภัณฑ์ผ้าไหมไทยชื่อก้องโลก"
+      }
+    ],
+    "landmark_count": 3,
+    "game_clues": {
+      "landmark_to_station": {
+        "question": "สถานที่ในภาพคือ 'หอศิลปวัฒนธรรมแห่งกรุงเทพมหานคร (BACC)' สถานีรถไฟฟ้าที่ใกล้ที่สุดคือสถานีใด?",
+        "target_landmark": "หอศิลปวัฒนธรรมแห่งกรุงเทพมหานคร (BACC)",
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/BKK_Art_and_Culture_Centre.jpg/960px-BKK_Art_and_Culture_Centre.jpg",
+        "correct_station_th": "สถานีสนามกีฬาแห่งชาติ",
+        "correct_station_en": "National Stadium Station",
+        "line_color": "สายสีลม (เขียวแก่)",
+        "distance_m": 60,
+        "hint": "ตึกวงกลมสีขาวแลนด์มาร์คของสายอาร์ตและนิทรรศการภาพถ่ายใจกลางแยกปทุมวัน"
+      }
+    },
+    "tags": [
+      "bts",
+      "mode-landmark-to-station",
+      "mode-next-station",
+      "mode-radar",
+      "terminal-station",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_BTS_SLM_02",
+    "station_name_th": "สถานีสยาม",
+    "station_name_en": "Siam Station",
+    "raw_name_th": "สยาม",
+    "line_name": "BTS สายสีลม",
+    "line_color": "สายสีลม (เขียวแก่)",
+    "line_color_hex": "#008A56",
+    "sequence_order": 2,
+    "prev_station": "สถานีสนามกีฬาแห่งชาติ",
+    "next_station": "สถานีราชดำริ",
+    "interchanges": [
+      "BTS สายสุขุมวิท"
+    ],
+    "latitude": 13.7456,
+    "longitude": 100.5342,
+    "nearby_landmarks": [
+      {
+        "landmark_name": "สยามพารากอน (Siam Paragon)",
+        "landmark_type": "shopping_mall",
+        "distance_m": 50,
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Siam_Paragon_06.23.jpg/960px-Siam_Paragon_06.23.jpg",
+        "description": "ศูนย์การค้าระดับโลกใจกลางกรุงเทพฯ แหล่งช้อปปิ้งแบรนด์เนม อควาเรียมซีไลฟ์ และโรงภาพยนตร์",
+        "clue_hint": "ห้างหรูแลนด์มาร์คอันดับหนึ่ง เชื่อมต่อจุดตัดหลักของสถานีสยาม"
+      },
+      {
+        "landmark_name": "สยามสแควร์วัน & สยามสเคป (Siam Square)",
+        "landmark_type": "lifestyle_hub",
+        "distance_m": 80,
+        "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Siam_Square_Walking_Street.jpg/800px-Siam_Square_Walking_Street.jpg",
+        "description": "ย่านศูนย์รวมวัยรุ่น สตรีทแฟชั่น คาเฟ่ ร้านอาหาร และลานกิจกรรมสตรีทเพอร์ฟอร์แมนซ์",
+        "clue_hint": "ถนนคนเดินและแหล่งช้อปปิ้งแฟชั่นของวัยรุ่นไทยมาหลายยุคสมัย"
+      },
+      {
+        "landmark_name": "วัดปทุมวนารามราชวรวิหาร",
+        "landmark_type": "temple",
+        "distance_m": 220,
+        "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Wat_Pathum_Wanaram_Bangkok.jpg/800px-Wat_Pathum_Wanaram_Bangkok.jpg",
+        "description": "พระอารามหลวงอันเงียบสงบร่มรื่นท่ามกลางตึกสูงระหว่างสยามพารากอนและเซ็นทรัลเวิลด์",
+        "clue_hint": "วัดหลวงเก่าแก่ที่มีสวนป่าร่มรื่น คั่นอยู่กึ่งกลางระหว่าง 2 ห้างยักษ์"
+      }
+    ],
+    "landmark_count": 3,
+    "game_clues": {
+      "landmark_to_station": {
+        "question": "สถานที่ในภาพคือ 'สยามพารากอน (Siam Paragon)' สถานีรถไฟฟ้าที่ใกล้ที่สุดคือสถานีใด?",
+        "target_landmark": "สยามพารากอน (Siam Paragon)",
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Siam_Paragon_06.23.jpg/960px-Siam_Paragon_06.23.jpg",
+        "correct_station_th": "สถานีสยาม",
+        "correct_station_en": "Siam Station",
+        "line_color": "สายสีลม (เขียวแก่)",
+        "distance_m": 50,
+        "hint": "ห้างหรูแลนด์มาร์คอันดับหนึ่ง เชื่อมต่อจุดตัดหลักของสถานีสยาม"
+      }
+    },
+    "tags": [
+      "bts",
+      "interchange-hub",
+      "mode-interchange",
+      "mode-landmark-to-station",
+      "mode-next-station",
+      "mode-radar",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_BTS_SLM_03",
+    "station_name_th": "สถานีราชดำริ",
+    "station_name_en": "Ratchadamri Station",
+    "raw_name_th": "ราชดำริ",
+    "line_name": "BTS สายสีลม",
+    "line_color": "สายสีลม (เขียวแก่)",
+    "line_color_hex": "#008A56",
+    "sequence_order": 3,
+    "prev_station": "สถานีสยาม",
+    "next_station": "สถานีศาลาแดง",
+    "interchanges": [],
+    "latitude": 13.7394,
+    "longitude": 100.5397,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "bts",
+      "mode-next-station",
+      "mode-radar",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_BTS_SLM_04",
+    "station_name_th": "สถานีศาลาแดง",
+    "station_name_en": "Sala Daeng Station",
+    "raw_name_th": "ศาลาแดง",
+    "line_name": "BTS สายสีลม",
+    "line_color": "สายสีลม (เขียวแก่)",
+    "line_color_hex": "#008A56",
+    "sequence_order": 4,
+    "prev_station": "สถานีราชดำริ",
+    "next_station": "สถานีช่องนนทรี",
+    "interchanges": [
+      "MRT สีลม"
+    ],
+    "latitude": 13.7285,
+    "longitude": 100.5342,
+    "nearby_landmarks": [
+      {
+        "landmark_name": "สวนลุมพินี (Lumphini Park)",
+        "landmark_type": "park",
+        "distance_m": 180,
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Lumphini_Park_Bangkok_2018.jpg/960px-Lumphini_Park_Bangkok_2018.jpg",
+        "description": "สวนสาธารณะแห่งแรกของประเทศไทย ปอดใหญ่ใจกลางย่านธุรกิจสีลม-สาทร มีเรือเป็ดและตัวเงินตัวทอง",
+        "clue_hint": "สวนสาธารณะแห่งแรกของไทย แลนด์มาร์ควิ่งออกกำลังกายและปั่นเรือเป็ด"
+      },
+      {
+        "landmark_name": "โรงพยาบาลจุฬาลงกรณ์ สภากาชาดไทย",
+        "landmark_type": "hospital",
+        "distance_m": 120,
+        "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/King_Chulalongkorn_Memorial_Hospital.jpg/800px-King_Chulalongkorn_Memorial_Hospital.jpg",
+        "description": "โรงพยาบาลมหาวิทยาลัยและสถาบันการแพทย์ชั้นนำระดับประเทศ สังกัดสภากาชาดไทย",
+        "clue_hint": "โรงพยาบาลขนาดใหญ่ริมถนนพระราม 4 และถนนราชดำริ"
+      }
+    ],
+    "landmark_count": 2,
+    "game_clues": {
+      "landmark_to_station": {
+        "question": "สถานที่ในภาพคือ 'สวนลุมพินี (Lumphini Park)' สถานีรถไฟฟ้าที่ใกล้ที่สุดคือสถานีใด?",
+        "target_landmark": "สวนลุมพินี (Lumphini Park)",
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Lumphini_Park_Bangkok_2018.jpg/960px-Lumphini_Park_Bangkok_2018.jpg",
+        "correct_station_th": "สถานีศาลาแดง",
+        "correct_station_en": "Sala Daeng Station",
+        "line_color": "สายสีลม (เขียวแก่)",
+        "distance_m": 180,
+        "hint": "สวนสาธารณะแห่งแรกของไทย แลนด์มาร์ควิ่งออกกำลังกายและปั่นเรือเป็ด"
+      }
+    },
+    "tags": [
+      "bts",
+      "interchange-hub",
+      "mode-interchange",
+      "mode-landmark-to-station",
+      "mode-next-station",
+      "mode-radar",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_BTS_SLM_05",
+    "station_name_th": "สถานีช่องนนทรี",
+    "station_name_en": "Chong Nonsi Station",
+    "raw_name_th": "ช่องนนทรี",
+    "line_name": "BTS สายสีลม",
+    "line_color": "สายสีลม (เขียวแก่)",
+    "line_color_hex": "#008A56",
+    "sequence_order": 5,
+    "prev_station": "สถานีศาลาแดง",
+    "next_station": "สถานีเซนต์หลุยส์",
+    "interchanges": [],
+    "latitude": 13.7238,
+    "longitude": 100.5296,
+    "nearby_landmarks": [
+      {
+        "landmark_name": "คิง เพาเวอร์ มหานคร & มหานคร สกายวอล์ค (King Power Mahanakhon)",
+        "landmark_type": "lifestyle_hub",
+        "distance_m": 40,
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/MahaNakhon_2018.jpg/960px-MahaNakhon_2018.jpg",
+        "description": "ตึกระฟ้าดีไซน์พิกเซลอันเป็นเอกลักษณ์ พร้อมจุดชมวิวพื้นกระจกลอยฟ้าที่สูงที่สุดในไทย",
+        "clue_hint": "ตึกรูปทรงพิกเซลสะดุดตา มีสกายวอล์คพื้นกระจกสูงเสียดฟ้าเชื่อมตรงจากสถานี"
+      }
+    ],
+    "landmark_count": 1,
+    "game_clues": {
+      "landmark_to_station": {
+        "question": "สถานที่ในภาพคือ 'คิง เพาเวอร์ มหานคร & มหานคร สกายวอล์ค (King Power Mahanakhon)' สถานีรถไฟฟ้าที่ใกล้ที่สุดคือสถานีใด?",
+        "target_landmark": "คิง เพาเวอร์ มหานคร & มหานคร สกายวอล์ค (King Power Mahanakhon)",
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/MahaNakhon_2018.jpg/960px-MahaNakhon_2018.jpg",
+        "correct_station_th": "สถานีช่องนนทรี",
+        "correct_station_en": "Chong Nonsi Station",
+        "line_color": "สายสีลม (เขียวแก่)",
+        "distance_m": 40,
+        "hint": "ตึกรูปทรงพิกเซลสะดุดตา มีสกายวอล์คพื้นกระจกสูงเสียดฟ้าเชื่อมตรงจากสถานี"
+      }
+    },
+    "tags": [
+      "bts",
+      "mode-landmark-to-station",
+      "mode-next-station",
+      "mode-radar",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_BTS_SLM_06",
+    "station_name_th": "สถานีเซนต์หลุยส์",
+    "station_name_en": "Saint Louis Station",
+    "raw_name_th": "เซนต์หลุยส์",
+    "line_name": "BTS สายสีลม",
+    "line_color": "สายสีลม (เขียวแก่)",
+    "line_color_hex": "#008A56",
+    "sequence_order": 6,
+    "prev_station": "สถานีช่องนนทรี",
+    "next_station": "สถานีสุรศักดิ์",
+    "interchanges": [],
+    "latitude": 13.7196,
+    "longitude": 100.5245,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "bts",
+      "mode-next-station",
+      "mode-radar",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_BTS_SLM_07",
+    "station_name_th": "สถานีสุรศักดิ์",
+    "station_name_en": "Surasak Station",
+    "raw_name_th": "สุรศักดิ์",
+    "line_name": "BTS สายสีลม",
+    "line_color": "สายสีลม (เขียวแก่)",
+    "line_color_hex": "#008A56",
+    "sequence_order": 7,
+    "prev_station": "สถานีเซนต์หลุยส์",
+    "next_station": "สถานีสะพานตากสิน",
+    "interchanges": [],
+    "latitude": 13.7192,
+    "longitude": 100.5218,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "bts",
+      "mode-next-station",
+      "mode-radar",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_BTS_SLM_08",
+    "station_name_th": "สถานีสะพานตากสิน",
+    "station_name_en": "Saphan Taksin Station",
+    "raw_name_th": "สะพานตากสิน",
+    "line_name": "BTS สายสีลม",
+    "line_color": "สายสีลม (เขียวแก่)",
+    "line_color_hex": "#008A56",
+    "sequence_order": 8,
+    "prev_station": "สถานีสุรศักดิ์",
+    "next_station": "สถานีกรุงธนบุรี",
+    "interchanges": [],
+    "latitude": 13.7188,
+    "longitude": 100.514,
+    "nearby_landmarks": [
+      {
+        "landmark_name": "เอเชียทีค เดอะ ริเวอร์ฟรอนท์ (Asiatique The Riverfront)",
+        "landmark_type": "lifestyle_hub",
+        "distance_m": 1800,
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Asiatique_%28II%29.jpg/960px-Asiatique_%28II%29.jpg",
+        "description": "ศูนย์การค้ากลางแจ้งริมแม่น้ำเจ้าพระยา โดดเด่นด้วยชิงช้าสวรรค์ยักษ์ มีเรือรับส่งฟรีจากท่าเรือสาทร",
+        "clue_hint": "โครงการริมน้ำเจ้าพระยาที่มีชิงช้าสวรรค์ยักษ์ นั่งเรือรับส่งฟรีจากท่าเรือใต้สถานีนี้"
+      },
+      {
+        "landmark_name": "ท่าเรือสาทร (Sathorn Pier)",
+        "landmark_type": "pier",
+        "distance_m": 40,
+        "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Sathorn_Pier_Bangkok.jpg/800px-Sathorn_Pier_Bangkok.jpg",
+        "description": "ท่าเรือศูนย์กลางเชื่อมต่อการเดินทางทางน้ำของแม่น้ำเจ้าพระยา เชื่อมเรือด่วนเจ้าพระยาและเรือข้ามฟาก",
+        "clue_hint": "ท่าเรือศูนย์กลางระบบขนส่งทางน้ำหลักของแม่น้ำเจ้าพระยา ใต้สถานีรถไฟฟ้า"
+      }
+    ],
+    "landmark_count": 2,
+    "game_clues": {
+      "landmark_to_station": {
+        "question": "สถานที่ในภาพคือ 'เอเชียทีค เดอะ ริเวอร์ฟรอนท์ (Asiatique The Riverfront)' สถานีรถไฟฟ้าที่ใกล้ที่สุดคือสถานีใด?",
+        "target_landmark": "เอเชียทีค เดอะ ริเวอร์ฟรอนท์ (Asiatique The Riverfront)",
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Asiatique_%28II%29.jpg/960px-Asiatique_%28II%29.jpg",
+        "correct_station_th": "สถานีสะพานตากสิน",
+        "correct_station_en": "Saphan Taksin Station",
+        "line_color": "สายสีลม (เขียวแก่)",
+        "distance_m": 1800,
+        "hint": "โครงการริมน้ำเจ้าพระยาที่มีชิงช้าสวรรค์ยักษ์ นั่งเรือรับส่งฟรีจากท่าเรือใต้สถานีนี้"
+      }
+    },
+    "tags": [
+      "bts",
+      "mode-landmark-to-station",
+      "mode-next-station",
+      "mode-radar",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_BTS_SLM_09",
+    "station_name_th": "สถานีกรุงธนบุรี",
+    "station_name_en": "Krung Thon Buri Station",
+    "raw_name_th": "กรุงธนบุรี",
+    "line_name": "BTS สายสีลม",
+    "line_color": "สายสีลม (เขียวแก่)",
+    "line_color_hex": "#008A56",
+    "sequence_order": 9,
+    "prev_station": "สถานีสะพานตากสิน",
+    "next_station": "สถานีวงเวียนใหญ่",
+    "interchanges": [
+      "BTS สายสีทอง"
+    ],
+    "latitude": 13.7208,
+    "longitude": 100.5027,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "bts",
+      "interchange-hub",
+      "mode-interchange",
+      "mode-next-station",
+      "mode-radar",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_BTS_SLM_10",
+    "station_name_th": "สถานีวงเวียนใหญ่",
+    "station_name_en": "Wongwian Yai Station",
+    "raw_name_th": "วงเวียนใหญ่",
+    "line_name": "BTS สายสีลม",
+    "line_color": "สายสีลม (เขียวแก่)",
+    "line_color_hex": "#008A56",
+    "sequence_order": 10,
+    "prev_station": "สถานีกรุงธนบุรี",
+    "next_station": "สถานีโพธิ์นิมิตร",
+    "interchanges": [],
+    "latitude": 13.7208,
+    "longitude": 100.4957,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "bts",
+      "mode-next-station",
+      "mode-radar",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_BTS_SLM_11",
+    "station_name_th": "สถานีโพธิ์นิมิตร",
+    "station_name_en": "Pho Nimit Station",
+    "raw_name_th": "โพธิ์นิมิตร",
+    "line_name": "BTS สายสีลม",
+    "line_color": "สายสีลม (เขียวแก่)",
+    "line_color_hex": "#008A56",
+    "sequence_order": 11,
+    "prev_station": "สถานีวงเวียนใหญ่",
+    "next_station": "สถานีตลาดพลู",
+    "interchanges": [],
+    "latitude": 13.7176,
+    "longitude": 100.4854,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "bts",
+      "mode-next-station",
+      "mode-radar",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_BTS_SLM_12",
+    "station_name_th": "สถานีตลาดพลู",
+    "station_name_en": "Talat Phlu Station",
+    "raw_name_th": "ตลาดพลู",
+    "line_name": "BTS สายสีลม",
+    "line_color": "สายสีลม (เขียวแก่)",
+    "line_color_hex": "#008A56",
+    "sequence_order": 12,
+    "prev_station": "สถานีโพธิ์นิมิตร",
+    "next_station": "สถานีวุฒากาศ",
+    "interchanges": [],
+    "latitude": 13.7142,
+    "longitude": 100.477,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "bts",
+      "mode-next-station",
+      "mode-radar",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_BTS_SLM_13",
+    "station_name_th": "สถานีวุฒากาศ",
+    "station_name_en": "Wutthakat Station",
+    "raw_name_th": "วุฒากาศ",
+    "line_name": "BTS สายสีลม",
+    "line_color": "สายสีลม (เขียวแก่)",
+    "line_color_hex": "#008A56",
+    "sequence_order": 13,
+    "prev_station": "สถานีตลาดพลู",
+    "next_station": "สถานีบางหว้า",
+    "interchanges": [],
+    "latitude": 13.7126,
+    "longitude": 100.4688,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "bts",
+      "mode-next-station",
+      "mode-radar",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_BTS_SLM_14",
+    "station_name_th": "สถานีบางหว้า",
+    "station_name_en": "Bang Wa Station",
+    "raw_name_th": "บางหว้า",
+    "line_name": "BTS สายสีลม",
+    "line_color": "สายสีลม (เขียวแก่)",
+    "line_color_hex": "#008A56",
+    "sequence_order": 14,
+    "prev_station": "สถานีวุฒากาศ",
+    "next_station": null,
+    "interchanges": [
+      "MRT สายสีน้ำเงิน"
+    ],
+    "latitude": 13.7178,
+    "longitude": 100.4578,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "bts",
+      "interchange-hub",
+      "mode-interchange",
+      "mode-next-station",
+      "mode-radar",
+      "terminal-station",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_BTS_GLD_01",
+    "station_name_th": "สถานีกรุงธนบุรี",
+    "station_name_en": "Krung Thon Buri Station",
+    "raw_name_th": "กรุงธนบุรี",
+    "line_name": "BTS สายสีทอง",
+    "line_color": "สายสีทอง",
+    "line_color_hex": "#D4AF37",
+    "sequence_order": 1,
+    "prev_station": null,
+    "next_station": "สถานีเจริญนคร",
+    "interchanges": [
+      "BTS สายสีลม"
+    ],
+    "latitude": 13.7208,
+    "longitude": 100.5027,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "bts",
+      "interchange-hub",
+      "mode-interchange",
+      "mode-next-station",
+      "mode-radar",
+      "terminal-station",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_BTS_GLD_02",
+    "station_name_th": "สถานีเจริญนคร",
+    "station_name_en": "Charoen Nakhon Station",
+    "raw_name_th": "เจริญนคร",
+    "line_name": "BTS สายสีทอง",
+    "line_color": "สายสีทอง",
+    "line_color_hex": "#D4AF37",
+    "sequence_order": 2,
+    "prev_station": "สถานีกรุงธนบุรี",
+    "next_station": "สถานีคลองสาน",
+    "interchanges": [],
+    "latitude": 13.7262,
+    "longitude": 100.5085,
+    "nearby_landmarks": [
+      {
+        "landmark_name": "ไอคอนสยาม & ไอซีเอส (ICONSIAM & ICS)",
+        "landmark_type": "shopping_mall",
+        "distance_m": 50,
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Iconsiam_from_Chao_Phraya_River.jpg/960px-Iconsiam_from_Chao_Phraya_River.jpg",
+        "description": "อภิมหาโครงการเมืองริมแม่น้ำเจ้าพระยา แหล่งรวมความบันเทิง แฟชั่นระดับโลก และตลาดสุขสยาม",
+        "clue_hint": "แลนด์มาร์คริมน้ำเจ้าพระยาระดับโลก เชื่อมต่อด้วยรถไฟฟ้า BTS สายสีทอง"
+      }
+    ],
+    "landmark_count": 1,
+    "game_clues": {
+      "landmark_to_station": {
+        "question": "สถานที่ในภาพคือ 'ไอคอนสยาม & ไอซีเอส (ICONSIAM & ICS)' สถานีรถไฟฟ้าที่ใกล้ที่สุดคือสถานีใด?",
+        "target_landmark": "ไอคอนสยาม & ไอซีเอส (ICONSIAM & ICS)",
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Iconsiam_from_Chao_Phraya_River.jpg/960px-Iconsiam_from_Chao_Phraya_River.jpg",
+        "correct_station_th": "สถานีเจริญนคร",
+        "correct_station_en": "Charoen Nakhon Station",
+        "line_color": "สายสีทอง",
+        "distance_m": 50,
+        "hint": "แลนด์มาร์คริมน้ำเจ้าพระยาระดับโลก เชื่อมต่อด้วยรถไฟฟ้า BTS สายสีทอง"
+      }
+    },
+    "tags": [
+      "bts",
+      "mode-landmark-to-station",
+      "mode-next-station",
+      "mode-radar",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_BTS_GLD_03",
+    "station_name_th": "สถานีคลองสาน",
+    "station_name_en": "Khlong San Station",
+    "raw_name_th": "คลองสาน",
+    "line_name": "BTS สายสีทอง",
+    "line_color": "สายสีทอง",
+    "line_color_hex": "#D4AF37",
+    "sequence_order": 3,
+    "prev_station": "สถานีเจริญนคร",
+    "next_station": null,
+    "interchanges": [],
+    "latitude": 13.7314,
+    "longitude": 100.5057,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "bts",
+      "mode-next-station",
+      "mode-radar",
+      "terminal-station",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_MRT_BLU_01",
+    "station_name_th": "สถานีหลักสอง",
+    "station_name_en": "Lak Song Station",
+    "raw_name_th": "หลักสอง",
+    "line_name": "MRT สายสีน้ำเงิน",
+    "line_color": "สายสีน้ำเงิน",
+    "line_color_hex": "#19398A",
+    "sequence_order": 1,
+    "prev_station": null,
+    "next_station": "สถานีบางแค",
+    "interchanges": [],
+    "latitude": 13.7103,
+    "longitude": 100.4074,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "mode-next-station",
+      "mode-radar",
+      "mrt",
+      "terminal-station",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_MRT_BLU_02",
+    "station_name_th": "สถานีบางแค",
+    "station_name_en": "Bang Khae Station",
+    "raw_name_th": "บางแค",
+    "line_name": "MRT สายสีน้ำเงิน",
+    "line_color": "สายสีน้ำเงิน",
+    "line_color_hex": "#19398A",
+    "sequence_order": 2,
+    "prev_station": "สถานีหลักสอง",
+    "next_station": "สถานีภาษีเจริญ",
+    "interchanges": [],
+    "latitude": 13.7118,
+    "longitude": 100.4206,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "mode-next-station",
+      "mode-radar",
+      "mrt",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_MRT_BLU_03",
+    "station_name_th": "สถานีภาษีเจริญ",
+    "station_name_en": "Phasi Charoen Station",
+    "raw_name_th": "ภาษีเจริญ",
+    "line_name": "MRT สายสีน้ำเงิน",
+    "line_color": "สายสีน้ำเงิน",
+    "line_color_hex": "#19398A",
+    "sequence_order": 3,
+    "prev_station": "สถานีบางแค",
+    "next_station": "สถานีเพชรเกษม 48",
+    "interchanges": [],
+    "latitude": 13.7132,
+    "longitude": 100.4347,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "mode-next-station",
+      "mode-radar",
+      "mrt",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_MRT_BLU_04",
+    "station_name_th": "สถานีเพชรเกษม 48",
+    "station_name_en": "Phetkasem 48 Station",
+    "raw_name_th": "เพชรเกษม 48",
+    "line_name": "MRT สายสีน้ำเงิน",
+    "line_color": "สายสีน้ำเงิน",
+    "line_color_hex": "#19398A",
+    "sequence_order": 4,
+    "prev_station": "สถานีภาษีเจริญ",
+    "next_station": "สถานีบางหว้า",
+    "interchanges": [],
+    "latitude": 13.7145,
+    "longitude": 100.4447,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "mode-next-station",
+      "mode-radar",
+      "mrt",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_MRT_BLU_05",
+    "station_name_th": "สถานีบางหว้า",
+    "station_name_en": "Bang Wa Station",
+    "raw_name_th": "บางหว้า",
+    "line_name": "MRT สายสีน้ำเงิน",
+    "line_color": "สายสีน้ำเงิน",
+    "line_color_hex": "#19398A",
+    "sequence_order": 5,
+    "prev_station": "สถานีเพชรเกษม 48",
+    "next_station": "สถานีบางไผ่",
+    "interchanges": [
+      "BTS สายสีลม"
+    ],
+    "latitude": 13.7178,
+    "longitude": 100.4578,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "interchange-hub",
+      "mode-interchange",
+      "mode-next-station",
+      "mode-radar",
+      "mrt",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_MRT_BLU_06",
+    "station_name_th": "สถานีบางไผ่",
+    "station_name_en": "Bang Phai Station",
+    "raw_name_th": "บางไผ่",
+    "line_name": "MRT สายสีน้ำเงิน",
+    "line_color": "สายสีน้ำเงิน",
+    "line_color_hex": "#19398A",
+    "sequence_order": 6,
+    "prev_station": "สถานีบางหว้า",
+    "next_station": "สถานีท่าพระ",
+    "interchanges": [],
+    "latitude": 13.7258,
+    "longitude": 100.4674,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "mode-next-station",
+      "mode-radar",
+      "mrt",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_MRT_BLU_07",
+    "station_name_th": "สถานีท่าพระ",
+    "station_name_en": "Tha Phra Station",
+    "raw_name_th": "ท่าพระ",
+    "line_name": "MRT สายสีน้ำเงิน",
+    "line_color": "สายสีน้ำเงิน",
+    "line_color_hex": "#19398A",
+    "sequence_order": 7,
+    "prev_station": "สถานีบางไผ่",
+    "next_station": "สถานีอิสรภาพ",
+    "interchanges": [],
+    "latitude": 13.7297,
+    "longitude": 100.474,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "mode-next-station",
+      "mode-radar",
+      "mrt",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_MRT_BLU_08",
+    "station_name_th": "สถานีอิสรภาพ",
+    "station_name_en": "Itsaraphap Station",
+    "raw_name_th": "อิสรภาพ",
+    "line_name": "MRT สายสีน้ำเงิน",
+    "line_color": "สายสีน้ำเงิน",
+    "line_color_hex": "#19398A",
+    "sequence_order": 8,
+    "prev_station": "สถานีท่าพระ",
+    "next_station": "สถานีสนามไชย",
+    "interchanges": [],
+    "latitude": 13.7371,
+    "longitude": 100.4896,
+    "nearby_landmarks": [
+      {
+        "landmark_name": "วัดอรุณราชวรารามราชวรมหาวิหาร (วัดแจ้ง)",
+        "landmark_type": "temple",
+        "distance_m": 750,
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Wat_Arun_Sunset.jpg/960px-Wat_Arun_Sunset.jpg",
+        "description": "พระปรางค์ริมแม่น้ำเจ้าพระยาสัญลักษณ์สำคัญระดับโลกของประเทศไทย",
+        "clue_hint": "พระปรางค์วัดแจ้งริมน้ำเจ้าพระยา สามารถเดินหรือต่อรถจากสถานีอิสรภาพได้สะดวก"
+      }
+    ],
+    "landmark_count": 1,
+    "game_clues": {
+      "landmark_to_station": {
+        "question": "สถานที่ในภาพคือ 'วัดอรุณราชวรารามราชวรมหาวิหาร (วัดแจ้ง)' สถานีรถไฟฟ้าที่ใกล้ที่สุดคือสถานีใด?",
+        "target_landmark": "วัดอรุณราชวรารามราชวรมหาวิหาร (วัดแจ้ง)",
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Wat_Arun_Sunset.jpg/960px-Wat_Arun_Sunset.jpg",
+        "correct_station_th": "สถานีอิสรภาพ",
+        "correct_station_en": "Itsaraphap Station",
+        "line_color": "สายสีน้ำเงิน",
+        "distance_m": 750,
+        "hint": "พระปรางค์วัดแจ้งริมน้ำเจ้าพระยา สามารถเดินหรือต่อรถจากสถานีอิสรภาพได้สะดวก"
+      }
+    },
+    "tags": [
+      "mode-landmark-to-station",
+      "mode-next-station",
+      "mode-radar",
+      "mrt",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_MRT_BLU_09",
+    "station_name_th": "สถานีสนามไชย",
+    "station_name_en": "Sanam Chai Station",
+    "raw_name_th": "สนามไชย",
+    "line_name": "MRT สายสีน้ำเงิน",
+    "line_color": "สายสีน้ำเงิน",
+    "line_color_hex": "#19398A",
+    "sequence_order": 9,
+    "prev_station": "สถานีอิสรภาพ",
+    "next_station": "สถานีสามยอด",
+    "interchanges": [],
+    "latitude": 13.7441,
+    "longitude": 100.495,
+    "nearby_landmarks": [
+      {
+        "landmark_name": "มิวเซียมสยาม (Museum Siam)",
+        "landmark_type": "museum",
+        "distance_m": 40,
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Museum_Siam_Bangkok.jpg/960px-Museum_Siam_Bangkok.jpg",
+        "description": "พิพิธภัณฑ์การเรียนรู้แบบอินเทอร์แอคทีฟ ตั้งอยู่ในอาคารสถาปัตยกรรมนีโอคลาสสิก",
+        "clue_hint": "พิพิธภัณฑ์การเรียนรู้ประวัติศาสตร์ไทยแนวใหม่ ทางขึ้นสถานีออกแบบกลมกลืนกับอาคาร"
+      },
+      {
+        "landmark_name": "วัดพระเชตุพนวิมลมังคลาราม (วัดโพธิ์)",
+        "landmark_type": "temple",
+        "distance_m": 250,
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Wat_Pho_Reclining_Buddha.jpg/960px-Wat_Pho_Reclining_Buddha.jpg",
+        "description": "วัดพระนอนองค์ใหญ่และโรงเรียนนวดแผนไทยแห่งแรก มรดกความทรงจำแห่งโลก",
+        "clue_hint": "วัดพระนอนองค์ใหญ่ระดับโลก แหล่งกำเนิดการนวดแผนโบราณ"
+      },
+      {
+        "landmark_name": "ปากคลองตลาด (Pak Khlong Talat)",
+        "landmark_type": "shopping_market",
+        "distance_m": 300,
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Pak_Khlong_Talat_flower_market.jpg/960px-Pak_Khlong_Talat_flower_market.jpg",
+        "description": "ตลาดค้าส่งดอกไม้สดและพวงมาลัยที่ใหญ่ที่สุดในประเทศไทย เปิดตลอด 24 ชั่วโมง",
+        "clue_hint": "ตลาดค้าส่งดอกไม้สดริมแม่น้ำเจ้าพระยาที่ใหญ่ที่สุดในประเทศ"
+      }
+    ],
+    "landmark_count": 3,
+    "game_clues": {
+      "landmark_to_station": {
+        "question": "สถานที่ในภาพคือ 'มิวเซียมสยาม (Museum Siam)' สถานีรถไฟฟ้าที่ใกล้ที่สุดคือสถานีใด?",
+        "target_landmark": "มิวเซียมสยาม (Museum Siam)",
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Museum_Siam_Bangkok.jpg/960px-Museum_Siam_Bangkok.jpg",
+        "correct_station_th": "สถานีสนามไชย",
+        "correct_station_en": "Sanam Chai Station",
+        "line_color": "สายสีน้ำเงิน",
+        "distance_m": 40,
+        "hint": "พิพิธภัณฑ์การเรียนรู้ประวัติศาสตร์ไทยแนวใหม่ ทางขึ้นสถานีออกแบบกลมกลืนกับอาคาร"
+      }
+    },
+    "tags": [
+      "mode-landmark-to-station",
+      "mode-next-station",
+      "mode-radar",
+      "mrt",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_MRT_BLU_10",
+    "station_name_th": "สถานีสามยอด",
+    "station_name_en": "Sam Yot Station",
+    "raw_name_th": "สามยอด",
+    "line_name": "MRT สายสีน้ำเงิน",
+    "line_color": "สายสีน้ำเงิน",
+    "line_color_hex": "#19398A",
+    "sequence_order": 10,
+    "prev_station": "สถานีสนามไชย",
+    "next_station": "สถานีวัดมังกร",
+    "interchanges": [],
+    "latitude": 13.7486,
+    "longitude": 100.5034,
+    "nearby_landmarks": [
+      {
+        "landmark_name": "เมก้า พลาซ่า สะพานเหล็ก (Mega Plaza Saphan Lek)",
+        "landmark_type": "shopping_mall",
+        "distance_m": 120,
+        "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/Mega_Plaza_Saphan_Lek.jpg/800px-Mega_Plaza_Saphan_Lek.jpg",
+        "description": "ห้างสรรพสินค้าศูนย์รวมของเล่น โมเดล ฟิกเกอร์ การ์ดเกม และเกมคอนโซลที่ใหญ่ที่สุดในประเทศไทย",
+        "clue_hint": "อาณาจักรของเล่น ฟิกเกอร์ และเกมคอนโซลที่ใหญ่ที่สุดในไทย ย้ายมาจากสะพานเหล็กเก่า"
+      },
+      {
+        "landmark_name": "ดิโอลด์สยามพลาซ่า (The Old Siam Shopping Plaza)",
+        "landmark_type": "shopping_mall",
+        "distance_m": 200,
+        "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/The_Old_Siam_Plaza.jpg/800px-The_Old_Siam_Plaza.jpg",
+        "description": "ห้างสรรพสินค้าสไตล์โคโลเนียล ศูนย์รวมผ้าไหมไทย อาวุธปืน และขนมไทยโบราณ",
+        "clue_hint": "ห้างสไตล์ย้อนยุค แหล่งรวมขนมไทยโบราณและผ้าไหมชั้นดีในย่านวังบูรพา"
+      }
+    ],
+    "landmark_count": 2,
+    "game_clues": {
+      "landmark_to_station": {
+        "question": "สถานที่ในภาพคือ 'เมก้า พลาซ่า สะพานเหล็ก (Mega Plaza Saphan Lek)' สถานีรถไฟฟ้าที่ใกล้ที่สุดคือสถานีใด?",
+        "target_landmark": "เมก้า พลาซ่า สะพานเหล็ก (Mega Plaza Saphan Lek)",
+        "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/Mega_Plaza_Saphan_Lek.jpg/800px-Mega_Plaza_Saphan_Lek.jpg",
+        "correct_station_th": "สถานีสามยอด",
+        "correct_station_en": "Sam Yot Station",
+        "line_color": "สายสีน้ำเงิน",
+        "distance_m": 120,
+        "hint": "อาณาจักรของเล่น ฟิกเกอร์ และเกมคอนโซลที่ใหญ่ที่สุดในไทย ย้ายมาจากสะพานเหล็กเก่า"
+      }
+    },
+    "tags": [
+      "mode-landmark-to-station",
+      "mode-next-station",
+      "mode-radar",
+      "mrt",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_MRT_BLU_11",
+    "station_name_th": "สถานีวัดมังกร",
+    "station_name_en": "Wat Mangkon Station",
+    "raw_name_th": "วัดมังกร",
+    "line_name": "MRT สายสีน้ำเงิน",
+    "line_color": "สายสีน้ำเงิน",
+    "line_color_hex": "#19398A",
+    "sequence_order": 11,
+    "prev_station": "สถานีสามยอด",
+    "next_station": "สถานีหัวลำโพง",
+    "interchanges": [],
+    "latitude": 13.7438,
+    "longitude": 100.5103,
+    "nearby_landmarks": [
+      {
+        "landmark_name": "วัดมังกรกมลาวาส (วัดเล่งเน่ยยี่)",
+        "landmark_type": "temple",
+        "distance_m": 100,
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Wat_Mangkon_Kamalawat_01.jpg/960px-Wat_Mangkon_Kamalawat_01.jpg",
+        "description": "วัดจีนเก่าแก่ที่สำคัญที่สุดในไทย ศูนย์กลางการไหว้พระแก้ชงและเทศกาลตรุษจีน",
+        "clue_hint": "วัดจีนชื่อดังอันดับหนึ่งของไทย ผู้คนนิยมมาไหว้พระแก้ชงสะเดาะเคราะห์"
+      },
+      {
+        "landmark_name": "ถนนคนเดินเยาวราช (Yaowarat Chinatown Street Food)",
+        "landmark_type": "shopping_market",
+        "distance_m": 150,
+        "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Yaowarat_Road_at_night.jpg/800px-Yaowarat_Road_at_night.jpg",
+        "description": "ไชน่าทาวน์เมืองไทย แหล่งรวมสตรีทฟู้ดระดับโลก ป้ายไฟนีออน และร้านทองชื่อดัง",
+        "clue_hint": "ถนนสายมังกร แหล่งรวมอาหารสตรีทฟู้ดรอบดึกระดับตำนานโลก"
+      }
+    ],
+    "landmark_count": 2,
+    "game_clues": {
+      "landmark_to_station": {
+        "question": "สถานที่ในภาพคือ 'วัดมังกรกมลาวาส (วัดเล่งเน่ยยี่)' สถานีรถไฟฟ้าที่ใกล้ที่สุดคือสถานีใด?",
+        "target_landmark": "วัดมังกรกมลาวาส (วัดเล่งเน่ยยี่)",
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Wat_Mangkon_Kamalawat_01.jpg/960px-Wat_Mangkon_Kamalawat_01.jpg",
+        "correct_station_th": "สถานีวัดมังกร",
+        "correct_station_en": "Wat Mangkon Station",
+        "line_color": "สายสีน้ำเงิน",
+        "distance_m": 100,
+        "hint": "วัดจีนชื่อดังอันดับหนึ่งของไทย ผู้คนนิยมมาไหว้พระแก้ชงสะเดาะเคราะห์"
+      }
+    },
+    "tags": [
+      "mode-landmark-to-station",
+      "mode-next-station",
+      "mode-radar",
+      "mrt",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_MRT_BLU_12",
+    "station_name_th": "สถานีหัวลำโพง",
+    "station_name_en": "Hua Lamphong Station",
+    "raw_name_th": "หัวลำโพง",
+    "line_name": "MRT สายสีน้ำเงิน",
+    "line_color": "สายสีน้ำเงิน",
+    "line_color_hex": "#19398A",
+    "sequence_order": 12,
+    "prev_station": "สถานีวัดมังกร",
+    "next_station": "สถานีสามย่าน",
+    "interchanges": [],
+    "latitude": 13.738,
+    "longitude": 100.517,
+    "nearby_landmarks": [
+      {
+        "landmark_name": "สถานีรถไฟกรุงเทพ (หัวลำโพง) อาคารประวัติศาสตร์",
+        "landmark_type": "monument",
+        "distance_m": 40,
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Hua_Lamphong_Railway_Station_Bangkok.jpg/960px-Hua_Lamphong_Railway_Station_Bangkok.jpg",
+        "description": "สถานีรถไฟเก่าแก่อายุกว่า 100 ปี โดดเด่นด้วยสถาปัตยกรรมโดมโค้งแบบเรอเนสซองส์อิตาลี",
+        "clue_hint": "อาคารทรงโดมคลาสสิกอายุร้อยปี แลนด์มาร์ครถไฟไทยระดับตำนาน"
+      }
+    ],
+    "landmark_count": 1,
+    "game_clues": {
+      "landmark_to_station": {
+        "question": "สถานที่ในภาพคือ 'สถานีรถไฟกรุงเทพ (หัวลำโพง) อาคารประวัติศาสตร์' สถานีรถไฟฟ้าที่ใกล้ที่สุดคือสถานีใด?",
+        "target_landmark": "สถานีรถไฟกรุงเทพ (หัวลำโพง) อาคารประวัติศาสตร์",
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Hua_Lamphong_Railway_Station_Bangkok.jpg/960px-Hua_Lamphong_Railway_Station_Bangkok.jpg",
+        "correct_station_th": "สถานีหัวลำโพง",
+        "correct_station_en": "Hua Lamphong Station",
+        "line_color": "สายสีน้ำเงิน",
+        "distance_m": 40,
+        "hint": "อาคารทรงโดมคลาสสิกอายุร้อยปี แลนด์มาร์ครถไฟไทยระดับตำนาน"
+      }
+    },
+    "tags": [
+      "mode-landmark-to-station",
+      "mode-next-station",
+      "mode-radar",
+      "mrt",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_MRT_BLU_13",
+    "station_name_th": "สถานีสามย่าน",
+    "station_name_en": "Sam Yan Station",
+    "raw_name_th": "สามย่าน",
+    "line_name": "MRT สายสีน้ำเงิน",
+    "line_color": "สายสีน้ำเงิน",
+    "line_color_hex": "#19398A",
+    "sequence_order": 13,
+    "prev_station": "สถานีหัวลำโพง",
+    "next_station": "สถานีสีลม",
+    "interchanges": [],
+    "latitude": 13.7328,
+    "longitude": 100.5283,
+    "nearby_landmarks": [
+      {
+        "landmark_name": "สามย่านมิตรทาวน์ (Samyan Mitrtown)",
+        "landmark_type": "lifestyle_hub",
+        "distance_m": 50,
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Samyan_Mitrtown_2020.jpg/960px-Samyan_Mitrtown_2020.jpg",
+        "description": "มิกซ์ยูสยอดนิยมของเหล่านิสิตนักศึกษา โซน 24 ชั่วโมง และอุโมงค์ทางเชื่อมกระจกสุดชิค",
+        "clue_hint": "โครงการมิกซ์ยูสยอดนิยมของชาวจุฬาฯ โด่งดังด้วยอุโมงค์กระจกทางเชื่อม MRT"
+      },
+      {
+        "landmark_name": "จุฬาลงกรณ์มหาวิทยาลัย (Chulalongkorn University)",
+        "landmark_type": "university",
+        "distance_m": 200,
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Chulalongkorn_Auditorium_2018.jpg/960px-Chulalongkorn_Auditorium_2018.jpg",
+        "description": "มหาวิทยาลัยแห่งแรกของประเทศไทย สถาบันการศึกษาชั้นนำระดับอุดมศึกษา",
+        "clue_hint": "มหาวิทยาลัยที่เก่าแก่ที่สุดของไทย สัญลักษณ์พระเกี้ยว"
+      },
+      {
+        "landmark_name": "วัดหัวลำโพง พระอารามหลวง",
+        "landmark_type": "temple",
+        "distance_m": 80,
+        "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Wat_Hua_Lamphong_Bangkok.jpg/800px-Wat_Hua_Lamphong_Bangkok.jpg",
+        "description": "วัดพระอารามหลวงชื่อดังริมถนนพระราม 4 และมูลนิธิร่วมกตัญญูที่เปิดให้ทำบุญโลงศพตลอด 24 ชม.",
+        "clue_hint": "วัดชื่อดังติดทางออก MRT สามย่าน นิยมมาทำบุญโลงศพสะเดาะเคราะห์"
+      }
+    ],
+    "landmark_count": 3,
+    "game_clues": {
+      "landmark_to_station": {
+        "question": "สถานที่ในภาพคือ 'สามย่านมิตรทาวน์ (Samyan Mitrtown)' สถานีรถไฟฟ้าที่ใกล้ที่สุดคือสถานีใด?",
+        "target_landmark": "สามย่านมิตรทาวน์ (Samyan Mitrtown)",
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Samyan_Mitrtown_2020.jpg/960px-Samyan_Mitrtown_2020.jpg",
+        "correct_station_th": "สถานีสามย่าน",
+        "correct_station_en": "Sam Yan Station",
+        "line_color": "สายสีน้ำเงิน",
+        "distance_m": 50,
+        "hint": "โครงการมิกซ์ยูสยอดนิยมของชาวจุฬาฯ โด่งดังด้วยอุโมงค์กระจกทางเชื่อม MRT"
+      }
+    },
+    "tags": [
+      "mode-landmark-to-station",
+      "mode-next-station",
+      "mode-radar",
+      "mrt",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_MRT_BLU_14",
+    "station_name_th": "สถานีสีลม",
+    "station_name_en": "Si Lom Station",
+    "raw_name_th": "สีลม",
+    "line_name": "MRT สายสีน้ำเงิน",
+    "line_color": "สายสีน้ำเงิน",
+    "line_color_hex": "#19398A",
+    "sequence_order": 14,
+    "prev_station": "สถานีสามย่าน",
+    "next_station": "สถานีลุมพินี",
+    "interchanges": [
+      "BTS ศาลาแดง"
+    ],
+    "latitude": 13.7285,
+    "longitude": 100.5372,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "interchange-hub",
+      "mode-interchange",
+      "mode-next-station",
+      "mode-radar",
+      "mrt",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_MRT_BLU_15",
+    "station_name_th": "สถานีลุมพินี",
+    "station_name_en": "Lumphini Station",
+    "raw_name_th": "ลุมพินี",
+    "line_name": "MRT สายสีน้ำเงิน",
+    "line_color": "สายสีน้ำเงิน",
+    "line_color_hex": "#19398A",
+    "sequence_order": 15,
+    "prev_station": "สถานีสีลม",
+    "next_station": "สถานีคลองเตย",
+    "interchanges": [],
+    "latitude": 13.7253,
+    "longitude": 100.5458,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "mode-next-station",
+      "mode-radar",
+      "mrt",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_MRT_BLU_16",
+    "station_name_th": "สถานีคลองเตย",
+    "station_name_en": "Khlong Toei Station",
+    "raw_name_th": "คลองเตย",
+    "line_name": "MRT สายสีน้ำเงิน",
+    "line_color": "สายสีน้ำเงิน",
+    "line_color_hex": "#19398A",
+    "sequence_order": 16,
+    "prev_station": "สถานีลุมพินี",
+    "next_station": "สถานีศูนย์การประชุมแห่งชาติสิริกิติ์",
+    "interchanges": [],
+    "latitude": 13.7225,
+    "longitude": 100.5539,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "mode-next-station",
+      "mode-radar",
+      "mrt",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_MRT_BLU_17",
+    "station_name_th": "สถานีศูนย์การประชุมแห่งชาติสิริกิติ์",
+    "station_name_en": "Queen Sirikit National Convention Centre Station",
+    "raw_name_th": "ศูนย์การประชุมแห่งชาติสิริกิติ์",
+    "line_name": "MRT สายสีน้ำเงิน",
+    "line_color": "สายสีน้ำเงิน",
+    "line_color_hex": "#19398A",
+    "sequence_order": 17,
+    "prev_station": "สถานีคลองเตย",
+    "next_station": "สถานีสุขุมวิท",
+    "interchanges": [],
+    "latitude": 13.7233,
+    "longitude": 100.5597,
+    "nearby_landmarks": [
+      {
+        "landmark_name": "ศูนย์การประชุมแห่งชาติสิริกิติ์ (QSNCC)",
+        "landmark_type": "convention_center",
+        "distance_m": 30,
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/QSNCC_Renovated_2022.jpg/960px-QSNCC_Renovated_2022.jpg",
+        "description": "ศูนย์การประชุมระดับสากลโฉมใหม่ จัดงานสัปดาห์หนังสือแห่งชาติ คอนเสิร์ต และงานสัมมนาระดับโลก",
+        "clue_hint": "ศูนย์ประชุมจัดงานสัปดาห์หนังสือแห่งชาติ เชื่อมต่อรถไฟฟ้าใต้ดินโดยตรง"
+      }
+    ],
+    "landmark_count": 1,
+    "game_clues": {
+      "landmark_to_station": {
+        "question": "สถานที่ในภาพคือ 'ศูนย์การประชุมแห่งชาติสิริกิติ์ (QSNCC)' สถานีรถไฟฟ้าที่ใกล้ที่สุดคือสถานีใด?",
+        "target_landmark": "ศูนย์การประชุมแห่งชาติสิริกิติ์ (QSNCC)",
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/QSNCC_Renovated_2022.jpg/960px-QSNCC_Renovated_2022.jpg",
+        "correct_station_th": "สถานีศูนย์การประชุมแห่งชาติสิริกิติ์",
+        "correct_station_en": "Queen Sirikit National Convention Centre Station",
+        "line_color": "สายสีน้ำเงิน",
+        "distance_m": 30,
+        "hint": "ศูนย์ประชุมจัดงานสัปดาห์หนังสือแห่งชาติ เชื่อมต่อรถไฟฟ้าใต้ดินโดยตรง"
+      }
+    },
+    "tags": [
+      "mode-landmark-to-station",
+      "mode-next-station",
+      "mode-radar",
+      "mrt",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_MRT_BLU_18",
+    "station_name_th": "สถานีสุขุมวิท",
+    "station_name_en": "Sukhumvit Station",
+    "raw_name_th": "สุขุมวิท",
+    "line_name": "MRT สายสีน้ำเงิน",
+    "line_color": "สายสีน้ำเงิน",
+    "line_color_hex": "#19398A",
+    "sequence_order": 18,
+    "prev_station": "สถานีศูนย์การประชุมแห่งชาติสิริกิติ์",
+    "next_station": "สถานีเพชรบุรี",
+    "interchanges": [
+      "BTS อโศก"
+    ],
+    "latitude": 13.7371,
+    "longitude": 100.5615,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "interchange-hub",
+      "mode-interchange",
+      "mode-next-station",
+      "mode-radar",
+      "mrt",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_MRT_BLU_19",
+    "station_name_th": "สถานีเพชรบุรี",
+    "station_name_en": "Phetchaburi Station",
+    "raw_name_th": "เพชรบุรี",
+    "line_name": "MRT สายสีน้ำเงิน",
+    "line_color": "สายสีน้ำเงิน",
+    "line_color_hex": "#19398A",
+    "sequence_order": 19,
+    "prev_station": "สถานีสุขุมวิท",
+    "next_station": "สถานีพระราม 9",
+    "interchanges": [
+      "ARL มักกะสัน"
+    ],
+    "latitude": 13.7489,
+    "longitude": 100.5636,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "interchange-hub",
+      "mode-interchange",
+      "mode-next-station",
+      "mode-radar",
+      "mrt",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_MRT_BLU_20",
+    "station_name_th": "สถานีพระราม 9",
+    "station_name_en": "Phra Ram 9 Station",
+    "raw_name_th": "พระราม 9",
+    "line_name": "MRT สายสีน้ำเงิน",
+    "line_color": "สายสีน้ำเงิน",
+    "line_color_hex": "#19398A",
+    "sequence_order": 20,
+    "prev_station": "สถานีเพชรบุรี",
+    "next_station": "สถานีศูนย์วัฒนธรรมแห่งประเทศไทย",
+    "interchanges": [],
+    "latitude": 13.7578,
+    "longitude": 100.5653,
+    "nearby_landmarks": [
+      {
+        "landmark_name": "เซ็นทรัล พระราม 9 (Central Rama 9)",
+        "landmark_type": "shopping_mall",
+        "distance_m": 40,
+        "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/CentralPlaza_Grand_Rama_IX.jpg/800px-CentralPlaza_Grand_Rama_IX.jpg",
+        "description": "ศูนย์การค้าแลนด์มาร์คย่านธุรกิจใหม่รัชดา-พระราม 9 ตรงข้ามฟอร์จูนทาวน์",
+        "clue_hint": "ห้างสรรพสินค้าใหญ่หัวมุมแยกพระราม 9 ชุมทางย่าน New CBD"
+      },
+      {
+        "landmark_name": "ฟอร์จูนทาวน์ (Fortune Town)",
+        "landmark_type": "shopping_mall",
+        "distance_m": 40,
+        "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Fortune_Town_Bangkok.jpg/800px-Fortune_Town_Bangkok.jpg",
+        "description": "ศูนย์รวมสินค้าไอที กล้องถ่ายรูป เครื่องดนตรี และแผ่นเสียงชื่อดัง",
+        "clue_hint": "ห้างไอที กล้องถ่ายรูป และศูนย์เครื่องดนตรีเก่าแก่สี่แยกพระราม 9"
+      }
+    ],
+    "landmark_count": 2,
+    "game_clues": {
+      "landmark_to_station": {
+        "question": "สถานที่ในภาพคือ 'เซ็นทรัล พระราม 9 (Central Rama 9)' สถานีรถไฟฟ้าที่ใกล้ที่สุดคือสถานีใด?",
+        "target_landmark": "เซ็นทรัล พระราม 9 (Central Rama 9)",
+        "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/CentralPlaza_Grand_Rama_IX.jpg/800px-CentralPlaza_Grand_Rama_IX.jpg",
+        "correct_station_th": "สถานีพระราม 9",
+        "correct_station_en": "Phra Ram 9 Station",
+        "line_color": "สายสีน้ำเงิน",
+        "distance_m": 40,
+        "hint": "ห้างสรรพสินค้าใหญ่หัวมุมแยกพระราม 9 ชุมทางย่าน New CBD"
+      }
+    },
+    "tags": [
+      "mode-landmark-to-station",
+      "mode-next-station",
+      "mode-radar",
+      "mrt",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_MRT_BLU_21",
+    "station_name_th": "สถานีศูนย์วัฒนธรรมแห่งประเทศไทย",
+    "station_name_en": "Thailand Cultural Centre Station",
+    "raw_name_th": "ศูนย์วัฒนธรรมแห่งประเทศไทย",
+    "line_name": "MRT สายสีน้ำเงิน",
+    "line_color": "สายสีน้ำเงิน",
+    "line_color_hex": "#19398A",
+    "sequence_order": 21,
+    "prev_station": "สถานีพระราม 9",
+    "next_station": "สถานีห้วยขวาง",
+    "interchanges": [],
+    "latitude": 13.7661,
+    "longitude": 100.5714,
+    "nearby_landmarks": [
+      {
+        "landmark_name": "ตลาดนัดจ๊อดแฟร์ & เอสพลานาด รัชดา (The Street & Esplanade)",
+        "landmark_type": "lifestyle_hub",
+        "distance_m": 120,
+        "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/Esplanade_Ratchadapisek.jpg/800px-Esplanade_Ratchadapisek.jpg",
+        "description": "ศูนย์การค้าโรงละครเมืองไทยรัชดาลัยเธียเตอร์ และตลาดนัดกลางคืนยอดนิยม",
+        "clue_hint": "ห้างโรงละครมิวสิคัลรัชดาและตลาดกลางคืนยอดนิยมย่านรัชดาภิเษก"
+      }
+    ],
+    "landmark_count": 1,
+    "game_clues": {
+      "landmark_to_station": {
+        "question": "สถานที่ในภาพคือ 'ตลาดนัดจ๊อดแฟร์ & เอสพลานาด รัชดา (The Street & Esplanade)' สถานีรถไฟฟ้าที่ใกล้ที่สุดคือสถานีใด?",
+        "target_landmark": "ตลาดนัดจ๊อดแฟร์ & เอสพลานาด รัชดา (The Street & Esplanade)",
+        "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/Esplanade_Ratchadapisek.jpg/800px-Esplanade_Ratchadapisek.jpg",
+        "correct_station_th": "สถานีศูนย์วัฒนธรรมแห่งประเทศไทย",
+        "correct_station_en": "Thailand Cultural Centre Station",
+        "line_color": "สายสีน้ำเงิน",
+        "distance_m": 120,
+        "hint": "ห้างโรงละครมิวสิคัลรัชดาและตลาดกลางคืนยอดนิยมย่านรัชดาภิเษก"
+      }
+    },
+    "tags": [
+      "mode-landmark-to-station",
+      "mode-next-station",
+      "mode-radar",
+      "mrt",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_MRT_BLU_22",
+    "station_name_th": "สถานีห้วยขวาง",
+    "station_name_en": "Huai Khwang Station",
+    "raw_name_th": "ห้วยขวาง",
+    "line_name": "MRT สายสีน้ำเงิน",
+    "line_color": "สายสีน้ำเงิน",
+    "line_color_hex": "#19398A",
+    "sequence_order": 22,
+    "prev_station": "สถานีศูนย์วัฒนธรรมแห่งประเทศไทย",
+    "next_station": "สถานีสุทธิสาร",
+    "interchanges": [],
+    "latitude": 13.7783,
+    "longitude": 100.5739,
+    "nearby_landmarks": [
+      {
+        "landmark_name": "ศาลพระพิฆเนศ สี่แยกห้วยขวาง",
+        "landmark_type": "shrine",
+        "distance_m": 50,
+        "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Ganesha_Shrine_Huai_Khwang.jpg/800px-Ganesha_Shrine_Huai_Khwang.jpg",
+        "description": "ศาลองค์พระพิฆเนศชื่อดังที่ผู้คนหลั่งไหลมากราบไหว้ขอพรความสำเร็จตลอด 24 ชั่วโมง",
+        "clue_hint": "ศาลเทพศักดิ์สิทธิ์สี่แยกห้วยขวาง สายมูนิยมมากราบไหว้ทั้งวันทั้งคืน"
+      }
+    ],
+    "landmark_count": 1,
+    "game_clues": {
+      "landmark_to_station": {
+        "question": "สถานที่ในภาพคือ 'ศาลพระพิฆเนศ สี่แยกห้วยขวาง' สถานีรถไฟฟ้าที่ใกล้ที่สุดคือสถานีใด?",
+        "target_landmark": "ศาลพระพิฆเนศ สี่แยกห้วยขวาง",
+        "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Ganesha_Shrine_Huai_Khwang.jpg/800px-Ganesha_Shrine_Huai_Khwang.jpg",
+        "correct_station_th": "สถานีห้วยขวาง",
+        "correct_station_en": "Huai Khwang Station",
+        "line_color": "สายสีน้ำเงิน",
+        "distance_m": 50,
+        "hint": "ศาลเทพศักดิ์สิทธิ์สี่แยกห้วยขวาง สายมูนิยมมากราบไหว้ทั้งวันทั้งคืน"
+      }
+    },
+    "tags": [
+      "mode-landmark-to-station",
+      "mode-next-station",
+      "mode-radar",
+      "mrt",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_MRT_BLU_23",
+    "station_name_th": "สถานีสุทธิสาร",
+    "station_name_en": "Sutthisan Station",
+    "raw_name_th": "สุทธิสาร",
+    "line_name": "MRT สายสีน้ำเงิน",
+    "line_color": "สายสีน้ำเงิน",
+    "line_color_hex": "#19398A",
+    "sequence_order": 23,
+    "prev_station": "สถานีห้วยขวาง",
+    "next_station": "สถานีรัชดาภิเษก",
+    "interchanges": [],
+    "latitude": 13.7894,
+    "longitude": 100.5744,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "mode-next-station",
+      "mode-radar",
+      "mrt",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_MRT_BLU_24",
+    "station_name_th": "สถานีรัชดาภิเษก",
+    "station_name_en": "Ratchadaphisek Station",
+    "raw_name_th": "รัชดาภิเษก",
+    "line_name": "MRT สายสีน้ำเงิน",
+    "line_color": "สายสีน้ำเงิน",
+    "line_color_hex": "#19398A",
+    "sequence_order": 24,
+    "prev_station": "สถานีสุทธิสาร",
+    "next_station": "สถานีลาดพร้าว",
+    "interchanges": [],
+    "latitude": 13.7992,
+    "longitude": 100.5742,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "mode-next-station",
+      "mode-radar",
+      "mrt",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_MRT_BLU_25",
+    "station_name_th": "สถานีลาดพร้าว",
+    "station_name_en": "Lat Phrao Station",
+    "raw_name_th": "ลาดพร้าว",
+    "line_name": "MRT สายสีน้ำเงิน",
+    "line_color": "สายสีน้ำเงิน",
+    "line_color_hex": "#19398A",
+    "sequence_order": 25,
+    "prev_station": "สถานีรัชดาภิเษก",
+    "next_station": "สถานีพหลโยธิน",
+    "interchanges": [
+      "MRT สายสีเหลือง"
+    ],
+    "latitude": 13.8067,
+    "longitude": 100.5728,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "interchange-hub",
+      "mode-interchange",
+      "mode-next-station",
+      "mode-radar",
+      "mrt",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_MRT_BLU_26",
+    "station_name_th": "สถานีพหลโยธิน",
+    "station_name_en": "Phahon Yothin Station",
+    "raw_name_th": "พหลโยธิน",
+    "line_name": "MRT สายสีน้ำเงิน",
+    "line_color": "สายสีน้ำเงิน",
+    "line_color_hex": "#19398A",
+    "sequence_order": 26,
+    "prev_station": "สถานีลาดพร้าว",
+    "next_station": "สถานีสวนจตุจักร",
+    "interchanges": [
+      "BTS ห้าแยกลาดพร้าว"
+    ],
+    "latitude": 13.8129,
+    "longitude": 100.5617,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "interchange-hub",
+      "mode-interchange",
+      "mode-next-station",
+      "mode-radar",
+      "mrt",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_MRT_BLU_27",
+    "station_name_th": "สถานีสวนจตุจักร",
+    "station_name_en": "Chatuchak Park Station",
+    "raw_name_th": "สวนจตุจักร",
+    "line_name": "MRT สายสีน้ำเงิน",
+    "line_color": "สายสีน้ำเงิน",
+    "line_color_hex": "#19398A",
+    "sequence_order": 27,
+    "prev_station": "สถานีพหลโยธิน",
+    "next_station": "สถานีกำแพงเพชร",
+    "interchanges": [
+      "BTS หมอชิต"
+    ],
+    "latitude": 13.8033,
+    "longitude": 100.5536,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "interchange-hub",
+      "mode-interchange",
+      "mode-next-station",
+      "mode-radar",
+      "mrt",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_MRT_BLU_28",
+    "station_name_th": "สถานีกำแพงเพชร",
+    "station_name_en": "Kamphaeng Phet Station",
+    "raw_name_th": "กำแพงเพชร",
+    "line_name": "MRT สายสีน้ำเงิน",
+    "line_color": "สายสีน้ำเงิน",
+    "line_color_hex": "#19398A",
+    "sequence_order": 28,
+    "prev_station": "สถานีสวนจตุจักร",
+    "next_station": "สถานีบางซื่อ",
+    "interchanges": [],
+    "latitude": 13.7978,
+    "longitude": 100.5478,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "mode-next-station",
+      "mode-radar",
+      "mrt",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_MRT_BLU_29",
+    "station_name_th": "สถานีบางซื่อ",
+    "station_name_en": "Bang Sue Station",
+    "raw_name_th": "บางซื่อ",
+    "line_name": "MRT สายสีน้ำเงิน",
+    "line_color": "สายสีน้ำเงิน",
+    "line_color_hex": "#19398A",
+    "sequence_order": 29,
+    "prev_station": "สถานีกำแพงเพชร",
+    "next_station": "สถานีเตาปูน",
+    "interchanges": [
+      "SRT กลางกรุงเทพอภิวัฒน์",
+      "MRT เตาปูน"
+    ],
+    "latitude": 13.8039,
+    "longitude": 100.54,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "interchange-hub",
+      "mode-interchange",
+      "mode-next-station",
+      "mode-radar",
+      "mrt",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_MRT_BLU_30",
+    "station_name_th": "สถานีเตาปูน",
+    "station_name_en": "Tao Poon Station",
+    "raw_name_th": "เตาปูน",
+    "line_name": "MRT สายสีน้ำเงิน",
+    "line_color": "สายสีน้ำเงิน",
+    "line_color_hex": "#19398A",
+    "sequence_order": 30,
+    "prev_station": "สถานีบางซื่อ",
+    "next_station": "สถานีบางโพ",
+    "interchanges": [
+      "MRT สายสีม่วง"
+    ],
+    "latitude": 13.8061,
+    "longitude": 100.53,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "interchange-hub",
+      "mode-interchange",
+      "mode-next-station",
+      "mode-radar",
+      "mrt",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_MRT_BLU_31",
+    "station_name_th": "สถานีบางโพ",
+    "station_name_en": "Bang Pho Station",
+    "raw_name_th": "บางโพ",
+    "line_name": "MRT สายสีน้ำเงิน",
+    "line_color": "สายสีน้ำเงิน",
+    "line_color_hex": "#19398A",
+    "sequence_order": 31,
+    "prev_station": "สถานีเตาปูน",
+    "next_station": "สถานีบางอ้อ",
+    "interchanges": [],
+    "latitude": 13.8069,
+    "longitude": 100.5217,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "mode-next-station",
+      "mode-radar",
+      "mrt",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_MRT_BLU_32",
+    "station_name_th": "สถานีบางอ้อ",
+    "station_name_en": "Bang O Station",
+    "raw_name_th": "บางอ้อ",
+    "line_name": "MRT สายสีน้ำเงิน",
+    "line_color": "สายสีน้ำเงิน",
+    "line_color_hex": "#19398A",
+    "sequence_order": 32,
+    "prev_station": "สถานีบางโพ",
+    "next_station": "สถานีบางพลัด",
+    "interchanges": [],
+    "latitude": 13.8,
+    "longitude": 100.5083,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "mode-next-station",
+      "mode-radar",
+      "mrt",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_MRT_BLU_33",
+    "station_name_th": "สถานีบางพลัด",
+    "station_name_en": "Bang Phlat Station",
+    "raw_name_th": "บางพลัด",
+    "line_name": "MRT สายสีน้ำเงิน",
+    "line_color": "สายสีน้ำเงิน",
+    "line_color_hex": "#19398A",
+    "sequence_order": 33,
+    "prev_station": "สถานีบางอ้อ",
+    "next_station": "สถานีสิรินธร",
+    "interchanges": [],
+    "latitude": 13.7917,
+    "longitude": 100.5,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "mode-next-station",
+      "mode-radar",
+      "mrt",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_MRT_BLU_34",
+    "station_name_th": "สถานีสิรินธร",
+    "station_name_en": "Sirindhorn Station",
+    "raw_name_th": "สิรินธร",
+    "line_name": "MRT สายสีน้ำเงิน",
+    "line_color": "สายสีน้ำเงิน",
+    "line_color_hex": "#19398A",
+    "sequence_order": 34,
+    "prev_station": "สถานีบางพลัด",
+    "next_station": "สถานีบางยี่ขัน",
+    "interchanges": [],
+    "latitude": 13.7833,
+    "longitude": 100.4917,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "mode-next-station",
+      "mode-radar",
+      "mrt",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_MRT_BLU_35",
+    "station_name_th": "สถานีบางยี่ขัน",
+    "station_name_en": "Bang Yi Khan Station",
+    "raw_name_th": "บางยี่ขัน",
+    "line_name": "MRT สายสีน้ำเงิน",
+    "line_color": "สายสีน้ำเงิน",
+    "line_color_hex": "#19398A",
+    "sequence_order": 35,
+    "prev_station": "สถานีสิรินธร",
+    "next_station": "สถานีบางขุนนนท์",
+    "interchanges": [],
+    "latitude": 13.7778,
+    "longitude": 100.4862,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "mode-next-station",
+      "mode-radar",
+      "mrt",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_MRT_BLU_36",
+    "station_name_th": "สถานีบางขุนนนท์",
+    "station_name_en": "Bang Khun Non Station",
+    "raw_name_th": "บางขุนนนท์",
+    "line_name": "MRT สายสีน้ำเงิน",
+    "line_color": "สายสีน้ำเงิน",
+    "line_color_hex": "#19398A",
+    "sequence_order": 36,
+    "prev_station": "สถานีบางยี่ขัน",
+    "next_station": "สถานีไฟฉาย",
+    "interchanges": [],
+    "latitude": 13.7645,
+    "longitude": 100.4746,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "mode-next-station",
+      "mode-radar",
+      "mrt",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_MRT_BLU_37",
+    "station_name_th": "สถานีไฟฉาย",
+    "station_name_en": "Fai Chai Station",
+    "raw_name_th": "ไฟฉาย",
+    "line_name": "MRT สายสีน้ำเงิน",
+    "line_color": "สายสีน้ำเงิน",
+    "line_color_hex": "#19398A",
+    "sequence_order": 37,
+    "prev_station": "สถานีบางขุนนนท์",
+    "next_station": "สถานีจรัญฯ 13",
+    "interchanges": [],
+    "latitude": 13.7554,
+    "longitude": 100.4708,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "mode-next-station",
+      "mode-radar",
+      "mrt",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_MRT_BLU_38",
+    "station_name_th": "สถานีจรัญฯ 13",
+    "station_name_en": "Charan 13 Station",
+    "raw_name_th": "จรัญฯ 13",
+    "line_name": "MRT สายสีน้ำเงิน",
+    "line_color": "สายสีน้ำเงิน",
+    "line_color_hex": "#19398A",
+    "sequence_order": 38,
+    "prev_station": "สถานีไฟฉาย",
+    "next_station": null,
+    "interchanges": [],
+    "latitude": 13.7428,
+    "longitude": 100.4716,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "mode-next-station",
+      "mode-radar",
+      "mrt",
+      "terminal-station",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_ARL_01",
+    "station_name_th": "สถานีพญาไท",
+    "station_name_en": "Phaya Thai Station",
+    "raw_name_th": "พญาไท",
+    "line_name": "Airport Rail Link",
+    "line_color": "สายแอร์พอร์ตลิงก์",
+    "line_color_hex": "#9C2134",
+    "sequence_order": 1,
+    "prev_station": null,
+    "next_station": "สถานีราชปรารภ",
+    "interchanges": [
+      "ARL พญาไท",
+      "BTS พญาไท"
+    ],
+    "latitude": 13.7569,
+    "longitude": 100.5349,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "arl",
+      "interchange-hub",
+      "mode-interchange",
+      "mode-next-station",
+      "mode-radar",
+      "terminal-station",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_ARL_02",
+    "station_name_th": "สถานีราชปรารภ",
+    "station_name_en": "Ratchaprarop Station",
+    "raw_name_th": "ราชปรารภ",
+    "line_name": "Airport Rail Link",
+    "line_color": "สายแอร์พอร์ตลิงก์",
+    "line_color_hex": "#9C2134",
+    "sequence_order": 2,
+    "prev_station": "สถานีพญาไท",
+    "next_station": "สถานีมักกะสัน",
+    "interchanges": [],
+    "latitude": 13.7545,
+    "longitude": 100.5428,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "arl",
+      "mode-next-station",
+      "mode-radar",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_ARL_03",
+    "station_name_th": "สถานีมักกะสัน",
+    "station_name_en": "Makkasan Station",
+    "raw_name_th": "มักกะสัน",
+    "line_name": "Airport Rail Link",
+    "line_color": "สายแอร์พอร์ตลิงก์",
+    "line_color_hex": "#9C2134",
+    "sequence_order": 3,
+    "prev_station": "สถานีราชปรารภ",
+    "next_station": "สถานีรามคำแหง",
+    "interchanges": [
+      "MRT เพชรบุรี"
+    ],
+    "latitude": 13.7511,
+    "longitude": 100.5618,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "arl",
+      "interchange-hub",
+      "mode-interchange",
+      "mode-next-station",
+      "mode-radar",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_ARL_04",
+    "station_name_th": "สถานีรามคำแหง",
+    "station_name_en": "Ramkhamhaeng Station",
+    "raw_name_th": "รามคำแหง",
+    "line_name": "Airport Rail Link",
+    "line_color": "สายแอร์พอร์ตลิงก์",
+    "line_color_hex": "#9C2134",
+    "sequence_order": 4,
+    "prev_station": "สถานีมักกะสัน",
+    "next_station": "สถานีหัวหมาก",
+    "interchanges": [],
+    "latitude": 13.7431,
+    "longitude": 100.6006,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "arl",
+      "mode-next-station",
+      "mode-radar",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_ARL_05",
+    "station_name_th": "สถานีหัวหมาก",
+    "station_name_en": "Hua Mak Station",
+    "raw_name_th": "หัวหมาก",
+    "line_name": "Airport Rail Link",
+    "line_color": "สายแอร์พอร์ตลิงก์",
+    "line_color_hex": "#9C2134",
+    "sequence_order": 5,
+    "prev_station": "สถานีรามคำแหง",
+    "next_station": "สถานีบ้านทับช้าง",
+    "interchanges": [
+      "ARL หัวหมาก",
+      "MRT สายสีเหลือง"
+    ],
+    "latitude": 13.738,
+    "longitude": 100.645,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "arl",
+      "interchange-hub",
+      "mode-interchange",
+      "mode-next-station",
+      "mode-radar",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_ARL_06",
+    "station_name_th": "สถานีบ้านทับช้าง",
+    "station_name_en": "Ban Thap Chang Station",
+    "raw_name_th": "บ้านทับช้าง",
+    "line_name": "Airport Rail Link",
+    "line_color": "สายแอร์พอร์ตลิงก์",
+    "line_color_hex": "#9C2134",
+    "sequence_order": 6,
+    "prev_station": "สถานีหัวหมาก",
+    "next_station": "สถานีลาดกระบัง",
+    "interchanges": [],
+    "latitude": 13.7328,
+    "longitude": 100.6925,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "arl",
+      "mode-next-station",
+      "mode-radar",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_ARL_07",
+    "station_name_th": "สถานีลาดกระบัง",
+    "station_name_en": "Lat Krabang Station",
+    "raw_name_th": "ลาดกระบัง",
+    "line_name": "Airport Rail Link",
+    "line_color": "สายแอร์พอร์ตลิงก์",
+    "line_color_hex": "#9C2134",
+    "sequence_order": 7,
+    "prev_station": "สถานีบ้านทับช้าง",
+    "next_station": "สถานีสุวรรณภูมิ",
+    "interchanges": [],
+    "latitude": 13.7275,
+    "longitude": 100.7483,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "arl",
+      "mode-next-station",
+      "mode-radar",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_ARL_08",
+    "station_name_th": "สถานีสุวรรณภูมิ",
+    "station_name_en": "Suvarnabhumi Station",
+    "raw_name_th": "สุวรรณภูมิ",
+    "line_name": "Airport Rail Link",
+    "line_color": "สายแอร์พอร์ตลิงก์",
+    "line_color_hex": "#9C2134",
+    "sequence_order": 8,
+    "prev_station": "สถานีลาดกระบัง",
+    "next_station": null,
+    "interchanges": [],
+    "latitude": 13.6975,
+    "longitude": 100.7516,
+    "nearby_landmarks": [
+      {
+        "landmark_name": "ท่าอากาศยานสุวรรณภูมิ (Suvarnabhumi Airport - BKK)",
+        "landmark_type": "airport",
+        "distance_m": 20,
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Suvarnabhumi_Airport_Terminal_Interior.jpg/960px-Suvarnabhumi_Airport_Terminal_Interior.jpg",
+        "description": "ท่าอากาศยานนานาชาติหลักของประเทศไทย ประตูสู่เอเชียตะวันออกเฉียงใต้ สถานีอยู่ชั้นใต้ดินอาคารผู้โดยสาร",
+        "clue_hint": "สนามบินนานาชาติหลักของไทย สถานีแอร์พอร์ตลิงก์ตั้งอยู่ใต้ชั้นผู้โดยสารโดยตรง"
+      }
+    ],
+    "landmark_count": 1,
+    "game_clues": {
+      "landmark_to_station": {
+        "question": "สถานที่ในภาพคือ 'ท่าอากาศยานสุวรรณภูมิ (Suvarnabhumi Airport - BKK)' สถานีรถไฟฟ้าที่ใกล้ที่สุดคือสถานีใด?",
+        "target_landmark": "ท่าอากาศยานสุวรรณภูมิ (Suvarnabhumi Airport - BKK)",
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Suvarnabhumi_Airport_Terminal_Interior.jpg/960px-Suvarnabhumi_Airport_Terminal_Interior.jpg",
+        "correct_station_th": "สถานีสุวรรณภูมิ",
+        "correct_station_en": "Suvarnabhumi Station",
+        "line_color": "สายแอร์พอร์ตลิงก์",
+        "distance_m": 20,
+        "hint": "สนามบินนานาชาติหลักของไทย สถานีแอร์พอร์ตลิงก์ตั้งอยู่ใต้ชั้นผู้โดยสารโดยตรง"
+      }
+    },
+    "tags": [
+      "arl",
+      "mode-landmark-to-station",
+      "mode-next-station",
+      "mode-radar",
+      "terminal-station",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_MRT_PUR_01",
+    "station_name_th": "สถานีคลองบางไผ่",
+    "station_name_en": "Khlong Bang Phai Station",
+    "raw_name_th": "คลองบางไผ่",
+    "line_name": "MRT สายสีม่วง",
+    "line_color": "สายสีม่วง",
+    "line_color_hex": "#702082",
+    "sequence_order": 1,
+    "prev_station": null,
+    "next_station": "สถานีตลาดบางใหญ่",
+    "interchanges": [],
+    "latitude": 13.8914,
+    "longitude": 100.4078,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "mode-next-station",
+      "mode-radar",
+      "mrt",
+      "terminal-station",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_MRT_PUR_02",
+    "station_name_th": "สถานีตลาดบางใหญ่",
+    "station_name_en": "Talad Bang Yai Station",
+    "raw_name_th": "ตลาดบางใหญ่",
+    "line_name": "MRT สายสีม่วง",
+    "line_color": "สายสีม่วง",
+    "line_color_hex": "#702082",
+    "sequence_order": 2,
+    "prev_station": "สถานีคลองบางไผ่",
+    "next_station": "สถานีสามแยกบางใหญ่",
+    "interchanges": [],
+    "latitude": 13.8767,
+    "longitude": 100.4103,
+    "nearby_landmarks": [
+      {
+        "landmark_name": "เซ็นทรัล เวสต์เกต (Central WestGate)",
+        "landmark_type": "shopping_mall",
+        "distance_m": 80,
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/CentralPlaza_WestGate.jpg/960px-CentralPlaza_WestGate.jpg",
+        "description": "ซูเปอร์รีจินัลมอลล์ขนาดมหึมาโซนกรุงเทพฯ ตะวันตกและนนทบุรี รวมอิเกียและร้านค้ากว่า 500 ร้าน",
+        "clue_hint": "ห้างสรรพสินค้าที่ใหญ่ที่สุดในนนทบุรี มีสะพานเชื่อมตรงจากสถานีตลาดบางใหญ่"
+      }
+    ],
+    "landmark_count": 1,
+    "game_clues": {
+      "landmark_to_station": {
+        "question": "สถานที่ในภาพคือ 'เซ็นทรัล เวสต์เกต (Central WestGate)' สถานีรถไฟฟ้าที่ใกล้ที่สุดคือสถานีใด?",
+        "target_landmark": "เซ็นทรัล เวสต์เกต (Central WestGate)",
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/CentralPlaza_WestGate.jpg/960px-CentralPlaza_WestGate.jpg",
+        "correct_station_th": "สถานีตลาดบางใหญ่",
+        "correct_station_en": "Talad Bang Yai Station",
+        "line_color": "สายสีม่วง",
+        "distance_m": 80,
+        "hint": "ห้างสรรพสินค้าที่ใหญ่ที่สุดในนนทบุรี มีสะพานเชื่อมตรงจากสถานีตลาดบางใหญ่"
+      }
+    },
+    "tags": [
+      "mode-landmark-to-station",
+      "mode-next-station",
+      "mode-radar",
+      "mrt",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_MRT_PUR_03",
+    "station_name_th": "สถานีสามแยกบางใหญ่",
+    "station_name_en": "Sam Yaek Bang Yai Station",
+    "raw_name_th": "สามแยกบางใหญ่",
+    "line_name": "MRT สายสีม่วง",
+    "line_color": "สายสีม่วง",
+    "line_color_hex": "#702082",
+    "sequence_order": 3,
+    "prev_station": "สถานีตลาดบางใหญ่",
+    "next_station": "สถานีบางพลู",
+    "interchanges": [],
+    "latitude": 13.8647,
+    "longitude": 100.4194,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "mode-next-station",
+      "mode-radar",
+      "mrt",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_MRT_PUR_04",
+    "station_name_th": "สถานีบางพลู",
+    "station_name_en": "Bang Phlu Station",
+    "raw_name_th": "บางพลู",
+    "line_name": "MRT สายสีม่วง",
+    "line_color": "สายสีม่วง",
+    "line_color_hex": "#702082",
+    "sequence_order": 4,
+    "prev_station": "สถานีสามแยกบางใหญ่",
+    "next_station": "สถานีบางรักใหญ่",
+    "interchanges": [],
+    "latitude": 13.8569,
+    "longitude": 100.4347,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "mode-next-station",
+      "mode-radar",
+      "mrt",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_MRT_PUR_05",
+    "station_name_th": "สถานีบางรักใหญ่",
+    "station_name_en": "Bang Rak Yai Station",
+    "raw_name_th": "บางรักใหญ่",
+    "line_name": "MRT สายสีม่วง",
+    "line_color": "สายสีม่วง",
+    "line_color_hex": "#702082",
+    "sequence_order": 5,
+    "prev_station": "สถานีบางพลู",
+    "next_station": "สถานีบางรักน้อยท่าอิฐ",
+    "interchanges": [],
+    "latitude": 13.86,
+    "longitude": 100.4467,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "mode-next-station",
+      "mode-radar",
+      "mrt",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_MRT_PUR_06",
+    "station_name_th": "สถานีบางรักน้อยท่าอิฐ",
+    "station_name_en": "Bang Rak Noi Tha It Station",
+    "raw_name_th": "บางรักน้อยท่าอิฐ",
+    "line_name": "MRT สายสีม่วง",
+    "line_color": "สายสีม่วง",
+    "line_color_hex": "#702082",
+    "sequence_order": 6,
+    "prev_station": "สถานีบางรักใหญ่",
+    "next_station": "สถานีไทรม้า",
+    "interchanges": [],
+    "latitude": 13.8644,
+    "longitude": 100.4617,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "mode-next-station",
+      "mode-radar",
+      "mrt",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_MRT_PUR_07",
+    "station_name_th": "สถานีไทรม้า",
+    "station_name_en": "Sai Ma Station",
+    "raw_name_th": "ไทรม้า",
+    "line_name": "MRT สายสีม่วง",
+    "line_color": "สายสีม่วง",
+    "line_color_hex": "#702082",
+    "sequence_order": 7,
+    "prev_station": "สถานีบางรักน้อยท่าอิฐ",
+    "next_station": "สถานีสะพานพระนั่งเกล้า",
+    "interchanges": [],
+    "latitude": 13.8678,
+    "longitude": 100.4722,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "mode-next-station",
+      "mode-radar",
+      "mrt",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_MRT_PUR_08",
+    "station_name_th": "สถานีสะพานพระนั่งเกล้า",
+    "station_name_en": "Phra Nang Klao Bridge Station",
+    "raw_name_th": "สะพานพระนั่งเกล้า",
+    "line_name": "MRT สายสีม่วง",
+    "line_color": "สายสีม่วง",
+    "line_color_hex": "#702082",
+    "sequence_order": 8,
+    "prev_station": "สถานีไทรม้า",
+    "next_station": "สถานีแยกนนทบุรี 1",
+    "interchanges": [],
+    "latitude": 13.8708,
+    "longitude": 100.4806,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "mode-next-station",
+      "mode-radar",
+      "mrt",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_MRT_PUR_09",
+    "station_name_th": "สถานีแยกนนทบุรี 1",
+    "station_name_en": "Yaek Nonthaburi 1 Station",
+    "raw_name_th": "แยกนนทบุรี 1",
+    "line_name": "MRT สายสีม่วง",
+    "line_color": "สายสีม่วง",
+    "line_color_hex": "#702082",
+    "sequence_order": 9,
+    "prev_station": "สถานีสะพานพระนั่งเกล้า",
+    "next_station": "สถานีบางกระสอ",
+    "interchanges": [],
+    "latitude": 13.8658,
+    "longitude": 100.4958,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "mode-next-station",
+      "mode-radar",
+      "mrt",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_MRT_PUR_10",
+    "station_name_th": "สถานีบางกระสอ",
+    "station_name_en": "Bang Krasor Station",
+    "raw_name_th": "บางกระสอ",
+    "line_name": "MRT สายสีม่วง",
+    "line_color": "สายสีม่วง",
+    "line_color_hex": "#702082",
+    "sequence_order": 10,
+    "prev_station": "สถานีแยกนนทบุรี 1",
+    "next_station": "สถานีศูนย์ราชการนนทบุรี",
+    "interchanges": [],
+    "latitude": 13.8622,
+    "longitude": 100.5056,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "mode-next-station",
+      "mode-radar",
+      "mrt",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_MRT_PUR_11",
+    "station_name_th": "สถานีศูนย์ราชการนนทบุรี",
+    "station_name_en": "Nonthaburi Civic Center Station",
+    "raw_name_th": "ศูนย์ราชการนนทบุรี",
+    "line_name": "MRT สายสีม่วง",
+    "line_color": "สายสีม่วง",
+    "line_color_hex": "#702082",
+    "sequence_order": 11,
+    "prev_station": "สถานีบางกระสอ",
+    "next_station": "สถานีกระทรวงสาธารณสุข",
+    "interchanges": [
+      "MRT สายสีชมพู"
+    ],
+    "latitude": 13.86,
+    "longitude": 100.5139,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "interchange-hub",
+      "mode-interchange",
+      "mode-next-station",
+      "mode-radar",
+      "mrt",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_MRT_PUR_12",
+    "station_name_th": "สถานีกระทรวงสาธารณสุข",
+    "station_name_en": "Ministry of Public Health Station",
+    "raw_name_th": "กระทรวงสาธารณสุข",
+    "line_name": "MRT สายสีม่วง",
+    "line_color": "สายสีม่วง",
+    "line_color_hex": "#702082",
+    "sequence_order": 12,
+    "prev_station": "สถานีศูนย์ราชการนนทบุรี",
+    "next_station": "สถานีแยกติวานนท์",
+    "interchanges": [],
+    "latitude": 13.85,
+    "longitude": 100.5217,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "mode-next-station",
+      "mode-radar",
+      "mrt",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_MRT_PUR_13",
+    "station_name_th": "สถานีแยกติวานนท์",
+    "station_name_en": "Yaek Tiwanon Station",
+    "raw_name_th": "แยกติวานนท์",
+    "line_name": "MRT สายสีม่วง",
+    "line_color": "สายสีม่วง",
+    "line_color_hex": "#702082",
+    "sequence_order": 13,
+    "prev_station": "สถานีกระทรวงสาธารณสุข",
+    "next_station": "สถานีวงศ์สว่าง",
+    "interchanges": [],
+    "latitude": 13.8392,
+    "longitude": 100.5256,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "mode-next-station",
+      "mode-radar",
+      "mrt",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_MRT_PUR_14",
+    "station_name_th": "สถานีวงศ์สว่าง",
+    "station_name_en": "Wong Sawang Station",
+    "raw_name_th": "วงศ์สว่าง",
+    "line_name": "MRT สายสีม่วง",
+    "line_color": "สายสีม่วง",
+    "line_color_hex": "#702082",
+    "sequence_order": 14,
+    "prev_station": "สถานีแยกติวานนท์",
+    "next_station": "สถานีบางซ่อน",
+    "interchanges": [],
+    "latitude": 13.8292,
+    "longitude": 100.5264,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "mode-next-station",
+      "mode-radar",
+      "mrt",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_MRT_PUR_15",
+    "station_name_th": "สถานีบางซ่อน",
+    "station_name_en": "Bang Son Station",
+    "raw_name_th": "บางซ่อน",
+    "line_name": "MRT สายสีม่วง",
+    "line_color": "สายสีม่วง",
+    "line_color_hex": "#702082",
+    "sequence_order": 15,
+    "prev_station": "สถานีวงศ์สว่าง",
+    "next_station": "สถานีเตาปูน",
+    "interchanges": [
+      "SRT สายสีแดงอ่อน"
+    ],
+    "latitude": 13.8197,
+    "longitude": 100.5319,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "interchange-hub",
+      "mode-interchange",
+      "mode-next-station",
+      "mode-radar",
+      "mrt",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_MRT_PUR_16",
+    "station_name_th": "สถานีเตาปูน",
+    "station_name_en": "Tao Poon Station",
+    "raw_name_th": "เตาปูน",
+    "line_name": "MRT สายสีม่วง",
+    "line_color": "สายสีม่วง",
+    "line_color_hex": "#702082",
+    "sequence_order": 16,
+    "prev_station": "สถานีบางซ่อน",
+    "next_station": null,
+    "interchanges": [
+      "MRT สายสีน้ำเงิน"
+    ],
+    "latitude": 13.8061,
+    "longitude": 100.53,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "interchange-hub",
+      "mode-interchange",
+      "mode-next-station",
+      "mode-radar",
+      "mrt",
+      "terminal-station",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_SRT_DKR_01",
+    "station_name_th": "สถานีกลางกรุงเทพอภิวัฒน์",
+    "station_name_en": "Krung Thep Aphiwat Central Terminal Station",
+    "raw_name_th": "กลางกรุงเทพอภิวัฒน์",
+    "line_name": "SRT สายสีแดงเข้ม",
+    "line_color": "สายสีแดงเข้ม",
+    "line_color_hex": "#800000",
+    "sequence_order": 1,
+    "prev_station": null,
+    "next_station": "สถานีจตุจักร",
+    "interchanges": [
+      "MRT บางซื่อ",
+      "SRT สายสีแดงอ่อน"
+    ],
+    "latitude": 13.8039,
+    "longitude": 100.54,
+    "nearby_landmarks": [
+      {
+        "landmark_name": "สถานีกลางกรุงเทพอภิวัฒน์ (Krung Thep Aphiwat Central Terminal)",
+        "landmark_type": "railway_hub",
+        "distance_m": 10,
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Bang_Sue_Grand_Station_2021.jpg/960px-Bang_Sue_Grand_Station_2021.jpg",
+        "description": "สถานีรถไฟกลางที่ใหญ่ที่สุดในเอเชียตะวันออกเฉียงใต้ ศูนย์กลางรถไฟทางไกลและรถไฟฟ้าชานเมืองสายสีแดง",
+        "clue_hint": "สถานีรถไฟศูนย์กลางระบบรางที่ใหญ่ที่สุดในอาเซียน"
+      }
+    ],
+    "landmark_count": 1,
+    "game_clues": {
+      "landmark_to_station": {
+        "question": "สถานที่ในภาพคือ 'สถานีกลางกรุงเทพอภิวัฒน์ (Krung Thep Aphiwat Central Terminal)' สถานีรถไฟฟ้าที่ใกล้ที่สุดคือสถานีใด?",
+        "target_landmark": "สถานีกลางกรุงเทพอภิวัฒน์ (Krung Thep Aphiwat Central Terminal)",
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Bang_Sue_Grand_Station_2021.jpg/960px-Bang_Sue_Grand_Station_2021.jpg",
+        "correct_station_th": "สถานีกลางกรุงเทพอภิวัฒน์",
+        "correct_station_en": "Krung Thep Aphiwat Central Terminal Station",
+        "line_color": "สายสีแดงเข้ม",
+        "distance_m": 10,
+        "hint": "สถานีรถไฟศูนย์กลางระบบรางที่ใหญ่ที่สุดในอาเซียน"
+      }
+    },
+    "tags": [
+      "interchange-hub",
+      "mode-interchange",
+      "mode-landmark-to-station",
+      "mode-next-station",
+      "mode-radar",
+      "srt",
+      "terminal-station",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_SRT_DKR_02",
+    "station_name_th": "สถานีจตุจักร",
+    "station_name_en": "Chatuchak Station",
+    "raw_name_th": "จตุจักร",
+    "line_name": "SRT สายสีแดงเข้ม",
+    "line_color": "สายสีแดงเข้ม",
+    "line_color_hex": "#800000",
+    "sequence_order": 2,
+    "prev_station": "สถานีกลางกรุงเทพอภิวัฒน์",
+    "next_station": "สถานีวัดเสมียนนารี",
+    "interchanges": [],
+    "latitude": 13.8242,
+    "longitude": 100.5519,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "mode-next-station",
+      "mode-radar",
+      "srt",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_SRT_DKR_03",
+    "station_name_th": "สถานีวัดเสมียนนารี",
+    "station_name_en": "Wat Samian Nari Station",
+    "raw_name_th": "วัดเสมียนนารี",
+    "line_name": "SRT สายสีแดงเข้ม",
+    "line_color": "สายสีแดงเข้ม",
+    "line_color_hex": "#800000",
+    "sequence_order": 3,
+    "prev_station": "สถานีจตุจักร",
+    "next_station": "สถานีบางเขน",
+    "interchanges": [],
+    "latitude": 13.84,
+    "longitude": 100.5544,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "mode-next-station",
+      "mode-radar",
+      "srt",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_SRT_DKR_04",
+    "station_name_th": "สถานีบางเขน",
+    "station_name_en": "Bang Khen Station",
+    "raw_name_th": "บางเขน",
+    "line_name": "SRT สายสีแดงเข้ม",
+    "line_color": "สายสีแดงเข้ม",
+    "line_color_hex": "#800000",
+    "sequence_order": 4,
+    "prev_station": "สถานีวัดเสมียนนารี",
+    "next_station": "สถานีทุ่งสองห้อง",
+    "interchanges": [],
+    "latitude": 13.8539,
+    "longitude": 100.5606,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "mode-next-station",
+      "mode-radar",
+      "srt",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_SRT_DKR_05",
+    "station_name_th": "สถานีทุ่งสองห้อง",
+    "station_name_en": "Thung Song Hong Station",
+    "raw_name_th": "ทุ่งสองห้อง",
+    "line_name": "SRT สายสีแดงเข้ม",
+    "line_color": "สายสีแดงเข้ม",
+    "line_color_hex": "#800000",
+    "sequence_order": 5,
+    "prev_station": "สถานีบางเขน",
+    "next_station": "สถานีหลักสี่",
+    "interchanges": [],
+    "latitude": 13.8744,
+    "longitude": 100.5744,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "mode-next-station",
+      "mode-radar",
+      "srt",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_SRT_DKR_06",
+    "station_name_th": "สถานีหลักสี่",
+    "station_name_en": "Lak Si Station",
+    "raw_name_th": "หลักสี่",
+    "line_name": "SRT สายสีแดงเข้ม",
+    "line_color": "สายสีแดงเข้ม",
+    "line_color_hex": "#800000",
+    "sequence_order": 6,
+    "prev_station": "สถานีทุ่งสองห้อง",
+    "next_station": "สถานีการเคหะ",
+    "interchanges": [
+      "MRT สายสีชมพู"
+    ],
+    "latitude": 13.8867,
+    "longitude": 100.5819,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "interchange-hub",
+      "mode-interchange",
+      "mode-next-station",
+      "mode-radar",
+      "srt",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_SRT_DKR_07",
+    "station_name_th": "สถานีการเคหะ",
+    "station_name_en": "Kan Kheha Station",
+    "raw_name_th": "การเคหะ",
+    "line_name": "SRT สายสีแดงเข้ม",
+    "line_color": "สายสีแดงเข้ม",
+    "line_color_hex": "#800000",
+    "sequence_order": 7,
+    "prev_station": "สถานีหลักสี่",
+    "next_station": "สถานีดอนเมือง",
+    "interchanges": [],
+    "latitude": 13.9056,
+    "longitude": 100.5917,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "mode-next-station",
+      "mode-radar",
+      "srt",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_SRT_DKR_08",
+    "station_name_th": "สถานีดอนเมือง",
+    "station_name_en": "Don Mueang Station",
+    "raw_name_th": "ดอนเมือง",
+    "line_name": "SRT สายสีแดงเข้ม",
+    "line_color": "สายสีแดงเข้ม",
+    "line_color_hex": "#800000",
+    "sequence_order": 8,
+    "prev_station": "สถานีการเคหะ",
+    "next_station": "สถานีหลักหก",
+    "interchanges": [],
+    "latitude": 13.9214,
+    "longitude": 100.6014,
+    "nearby_landmarks": [
+      {
+        "landmark_name": "ท่าอากาศยานดอนเมือง (Don Mueang Airport - DMK)",
+        "landmark_type": "airport",
+        "distance_m": 60,
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Don_Mueang_Airport_Terminal_1.jpg/960px-Don_Mueang_Airport_Terminal_1.jpg",
+        "description": "สนามบินนานาชาติที่เก่าแก่ที่สุดของไทย ศูนย์กลางสายการบินโลว์คอสต์ มี Skywalk เชื่อมตรง",
+        "clue_hint": "สนามบินนานาชาติหลักสำหรับสายการบินราคาประหยัด มีสะพานเชื่อมตรงจากรถไฟฟ้าสายสีแดง"
+      }
+    ],
+    "landmark_count": 1,
+    "game_clues": {
+      "landmark_to_station": {
+        "question": "สถานที่ในภาพคือ 'ท่าอากาศยานดอนเมือง (Don Mueang Airport - DMK)' สถานีรถไฟฟ้าที่ใกล้ที่สุดคือสถานีใด?",
+        "target_landmark": "ท่าอากาศยานดอนเมือง (Don Mueang Airport - DMK)",
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Don_Mueang_Airport_Terminal_1.jpg/960px-Don_Mueang_Airport_Terminal_1.jpg",
+        "correct_station_th": "สถานีดอนเมือง",
+        "correct_station_en": "Don Mueang Station",
+        "line_color": "สายสีแดงเข้ม",
+        "distance_m": 60,
+        "hint": "สนามบินนานาชาติหลักสำหรับสายการบินราคาประหยัด มีสะพานเชื่อมตรงจากรถไฟฟ้าสายสีแดง"
+      }
+    },
+    "tags": [
+      "mode-landmark-to-station",
+      "mode-next-station",
+      "mode-radar",
+      "srt",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_SRT_DKR_09",
+    "station_name_th": "สถานีหลักหก",
+    "station_name_en": "Lak Hok Station",
+    "raw_name_th": "หลักหก",
+    "line_name": "SRT สายสีแดงเข้ม",
+    "line_color": "สายสีแดงเข้ม",
+    "line_color_hex": "#800000",
+    "sequence_order": 9,
+    "prev_station": "สถานีดอนเมือง",
+    "next_station": "สถานีรังสิต",
+    "interchanges": [],
+    "latitude": 13.9556,
+    "longitude": 100.6056,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "mode-next-station",
+      "mode-radar",
+      "srt",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_SRT_DKR_10",
+    "station_name_th": "สถานีรังสิต",
+    "station_name_en": "Rangsit Station",
+    "raw_name_th": "รังสิต",
+    "line_name": "SRT สายสีแดงเข้ม",
+    "line_color": "สายสีแดงเข้ม",
+    "line_color_hex": "#800000",
+    "sequence_order": 10,
+    "prev_station": "สถานีหลักหก",
+    "next_station": null,
+    "interchanges": [],
+    "latitude": 13.9889,
+    "longitude": 100.6083,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "mode-next-station",
+      "mode-radar",
+      "srt",
+      "terminal-station",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_SRT_LTR_01",
+    "station_name_th": "สถานีกลางกรุงเทพอภิวัฒน์",
+    "station_name_en": "Krung Thep Aphiwat Central Terminal Station",
+    "raw_name_th": "กลางกรุงเทพอภิวัฒน์",
+    "line_name": "SRT สายสีแดงอ่อน",
+    "line_color": "สายสีแดงอ่อน",
+    "line_color_hex": "#A51C30",
+    "sequence_order": 1,
+    "prev_station": null,
+    "next_station": "สถานีบางซ่อน",
+    "interchanges": [
+      "MRT บางซื่อ",
+      "SRT สายสีแดงเข้ม"
+    ],
+    "latitude": 13.8039,
+    "longitude": 100.54,
+    "nearby_landmarks": [
+      {
+        "landmark_name": "สถานีกลางกรุงเทพอภิวัฒน์ (Krung Thep Aphiwat Central Terminal)",
+        "landmark_type": "railway_hub",
+        "distance_m": 10,
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Bang_Sue_Grand_Station_2021.jpg/960px-Bang_Sue_Grand_Station_2021.jpg",
+        "description": "สถานีรถไฟกลางที่ใหญ่ที่สุดในเอเชียตะวันออกเฉียงใต้ ศูนย์กลางรถไฟทางไกลและรถไฟฟ้าชานเมืองสายสีแดง",
+        "clue_hint": "สถานีรถไฟศูนย์กลางระบบรางที่ใหญ่ที่สุดในอาเซียน"
+      }
+    ],
+    "landmark_count": 1,
+    "game_clues": {
+      "landmark_to_station": {
+        "question": "สถานที่ในภาพคือ 'สถานีกลางกรุงเทพอภิวัฒน์ (Krung Thep Aphiwat Central Terminal)' สถานีรถไฟฟ้าที่ใกล้ที่สุดคือสถานีใด?",
+        "target_landmark": "สถานีกลางกรุงเทพอภิวัฒน์ (Krung Thep Aphiwat Central Terminal)",
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Bang_Sue_Grand_Station_2021.jpg/960px-Bang_Sue_Grand_Station_2021.jpg",
+        "correct_station_th": "สถานีกลางกรุงเทพอภิวัฒน์",
+        "correct_station_en": "Krung Thep Aphiwat Central Terminal Station",
+        "line_color": "สายสีแดงอ่อน",
+        "distance_m": 10,
+        "hint": "สถานีรถไฟศูนย์กลางระบบรางที่ใหญ่ที่สุดในอาเซียน"
+      }
+    },
+    "tags": [
+      "interchange-hub",
+      "mode-interchange",
+      "mode-landmark-to-station",
+      "mode-next-station",
+      "mode-radar",
+      "srt",
+      "terminal-station",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_SRT_LTR_02",
+    "station_name_th": "สถานีบางซ่อน",
+    "station_name_en": "Bang Son Station",
+    "raw_name_th": "บางซ่อน",
+    "line_name": "SRT สายสีแดงอ่อน",
+    "line_color": "สายสีแดงอ่อน",
+    "line_color_hex": "#A51C30",
+    "sequence_order": 2,
+    "prev_station": "สถานีกลางกรุงเทพอภิวัฒน์",
+    "next_station": "สถานีตลิ่งชัน",
+    "interchanges": [
+      "MRT สายสีม่วง"
+    ],
+    "latitude": 13.8197,
+    "longitude": 100.5319,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "interchange-hub",
+      "mode-interchange",
+      "mode-next-station",
+      "mode-radar",
+      "srt",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_SRT_LTR_03",
+    "station_name_th": "สถานีตลิ่งชัน",
+    "station_name_en": "Taling Chan Station",
+    "raw_name_th": "ตลิ่งชัน",
+    "line_name": "SRT สายสีแดงอ่อน",
+    "line_color": "สายสีแดงอ่อน",
+    "line_color_hex": "#A51C30",
+    "sequence_order": 3,
+    "prev_station": "สถานีบางซ่อน",
+    "next_station": null,
+    "interchanges": [],
+    "latitude": 13.7778,
+    "longitude": 100.4556,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "mode-next-station",
+      "mode-radar",
+      "srt",
+      "terminal-station",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_MRT_PNK_01",
+    "station_name_th": "สถานีศูนย์ราชการนนทบุรี",
+    "station_name_en": "Nonthaburi Civic Center Station",
+    "raw_name_th": "ศูนย์ราชการนนทบุรี",
+    "line_name": "MRT สายสีชมพู",
+    "line_color": "สายสีชมพู",
+    "line_color_hex": "#E4007F",
+    "sequence_order": 1,
+    "prev_station": null,
+    "next_station": "สถานีแคราย",
+    "interchanges": [
+      "MRT สายสีม่วง"
+    ],
+    "latitude": 13.86,
+    "longitude": 100.5139,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "interchange-hub",
+      "mode-interchange",
+      "mode-next-station",
+      "mode-radar",
+      "mrt",
+      "terminal-station",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_MRT_PNK_02",
+    "station_name_th": "สถานีแคราย",
+    "station_name_en": "Khae Rai Station",
+    "raw_name_th": "แคราย",
+    "line_name": "MRT สายสีชมพู",
+    "line_color": "สายสีชมพู",
+    "line_color_hex": "#E4007F",
+    "sequence_order": 2,
+    "prev_station": "สถานีศูนย์ราชการนนทบุรี",
+    "next_station": "สถานีสนามบินน้ำ",
+    "interchanges": [],
+    "latitude": 13.8622,
+    "longitude": 100.5217,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "mode-next-station",
+      "mode-radar",
+      "mrt",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_MRT_PNK_03",
+    "station_name_th": "สถานีสนามบินน้ำ",
+    "station_name_en": "Sanambin Nam Station",
+    "raw_name_th": "สนามบินน้ำ",
+    "line_name": "MRT สายสีชมพู",
+    "line_color": "สายสีชมพู",
+    "line_color_hex": "#E4007F",
+    "sequence_order": 3,
+    "prev_station": "สถานีแคราย",
+    "next_station": "สถานีสามัคคี",
+    "interchanges": [],
+    "latitude": 13.8683,
+    "longitude": 100.5261,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "mode-next-station",
+      "mode-radar",
+      "mrt",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_MRT_PNK_04",
+    "station_name_th": "สถานีสามัคคี",
+    "station_name_en": "Samakkhi Station",
+    "raw_name_th": "สามัคคี",
+    "line_name": "MRT สายสีชมพู",
+    "line_color": "สายสีชมพู",
+    "line_color_hex": "#E4007F",
+    "sequence_order": 4,
+    "prev_station": "สถานีสนามบินน้ำ",
+    "next_station": "สถานีกรมชลประทาน",
+    "interchanges": [],
+    "latitude": 13.8789,
+    "longitude": 100.5283,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "mode-next-station",
+      "mode-radar",
+      "mrt",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_MRT_PNK_05",
+    "station_name_th": "สถานีกรมชลประทาน",
+    "station_name_en": "Royal Irrigation Department Station",
+    "raw_name_th": "กรมชลประทาน",
+    "line_name": "MRT สายสีชมพู",
+    "line_color": "สายสีชมพู",
+    "line_color_hex": "#E4007F",
+    "sequence_order": 5,
+    "prev_station": "สถานีสามัคคี",
+    "next_station": "สถานีแยกปากเกร็ด",
+    "interchanges": [],
+    "latitude": 13.8917,
+    "longitude": 100.515,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "mode-next-station",
+      "mode-radar",
+      "mrt",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_MRT_PNK_06",
+    "station_name_th": "สถานีแยกปากเกร็ด",
+    "station_name_en": "Yaek Pak Kret Station",
+    "raw_name_th": "แยกปากเกร็ด",
+    "line_name": "MRT สายสีชมพู",
+    "line_color": "สายสีชมพู",
+    "line_color_hex": "#E4007F",
+    "sequence_order": 6,
+    "prev_station": "สถานีกรมชลประทาน",
+    "next_station": "สถานีเลี่ยงเมืองปากเกร็ด",
+    "interchanges": [],
+    "latitude": 13.9067,
+    "longitude": 100.5017,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "mode-next-station",
+      "mode-radar",
+      "mrt",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_MRT_PNK_07",
+    "station_name_th": "สถานีเลี่ยงเมืองปากเกร็ด",
+    "station_name_en": "Pak Kret Bypass Station",
+    "raw_name_th": "เลี่ยงเมืองปากเกร็ด",
+    "line_name": "MRT สายสีชมพู",
+    "line_color": "สายสีชมพู",
+    "line_color_hex": "#E4007F",
+    "sequence_order": 7,
+    "prev_station": "สถานีแยกปากเกร็ด",
+    "next_station": "สถานีแจ้งวัฒนะ-ปากเกร็ด 28",
+    "interchanges": [],
+    "latitude": 13.91,
+    "longitude": 100.515,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "mode-next-station",
+      "mode-radar",
+      "mrt",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_MRT_PNK_08",
+    "station_name_th": "สถานีแจ้งวัฒนะ-ปากเกร็ด 28",
+    "station_name_en": "Chaeng Watthana-Pak Kret 28 Station",
+    "raw_name_th": "แจ้งวัฒนะ-ปากเกร็ด 28",
+    "line_name": "MRT สายสีชมพู",
+    "line_color": "สายสีชมพู",
+    "line_color_hex": "#E4007F",
+    "sequence_order": 8,
+    "prev_station": "สถานีเลี่ยงเมืองปากเกร็ด",
+    "next_station": "สถานีศรีรัช",
+    "interchanges": [],
+    "latitude": 13.9033,
+    "longitude": 100.53,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "mode-next-station",
+      "mode-radar",
+      "mrt",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_MRT_PNK_09",
+    "station_name_th": "สถานีศรีรัช",
+    "station_name_en": "Si Rat Station",
+    "raw_name_th": "ศรีรัช",
+    "line_name": "MRT สายสีชมพู",
+    "line_color": "สายสีชมพู",
+    "line_color_hex": "#E4007F",
+    "sequence_order": 9,
+    "prev_station": "สถานีแจ้งวัฒนะ-ปากเกร็ด 28",
+    "next_station": "สถานีเมืองทองธานี",
+    "interchanges": [],
+    "latitude": 13.8983,
+    "longitude": 100.545,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "mode-next-station",
+      "mode-radar",
+      "mrt",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_MRT_PNK_10",
+    "station_name_th": "สถานีเมืองทองธานี",
+    "station_name_en": "Muang Thong Thani Station",
+    "raw_name_th": "เมืองทองธานี",
+    "line_name": "MRT สายสีชมพู",
+    "line_color": "สายสีชมพู",
+    "line_color_hex": "#E4007F",
+    "sequence_order": 10,
+    "prev_station": "สถานีศรีรัช",
+    "next_station": "สถานีแจ้งวัฒนะ 14",
+    "interchanges": [],
+    "latitude": 13.895,
+    "longitude": 100.55,
+    "nearby_landmarks": [
+      {
+        "landmark_name": "อิมแพ็ค อารีน่า & ชาเลนเจอร์ (IMPACT Muang Thong Thani)",
+        "landmark_type": "convention_center",
+        "distance_m": 1200,
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Impact_Arena_Hall.jpg/960px-Impact_Arena_Hall.jpg",
+        "description": "ศูนย์การแสดงสินค้าและการประชุมที่ใหญ่ที่สุดในไทย สถานที่จัดคอนเสิร์ตศิลปินระดับโลก",
+        "clue_hint": "ฮอลล์คอนเสิร์ตและศูนย์แสดงสินค้าที่ใหญ่ที่สุดของประเทศบนถนนแจ้งวัฒนะ"
+      }
+    ],
+    "landmark_count": 1,
+    "game_clues": {
+      "landmark_to_station": {
+        "question": "สถานที่ในภาพคือ 'อิมแพ็ค อารีน่า & ชาเลนเจอร์ (IMPACT Muang Thong Thani)' สถานีรถไฟฟ้าที่ใกล้ที่สุดคือสถานีใด?",
+        "target_landmark": "อิมแพ็ค อารีน่า & ชาเลนเจอร์ (IMPACT Muang Thong Thani)",
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Impact_Arena_Hall.jpg/960px-Impact_Arena_Hall.jpg",
+        "correct_station_th": "สถานีเมืองทองธานี",
+        "correct_station_en": "Muang Thong Thani Station",
+        "line_color": "สายสีชมพู",
+        "distance_m": 1200,
+        "hint": "ฮอลล์คอนเสิร์ตและศูนย์แสดงสินค้าที่ใหญ่ที่สุดของประเทศบนถนนแจ้งวัฒนะ"
+      }
+    },
+    "tags": [
+      "mode-landmark-to-station",
+      "mode-next-station",
+      "mode-radar",
+      "mrt",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_MRT_PNK_11",
+    "station_name_th": "สถานีแจ้งวัฒนะ 14",
+    "station_name_en": "Chaeng Watthana 14 Station",
+    "raw_name_th": "แจ้งวัฒนะ 14",
+    "line_name": "MRT สายสีชมพู",
+    "line_color": "สายสีชมพู",
+    "line_color_hex": "#E4007F",
+    "sequence_order": 11,
+    "prev_station": "สถานีเมืองทองธานี",
+    "next_station": "สถานีศูนย์ราชการเฉลิมพระเกียรติ",
+    "interchanges": [],
+    "latitude": 13.8917,
+    "longitude": 100.565,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "mode-next-station",
+      "mode-radar",
+      "mrt",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_MRT_PNK_12",
+    "station_name_th": "สถานีศูนย์ราชการเฉลิมพระเกียรติ",
+    "station_name_en": "Government Complex Station",
+    "raw_name_th": "ศูนย์ราชการเฉลิมพระเกียรติ",
+    "line_name": "MRT สายสีชมพู",
+    "line_color": "สายสีชมพู",
+    "line_color_hex": "#E4007F",
+    "sequence_order": 12,
+    "prev_station": "สถานีแจ้งวัฒนะ 14",
+    "next_station": "สถานีโทรคมนาคมแห่งชาติ",
+    "interchanges": [],
+    "latitude": 13.8883,
+    "longitude": 100.5733,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "mode-next-station",
+      "mode-radar",
+      "mrt",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_MRT_PNK_13",
+    "station_name_th": "สถานีโทรคมนาคมแห่งชาติ",
+    "station_name_en": "National Telecom Station",
+    "raw_name_th": "โทรคมนาคมแห่งชาติ",
+    "line_name": "MRT สายสีชมพู",
+    "line_color": "สายสีชมพู",
+    "line_color_hex": "#E4007F",
+    "sequence_order": 13,
+    "prev_station": "สถานีศูนย์ราชการเฉลิมพระเกียรติ",
+    "next_station": "สถานีหลักสี่",
+    "interchanges": [],
+    "latitude": 13.8867,
+    "longitude": 100.5783,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "mode-next-station",
+      "mode-radar",
+      "mrt",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_MRT_PNK_14",
+    "station_name_th": "สถานีหลักสี่",
+    "station_name_en": "Lak Si Station",
+    "raw_name_th": "หลักสี่",
+    "line_name": "MRT สายสีชมพู",
+    "line_color": "สายสีชมพู",
+    "line_color_hex": "#E4007F",
+    "sequence_order": 14,
+    "prev_station": "สถานีโทรคมนาคมแห่งชาติ",
+    "next_station": "สถานีราชภัฏพระนคร",
+    "interchanges": [
+      "SRT สายสีแดงเข้ม"
+    ],
+    "latitude": 13.8867,
+    "longitude": 100.5819,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "interchange-hub",
+      "mode-interchange",
+      "mode-next-station",
+      "mode-radar",
+      "mrt",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_MRT_PNK_15",
+    "station_name_th": "สถานีราชภัฏพระนคร",
+    "station_name_en": "Phra Nakhon Rajabhat Station",
+    "raw_name_th": "ราชภัฏพระนคร",
+    "line_name": "MRT สายสีชมพู",
+    "line_color": "สายสีชมพู",
+    "line_color_hex": "#E4007F",
+    "sequence_order": 15,
+    "prev_station": "สถานีหลักสี่",
+    "next_station": "สถานีวัดพระศรีมหาธาตุ",
+    "interchanges": [],
+    "latitude": 13.8783,
+    "longitude": 100.59,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "mode-next-station",
+      "mode-radar",
+      "mrt",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_MRT_PNK_16",
+    "station_name_th": "สถานีวัดพระศรีมหาธาตุ",
+    "station_name_en": "Wat Phra Sri Mahathat Station",
+    "raw_name_th": "วัดพระศรีมหาธาตุ",
+    "line_name": "MRT สายสีชมพู",
+    "line_color": "สายสีชมพู",
+    "line_color_hex": "#E4007F",
+    "sequence_order": 16,
+    "prev_station": "สถานีราชภัฏพระนคร",
+    "next_station": "สถานีรามอินทรา 3",
+    "interchanges": [
+      "BTS สายสุขุมวิท"
+    ],
+    "latitude": 13.8752,
+    "longitude": 100.597,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "interchange-hub",
+      "mode-interchange",
+      "mode-next-station",
+      "mode-radar",
+      "mrt",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_MRT_PNK_17",
+    "station_name_th": "สถานีรามอินทรา 3",
+    "station_name_en": "Ram Inthra 3 Station",
+    "raw_name_th": "รามอินทรา 3",
+    "line_name": "MRT สายสีชมพู",
+    "line_color": "สายสีชมพู",
+    "line_color_hex": "#E4007F",
+    "sequence_order": 17,
+    "prev_station": "สถานีวัดพระศรีมหาธาตุ",
+    "next_station": "สถานีลาดปลาเค้า",
+    "interchanges": [],
+    "latitude": 13.8667,
+    "longitude": 100.61,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "mode-next-station",
+      "mode-radar",
+      "mrt",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_MRT_PNK_18",
+    "station_name_th": "สถานีลาดปลาเค้า",
+    "station_name_en": "Lat Pla Khao Station",
+    "raw_name_th": "ลาดปลาเค้า",
+    "line_name": "MRT สายสีชมพู",
+    "line_color": "สายสีชมพู",
+    "line_color_hex": "#E4007F",
+    "sequence_order": 18,
+    "prev_station": "สถานีรามอินทรา 3",
+    "next_station": "สถานีรามอินทรา กม.4",
+    "interchanges": [],
+    "latitude": 13.86,
+    "longitude": 100.6217,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "mode-next-station",
+      "mode-radar",
+      "mrt",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_MRT_PNK_19",
+    "station_name_th": "สถานีรามอินทรา กม.4",
+    "station_name_en": "Ram Inthra Kor Mor 4 Station",
+    "raw_name_th": "รามอินทรา กม.4",
+    "line_name": "MRT สายสีชมพู",
+    "line_color": "สายสีชมพู",
+    "line_color_hex": "#E4007F",
+    "sequence_order": 19,
+    "prev_station": "สถานีลาดปลาเค้า",
+    "next_station": "สถานีมัยลาภ",
+    "interchanges": [],
+    "latitude": 13.855,
+    "longitude": 100.6333,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "mode-next-station",
+      "mode-radar",
+      "mrt",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_MRT_PNK_20",
+    "station_name_th": "สถานีมัยลาภ",
+    "station_name_en": "Maiyalap Station",
+    "raw_name_th": "มัยลาภ",
+    "line_name": "MRT สายสีชมพู",
+    "line_color": "สายสีชมพู",
+    "line_color_hex": "#E4007F",
+    "sequence_order": 20,
+    "prev_station": "สถานีรามอินทรา กม.4",
+    "next_station": "สถานีวัชรพล",
+    "interchanges": [],
+    "latitude": 13.8517,
+    "longitude": 100.6417,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "mode-next-station",
+      "mode-radar",
+      "mrt",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_MRT_PNK_21",
+    "station_name_th": "สถานีวัชรพล",
+    "station_name_en": "Watcharaphon Station",
+    "raw_name_th": "วัชรพล",
+    "line_name": "MRT สายสีชมพู",
+    "line_color": "สายสีชมพู",
+    "line_color_hex": "#E4007F",
+    "sequence_order": 21,
+    "prev_station": "สถานีมัยลาภ",
+    "next_station": "สถานีรามอินทรา กม.6",
+    "interchanges": [],
+    "latitude": 13.85,
+    "longitude": 100.65,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "mode-next-station",
+      "mode-radar",
+      "mrt",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_MRT_PNK_22",
+    "station_name_th": "สถานีรามอินทรา กม.6",
+    "station_name_en": "Ram Inthra Kor Mor 6 Station",
+    "raw_name_th": "รามอินทรา กม.6",
+    "line_name": "MRT สายสีชมพู",
+    "line_color": "สายสีชมพู",
+    "line_color_hex": "#E4007F",
+    "sequence_order": 22,
+    "prev_station": "สถานีวัชรพล",
+    "next_station": "สถานีคู้บอน",
+    "interchanges": [],
+    "latitude": 13.8483,
+    "longitude": 100.66,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "mode-next-station",
+      "mode-radar",
+      "mrt",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_MRT_PNK_23",
+    "station_name_th": "สถานีคู้บอน",
+    "station_name_en": "Khu Bon Station",
+    "raw_name_th": "คู้บอน",
+    "line_name": "MRT สายสีชมพู",
+    "line_color": "สายสีชมพู",
+    "line_color_hex": "#E4007F",
+    "sequence_order": 23,
+    "prev_station": "สถานีรามอินทรา กม.6",
+    "next_station": "สถานีรามอินทรา กม.9",
+    "interchanges": [],
+    "latitude": 13.845,
+    "longitude": 100.67,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "mode-next-station",
+      "mode-radar",
+      "mrt",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_MRT_PNK_24",
+    "station_name_th": "สถานีรามอินทรา กม.9",
+    "station_name_en": "Ram Inthra Kor Mor 9 Station",
+    "raw_name_th": "รามอินทรา กม.9",
+    "line_name": "MRT สายสีชมพู",
+    "line_color": "สายสีชมพู",
+    "line_color_hex": "#E4007F",
+    "sequence_order": 24,
+    "prev_station": "สถานีคู้บอน",
+    "next_station": "สถานีวงแหวนรามอินทรา",
+    "interchanges": [],
+    "latitude": 13.8333,
+    "longitude": 100.68,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "mode-next-station",
+      "mode-radar",
+      "mrt",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_MRT_PNK_25",
+    "station_name_th": "สถานีวงแหวนรามอินทรา",
+    "station_name_en": "Outer Ring Road - Ram Inthra Station",
+    "raw_name_th": "วงแหวนรามอินทรา",
+    "line_name": "MRT สายสีชมพู",
+    "line_color": "สายสีชมพู",
+    "line_color_hex": "#E4007F",
+    "sequence_order": 25,
+    "prev_station": "สถานีรามอินทรา กม.9",
+    "next_station": "สถานีนพรัตน์",
+    "interchanges": [],
+    "latitude": 13.825,
+    "longitude": 100.69,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "mode-next-station",
+      "mode-radar",
+      "mrt",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_MRT_PNK_26",
+    "station_name_th": "สถานีนพรัตน์",
+    "station_name_en": "Nopparat Station",
+    "raw_name_th": "นพรัตน์",
+    "line_name": "MRT สายสีชมพู",
+    "line_color": "สายสีชมพู",
+    "line_color_hex": "#E4007F",
+    "sequence_order": 26,
+    "prev_station": "สถานีวงแหวนรามอินทรา",
+    "next_station": "สถานีบางชัน",
+    "interchanges": [],
+    "latitude": 13.8183,
+    "longitude": 100.7,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "mode-next-station",
+      "mode-radar",
+      "mrt",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_MRT_PNK_27",
+    "station_name_th": "สถานีบางชัน",
+    "station_name_en": "Bang Chan Station",
+    "raw_name_th": "บางชัน",
+    "line_name": "MRT สายสีชมพู",
+    "line_color": "สายสีชมพู",
+    "line_color_hex": "#E4007F",
+    "sequence_order": 27,
+    "prev_station": "สถานีนพรัตน์",
+    "next_station": "สถานีเศรษฐบุตรบำเพ็ญ",
+    "interchanges": [],
+    "latitude": 13.815,
+    "longitude": 100.71,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "mode-next-station",
+      "mode-radar",
+      "mrt",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_MRT_PNK_28",
+    "station_name_th": "สถานีเศรษฐบุตรบำเพ็ญ",
+    "station_name_en": "Setthabutbamphen Station",
+    "raw_name_th": "เศรษฐบุตรบำเพ็ญ",
+    "line_name": "MRT สายสีชมพู",
+    "line_color": "สายสีชมพู",
+    "line_color_hex": "#E4007F",
+    "sequence_order": 28,
+    "prev_station": "สถานีบางชัน",
+    "next_station": "สถานีตลาดมีนบุรี",
+    "interchanges": [],
+    "latitude": 13.8133,
+    "longitude": 100.72,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "mode-next-station",
+      "mode-radar",
+      "mrt",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_MRT_PNK_29",
+    "station_name_th": "สถานีตลาดมีนบุรี",
+    "station_name_en": "Min Buri Market Station",
+    "raw_name_th": "ตลาดมีนบุรี",
+    "line_name": "MRT สายสีชมพู",
+    "line_color": "สายสีชมพู",
+    "line_color_hex": "#E4007F",
+    "sequence_order": 29,
+    "prev_station": "สถานีเศรษฐบุตรบำเพ็ญ",
+    "next_station": "สถานีมีนบุรี",
+    "interchanges": [],
+    "latitude": 13.8117,
+    "longitude": 100.73,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "mode-next-station",
+      "mode-radar",
+      "mrt",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_MRT_PNK_30",
+    "station_name_th": "สถานีมีนบุรี",
+    "station_name_en": "Min Buri Station",
+    "raw_name_th": "มีนบุรี",
+    "line_name": "MRT สายสีชมพู",
+    "line_color": "สายสีชมพู",
+    "line_color_hex": "#E4007F",
+    "sequence_order": 30,
+    "prev_station": "สถานีตลาดมีนบุรี",
+    "next_station": null,
+    "interchanges": [],
+    "latitude": 13.81,
+    "longitude": 100.74,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "mode-next-station",
+      "mode-radar",
+      "mrt",
+      "terminal-station",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_MRT_YLW_01",
+    "station_name_th": "สถานีลาดพร้าว",
+    "station_name_en": "Lat Phrao Station",
+    "raw_name_th": "ลาดพร้าว",
+    "line_name": "MRT สายสีเหลือง",
+    "line_color": "สายสีเหลือง",
+    "line_color_hex": "#FFD100",
+    "sequence_order": 1,
+    "prev_station": null,
+    "next_station": "สถานีภาวนา",
+    "interchanges": [
+      "MRT สายสีน้ำเงิน"
+    ],
+    "latitude": 13.8067,
+    "longitude": 100.5728,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "interchange-hub",
+      "mode-interchange",
+      "mode-next-station",
+      "mode-radar",
+      "mrt",
+      "terminal-station",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_MRT_YLW_02",
+    "station_name_th": "สถานีภาวนา",
+    "station_name_en": "Phawana Station",
+    "raw_name_th": "ภาวนา",
+    "line_name": "MRT สายสีเหลือง",
+    "line_color": "สายสีเหลือง",
+    "line_color_hex": "#FFD100",
+    "sequence_order": 2,
+    "prev_station": "สถานีลาดพร้าว",
+    "next_station": "สถานีโชคชัย 4",
+    "interchanges": [],
+    "latitude": 13.8017,
+    "longitude": 100.5833,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "mode-next-station",
+      "mode-radar",
+      "mrt",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_MRT_YLW_03",
+    "station_name_th": "สถานีโชคชัย 4",
+    "station_name_en": "Chok Chai 4 Station",
+    "raw_name_th": "โชคชัย 4",
+    "line_name": "MRT สายสีเหลือง",
+    "line_color": "สายสีเหลือง",
+    "line_color_hex": "#FFD100",
+    "sequence_order": 3,
+    "prev_station": "สถานีภาวนา",
+    "next_station": "สถานีลาดพร้าว 71",
+    "interchanges": [],
+    "latitude": 13.7983,
+    "longitude": 100.595,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "mode-next-station",
+      "mode-radar",
+      "mrt",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_MRT_YLW_04",
+    "station_name_th": "สถานีลาดพร้าว 71",
+    "station_name_en": "Lat Phrao 71 Station",
+    "raw_name_th": "ลาดพร้าว 71",
+    "line_name": "MRT สายสีเหลือง",
+    "line_color": "สายสีเหลือง",
+    "line_color_hex": "#FFD100",
+    "sequence_order": 4,
+    "prev_station": "สถานีโชคชัย 4",
+    "next_station": "สถานีลาดพร้าว 83",
+    "interchanges": [],
+    "latitude": 13.795,
+    "longitude": 100.6067,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "mode-next-station",
+      "mode-radar",
+      "mrt",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_MRT_YLW_05",
+    "station_name_th": "สถานีลาดพร้าว 83",
+    "station_name_en": "Lat Phrao 83 Station",
+    "raw_name_th": "ลาดพร้าว 83",
+    "line_name": "MRT สายสีเหลือง",
+    "line_color": "สายสีเหลือง",
+    "line_color_hex": "#FFD100",
+    "sequence_order": 5,
+    "prev_station": "สถานีลาดพร้าว 71",
+    "next_station": "สถานีมหาดไทย",
+    "interchanges": [],
+    "latitude": 13.7883,
+    "longitude": 100.6183,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "mode-next-station",
+      "mode-radar",
+      "mrt",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_MRT_YLW_06",
+    "station_name_th": "สถานีมหาดไทย",
+    "station_name_en": "Mahat Thai Station",
+    "raw_name_th": "มหาดไทย",
+    "line_name": "MRT สายสีเหลือง",
+    "line_color": "สายสีเหลือง",
+    "line_color_hex": "#FFD100",
+    "sequence_order": 6,
+    "prev_station": "สถานีลาดพร้าว 83",
+    "next_station": "สถานีลาดพร้าว 101",
+    "interchanges": [],
+    "latitude": 13.7817,
+    "longitude": 100.6283,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "mode-next-station",
+      "mode-radar",
+      "mrt",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_MRT_YLW_07",
+    "station_name_th": "สถานีลาดพร้าว 101",
+    "station_name_en": "Lat Phrao 101 Station",
+    "raw_name_th": "ลาดพร้าว 101",
+    "line_name": "MRT สายสีเหลือง",
+    "line_color": "สายสีเหลือง",
+    "line_color_hex": "#FFD100",
+    "sequence_order": 7,
+    "prev_station": "สถานีมหาดไทย",
+    "next_station": "สถานีบางกะปิ",
+    "interchanges": [],
+    "latitude": 13.775,
+    "longitude": 100.635,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "mode-next-station",
+      "mode-radar",
+      "mrt",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_MRT_YLW_08",
+    "station_name_th": "สถานีบางกะปิ",
+    "station_name_en": "Bang Kapi Station",
+    "raw_name_th": "บางกะปิ",
+    "line_name": "MRT สายสีเหลือง",
+    "line_color": "สายสีเหลือง",
+    "line_color_hex": "#FFD100",
+    "sequence_order": 8,
+    "prev_station": "สถานีลาดพร้าว 101",
+    "next_station": "สถานีแยกลำสาลี",
+    "interchanges": [],
+    "latitude": 13.7683,
+    "longitude": 100.6433,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "mode-next-station",
+      "mode-radar",
+      "mrt",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_MRT_YLW_09",
+    "station_name_th": "สถานีแยกลำสาลี",
+    "station_name_en": "Yaek Lam Sali Station",
+    "raw_name_th": "แยกลำสาลี",
+    "line_name": "MRT สายสีเหลือง",
+    "line_color": "สายสีเหลือง",
+    "line_color_hex": "#FFD100",
+    "sequence_order": 9,
+    "prev_station": "สถานีบางกะปิ",
+    "next_station": "สถานีศรีกรีฑา",
+    "interchanges": [],
+    "latitude": 13.7617,
+    "longitude": 100.645,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "mode-next-station",
+      "mode-radar",
+      "mrt",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_MRT_YLW_10",
+    "station_name_th": "สถานีศรีกรีฑา",
+    "station_name_en": "Si Kritha Station",
+    "raw_name_th": "ศรีกรีฑา",
+    "line_name": "MRT สายสีเหลือง",
+    "line_color": "สายสีเหลือง",
+    "line_color_hex": "#FFD100",
+    "sequence_order": 10,
+    "prev_station": "สถานีแยกลำสาลี",
+    "next_station": "สถานีพัฒนาการ",
+    "interchanges": [],
+    "latitude": 13.7517,
+    "longitude": 100.645,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "mode-next-station",
+      "mode-radar",
+      "mrt",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_MRT_YLW_11",
+    "station_name_th": "สถานีพัฒนาการ",
+    "station_name_en": "Phatthanakan Station",
+    "raw_name_th": "พัฒนาการ",
+    "line_name": "MRT สายสีเหลือง",
+    "line_color": "สายสีเหลือง",
+    "line_color_hex": "#FFD100",
+    "sequence_order": 11,
+    "prev_station": "สถานีศรีกรีฑา",
+    "next_station": "สถานีกลันตัน",
+    "interchanges": [],
+    "latitude": 13.7417,
+    "longitude": 100.645,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "mode-next-station",
+      "mode-radar",
+      "mrt",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_MRT_YLW_12",
+    "station_name_th": "สถานีกลันตัน",
+    "station_name_en": "Kalantan Station",
+    "raw_name_th": "กลันตัน",
+    "line_name": "MRT สายสีเหลือง",
+    "line_color": "สายสีเหลือง",
+    "line_color_hex": "#FFD100",
+    "sequence_order": 12,
+    "prev_station": "สถานีพัฒนาการ",
+    "next_station": "สถานีศรีนุช",
+    "interchanges": [],
+    "latitude": 13.7317,
+    "longitude": 100.645,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "mode-next-station",
+      "mode-radar",
+      "mrt",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_MRT_YLW_13",
+    "station_name_th": "สถานีศรีนุช",
+    "station_name_en": "Si Nut Station",
+    "raw_name_th": "ศรีนุช",
+    "line_name": "MRT สายสีเหลือง",
+    "line_color": "สายสีเหลือง",
+    "line_color_hex": "#FFD100",
+    "sequence_order": 13,
+    "prev_station": "สถานีกลันตัน",
+    "next_station": "สถานีศรีนครินทร์ 38",
+    "interchanges": [],
+    "latitude": 13.7217,
+    "longitude": 100.645,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "mode-next-station",
+      "mode-radar",
+      "mrt",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_MRT_YLW_14",
+    "station_name_th": "สถานีศรีนครินทร์ 38",
+    "station_name_en": "Srinagarindra 38 Station",
+    "raw_name_th": "ศรีนครินทร์ 38",
+    "line_name": "MRT สายสีเหลือง",
+    "line_color": "สายสีเหลือง",
+    "line_color_hex": "#FFD100",
+    "sequence_order": 14,
+    "prev_station": "สถานีศรีนุช",
+    "next_station": "สถานีสวนหลวง ร.๙",
+    "interchanges": [],
+    "latitude": 13.7117,
+    "longitude": 100.645,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "mode-next-station",
+      "mode-radar",
+      "mrt",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_MRT_YLW_15",
+    "station_name_th": "สถานีสวนหลวง ร.๙",
+    "station_name_en": "Suan Luang Rama IX Station",
+    "raw_name_th": "สวนหลวง ร.๙",
+    "line_name": "MRT สายสีเหลือง",
+    "line_color": "สายสีเหลือง",
+    "line_color_hex": "#FFD100",
+    "sequence_order": 15,
+    "prev_station": "สถานีศรีนครินทร์ 38",
+    "next_station": "สถานีศรีอุดม",
+    "interchanges": [],
+    "latitude": 13.6983,
+    "longitude": 100.645,
+    "nearby_landmarks": [
+      {
+        "landmark_name": "สวนหลวง ร.๙ (Suan Luang Rama IX)",
+        "landmark_type": "park",
+        "distance_m": 600,
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Suan_Luang_Rama_IX_2020.jpg/960px-Suan_Luang_Rama_IX_2020.jpg",
+        "description": "สวนสาธารณะและสวนพฤกษศาสตร์ที่ใหญ่ที่สุดในกรุงเทพฯ โดดเด่นด้วยหอรัชมงคลกลางน้ำ",
+        "clue_hint": "สวนสาธารณะที่ใหญ่ที่สุดในกรุงเทพฯ มีหอรัชมงคลสีทองกลางบึงน้ำใหญ่"
+      },
+      {
+        "landmark_name": "ซีคอนสแควร์ ศรีนครินทร์ (Seacon Square)",
+        "landmark_type": "shopping_mall",
+        "distance_m": 80,
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Seacon_Square_Srinakarin.jpg/960px-Seacon_Square_Srinakarin.jpg",
+        "description": "ศูนย์การค้าขนาดใหญ่บนถนนศรีนครินทร์ แหล่งช้อปปิ้ง สวนสนุก และตลาดนัดรถไฟศรีนครินทร์",
+        "clue_hint": "ห้างใหญ่ถนนศรีนครินทร์ เชื่อมต่อสถานีรถไฟฟ้าสายสีเหลืองโดยตรง"
+      }
+    ],
+    "landmark_count": 2,
+    "game_clues": {
+      "landmark_to_station": {
+        "question": "สถานที่ในภาพคือ 'สวนหลวง ร.๙ (Suan Luang Rama IX)' สถานีรถไฟฟ้าที่ใกล้ที่สุดคือสถานีใด?",
+        "target_landmark": "สวนหลวง ร.๙ (Suan Luang Rama IX)",
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Suan_Luang_Rama_IX_2020.jpg/960px-Suan_Luang_Rama_IX_2020.jpg",
+        "correct_station_th": "สถานีสวนหลวง ร.๙",
+        "correct_station_en": "Suan Luang Rama IX Station",
+        "line_color": "สายสีเหลือง",
+        "distance_m": 600,
+        "hint": "สวนสาธารณะที่ใหญ่ที่สุดในกรุงเทพฯ มีหอรัชมงคลสีทองกลางบึงน้ำใหญ่"
+      }
+    },
+    "tags": [
+      "mode-landmark-to-station",
+      "mode-next-station",
+      "mode-radar",
+      "mrt",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_MRT_YLW_16",
+    "station_name_th": "สถานีศรีอุดม",
+    "station_name_en": "Si Udom Station",
+    "raw_name_th": "ศรีอุดม",
+    "line_name": "MRT สายสีเหลือง",
+    "line_color": "สายสีเหลือง",
+    "line_color_hex": "#FFD100",
+    "sequence_order": 16,
+    "prev_station": "สถานีสวนหลวง ร.๙",
+    "next_station": "สถานีศรีเอี่ยม",
+    "interchanges": [],
+    "latitude": 13.685,
+    "longitude": 100.645,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "mode-next-station",
+      "mode-radar",
+      "mrt",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_MRT_YLW_17",
+    "station_name_th": "สถานีศรีเอี่ยม",
+    "station_name_en": "Si Iam Station",
+    "raw_name_th": "ศรีเอี่ยม",
+    "line_name": "MRT สายสีเหลือง",
+    "line_color": "สายสีเหลือง",
+    "line_color_hex": "#FFD100",
+    "sequence_order": 17,
+    "prev_station": "สถานีศรีอุดม",
+    "next_station": "สถานีศรีลาซาล",
+    "interchanges": [],
+    "latitude": 13.6717,
+    "longitude": 100.645,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "mode-next-station",
+      "mode-radar",
+      "mrt",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_MRT_YLW_18",
+    "station_name_th": "สถานีศรีลาซาล",
+    "station_name_en": "Si La Salle Station",
+    "raw_name_th": "ศรีลาซาล",
+    "line_name": "MRT สายสีเหลือง",
+    "line_color": "สายสีเหลือง",
+    "line_color_hex": "#FFD100",
+    "sequence_order": 18,
+    "prev_station": "สถานีศรีเอี่ยม",
+    "next_station": "สถานีศรีแบริ่ง",
+    "interchanges": [],
+    "latitude": 13.6558,
+    "longitude": 100.6458,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "mode-next-station",
+      "mode-radar",
+      "mrt",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_MRT_YLW_19",
+    "station_name_th": "สถานีศรีแบริ่ง",
+    "station_name_en": "Si Bearing Station",
+    "raw_name_th": "ศรีแบริ่ง",
+    "line_name": "MRT สายสีเหลือง",
+    "line_color": "สายสีเหลือง",
+    "line_color_hex": "#FFD100",
+    "sequence_order": 19,
+    "prev_station": "สถานีศรีลาซาล",
+    "next_station": "สถานีศรีด่าน",
+    "interchanges": [],
+    "latitude": 13.645,
+    "longitude": 100.6417,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "mode-next-station",
+      "mode-radar",
+      "mrt",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_MRT_YLW_20",
+    "station_name_th": "สถานีศรีด่าน",
+    "station_name_en": "Si Dan Station",
+    "raw_name_th": "ศรีด่าน",
+    "line_name": "MRT สายสีเหลือง",
+    "line_color": "สายสีเหลือง",
+    "line_color_hex": "#FFD100",
+    "sequence_order": 20,
+    "prev_station": "สถานีศรีแบริ่ง",
+    "next_station": "สถานีศรีเทพา",
+    "interchanges": [],
+    "latitude": 13.6344,
+    "longitude": 100.6358,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "mode-next-station",
+      "mode-radar",
+      "mrt",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_MRT_YLW_21",
+    "station_name_th": "สถานีศรีเทพา",
+    "station_name_en": "Si Thepha Station",
+    "raw_name_th": "ศรีเทพา",
+    "line_name": "MRT สายสีเหลือง",
+    "line_color": "สายสีเหลือง",
+    "line_color_hex": "#FFD100",
+    "sequence_order": 21,
+    "prev_station": "สถานีศรีด่าน",
+    "next_station": "สถานีทิพวัล",
+    "interchanges": [],
+    "latitude": 13.6275,
+    "longitude": 100.6264,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "mode-next-station",
+      "mode-radar",
+      "mrt",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_MRT_YLW_22",
+    "station_name_th": "สถานีทิพวัล",
+    "station_name_en": "Thipphawan Station",
+    "raw_name_th": "ทิพวัล",
+    "line_name": "MRT สายสีเหลือง",
+    "line_color": "สายสีเหลือง",
+    "line_color_hex": "#FFD100",
+    "sequence_order": 22,
+    "prev_station": "สถานีศรีเทพา",
+    "next_station": "สถานีสำโรง",
+    "interchanges": [],
+    "latitude": 13.6289,
+    "longitude": 100.6103,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "mode-next-station",
+      "mode-radar",
+      "mrt",
+      "transit"
+    ]
+  },
+  {
+    "station_id": "TR_MRT_YLW_23",
+    "station_name_th": "สถานีสำโรง",
+    "station_name_en": "Samrong Station",
+    "raw_name_th": "สำโรง",
+    "line_name": "MRT สายสีเหลือง",
+    "line_color": "สายสีเหลือง",
+    "line_color_hex": "#FFD100",
+    "sequence_order": 23,
+    "prev_station": "สถานีทิพวัล",
+    "next_station": null,
+    "interchanges": [
+      "BTS สายสุขุมวิท"
+    ],
+    "latitude": 13.6475,
+    "longitude": 100.596,
+    "nearby_landmarks": [],
+    "landmark_count": 0,
+    "game_clues": {},
+    "tags": [
+      "interchange-hub",
+      "mode-interchange",
+      "mode-next-station",
+      "mode-radar",
+      "mrt",
+      "terminal-station",
+      "transit"
+    ]
+  }
+]

@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<html lang="th" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🎵 Music Curator - คัดกรองเพลง & ตรวจสอบปัญหา Master Data</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: { 500: '#6366f1', 600: '#4f46e5', 700: '#4338ca' }
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    .card-enter { animation: scaleIn 0.2s cubic-bezier(0.16, 1, 0.3, 1); }
+    @keyframes scaleIn {
+      from { opacity: 0; transform: scale(0.96) translateY(10px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col selection:bg-indigo-500 selection:text-white">
+
+  <!-- TOP NAVBAR -->
+  <header class="bg-slate-900/80 backdrop-blur-md border-b border-slate-800 sticky top-0 z-50 px-4 lg:px-8 py-3">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 to-purple-600 flex items-center justify-center shadow-lg shadow-indigo-500/20">
+          <i class="fa-solid fa-headphones text-lg"></i>
+        </div>
+        <div>
+          <h1 class="font-bold text-lg leading-tight flex items-center gap-2">
+            Music Master Data Curator
+            <span class="text-xs bg-indigo-500/20 text-indigo-400 border border-indigo-500/30 px-2 py-0.5 rounded-full font-medium">1,260 เพลง</span>
+          </h1>
+          <p class="text-xs text-slate-400">ฟังพรีวิว 30 วิ + คัดเพลงที่ไม่รู้จักออก + บันทึกมาร์กปัญหา / แก้ไขชื่อเพลง</p>
+        </div>
+      </div>
+
+      <!-- COUNTERS & ACTIONS -->
+      <div class="flex items-center gap-3">
+        <!-- STATS PILLS -->
+        <div class="hidden sm:flex items-center gap-2 text-xs font-semibold bg-slate-950 px-3 py-1.5 rounded-lg border border-slate-800">
+          <span class="text-slate-400">คงเหลือ: <span id="stat-kept" class="text-emerald-400 text-sm font-bold">1,260</span></span>
+          <span class="text-slate-600">|</span>
+          <span class="text-slate-400">คัดออก: <span id="stat-excluded" class="text-rose-400 text-sm font-bold">0</span></span>
+          <span class="text-slate-600">|</span>
+          <span class="text-slate-400">มีปัญหา/แก้ไข: <span id="stat-issues" class="text-amber-400 text-sm font-bold">0</span></span>
+        </div>
+
+        <!-- VIEW TOGGLE -->
+        <div class="flex bg-slate-800 p-1 rounded-lg border border-slate-700 text-xs">
+          <button id="btn-mode-card" onclick="setViewMode('card')" class="px-3 py-1 rounded-md font-medium transition bg-indigo-600 text-white shadow-sm flex items-center gap-1.5">
+            <i class="fa-solid fa-id-card"></i> คัดไว (Card)
+          </button>
+          <button id="btn-mode-table" onclick="setViewMode('table')" class="px-3 py-1 rounded-md font-medium transition text-slate-400 hover:text-white flex items-center gap-1.5">
+            <i class="fa-solid fa-list-check"></i> ตาราง (Table)
+          </button>
+        </div>
+
+        <!-- SAVE BUTTON -->
+        <button onclick="saveChanges()" id="btn-save" class="bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-2 rounded-lg font-bold text-xs flex items-center gap-2 transition shadow-lg shadow-emerald-600/20 active:scale-95">
+          <i class="fa-solid fa-floppy-disk"></i> บันทึกลงไฟล์ Master Data
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <main class="flex-1 max-w-7xl mx-auto w-full p-4 lg:p-8 flex flex-col">
+
+    <!-- 1. SPEED CARD VIEW -->
+    <div id="view-card" class="flex-1 flex flex-col items-center justify-center py-2">
+      <div class="w-full max-w-xl">
+
+        <!-- CARD SETTINGS & SHORTCUTS HELP -->
+        <div class="flex items-center justify-between text-xs text-slate-400 mb-2 px-1">
+          <div class="flex items-center gap-3">
+            <label class="flex items-center gap-2 cursor-pointer select-none">
+              <input type="checkbox" id="auto-play-toggle" checked class="w-4 h-4 rounded text-indigo-600 focus:ring-0 bg-slate-800 border-slate-700">
+              <span>เล่นเสียงอัตโนมัติ (Auto-play)</span>
+            </label>
+            <span class="text-slate-600">•</span>
+            <span id="card-progress">เพลงที่ 1 / 757</span>
+          </div>
+
+          <div class="hidden sm:flex items-center gap-2 text-slate-400 text-[11px]">
+            <kbd class="px-1.5 py-0.5 bg-slate-800 border border-slate-700 rounded text-[10px]">←</kbd> คัดออก
+            <kbd class="px-1.5 py-0.5 bg-slate-800 border border-slate-700 rounded text-[10px]">Space</kbd> ฟัง/หยุด
+            <kbd class="px-1.5 py-0.5 bg-slate-800 border border-slate-700 rounded text-[10px]">→</kbd> เก็บไว้
+            <kbd class="px-1.5 py-0.5 bg-amber-900/60 border border-amber-700/80 text-amber-300 rounded text-[10px]">M</kbd> มาร์กปัญหา
+          </div>
+        </div>
+
+        <!-- JUMP & NAVIGATION TOOLBAR (INDEX & ARTIST SELECTOR) -->
+        <div class="bg-slate-900/95 border border-slate-800 p-2.5 rounded-2xl mb-3 flex flex-wrap items-center justify-between gap-2 shadow-xl text-xs">
+          <!-- Jump to Index -->
+          <div class="flex items-center gap-1.5">
+            <span class="text-slate-400 font-semibold flex items-center gap-1">
+              <i class="fa-solid fa-arrow-right-to-bracket text-indigo-400"></i> ไปที่:
+            </span>
+            <div class="flex items-center gap-1">
+              <span class="text-slate-500 text-[11px]">#</span>
+              <input type="number" id="jump-index-input" min="1" max="1000" placeholder="ลำดับ" 
+                     class="w-16 bg-slate-950 border border-slate-700 rounded-lg px-2 py-1 text-center text-xs text-white focus:outline-none focus:border-indigo-500 font-mono"
+                     onkeydown="if(event.key === 'Enter') handleJumpToIndex()">
+              <span id="jump-total-text" class="text-slate-500 text-[11px]">/ 757</span>
+              <button onclick="handleJumpToIndex()" class="bg-indigo-600 hover:bg-indigo-500 text-white px-2.5 py-1 rounded-lg text-xs font-semibold transition flex items-center gap-1">
+                ไป
+              </button>
+            </div>
+          </div>
+
+          <!-- Fast Step Buttons -->
+          <div class="flex items-center gap-1">
+            <button onclick="stepIndex(-50)" title="ถอยหลัง 50 เพลง" class="bg-slate-950 hover:bg-slate-800 text-slate-300 px-2 py-1 rounded-lg border border-slate-800 text-[11px] font-mono transition">« -50</button>
+            <button onclick="stepIndex(-10)" title="ถอยหลัง 10 เพลง" class="bg-slate-950 hover:bg-slate-800 text-slate-300 px-2 py-1 rounded-lg border border-slate-800 text-[11px] font-mono transition">‹ -10</button>
+            <button onclick="stepIndex(10)" title="ไปข้างหน้า 10 เพลง" class="bg-slate-950 hover:bg-slate-800 text-slate-300 px-2 py-1 rounded-lg border border-slate-800 text-[11px] font-mono transition">+10 ›</button>
+            <button onclick="stepIndex(50)" title="ไปข้างหน้า 50 เพลง" class="bg-slate-950 hover:bg-slate-800 text-slate-300 px-2 py-1 rounded-lg border border-slate-800 text-[11px] font-mono transition">+50 »</button>
+          </div>
+
+          <!-- Jump to Artist Dropdown -->
+          <div class="flex items-center gap-1.5 flex-1 min-w-[170px] sm:max-w-[210px]">
+            <select id="jump-artist-select" onchange="jumpToArtist(this.value)" class="bg-slate-950 border border-slate-700 rounded-lg px-2 py-1 text-xs text-slate-200 focus:outline-none focus:border-indigo-500 w-full truncate">
+              <option value="">🎯 ข้ามไปหาศิลปิน...</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- MAIN INTERACTIVE CARD -->
+        <div id="song-card" class="card-enter bg-slate-900 border border-slate-800 rounded-3xl overflow-hidden shadow-2xl relative flex flex-col">
+
+          <!-- COVER IMAGE & BADGES -->
+          <div class="relative w-full aspect-video sm:aspect-[16/10] bg-slate-950 overflow-hidden flex items-center justify-center group">
+            <img id="card-cover" src="" alt="Album Artwork" class="w-full h-full object-cover transition duration-300 group-hover:scale-105">
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/40 to-transparent"></div>
+
+            <!-- AUDIO CONTROLS OVERLAY -->
+            <button onclick="toggleAudio()" class="absolute w-16 h-16 rounded-full bg-indigo-600/90 hover:bg-indigo-500 text-white flex items-center justify-center text-2xl shadow-xl backdrop-blur-md transition transform active:scale-95 group-hover:scale-110">
+              <i id="audio-play-icon" class="fa-solid fa-play ml-1"></i>
+            </button>
+
+            <!-- BADGES AT TOP -->
+            <div class="absolute top-4 left-4 flex flex-wrap gap-2">
+              <span id="card-lang" class="bg-indigo-950/80 border border-indigo-500/40 text-indigo-300 text-xs px-2.5 py-1 rounded-full font-semibold">T-Pop</span>
+              <span id="card-era" class="bg-purple-950/80 border border-purple-500/40 text-purple-300 text-xs px-2.5 py-1 rounded-full font-semibold">2010s</span>
+            </div>
+
+            <!-- AUDIO DURATION BADGE -->
+            <div class="absolute top-4 right-4 bg-black/60 backdrop-blur-md px-2.5 py-1 rounded-full text-xs font-mono flex items-center gap-1.5">
+              <div class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></div>
+              <span>Preview 30s</span>
+            </div>
+          </div>
+
+          <!-- SONG INFO DETAILS -->
+          <div class="p-6 flex flex-col gap-3.5">
+            <div>
+              <p id="card-artist" class="text-indigo-400 font-bold text-sm tracking-wide uppercase mb-1">Bodyslam</p>
+              <div class="flex items-center justify-between gap-2">
+                <h2 id="card-title" class="text-2xl sm:text-3xl font-extrabold text-white leading-tight">ความรัก</h2>
+                <!-- QUICK EDIT TITLE BUTTON -->
+                <button onclick="focusTitleEditor()" title="คลิกเพื่อแก้ไขชื่อเพลง" class="text-xs bg-slate-800 hover:bg-slate-700 text-slate-300 px-2 py-1 rounded-lg border border-slate-700 transition flex items-center gap-1">
+                  <i class="fa-solid fa-pen text-[10px]"></i> แก้ชื่อ
+                </button>
+              </div>
+            </div>
+
+            <!-- THAI WITH LATIN-ONLY TITLE ALERT BADGE -->
+            <div id="card-thai-eng-alert" class="hidden bg-amber-950/40 border border-amber-600/50 rounded-xl p-2.5 flex items-center justify-between gap-2 text-xs text-amber-300">
+              <div class="flex items-center gap-2">
+                <i class="fa-solid fa-triangle-exclamation text-amber-400"></i>
+                <span><strong>ตรวจพบ:</strong> เป็นเพลงไทยแต่ชื่อเพลงเป็นภาษาอังกฤษ</span>
+              </div>
+              <button onclick="addQuickIssue('🇹🇭 เพลงไทยแต่ชื่อเป็น Eng')" class="bg-amber-600 hover:bg-amber-500 text-black font-bold px-2.5 py-1 rounded-lg text-[11px] transition">
+                มาร์กโน้ตนี้ทันที
+              </button>
+            </div>
+
+            <!-- LYRICS HOOK (IF AVAILABLE) -->
+            <div id="card-lyrics-box" class="bg-slate-950/70 border border-slate-800/80 rounded-xl p-3 text-xs text-slate-300 leading-relaxed font-sans">
+              <p class="text-slate-500 font-bold text-[10px] uppercase tracking-wider mb-0.5 flex items-center gap-1">
+                <i class="fa-solid fa-music text-indigo-400"></i> ท่อนฮุก (Hook):
+              </p>
+              <p id="card-hook" class="italic">"เมื่อก่อนเคยรักมากเท่าไหร่ มันยังคงรักมากเท่านั้น..."</p>
+            </div>
+
+            <!-- AUDIO ELEMENT (HIDDEN) -->
+            <audio id="main-audio" preload="auto" onended="onAudioEnded()" ontimeupdate="onAudioProgress()"></audio>
+
+            <!-- AUDIO PROGRESS SLIDER -->
+            <div class="flex items-center gap-3">
+              <span id="audio-time-cur" class="text-xs font-mono text-slate-400 w-8 text-right">0:00</span>
+              <div class="flex-1 bg-slate-800 rounded-full h-1.5 overflow-hidden cursor-pointer" onclick="seekAudio(event)">
+                <div id="audio-progress-bar" class="bg-indigo-500 h-full w-0 transition-all duration-100"></div>
+              </div>
+              <span id="audio-time-dur" class="text-xs font-mono text-slate-400 w-8">0:30</span>
+            </div>
+
+            <!-- ACTION BUTTONS (DECIDE KEEP / EXCLUDE) -->
+            <div class="grid grid-cols-3 gap-3 pt-1">
+              <!-- EXCLUDE BUTTON (RED) -->
+              <button onclick="handleDecision('exclude')" class="bg-rose-950/50 hover:bg-rose-900/60 border border-rose-700/60 text-rose-300 py-3 px-4 rounded-2xl font-bold text-sm flex flex-col items-center justify-center gap-0.5 transition active:scale-95 shadow-lg shadow-rose-950/30">
+                <div class="flex items-center gap-1.5 text-base text-rose-400">
+                  <i class="fa-solid fa-xmark"></i> <span>ไม่รู้จัก</span>
+                </div>
+                <span class="text-[10px] text-rose-400/60 font-mono">คัดออก (←)</span>
+              </button>
+
+              <!-- SKIP BUTTON (NEUTRAL) -->
+              <button onclick="handleDecision('skip')" class="bg-slate-800 hover:bg-slate-700/80 border border-slate-700 text-slate-300 py-3 px-4 rounded-2xl font-semibold text-sm flex flex-col items-center justify-center gap-0.5 transition active:scale-95">
+                <div class="flex items-center gap-1.5 text-slate-300">
+                  <i class="fa-solid fa-forward-step"></i> <span>ข้ามไปก่อน</span>
+                </div>
+                <span class="text-[10px] text-slate-500 font-mono">(↓)</span>
+              </button>
+
+              <!-- KEEP BUTTON (GREEN) -->
+              <button onclick="handleDecision('keep')" class="bg-emerald-950/50 hover:bg-emerald-900/60 border border-emerald-700/60 text-emerald-300 py-3 px-4 rounded-2xl font-bold text-sm flex flex-col items-center justify-center gap-0.5 transition active:scale-95 shadow-lg shadow-emerald-950/30">
+                <div class="flex items-center gap-1.5 text-base text-emerald-400">
+                  <i class="fa-solid fa-check"></i> <span>รู้จัก</span>
+                </div>
+                <span class="text-[10px] text-emerald-400/60 font-mono">เก็บไว้ (→)</span>
+              </button>
+            </div>
+
+            <!-- UNDO ROW -->
+            <div class="flex items-center justify-between text-xs text-slate-500 px-1">
+              <button onclick="undoLastDecision()" id="btn-undo" class="hover:text-slate-300 transition flex items-center gap-1 text-[11px] disabled:opacity-30 disabled:cursor-not-allowed">
+                <i class="fa-solid fa-rotate-left"></i> ย้อนกลับข้อก่อนหน้า (Z)
+              </button>
+              <span id="decision-status" class="text-xs font-medium"></span>
+            </div>
+
+            <!-- ISSUE REPORTING & TITLE EDITING PANEL -->
+            <div class="border-t border-slate-800/80 pt-2.5 mt-0.5 flex flex-col gap-2">
+              <div class="flex items-center justify-between cursor-pointer select-none" onclick="toggleIssuePanel()">
+                <span class="text-xs font-bold text-amber-400 flex items-center gap-1.5">
+                  <i class="fa-solid fa-triangle-exclamation"></i> บันทึกปัญหา / แก้ไขชื่อเพลง
+                  <span id="badge-has-issue" class="hidden text-[10px] bg-amber-500/20 text-amber-300 border border-amber-500/40 px-2 py-0.5 rounded-full font-bold">มีบันทึกปัญหาแล้ว</span>
+                </span>
+                <span class="text-xs text-slate-400 flex items-center gap-1 text-[11px]">
+                  <span id="issue-panel-toggle-text">เปิดแถบแก้ไข</span>
+                  <i id="icon-issue-chevron" class="fa-solid fa-chevron-down text-[10px] transition duration-200"></i>
+                </span>
+              </div>
+
+              <!-- COLLAPSIBLE CONTENT -->
+              <div id="panel-issue-content" class="hidden flex flex-col gap-2.5 pt-1 text-xs">
+
+                <!-- QUICK ISSUE CHIPS -->
+                <div>
+                  <p class="text-[10px] text-slate-400 mb-1.5 font-bold uppercase tracking-wider">ปุ่มลัดปัญหาที่พบบ่อย (คลิกเพื่อบันทึกทันที):</p>
+                  <div class="flex flex-wrap gap-1.5">
+                    <button onclick="addQuickIssue('🇹🇭 เพลงไทยแต่ชื่อเป็น Eng (ต้องการชื่อไทย)')" class="bg-amber-950/60 hover:bg-amber-900 border border-amber-600/60 text-amber-300 px-2.5 py-1 rounded-lg text-[11px] transition font-medium flex items-center gap-1">
+                      🇹🇭 เพลงไทยแต่ชื่อเป็น Eng
+                    </button>
+                    <button onclick="addQuickIssue('🎵 เนื้อเพลงหรือท่อนฮุกผิด')" class="bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 px-2.5 py-1 rounded-lg text-[11px] transition">
+                      🎵 เนื้อเพลงผิด
+                    </button>
+                    <button onclick="addQuickIssue('🔇 ไฟล์เสียงพรีวิวมีปัญหา/เสียงเบา/กระตุก')" class="bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 px-2.5 py-1 rounded-lg text-[11px] transition">
+                      🔇 เสียงมีปัญหา
+                    </button>
+                    <button onclick="addQuickIssue('🏷️ ข้อมูลศิลปิน/ยุค/แนวเพลงผิด')" class="bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 px-2.5 py-1 rounded-lg text-[11px] transition">
+                      🏷️ ข้อมูลแท็กผิด
+                    </button>
+                  </div>
+                </div>
+
+                <!-- TITLE INLINE EDITOR -->
+                <div class="bg-slate-950/80 p-2.5 rounded-xl border border-slate-800 flex flex-col gap-1.5">
+                  <label class="text-[10px] font-bold text-slate-400 flex items-center justify-between">
+                    <span class="flex items-center gap-1"><i class="fa-solid fa-pen-to-square text-indigo-400"></i> แก้ไขชื่อเพลงโดยตรง (เช่น ใส่ชื่อไทย):</span>
+                    <span id="title-edited-badge" class="hidden text-[10px] text-emerald-400 font-bold">แก้ไขแล้ว</span>
+                  </label>
+                  <div class="flex items-center gap-2">
+                    <input type="text" id="card-edit-title" placeholder="พิมพ์ชื่อเพลงที่ถูกต้องที่นี่..." class="flex-1 bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500">
+                    <button onclick="saveCardTitle()" class="bg-indigo-600 hover:bg-indigo-500 text-white px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1 shrink-0">
+                      <i class="fa-solid fa-check"></i> อัปเดตชื่อ
+                    </button>
+                  </div>
+                </div>
+
+                <!-- ISSUE NOTE TEXTAREA -->
+                <div class="flex flex-col gap-1.5">
+                  <div class="flex items-center justify-between">
+                    <label class="text-[10px] font-bold text-slate-400 flex items-center gap-1">
+                      <i class="fa-solid fa-comment-dots text-amber-400"></i> โน้ตปัญหาที่ต้องแก้ไข:
+                    </label>
+                    <button onclick="clearCardIssue()" id="btn-clear-issue" class="text-[10px] text-slate-500 hover:text-rose-400 transition hidden">
+                      <i class="fa-solid fa-trash"></i> ลบโน้ตนี้
+                    </button>
+                  </div>
+                  <textarea id="card-issue-note" rows="2" placeholder="ระบุสิ่งที่ต้องแก้ไขในเพลงนี้ เช่น 'ชื่อเพลงจริงคือ ยาพิษ' หรือ 'ท่อนฮุกขาดบรรทัดท้าย'..." class="w-full bg-slate-950 border border-slate-800 rounded-xl p-2.5 text-xs text-slate-200 placeholder-slate-600 focus:outline-none focus:border-amber-500"></textarea>
+                  <button onclick="saveCardIssue()" class="bg-amber-600 hover:bg-amber-500 text-black font-bold py-1.5 px-3 rounded-lg text-xs transition self-end flex items-center gap-1">
+                    <i class="fa-solid fa-floppy-disk"></i> บันทึกโน้ตปัญหา
+                  </button>
+                </div>
+
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- 2. TABLE / BATCH VIEW -->
+    <div id="view-table" class="hidden flex-1 flex flex-col gap-4">
+
+      <!-- FILTER BAR -->
+      <div class="bg-slate-900 border border-slate-800 p-4 rounded-2xl flex flex-wrap items-center justify-between gap-4">
+        <div class="flex flex-wrap items-center gap-3 flex-1 min-w-[280px]">
+          <!-- SEARCH -->
+          <div class="relative flex-1 min-w-[180px]">
+            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3 text-slate-500 text-xs"></i>
+            <input type="text" id="filter-search" oninput="applyFilters()" placeholder="ค้นหาชื่อเพลง, ศิลปิน, หรือโน้ตปัญหา..." class="w-full bg-slate-950 border border-slate-800 rounded-xl pl-9 pr-3 py-2 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-indigo-500">
+          </div>
+
+          <!-- ARTIST FILTER -->
+          <select id="filter-artist" onchange="applyFilters()" class="bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-indigo-500">
+            <option value="ALL">ศิลปินทั้งหมด (116 ศิลปิน)</option>
+          </select>
+
+          <!-- LANGUAGE FILTER -->
+          <select id="filter-lang" onchange="applyFilters()" class="bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-indigo-500">
+            <option value="ALL">ทุกภาษา</option>
+            <option value="lang-th">🇹🇭 เพลงไทย (T-Pop / Rock / Indie)</option>
+            <option value="lang-en">🇬🇧 เพลงสากล (Global Pop)</option>
+            <option value="lang-kr">🇰🇷 เพลงเกาหลี (K-Pop)</option>
+          </select>
+
+          <!-- STATUS & ISSUE FILTER (WITH PRESET FOR THAI WITH ENG TITLE) -->
+          <select id="filter-status" onchange="applyFilters()" class="bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-indigo-500">
+            <option value="ALL">สถานะทั้งหมด</option>
+            <option value="EXCLUDED">เฉพาะที่คัดออก ❌</option>
+            <option value="KEPT">เฉพาะที่เก็บไว้ ✅</option>
+            <option value="HAS_ISSUE">⚠️ เฉพาะเพลงที่มาร์กปัญหา</option>
+            <option value="THAI_ENG_ONLY">🇹🇭 เฉพาะเพลงไทยที่ชื่อเป็นภาษาอังกฤษ (62 เพลง)</option>
+          </select>
+        </div>
+
+        <!-- BATCH SELECTION BUTTONS -->
+        <div class="flex items-center gap-2">
+          <button onclick="batchExcludeCurrentFilter()" class="bg-rose-950/60 hover:bg-rose-900 border border-rose-800/80 text-rose-300 text-xs px-3 py-2 rounded-xl transition">
+            คัดออกทั้งหมดที่แสดง
+          </button>
+          <button onclick="batchRestoreCurrentFilter()" class="bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs px-3 py-2 rounded-xl transition">
+            คืนค่าที่แสดงทั้งหมด
+          </button>
+        </div>
+      </div>
+
+      <!-- TABLE CONTAINER -->
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow-xl flex-1 flex flex-col">
+        <div class="overflow-x-auto overflow-y-auto max-h-[620px]">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-slate-950/80 border-b border-slate-800 text-slate-400 font-semibold sticky top-0 backdrop-blur-sm z-10">
+              <tr>
+                <th class="py-3 px-3 w-10 text-center">#</th>
+                <th class="py-3 px-3 w-10 text-center">ฟัง</th>
+                <th class="py-3 px-4 min-w-[180px]">ชื่อเพลง</th>
+                <th class="py-3 px-4 min-w-[140px]">ศิลปิน</th>
+                <th class="py-3 px-3 w-24">ภาษา / ยุค</th>
+                <th class="py-3 px-4 min-w-[200px]">ท่อนฮุก (Hook)</th>
+                <th class="py-3 px-4 min-w-[220px]">⚠️ ปัญหา / บันทึกแก้ไข</th>
+                <th class="py-3 px-4 w-28 text-center">การตัดสินใจ</th>
+              </tr>
+            </thead>
+            <tbody id="table-body" class="divide-y divide-slate-800/60">
+              <!-- Dynamically populated rows -->
+            </tbody>
+          </table>
+        </div>
+        <div class="p-3 bg-slate-950 border-t border-slate-800 text-xs text-slate-400 flex items-center justify-between">
+          <span id="table-count-label">แสดง 1,260 รายการ</span>
+          <span class="text-slate-500">สามารถพิมพ์แก้ไขชื่อเพลงหรือโน้ตปัญหาในช่องของแถวนั้นๆ ได้โดยตรง</span>
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="fixed bottom-6 right-6 bg-slate-900 border border-slate-700 text-white px-5 py-3 rounded-2xl shadow-2xl flex items-center gap-3 transition-all duration-300 transform translate-y-24 opacity-0 z-50">
+    <div id="toast-icon" class="text-emerald-400 text-lg"><i class="fa-solid fa-check"></i></div>
+    <div>
+      <h4 id="toast-title" class="font-bold text-xs">บันทึกสำเร็จ</h4>
+      <p id="toast-desc" class="text-xs text-slate-400">อัปเดตไฟล์ข้อมูลเรียบร้อย</p>
+    </div>
+  </div>
+
+  <script>
+    // Global State
+    let ALL_TRACKS = [];
+    let FILTERED_TRACKS = [];
+    let EXCLUDED_IDS = new Set();
+    let TRACK_UPDATES = {}; // { track_id: { title: "...", issue_notes: "..." } }
+    let DECISION_HISTORY = []; // for undo: [{id, previousState}]
+    let currentIndex = 0;
+    let isPlaying = false;
+    let tablePlayingId = null;
+
+    const audioEl = document.getElementById('main-audio');
+
+    // Helper: is Thai song with Latin-only title
+    function isThaiWithLatinTitle(track) {
+      if (track.language !== 'lang-th') return false;
+      const title = track.title || '';
+      return !anyThaiChar(title);
+    }
+
+    function anyThaiChar(str) {
+      return /[\u0E00-\u0E7F]/.test(str);
+    }
+
+    // Fetch Songs on Load
+    async function loadSongs() {
+      try {
+        const res = await fetch('/api/songs');
+        if (!res.ok) throw new Error('API failed');
+        const data = await res.json();
+        ALL_TRACKS = data.tracks;
+      } catch (err) {
+        console.warn('API error, attempting relative fetch:', err);
+        try {
+          const res2 = await fetch('../data/Music_MasterData.json');
+          ALL_TRACKS = await res2.json();
+        } catch (e2) {
+          alert('ไม่สามารถโหลดไฟล์ Music_MasterData.json ได้ กรุณารันด้วย python tools/music_curator_server.py');
+          return;
+        }
+      }
+
+      // Preload existing issue notes if present
+      ALL_TRACKS.forEach(t => {
+        if (t.issue_notes) {
+          TRACK_UPDATES[t.track_id] = {
+            title: t.title,
+            issue_notes: t.issue_notes
+          };
+        }
+      });
+
+      populateArtistFilter();
+      populateJumpArtistSelect();
+      updateStats();
+
+      // Restore last saved index if available
+      const savedIdx = parseInt(localStorage.getItem('curator_last_index'));
+      if (!isNaN(savedIdx) && savedIdx >= 0 && savedIdx < ALL_TRACKS.length) {
+        currentIndex = savedIdx;
+      }
+
+      renderCurrentCard();
+      applyFilters();
+    }
+
+    // Populate Artists in Jump Dropdown
+    function populateJumpArtistSelect() {
+      const select = document.getElementById('jump-artist-select');
+      if (!select) return;
+      select.innerHTML = '<option value="">🎯 ข้ามไปหาศิลปิน...</option>';
+      const artistFirstIdx = {};
+      ALL_TRACKS.forEach((t, idx) => {
+        if (!(t.artist in artistFirstIdx)) {
+          artistFirstIdx[t.artist] = idx;
+        }
+      });
+      const sortedArtists = Object.keys(artistFirstIdx).sort((a, b) => a.localeCompare(b, 'th'));
+      sortedArtists.forEach(art => {
+        const opt = document.createElement('option');
+        const firstIdx = artistFirstIdx[art];
+        opt.value = firstIdx;
+        opt.textContent = `${art} (#${firstIdx + 1})`;
+        select.appendChild(opt);
+      });
+    }
+
+    function jumpToArtist(idxStr) {
+      if (idxStr === '') return;
+      const idx = parseInt(idxStr);
+      if (!isNaN(idx) && idx >= 0 && idx < ALL_TRACKS.length) {
+        currentIndex = idx;
+        renderCurrentCard();
+        // Reset select back to placeholder
+        document.getElementById('jump-artist-select').value = '';
+      }
+    }
+
+    function handleJumpToIndex() {
+      const input = document.getElementById('jump-index-input');
+      const val = parseInt(input.value);
+      if (isNaN(val) || val < 1 || val > ALL_TRACKS.length) {
+        showToast('ลำดับไม่ถูกต้อง', `กรุณากรอกตัวเลขระหว่าง 1 ถึง ${ALL_TRACKS.length}`);
+        return;
+      }
+      currentIndex = val - 1;
+      renderCurrentCard();
+    }
+
+    function stepIndex(delta) {
+      if (!ALL_TRACKS.length) return;
+      const target = Math.max(0, Math.min(ALL_TRACKS.length - 1, currentIndex + delta));
+      currentIndex = target;
+      renderCurrentCard();
+    }
+
+    // Populate Artists in Filter
+    function populateArtistFilter() {
+      const select = document.getElementById('filter-artist');
+      const counts = {};
+      ALL_TRACKS.forEach(t => {
+        counts[t.artist] = (counts[t.artist] || 0) + 1;
+      });
+      const sortedArtists = Object.keys(counts).sort((a, b) => a.localeCompare(b, 'th'));
+      sortedArtists.forEach(art => {
+        const opt = document.createElement('option');
+        opt.value = art;
+        opt.textContent = `${art} (${counts[art]} เพลง)`;
+        select.appendChild(opt);
+      });
+    }
+
+    // View Switching
+    function setViewMode(mode) {
+      const cardView = document.getElementById('view-card');
+      const tableView = document.getElementById('view-table');
+      const btnCard = document.getElementById('btn-mode-card');
+      const btnTable = document.getElementById('btn-mode-table');
+
+      if (mode === 'card') {
+        cardView.classList.remove('hidden');
+        tableView.classList.add('hidden');
+        btnCard.className = "px-3 py-1 rounded-md font-medium transition bg-indigo-600 text-white shadow-sm flex items-center gap-1.5";
+        btnTable.className = "px-3 py-1 rounded-md font-medium transition text-slate-400 hover:text-white flex items-center gap-1.5";
+        if (tablePlayingId) pauseAudio();
+        renderCurrentCard();
+      } else {
+        cardView.classList.add('hidden');
+        tableView.classList.remove('hidden');
+        btnTable.className = "px-3 py-1 rounded-md font-medium transition bg-indigo-600 text-white shadow-sm flex items-center gap-1.5";
+        btnCard.className = "px-3 py-1 rounded-md font-medium transition text-slate-400 hover:text-white flex items-center gap-1.5";
+        pauseAudio();
+        applyFilters();
+      }
+    }
+
+    // Render Current Card
+    function renderCurrentCard() {
+      if (!ALL_TRACKS.length) return;
+      if (currentIndex >= ALL_TRACKS.length) {
+        showFinishedModal();
+        return;
+      }
+
+      const track = ALL_TRACKS[currentIndex];
+      const cardEl = document.getElementById('song-card');
+      cardEl.classList.remove('card-enter');
+      void cardEl.offsetWidth; // trigger reflow
+      cardEl.classList.add('card-enter');
+
+      // Check current update status
+      const currentUpdate = TRACK_UPDATES[track.track_id] || {};
+      const displayTitle = currentUpdate.title || track.title;
+      const currentIssue = currentUpdate.issue_notes || track.issue_notes || '';
+
+      document.getElementById('card-cover').src = track.cover_image_url || 'https://via.placeholder.com/600x600?text=No+Cover';
+      document.getElementById('card-title').textContent = displayTitle;
+      document.getElementById('card-artist').textContent = track.artist;
+      document.getElementById('card-era').textContent = track.era_tag || 'Hit';
+      
+      const langMap = { 'lang-th': '🇹🇭 เพลงไทย', 'lang-en': '🇬🇧 Global Pop', 'lang-kr': '🇰🇷 K-Pop' };
+      document.getElementById('card-lang').textContent = langMap[track.language] || track.genre;
+
+      // Thai with Latin-only Title Warning Alert
+      const thaiEngAlert = document.getElementById('card-thai-eng-alert');
+      if (isThaiWithLatinTitle(track)) {
+        thaiEngAlert.classList.remove('hidden');
+      } else {
+        thaiEngAlert.classList.add('hidden');
+      }
+
+      // Lyrics Hook
+      const hookEl = document.getElementById('card-hook');
+      if (track.lyrics_hook) {
+        hookEl.textContent = `"${track.lyrics_hook}"`;
+        document.getElementById('card-lyrics-box').classList.remove('hidden');
+      } else {
+        document.getElementById('card-lyrics-box').classList.add('hidden');
+      }
+
+      document.getElementById('card-progress').textContent = `เพลงที่ ${currentIndex + 1} / ${ALL_TRACKS.length}`;
+      
+      // Sync Jump Input & Total
+      const jumpInput = document.getElementById('jump-index-input');
+      if (jumpInput) {
+        jumpInput.value = currentIndex + 1;
+        jumpInput.max = ALL_TRACKS.length;
+      }
+      const jumpTotal = document.getElementById('jump-total-text');
+      if (jumpTotal) {
+        jumpTotal.textContent = `/ ${ALL_TRACKS.length}`;
+      }
+      try {
+        localStorage.setItem('curator_last_index', currentIndex);
+      } catch (e) {}
+
+      // Status indicator
+      const statusEl = document.getElementById('decision-status');
+      if (EXCLUDED_IDS.has(track.track_id)) {
+        statusEl.innerHTML = '<span class="text-rose-400 font-bold"><i class="fa-solid fa-xmark"></i> คัดออกแล้ว</span>';
+      } else {
+        statusEl.innerHTML = '<span class="text-emerald-400 font-bold"><i class="fa-solid fa-check"></i> เก็บไว้ในเกม</span>';
+      }
+
+      // Populate Issue / Title Editor Inputs
+      document.getElementById('card-edit-title').value = displayTitle;
+      document.getElementById('card-issue-note').value = currentIssue;
+
+      const badgeHasIssue = document.getElementById('badge-has-issue');
+      const btnClearIssue = document.getElementById('btn-clear-issue');
+      if (currentIssue) {
+        badgeHasIssue.classList.remove('hidden');
+        btnClearIssue.classList.remove('hidden');
+      } else {
+        badgeHasIssue.classList.add('hidden');
+        btnClearIssue.classList.add('hidden');
+      }
+
+      const titleBadge = document.getElementById('title-edited-badge');
+      if (currentUpdate.title && currentUpdate.title !== track.raw_title) {
+        titleBadge.classList.remove('hidden');
+      } else {
+        titleBadge.classList.add('hidden');
+      }
+
+      // Audio setup
+      audioEl.src = track.audio_preview_url || '';
+      audioEl.currentTime = 0;
+      updateProgressBar(0, 30);
+
+      const autoPlay = document.getElementById('auto-play-toggle').checked;
+      if (autoPlay && track.audio_preview_url) {
+        playAudio();
+      } else {
+        pauseAudio();
+      }
+
+      updateUndoButton();
+    }
+
+    // Toggle Issue Collapsible Panel
+    function toggleIssuePanel() {
+      const content = document.getElementById('panel-issue-content');
+      const chevron = document.getElementById('icon-issue-chevron');
+      const toggleText = document.getElementById('issue-panel-toggle-text');
+      if (content.classList.contains('hidden')) {
+        content.classList.remove('hidden');
+        chevron.className = 'fa-solid fa-chevron-up text-[10px] transition duration-200';
+        toggleText.textContent = 'ซ่อนแถบแก้ไข';
+      } else {
+        content.classList.add('hidden');
+        chevron.className = 'fa-solid fa-chevron-down text-[10px] transition duration-200';
+        toggleText.textContent = 'เปิดแถบแก้ไข';
+      }
+    }
+
+    function openIssuePanel() {
+      const content = document.getElementById('panel-issue-content');
+      const chevron = document.getElementById('icon-issue-chevron');
+      const toggleText = document.getElementById('issue-panel-toggle-text');
+      content.classList.remove('hidden');
+      chevron.className = 'fa-solid fa-chevron-up text-[10px] transition duration-200';
+      toggleText.textContent = 'ซ่อนแถบแก้ไข';
+    }
+
+    function focusTitleEditor() {
+      openIssuePanel();
+      setTimeout(() => {
+        const inp = document.getElementById('card-edit-title');
+        inp.focus();
+        inp.select();
+      }, 100);
+    }
+
+    function focusIssueEditor() {
+      openIssuePanel();
+      setTimeout(() => {
+        const area = document.getElementById('card-issue-note');
+        area.focus();
+      }, 100);
+    }
+
+    // Quick Issue Chip Click
+    function addQuickIssue(presetText) {
+      const track = ALL_TRACKS[currentIndex];
+      if (!track) return;
+      openIssuePanel();
+
+      const noteEl = document.getElementById('card-issue-note');
+      let currentVal = noteEl.value.trim();
+      if (!currentVal.includes(presetText)) {
+        noteEl.value = currentVal ? `${currentVal} | ${presetText}` : presetText;
+      }
+      saveCardIssue();
+
+      if (presetText.includes('เพลงไทยแต่ชื่อเป็น Eng')) {
+        focusTitleEditor();
+      }
+    }
+
+    // Save Title Edit from Card
+    function saveCardTitle() {
+      const track = ALL_TRACKS[currentIndex];
+      if (!track) return;
+
+      const newTitle = document.getElementById('card-edit-title').value.trim();
+      if (!newTitle) return;
+
+      if (!TRACK_UPDATES[track.track_id]) {
+        TRACK_UPDATES[track.track_id] = { title: track.title, issue_notes: track.issue_notes || '' };
+      }
+      TRACK_UPDATES[track.track_id].title = newTitle;
+      track.title = newTitle;
+
+      document.getElementById('card-title').textContent = newTitle;
+      document.getElementById('title-edited-badge').classList.remove('hidden');
+      showToast('อัปเดตชื่อเพลงแล้ว', `เปลี่ยนชื่อเป็น: "${newTitle}"`);
+      updateStats();
+    }
+
+    // Save Issue Note from Card
+    function saveCardIssue() {
+      const track = ALL_TRACKS[currentIndex];
+      if (!track) return;
+
+      const issueNote = document.getElementById('card-issue-note').value.trim();
+      if (!TRACK_UPDATES[track.track_id]) {
+        TRACK_UPDATES[track.track_id] = { title: track.title, issue_notes: '' };
+      }
+      TRACK_UPDATES[track.track_id].issue_notes = issueNote;
+      track.issue_notes = issueNote;
+
+      const badge = document.getElementById('badge-has-issue');
+      const btnClear = document.getElementById('btn-clear-issue');
+      if (issueNote) {
+        badge.classList.remove('hidden');
+        btnClear.classList.remove('hidden');
+        showToast('บันทึกโน้ตปัญหาแล้ว', issueNote);
+      } else {
+        badge.classList.add('hidden');
+        btnClear.classList.add('hidden');
+      }
+      updateStats();
+    }
+
+    function clearCardIssue() {
+      const track = ALL_TRACKS[currentIndex];
+      if (!track) return;
+      document.getElementById('card-issue-note').value = '';
+      saveCardIssue();
+      showToast('ลบโน้ตปัญหาแล้ว', `ล้างโน้ตของเพลง "${track.title}" เรียบร้อย`);
+    }
+
+    // Audio Playback
+    function toggleAudio() {
+      if (isPlaying) pauseAudio();
+      else playAudio();
+    }
+
+    function playAudio() {
+      audioEl.play().then(() => {
+        isPlaying = true;
+        document.getElementById('audio-play-icon').className = 'fa-solid fa-pause';
+      }).catch(err => {
+        isPlaying = false;
+        document.getElementById('audio-play-icon').className = 'fa-solid fa-play ml-1';
+      });
+    }
+
+    function pauseAudio() {
+      audioEl.pause();
+      isPlaying = false;
+      document.getElementById('audio-play-icon').className = 'fa-solid fa-play ml-1';
+    }
+
+    function onAudioEnded() {
+      isPlaying = false;
+      document.getElementById('audio-play-icon').className = 'fa-solid fa-play ml-1';
+    }
+
+    function onAudioProgress() {
+      const cur = audioEl.currentTime || 0;
+      const dur = audioEl.duration || 30;
+      updateProgressBar(cur, dur);
+    }
+
+    function updateProgressBar(cur, dur) {
+      const pct = (cur / dur) * 100;
+      document.getElementById('audio-progress-bar').style.width = `${pct}%`;
+      const formatTime = (s) => `0:${Math.floor(s).toString().padStart(2, '0')}`;
+      document.getElementById('audio-time-cur').textContent = formatTime(cur);
+      document.getElementById('audio-time-dur').textContent = formatTime(dur);
+    }
+
+    function seekAudio(e) {
+      const rect = e.currentTarget.getBoundingClientRect();
+      const clickX = e.clientX - rect.left;
+      const pct = clickX / rect.width;
+      audioEl.currentTime = pct * (audioEl.duration || 30);
+    }
+
+    // Card Decisions (Keep / Exclude / Skip)
+    function handleDecision(type) {
+      const track = ALL_TRACKS[currentIndex];
+      if (!track) return;
+
+      const prevExcluded = EXCLUDED_IDS.has(track.track_id);
+      DECISION_HISTORY.push({
+        index: currentIndex,
+        track_id: track.track_id,
+        wasExcluded: prevExcluded
+      });
+
+      if (type === 'exclude') {
+        EXCLUDED_IDS.add(track.track_id);
+      } else if (type === 'keep') {
+        EXCLUDED_IDS.delete(track.track_id);
+      }
+
+      updateStats();
+      currentIndex++;
+      renderCurrentCard();
+    }
+
+    function undoLastDecision() {
+      if (!DECISION_HISTORY.length) return;
+      const last = DECISION_HISTORY.pop();
+      if (last.wasExcluded) {
+        EXCLUDED_IDS.add(last.track_id);
+      } else {
+        EXCLUDED_IDS.delete(last.track_id);
+      }
+      currentIndex = last.index;
+      updateStats();
+      renderCurrentCard();
+    }
+
+    function updateUndoButton() {
+      document.getElementById('btn-undo').disabled = DECISION_HISTORY.length === 0;
+    }
+
+    function updateStats() {
+      const total = ALL_TRACKS.length;
+      const excluded = EXCLUDED_IDS.size;
+      const kept = total - excluded;
+      const issues = Object.values(TRACK_UPDATES).filter(u => u.issue_notes && u.issue_notes.trim()).length;
+
+      document.getElementById('stat-kept').textContent = kept.toLocaleString();
+      document.getElementById('stat-excluded').textContent = excluded.toLocaleString();
+      document.getElementById('stat-issues').textContent = issues.toLocaleString();
+    }
+
+    // Table Mode Operations
+    function applyFilters() {
+      const search = document.getElementById('filter-search').value.toLowerCase().trim();
+      const artist = document.getElementById('filter-artist').value;
+      const lang = document.getElementById('filter-lang').value;
+      const status = document.getElementById('filter-status').value;
+
+      FILTERED_TRACKS = ALL_TRACKS.filter(t => {
+        const update = TRACK_UPDATES[t.track_id] || {};
+        const title = (update.title || t.title).toLowerCase();
+        const artistName = t.artist.toLowerCase();
+        const issue = (update.issue_notes || t.issue_notes || '').toLowerCase();
+
+        if (search && !title.includes(search) && !artistName.includes(search) && !issue.includes(search)) {
+          return false;
+        }
+        if (artist !== 'ALL' && t.artist !== artist) return false;
+        if (lang !== 'ALL' && t.language !== lang) return false;
+        if (status === 'EXCLUDED' && !EXCLUDED_IDS.has(t.track_id)) return false;
+        if (status === 'KEPT' && EXCLUDED_IDS.has(t.track_id)) return false;
+        if (status === 'HAS_ISSUE' && !issue.trim()) return false;
+        if (status === 'THAI_ENG_ONLY' && !isThaiWithLatinTitle(t)) return false;
+
+        return true;
+      });
+
+      renderTable();
+    }
+
+    function renderTable() {
+      const tbody = document.getElementById('table-body');
+      tbody.innerHTML = '';
+
+      document.getElementById('table-count-label').textContent = `แสดง ${FILTERED_TRACKS.length.toLocaleString()} จากทั้งหมด ${ALL_TRACKS.length.toLocaleString()} เพลง`;
+
+      FILTERED_TRACKS.forEach((t, i) => {
+        const isExcluded = EXCLUDED_IDS.has(t.track_id);
+        const update = TRACK_UPDATES[t.track_id] || {};
+        const displayTitle = update.title || t.title;
+        const currentIssue = update.issue_notes || t.issue_notes || '';
+        const isThaiEng = isThaiWithLatinTitle(t);
+
+        const tr = document.createElement('tr');
+        tr.className = isExcluded 
+          ? "bg-rose-950/20 hover:bg-rose-950/40 text-slate-500 transition" 
+          : "hover:bg-slate-800/40 text-slate-300 transition";
+
+        tr.innerHTML = `
+          <td class="py-2.5 px-3 text-center font-mono text-[11px] text-slate-500">${i + 1}</td>
+          <td class="py-2.5 px-3 text-center">
+            <button onclick="playTableAudio('${t.track_id}', '${t.audio_preview_url}')" class="w-7 h-7 rounded-full bg-slate-800 hover:bg-indigo-600 text-white flex items-center justify-center transition">
+              <i id="table-play-${t.track_id}" class="fa-solid fa-play text-[10px] ml-0.5"></i>
+            </button>
+          </td>
+          <td class="py-2.5 px-4 font-bold ${isExcluded ? 'line-through text-slate-500' : 'text-white'}">
+            <div class="flex items-center gap-1.5">
+              <input type="text" value="${escapeHtml(displayTitle)}" onchange="updateTableTitle('${t.track_id}', this.value)" class="bg-transparent hover:bg-slate-800/60 focus:bg-slate-900 border border-transparent focus:border-indigo-500 rounded px-1.5 py-0.5 text-xs text-white w-full focus:outline-none transition">
+              ${isThaiEng ? '<span title="ตรวจพบเพลงไทยแต่ชื่อเป็น Eng" class="shrink-0 text-[10px] bg-amber-500/20 text-amber-300 border border-amber-500/40 px-1 py-0.2 rounded font-mono">TH/EN</span>' : ''}
+            </div>
+          </td>
+          <td class="py-2.5 px-4 text-slate-400 font-medium">${t.artist}</td>
+          <td class="py-2.5 px-3 text-[11px]">
+            <span class="px-2 py-0.5 rounded-md bg-slate-800 text-slate-400">${t.era_tag || 'Hit'}</span>
+          </td>
+          <td class="py-2.5 px-4 text-slate-400 italic truncate max-w-xs" title="${t.lyrics_hook || ''}">
+            ${t.lyrics_hook ? t.lyrics_hook : '<span class=\"text-slate-600 font-sans\">ไม่มีท่อนฮุก</span>'}
+          </td>
+          <td class="py-2.5 px-4">
+            <div class="flex items-center gap-1.5">
+              <input type="text" value="${escapeHtml(currentIssue)}" placeholder="+ โน้ตปัญหา..." onchange="updateTableIssue('${t.track_id}', this.value)" class="bg-slate-950/80 hover:bg-slate-900 focus:bg-slate-900 border border-slate-800 focus:border-amber-500 rounded-lg px-2 py-1 text-xs text-amber-300 placeholder-slate-600 w-full focus:outline-none transition">
+              ${isThaiEng && !currentIssue ? `<button onclick=\"quickMarkThaiEng('${t.track_id}')\" title=\"มาร์กเพลงไทยแต่ชื่อเป็น Eng\" class=\"shrink-0 bg-amber-950/60 hover:bg-amber-900 text-amber-300 border border-amber-700/60 text-[10px] px-1.5 py-1 rounded transition\">+TH/EN</button>` : ''}
+            </div>
+          </td>
+          <td class="py-2.5 px-4 text-center">
+            <button onclick="toggleTrackStatus('${t.track_id}')" class="px-3 py-1 rounded-lg text-xs font-bold transition ${isExcluded ? 'bg-rose-900/60 hover:bg-rose-800 text-rose-300' : 'bg-emerald-900/60 hover:bg-emerald-800 text-emerald-300'}">
+              ${isExcluded ? '<i class=\"fa-solid fa-xmark mr-1\"></i> คัดออก' : '<i class=\"fa-solid fa-check mr-1\"></i> เก็บไว้'}
+            </button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function escapeHtml(text) {
+      if (!text) return '';
+      return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
+    }
+
+    function updateTableTitle(tid, newTitle) {
+      const track = ALL_TRACKS.find(t => t.track_id === tid);
+      if (!track) return;
+      if (!TRACK_UPDATES[tid]) TRACK_UPDATES[tid] = { title: track.title, issue_notes: track.issue_notes || '' };
+      TRACK_UPDATES[tid].title = newTitle.trim();
+      track.title = newTitle.trim();
+      showToast('อัปเดตชื่อเพลงแล้ว', newTitle);
+      updateStats();
+    }
+
+    function updateTableIssue(tid, note) {
+      const track = ALL_TRACKS.find(t => t.track_id === tid);
+      if (!track) return;
+      if (!TRACK_UPDATES[tid]) TRACK_UPDATES[tid] = { title: track.title, issue_notes: '' };
+      TRACK_UPDATES[tid].issue_notes = note.trim();
+      track.issue_notes = note.trim();
+      showToast('อัปเดตโน้ตปัญหาแล้ว', note || 'ล้างโน้ตเรียบร้อย');
+      updateStats();
+    }
+
+    function quickMarkThaiEng(tid) {
+      updateTableIssue(tid, '🇹🇭 เพลงไทยแต่ชื่อเป็น Eng (ต้องการชื่อไทย)');
+      applyFilters();
+    }
+
+    function toggleTrackStatus(tid) {
+      if (EXCLUDED_IDS.has(tid)) {
+        EXCLUDED_IDS.delete(tid);
+      } else {
+        EXCLUDED_IDS.add(tid);
+      }
+      updateStats();
+      renderTable();
+    }
+
+    function batchExcludeCurrentFilter() {
+      if (!confirm(`ต้องการคัดออกเพลงที่กำลังแสดงอยู่ทั้งหมด ${FILTERED_TRACKS.length} เพลงหรือไม่?`)) return;
+      FILTERED_TRACKS.forEach(t => EXCLUDED_IDS.add(t.track_id));
+      updateStats();
+      renderTable();
+    }
+
+    function batchRestoreCurrentFilter() {
+      FILTERED_TRACKS.forEach(t => EXCLUDED_IDS.delete(t.track_id));
+      updateStats();
+      renderTable();
+    }
+
+    function playTableAudio(tid, url) {
+      if (!url) return;
+      if (tablePlayingId === tid && isPlaying) {
+        pauseAudio();
+        document.getElementById(`table-play-${tid}`).className = 'fa-solid fa-play text-[10px] ml-0.5';
+        tablePlayingId = null;
+        return;
+      }
+
+      if (tablePlayingId && document.getElementById(`table-play-${tablePlayingId}`)) {
+        document.getElementById(`table-play-${tablePlayingId}`).className = 'fa-solid fa-play text-[10px] ml-0.5';
+      }
+
+      tablePlayingId = tid;
+      audioEl.src = url;
+      playAudio();
+      document.getElementById(`table-play-${tid}`).className = 'fa-solid fa-pause text-[10px]';
+    }
+
+    // Keyboard Shortcuts
+    window.addEventListener('keydown', (e) => {
+      // Don't trigger card decision if user is typing in input or textarea
+      if (document.activeElement.tagName === 'INPUT' || document.activeElement.tagName === 'TEXTAREA' || document.activeElement.tagName === 'SELECT') {
+        if (e.key === 'Escape') {
+          document.activeElement.blur();
+        }
+        return;
+      }
+
+      const cardVisible = !document.getElementById('view-card').classList.contains('hidden');
+      if (!cardVisible) return;
+
+      if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') {
+        e.preventDefault();
+        handleDecision('exclude');
+      } else if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') {
+        e.preventDefault();
+        handleDecision('keep');
+      } else if (e.key === 'ArrowDown' || e.key === 's' || e.key === 'S') {
+        e.preventDefault();
+        handleDecision('skip');
+      } else if (e.key === ' ' || e.code === 'Space') {
+        e.preventDefault();
+        toggleAudio();
+      } else if (e.key === 'z' || e.key === 'Z') {
+        e.preventDefault();
+        undoLastDecision();
+      } else if (e.key === 'm' || e.key === 'M') {
+        e.preventDefault();
+        focusIssueEditor();
+      } else if (e.key === 't' || e.key === 'T') {
+        e.preventDefault();
+        focusTitleEditor();
+      }
+    });
+
+    // Save Changes API
+    async function saveChanges() {
+      const btn = document.getElementById('btn-save');
+      const originalText = btn.innerHTML;
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> กำลังบันทึก...';
+      btn.disabled = true;
+
+      try {
+        const payload = {
+          excluded_ids: Array.from(EXCLUDED_IDS),
+          track_updates: TRACK_UPDATES
+        };
+        const res = await fetch('/api/save', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+
+        if (res.ok) {
+          const result = await res.json();
+          showToast('บันทึกสำเร็จ!', `คัดออก ${result.excluded_count} เพลง, บันทึกปัญหา/แก้ชื่อ ${result.issues_count} เพลง (คงเหลือ ${result.remaining_count} เพลง)`);
+        } else {
+          fallbackDownloadJson();
+        }
+      } catch (err) {
+        console.warn('Server save failed, using local download fallback:', err);
+        fallbackDownloadJson();
+      } finally {
+        btn.innerHTML = originalText;
+        btn.disabled = false;
+      }
+    }
+
+    function fallbackDownloadJson() {
+      const remainingTracks = ALL_TRACKS.filter(t => !EXCLUDED_IDS.has(t.track_id)).map(t => {
+        const upd = TRACK_UPDATES[t.track_id];
+        if (upd) {
+          if (upd.title) t.title = upd.title;
+          if (upd.issue_notes) t.issue_notes = upd.issue_notes;
+        }
+        return t;
+      });
+      const blob = new Blob([JSON.stringify(remainingTracks, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Music_MasterData.updated.json';
+      a.click();
+      showToast('ดาวน์โหลดแล้ว!', `ส่งออกไฟล์ Music_MasterData.updated.json เรียบร้อย`);
+    }
+
+    function showToast(title, desc) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-title').textContent = title;
+      document.getElementById('toast-desc').textContent = desc;
+      toast.classList.remove('translate-y-24', 'opacity-0');
+      setTimeout(() => {
+        toast.classList.add('translate-y-24', 'opacity-0');
+      }, 4000);
+    }
+
+    function showFinishedModal() {
+      alert(`คุณตรวจครบทั้ง ${ALL_TRACKS.length} เพลงแล้ว! \nคัดออก ${EXCLUDED_IDS.size} เพลง \nกดปุ่ม "บันทึกลงไฟล์ Master Data" ได้เลยครับ`);
+    }
+
+    // Initialize
+    loadSongs();
+  </script>
+</body>
+</html>

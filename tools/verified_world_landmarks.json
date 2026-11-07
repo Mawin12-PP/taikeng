@@ -1,0 +1,767 @@
+[
+  {
+    "name_th": "หอไอเฟล",
+    "name_en": "Eiffel Tower",
+    "country": "France",
+    "continent": "Europe",
+    "lat": 48.8584,
+    "lng": 2.2945,
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Tour_Eiffel_Wikimedia_Commons.jpg/960px-Tour_Eiffel_Wikimedia_Commons.jpg"
+  },
+  {
+    "name_th": "พิพิธภัณฑ์ลูฟวร์",
+    "name_en": "Louvre Museum",
+    "country": "France",
+    "continent": "Europe",
+    "lat": 48.8606,
+    "lng": 2.3376,
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Cour_Napol%C3%A9on_at_night_-_Louvre.jpg/960px-Cour_Napol%C3%A9on_at_night_-_Louvre.jpg"
+  },
+  {
+    "name_th": "มหาวิหารน็อทร์-ดามแห่งปารีส",
+    "name_en": "Notre-Dame de Paris",
+    "country": "France",
+    "continent": "Europe",
+    "lat": 48.853,
+    "lng": 2.3499,
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Paris%2C_Notre_Dame_--_2014_--_1458-65.jpg/960px-Paris%2C_Notre_Dame_--_2014_--_1458-65.jpg"
+  },
+  {
+    "name_th": "ประตูชัยฝรั่งเศส",
+    "name_en": "Arc de Triomphe",
+    "country": "France",
+    "continent": "Europe",
+    "lat": 48.8738,
+    "lng": 2.295,
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Arc_de_Triomphe_de_l%27%C3%89toile_at_night_vertical_fix.jpg/960px-Arc_de_Triomphe_de_l%27%C3%89toile_at_night_vertical_fix.jpg"
+  },
+  {
+    "name_th": "พระราชวังแวร์ซาย",
+    "name_en": "Palace of Versailles",
+    "country": "France",
+    "continent": "Europe",
+    "lat": 48.8049,
+    "lng": 2.1204,
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Chateau_Versailles_Galerie_des_Glaces.jpg/960px-Chateau_Versailles_Galerie_des_Glaces.jpg"
+  },
+  {
+    "name_th": "ปราสาทมองแซ็ง-มีแชล",
+    "name_en": "Mont Saint-Michel",
+    "country": "France",
+    "continent": "Europe",
+    "lat": 48.6361,
+    "lng": -1.5115,
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/MSM_sunset_02.JPG/960px-MSM_sunset_02.JPG"
+  },
+  {
+    "name_th": "โคลอสเซียม",
+    "name_en": "Colosseum",
+    "country": "Italy",
+    "continent": "Europe",
+    "lat": 41.8902,
+    "lng": 12.4922,
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Colosseum_in_Rome-April_2007-1-_copie_2B.jpg/960px-Colosseum_in_Rome-April_2007-1-_copie_2B.jpg"
+  },
+  {
+    "name_th": "หอเอนเมืองปิซา",
+    "name_en": "Leaning Tower of Pisa",
+    "country": "Italy",
+    "continent": "Europe",
+    "lat": 43.723,
+    "lng": 10.3966,
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/The_Duomo_and_Tower_of_Pisa_at_sunrise.jpg/960px-The_Duomo_and_Tower_of_Pisa_at_sunrise.jpg"
+  },
+  {
+    "name_th": "น้ำพุเทรวี",
+    "name_en": "Trevi Fountain",
+    "country": "Italy",
+    "continent": "Europe",
+    "lat": 41.9009,
+    "lng": 12.4833,
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Fontaine_Trevi_-_Rome.jpg/960px-Fontaine_Trevi_-_Rome.jpg"
+  },
+  {
+    "name_th": "มหาวิหารมิลาน (ดูโอโม)",
+    "name_en": "Milan Cathedral (Duomo di Milano)",
+    "country": "Italy",
+    "continent": "Europe",
+    "lat": 45.4642,
+    "lng": 9.1919,
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/View_west_along_Duomo_roof%2C_Milan.jpg/960px-View_west_along_Duomo_roof%2C_Milan.jpg"
+  },
+  {
+    "name_th": "คลองแกรนด์คาแนล เวนิส",
+    "name_en": "Grand Canal Venice",
+    "country": "Italy",
+    "continent": "Europe",
+    "lat": 45.4371,
+    "lng": 12.3326,
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Panorama_of_Canal_Grande_and_Ponte_di_Rialto%2C_Venice_-_September_2017.jpg/960px-Panorama_of_Canal_Grande_and_Ponte_di_Rialto%2C_Venice_-_September_2017.jpg"
+  },
+  {
+    "name_th": "มหาวิหารนักบุญเปโตร (วาติกัน)",
+    "name_en": "St. Peter's Basilica",
+    "country": "Vatican City",
+    "continent": "Europe",
+    "lat": 41.9022,
+    "lng": 12.4539,
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Basilica_Sancti_Petri_blue_hour.jpg/960px-Basilica_Sancti_Petri_blue_hour.jpg"
+  },
+  {
+    "name_th": "หอนาฬิกาบิ๊กเบน",
+    "name_en": "Big Ben",
+    "country": "United Kingdom",
+    "continent": "Europe",
+    "lat": 51.5007,
+    "lng": -0.1246,
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Big_Ben_at_sunset_-_2014-10-27_17-30.jpg/960px-Big_Ben_at_sunset_-_2014-10-27_17-30.jpg"
+  },
+  {
+    "name_th": "ชิงช้าสวรรค์ ลอนดอนอาย",
+    "name_en": "London Eye",
+    "country": "United Kingdom",
+    "continent": "Europe",
+    "lat": 51.5033,
+    "lng": -0.1195,
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/London_Eye_at_Night_%28long_exposure%29.JPG/960px-London_Eye_at_Night_%28long_exposure%29.JPG"
+  },
+  {
+    "name_th": "สะพานทาวเวอร์บริดจ์",
+    "name_en": "Tower Bridge",
+    "country": "United Kingdom",
+    "continent": "Europe",
+    "lat": 51.5055,
+    "lng": -0.0754,
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Tower_Bridge_London_Dusk_Feb_2006.jpg/960px-Tower_Bridge_London_Dusk_Feb_2006.jpg"
+  },
+  {
+    "name_th": "สโตนเฮนจ์",
+    "name_en": "Stonehenge",
+    "country": "United Kingdom",
+    "continent": "Europe",
+    "lat": 51.1789,
+    "lng": -1.8262,
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Stonehenge_Heel_Stone.jpg/960px-Stonehenge_Heel_Stone.jpg"
+  },
+  {
+    "name_th": "พระราชวังบัคกิงแฮม",
+    "name_en": "Buckingham Palace",
+    "country": "United Kingdom",
+    "continent": "Europe",
+    "lat": 51.5014,
+    "lng": -0.1419,
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Buckingham_Palace%2C_London_-_April_2009.jpg/960px-Buckingham_Palace%2C_London_-_April_2009.jpg"
+  },
+  {
+    "name_th": "มหาวิหารซากราดาฟามิเลีย",
+    "name_en": "Sagrada Familia",
+    "country": "Spain",
+    "continent": "Europe",
+    "lat": 41.4036,
+    "lng": 2.1744,
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Sagrada_Familia_March_2015-19bw.jpg/960px-Sagrada_Familia_March_2015-19bw.jpg"
+  },
+  {
+    "name_th": "พระราชวังอัลฮัมบรา",
+    "name_en": "Alhambra",
+    "country": "Spain",
+    "continent": "Europe",
+    "lat": 37.1773,
+    "lng": -3.5986,
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Pavillon_Cour_des_Lions_Alhambra_Granada_Spain.jpg/960px-Pavillon_Cour_des_Lions_Alhambra_Granada_Spain.jpg"
+  },
+  {
+    "name_th": "ปราสาทนอยชวานชไตน์",
+    "name_en": "Neuschwanstein Castle",
+    "country": "Germany",
+    "continent": "Europe",
+    "lat": 47.5576,
+    "lng": 10.7498,
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Neuschwanstein_Castle_2024-02.jpg/960px-Neuschwanstein_Castle_2024-02.jpg"
+  },
+  {
+    "name_th": "ประตูบรันเดินบวร์ค",
+    "name_en": "Brandenburg Gate",
+    "country": "Germany",
+    "continent": "Europe",
+    "lat": 52.5163,
+    "lng": 13.3777,
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Brandenburg_Gate_Quadriga_at_Night.jpg/960px-Brandenburg_Gate_Quadriga_at_Night.jpg"
+  },
+  {
+    "name_th": "ยอดเขาแมตเทอร์ฮอร์น",
+    "name_en": "Matterhorn",
+    "country": "Switzerland",
+    "continent": "Europe",
+    "lat": 45.9763,
+    "lng": 7.6586,
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Matterhorn_Riffelsee_2005-06-11.jpg/960px-Matterhorn_Riffelsee_2005-06-11.jpg"
+  },
+  {
+    "name_th": "วิหารพาร์เธนอน (อะโครโพลิส)",
+    "name_en": "Parthenon (Acropolis)",
+    "country": "Greece",
+    "continent": "Europe",
+    "lat": 37.9715,
+    "lng": 23.7267,
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Parthenon_from_south.jpg/960px-Parthenon_from_south.jpg"
+  },
+  {
+    "name_th": "มหาวิหารเซนต์บาซิล",
+    "name_en": "Saint Basil's Cathedral",
+    "country": "Russia",
+    "continent": "Europe",
+    "lat": 55.7525,
+    "lng": 37.6231,
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Sant_Vasily_cathedral_in_Moscow.JPG/960px-Sant_Vasily_cathedral_in_Moscow.JPG"
+  },
+  {
+    "name_th": "มหาวิหารฮาเกียโซเฟีย",
+    "name_en": "Hagia Sophia",
+    "country": "Turkey",
+    "continent": "Europe",
+    "lat": 41.0086,
+    "lng": 28.9802,
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Hagia_Sophia_Mars_2013.jpg/960px-Hagia_Sophia_Mars_2013.jpg"
+  },
+  {
+    "name_th": "มัสยิดสีน้ำเงิน (สุลต่านอาห์เหม็ด)",
+    "name_en": "Blue Mosque",
+    "country": "Turkey",
+    "continent": "Europe",
+    "lat": 41.0054,
+    "lng": 28.9768,
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Blue_Mosque_Courtyard_Dusk_Wikimedia_Commons.jpg/960px-Blue_Mosque_Courtyard_Dusk_Wikimedia_Commons.jpg"
+  },
+  {
+    "name_th": "หุบเขาบอลลูน คัปปาโดเกีย",
+    "name_en": "Cappadocia Hot Air Balloons",
+    "country": "Turkey",
+    "continent": "Europe",
+    "lat": 38.6431,
+    "lng": 34.8289,
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Cappadocia_Balloon_Inflating_Wikimedia_Commons.JPG/960px-Cappadocia_Balloon_Inflating_Wikimedia_Commons.JPG"
+  },
+  {
+    "name_th": "สะพานชาร์ลส์",
+    "name_en": "Charles Bridge",
+    "country": "Czech Republic",
+    "continent": "Europe",
+    "lat": 50.0865,
+    "lng": 14.4114,
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Prague_07-2016_View_from_Petrinska_Tower_img2.jpg/960px-Prague_07-2016_View_from_Petrinska_Tower_img2.jpg"
+  },
+  {
+    "name_th": "พระราชวังเชินบรุนน์",
+    "name_en": "Schönbrunn Palace",
+    "country": "Austria",
+    "continent": "Europe",
+    "lat": 48.1845,
+    "lng": 16.3122,
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Palacio_de_Sch%C3%B6nbrunn%2C_Viena%2C_Austria%2C_2020-02-02%2C_DD_10.jpg/960px-Palacio_de_Sch%C3%B6nbrunn%2C_Viena%2C_Austria%2C_2020-02-02%2C_DD_10.jpg"
+  },
+  {
+    "name_th": "ทัชมาฮาล",
+    "name_en": "Taj Mahal",
+    "country": "India",
+    "continent": "Asia",
+    "lat": 27.1751,
+    "lng": 78.0421,
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Taj_Mahal%2C_Agra%2C_India_edit2.jpg/960px-Taj_Mahal%2C_Agra%2C_India_edit2.jpg"
+  },
+  {
+    "name_th": "วิหารทองคำ อมฤตสาร์",
+    "name_en": "Golden Temple (Harmandir Sahib)",
+    "country": "India",
+    "continent": "Asia",
+    "lat": 31.62,
+    "lng": 74.8765,
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Hamandir_Sahib_%28Golden_Temple%29.jpg/960px-Hamandir_Sahib_%28Golden_Temple%29.jpg"
+  },
+  {
+    "name_th": "ภูเขาไฟฟูจิ",
+    "name_en": "Mount Fuji",
+    "country": "Japan",
+    "continent": "Asia",
+    "lat": 35.3606,
+    "lng": 138.7274,
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Grumman_E-2C_Hawkeyes_of_VAW-115_fly_past_Mount_Fuji_on_15_February_2007_%28070215-N-2604L-024%29.jpg/960px-Grumman_E-2C_Hawkeyes_of_VAW-115_fly_past_Mount_Fuji_on_15_February_2007_%28070215-N-2604L-024%29.jpg"
+  },
+  {
+    "name_th": "โตเกียวทาวเวอร์",
+    "name_en": "Tokyo Tower",
+    "country": "Japan",
+    "continent": "Asia",
+    "lat": 35.6586,
+    "lng": 139.7454,
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Tokyo_Tower%2C_Minato_City.jpg/960px-Tokyo_Tower%2C_Minato_City.jpg"
+  },
+  {
+    "name_th": "วัดคินคะคุจิ (ปราสาททอง)",
+    "name_en": "Kinkaku-ji (Golden Pavilion)",
+    "country": "Japan",
+    "continent": "Asia",
+    "lat": 35.0394,
+    "lng": 135.7292,
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Kinkaku-ji_in_November_2016_-02.jpg/960px-Kinkaku-ji_in_November_2016_-02.jpg"
+  },
+  {
+    "name_th": "เสาโทริอิกลางน้ำ ศาลเจ้าอิตสึกุชิมะ",
+    "name_en": "Itsukushima Floating Torii Gate",
+    "country": "Japan",
+    "continent": "Asia",
+    "lat": 34.296,
+    "lng": 132.3199,
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Itsukushima-jinja_torii_at_sunset%2C_Miyajima%2C_Japan%2C_20240816_1812_4144.jpg/960px-Itsukushima-jinja_torii_at_sunset%2C_Miyajima%2C_Japan%2C_20240816_1812_4144.jpg"
+  },
+  {
+    "name_th": "ปราสาทฮิเมจิ",
+    "name_en": "Himeji Castle",
+    "country": "Japan",
+    "continent": "Asia",
+    "lat": 34.8394,
+    "lng": 134.6939,
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Ch%C3%A2teau_de_Himeji02.jpg/960px-Ch%C3%A2teau_de_Himeji02.jpg"
+  },
+  {
+    "name_th": "ห้าแยกชิบูย่า",
+    "name_en": "Shibuya Crossing",
+    "country": "Japan",
+    "continent": "Asia",
+    "lat": 35.6595,
+    "lng": 139.7004,
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Tokyo_Shibuya_Scramble_Crossing_2018-10-09.jpg/960px-Tokyo_Shibuya_Scramble_Crossing_2018-10-09.jpg"
+  },
+  {
+    "name_th": "กำแพงเมืองจีน",
+    "name_en": "Great Wall of China",
+    "country": "China",
+    "continent": "Asia",
+    "lat": 40.4319,
+    "lng": 116.5704,
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/20090529_Great_Wall_8185.jpg/960px-20090529_Great_Wall_8185.jpg"
+  },
+  {
+    "name_th": "พระราชวังต้องห้าม",
+    "name_en": "Forbidden City",
+    "country": "China",
+    "continent": "Asia",
+    "lat": 39.9163,
+    "lng": 116.3972,
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Sunset_of_the_Forbidden_City_2006.JPG/960px-Sunset_of_the_Forbidden_City_2006.JPG"
+  },
+  {
+    "name_th": "สุสานกองทัพทหารดินเผา",
+    "name_en": "Terracotta Army",
+    "country": "China",
+    "continent": "Asia",
+    "lat": 34.3841,
+    "lng": 109.2785,
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/51714-Terracota-Army.jpg/960px-51714-Terracota-Army.jpg"
+  },
+  {
+    "name_th": "พระราชวังคย็องบก",
+    "name_en": "Gyeongbokgung Palace",
+    "country": "South Korea",
+    "continent": "Asia",
+    "lat": 37.5796,
+    "lng": 126.977,
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Gyeonghoeru_%28Royal_Banquet_Hall%29_at_Gyeongbokgung_Palace%2C_Seoul.jpg/960px-Gyeonghoeru_%28Royal_Banquet_Hall%29_at_Gyeongbokgung_Palace%2C_Seoul.jpg"
+  },
+  {
+    "name_th": "นครวัด",
+    "name_en": "Angkor Wat",
+    "country": "Cambodia",
+    "continent": "Asia",
+    "lat": 13.4125,
+    "lng": 103.867,
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Angkor_Wat_Sunrise_%28209237385%29.jpeg/960px-Angkor_Wat_Sunrise_%28209237385%29.jpeg"
+  },
+  {
+    "name_th": "มารีนาเบย์แซนด์ส",
+    "name_en": "Marina Bay Sands",
+    "country": "Singapore",
+    "continent": "Asia",
+    "lat": 1.2838,
+    "lng": 103.8591,
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/ArtScience_Museum%2C_Marina_Bay_Sands%2C_Singapore.jpg/960px-ArtScience_Museum%2C_Marina_Bay_Sands%2C_Singapore.jpg"
+  },
+  {
+    "name_th": "สิงโตพ่นน้ำ เมอร์ไลออน",
+    "name_en": "Merlion Park",
+    "country": "Singapore",
+    "continent": "Asia",
+    "lat": 1.2868,
+    "lng": 103.8545,
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Merli%C3%B3n%2C_Marina_Bay%2C_Singapur%2C_2023-08-18%2C_DD_45-47_HDR.jpg/960px-Merli%C3%B3n%2C_Marina_Bay%2C_Singapur%2C_2023-08-18%2C_DD_45-47_HDR.jpg"
+  },
+  {
+    "name_th": "ตึกแฝดเปโตรนาส",
+    "name_en": "Petronas Twin Towers",
+    "country": "Malaysia",
+    "continent": "Asia",
+    "lat": 3.1578,
+    "lng": 101.7114,
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Petronas_Towers_at_Night_-_from_the_base_upwards.jpg/960px-Petronas_Towers_at_Night_-_from_the_base_upwards.jpg"
+  },
+  {
+    "name_th": "ตึกไทเป 101",
+    "name_en": "Taipei 101",
+    "country": "Taiwan",
+    "continent": "Asia",
+    "lat": 25.0339,
+    "lng": 121.5645,
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Taipei_Taiwan_Taipei-101-Tower-01.jpg/960px-Taipei_Taiwan_Taipei-101-Tower-01.jpg"
+  },
+  {
+    "name_th": "ตึกเบิร์จคาลิฟา",
+    "name_en": "Burj Khalifa",
+    "country": "United Arab Emirates",
+    "continent": "Asia",
+    "lat": 25.1972,
+    "lng": 55.2744,
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Burj_dubai_3.11.08.jpg/960px-Burj_dubai_3.11.08.jpg"
+  },
+  {
+    "name_th": "โรงแรมเรือใบ เบิร์จอัลอาหรับ",
+    "name_en": "Burj Al Arab",
+    "country": "United Arab Emirates",
+    "continent": "Asia",
+    "lat": 25.1412,
+    "lng": 55.1853,
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Madinat_Jumeirah-Dubai3303.JPG/960px-Madinat_Jumeirah-Dubai3303.JPG"
+  },
+  {
+    "name_th": "มัสยิดหลวงเชคซายิด",
+    "name_en": "Sheikh Zayed Grand Mosque",
+    "country": "United Arab Emirates",
+    "continent": "Asia",
+    "lat": 24.4128,
+    "lng": 54.475,
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Sheikh_Zayed_Grand_Mosque_in_Abu_Dhabi_-_panoramio.jpg/960px-Sheikh_Zayed_Grand_Mosque_in_Abu_Dhabi_-_panoramio.jpg"
+  },
+  {
+    "name_th": "นครเพตรา",
+    "name_en": "Petra",
+    "country": "Jordan",
+    "continent": "Asia",
+    "lat": 30.3285,
+    "lng": 35.4444,
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/The_Treasury%2C_Petra%2C_Jordan1.jpg/960px-The_Treasury%2C_Petra%2C_Jordan1.jpg"
+  },
+  {
+    "name_th": "ทะเลเดดซี",
+    "name_en": "Dead Sea",
+    "country": "Jordan",
+    "continent": "Asia",
+    "lat": 31.559,
+    "lng": 35.4732,
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Dead_Sea_salt_formation_%28Aerial_view%2C_2007%29.jpg/960px-Dead_Sea_salt_formation_%28Aerial_view%2C_2007%29.jpg"
+  },
+  {
+    "name_th": "ยอดเขาเอเวอเรสต์",
+    "name_en": "Mount Everest",
+    "country": "Nepal",
+    "continent": "Asia",
+    "lat": 27.9881,
+    "lng": 86.925,
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Everest%2C_Himalayas.jpg/960px-Everest%2C_Himalayas.jpg"
+  },
+  {
+    "name_th": "มหาสถูปบุโรพุทโธ",
+    "name_en": "Borobudur",
+    "country": "Indonesia",
+    "continent": "Asia",
+    "lat": -7.6079,
+    "lng": 110.2038,
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Borobudur-Nothwest-view.jpg/960px-Borobudur-Nothwest-view.jpg"
+  },
+  {
+    "name_th": "อ่าวฮาลองเบย์",
+    "name_en": "Ha Long Bay",
+    "country": "Vietnam",
+    "continent": "Asia",
+    "lat": 20.9101,
+    "lng": 107.1839,
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Halong_Bay_in_Vietnam.jpg/960px-Halong_Bay_in_Vietnam.jpg"
+  },
+  {
+    "name_th": "มหาเจดีย์ชเวดากอง",
+    "name_en": "Shwedagon Pagoda",
+    "country": "Myanmar",
+    "continent": "Asia",
+    "lat": 16.7983,
+    "lng": 96.1497,
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/20160813_Shwedagon_Pagoda_9949_DxO.jpg/960px-20160813_Shwedagon_Pagoda_9949_DxO.jpg"
+  },
+  {
+    "name_th": "อนุสาวรีย์เทพีเสรีภาพ",
+    "name_en": "Statue of Liberty",
+    "country": "United States",
+    "continent": "North America",
+    "lat": 40.6892,
+    "lng": -74.0445,
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/f/fd/National_Park_Service_9-11_Statue_of_Liberty_and_WTC_fire.jpg"
+  },
+  {
+    "name_th": "สะพานโกลเดนเกต",
+    "name_en": "Golden Gate Bridge",
+    "country": "United States",
+    "continent": "North America",
+    "lat": 37.8199,
+    "lng": -122.4783,
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/San_Francisco_%28CA%2C_USA%29%2C_Golden_Gate_Bridge_--_2022_--_3023_%28bw%29.jpg/960px-San_Francisco_%28CA%2C_USA%29%2C_Golden_Gate_Bridge_--_2022_--_3023_%28bw%29.jpg"
+  },
+  {
+    "name_th": "ตึกเอ็มไพร์สเตต",
+    "name_en": "Empire State Building",
+    "country": "United States",
+    "continent": "North America",
+    "lat": 40.7484,
+    "lng": -73.9857,
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Manhattan_from_Weehawken%2C_NJ.jpg/960px-Manhattan_from_Weehawken%2C_NJ.jpg"
+  },
+  {
+    "name_th": "ไทม์สแควร์",
+    "name_en": "Times Square",
+    "country": "United States",
+    "continent": "North America",
+    "lat": 40.758,
+    "lng": -73.9855,
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Times_Square_Ball_from_above.jpg/960px-Times_Square_Ball_from_above.jpg"
+  },
+  {
+    "name_th": "เซ็นทรัลพาร์ก",
+    "name_en": "Central Park",
+    "country": "United States",
+    "continent": "North America",
+    "lat": 40.7829,
+    "lng": -73.9654,
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Central_Park_New_York_City_New_York_23_cropped.jpg/960px-Central_Park_New_York_City_New_York_23_cropped.jpg"
+  },
+  {
+    "name_th": "แกรนด์แคนยอน",
+    "name_en": "Grand Canyon",
+    "country": "United States",
+    "continent": "North America",
+    "lat": 36.1069,
+    "lng": -112.1129,
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Grand_Canyon_South_Rim_at_Sunset.jpg/960px-Grand_Canyon_South_Rim_at_Sunset.jpg"
+  },
+  {
+    "name_th": "ป้ายฮอลลีวูด",
+    "name_en": "Hollywood Sign",
+    "country": "United States",
+    "continent": "North America",
+    "lat": 34.1341,
+    "lng": -118.3215,
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Hollywood_Sign.jpg/960px-Hollywood_Sign.jpg"
+  },
+  {
+    "name_th": "น้ำตกไนแอการา",
+    "name_en": "Niagara Falls",
+    "country": "United States",
+    "continent": "North America",
+    "lat": 43.0896,
+    "lng": -79.0849,
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Maid_of_the_Mist_VII_approaching_the_Horseshoe_Falls%2C_West_view_20170418_1.jpg/960px-Maid_of_the_Mist_VII_approaching_the_Horseshoe_Falls%2C_West_view_20170418_1.jpg"
+  },
+  {
+    "name_th": "อนุสรณ์สถานเขาเมานต์รัชมอร์",
+    "name_en": "Mount Rushmore",
+    "country": "United States",
+    "continent": "North America",
+    "lat": 43.8791,
+    "lng": -103.4591,
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Dean_Franklin_-_06.04.03_Mount_Rushmore_Monument_%28by-sa%29.jpg/960px-Dean_Franklin_-_06.04.03_Mount_Rushmore_Monument_%28by-sa%29.jpg"
+  },
+  {
+    "name_th": "ทำเนียบขาว",
+    "name_en": "The White House",
+    "country": "United States",
+    "continent": "North America",
+    "lat": 38.8977,
+    "lng": -77.0365,
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Latrobe_White_House_cropa2.jpg/960px-Latrobe_White_House_cropa2.jpg"
+  },
+  {
+    "name_th": "สะพานบรูคลิน",
+    "name_en": "Brooklyn Bridge",
+    "country": "United States",
+    "continent": "North America",
+    "lat": 40.7061,
+    "lng": -73.9969,
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Brooklyn_Bridge_at_Night.jpg/960px-Brooklyn_Bridge_at_Night.jpg"
+  },
+  {
+    "name_th": "บ่อน้ำพุร้อนสีรุ้ง เยลโลว์สโตน",
+    "name_en": "Grand Prismatic Spring (Yellowstone)",
+    "country": "United States",
+    "continent": "North America",
+    "lat": 44.525,
+    "lng": -110.8382,
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Yellowstone_National_Park_%28WY%2C_USA%29%2C_Grand_Prismatic_Spring_--_2022_--_2514.jpg/960px-Yellowstone_National_Park_%28WY%2C_USA%29%2C_Grand_Prismatic_Spring_--_2022_--_2514.jpg"
+  },
+  {
+    "name_th": "พีระมิดชิเชนอิตซา",
+    "name_en": "Chichen Itza",
+    "country": "Mexico",
+    "continent": "North America",
+    "lat": 20.6843,
+    "lng": -88.5678,
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Chichen_Itza_3.jpg/960px-Chichen_Itza_3.jpg"
+  },
+  {
+    "name_th": "มาชูปิกชู",
+    "name_en": "Machu Picchu",
+    "country": "Peru",
+    "continent": "South America",
+    "lat": -13.1631,
+    "lng": -72.545,
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Machu_Picchu%2C_Per%C3%BA%2C_2015-07-30%2C_DD_47.JPG/960px-Machu_Picchu%2C_Per%C3%BA%2C_2015-07-30%2C_DD_47.JPG"
+  },
+  {
+    "name_th": "รูปปั้นพระเยซูคริสต์ (กริชตูเรเดงโตร์)",
+    "name_en": "Christ the Redeemer",
+    "country": "Brazil",
+    "continent": "South America",
+    "lat": -22.9519,
+    "lng": -43.2105,
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Christ_the_Redeemer_-_Cristo_Redentor.jpg/960px-Christ_the_Redeemer_-_Cristo_Redentor.jpg"
+  },
+  {
+    "name_th": "น้ำตกอีกวาซู",
+    "name_en": "Iguazu Falls",
+    "country": "Argentina",
+    "continent": "South America",
+    "lat": -25.6953,
+    "lng": -54.4367,
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/f/f0/Cataratas027.jpg"
+  },
+  {
+    "name_th": "ทะเลเกลือซาลาร์เดออูยูนี",
+    "name_en": "Salar de Uyuni",
+    "country": "Bolivia",
+    "continent": "South America",
+    "lat": -20.1338,
+    "lng": -67.4891,
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Piles_of_Salt_Salar_de_Uyuni_Bolivia_Luca_Galuzzi_2006_a.jpg/960px-Piles_of_Salt_Salar_de_Uyuni_Bolivia_Luca_Galuzzi_2006_a.jpg"
+  },
+  {
+    "name_th": "ภูเขาเจ็ดสี วีนีกุนกา",
+    "name_en": "Rainbow Mountain (Vinicunca)",
+    "country": "Peru",
+    "continent": "South America",
+    "lat": -13.8694,
+    "lng": -71.303,
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Vinicunca%2C_Rainbow_Mountain.jpg/960px-Vinicunca%2C_Rainbow_Mountain.jpg"
+  },
+  {
+    "name_th": "รูปปั้นโมไอ เกาะอีสเตอร์",
+    "name_en": "Moai of Easter Island",
+    "country": "Chile",
+    "continent": "South America",
+    "lat": -27.1127,
+    "lng": -109.3497,
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Moai_Rano_raraku.jpg/960px-Moai_Rano_raraku.jpg"
+  },
+  {
+    "name_th": "คลองปานามา",
+    "name_en": "Panama Canal",
+    "country": "Panama",
+    "continent": "South America",
+    "lat": 9.08,
+    "lng": -79.68,
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Miraflores_Locks_Panama_1914.JPG/960px-Miraflores_Locks_Panama_1914.JPG"
+  },
+  {
+    "name_th": "มหาพีระมิดแห่งกิซา",
+    "name_en": "Great Pyramid of Giza",
+    "country": "Egypt",
+    "continent": "Africa",
+    "lat": 29.9792,
+    "lng": 31.1342,
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Great_Sphinx_of_Giza_%28%D8%A3%D8%A8%D9%88_%D8%A7%D9%84%D9%87%D9%88%D9%84%29.jpg/960px-Great_Sphinx_of_Giza_%28%D8%A3%D8%A8%D9%88_%D8%A7%D9%84%D9%87%D9%88%D9%84%29.jpg"
+  },
+  {
+    "name_th": "มหาสฟิงซ์แห่งกิซา",
+    "name_en": "Great Sphinx of Giza",
+    "country": "Egypt",
+    "continent": "Africa",
+    "lat": 29.9753,
+    "lng": 31.1376,
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Great_Sphinx_%28%D8%A3%D8%A8%D9%88_%D8%A7%D9%84%D9%87%D9%88%D9%84%29.jpg/960px-Great_Sphinx_%28%D8%A3%D8%A8%D9%88_%D8%A7%D9%84%D9%87%D9%88%D9%84%29.jpg"
+  },
+  {
+    "name_th": "วิหารคาร์นักแห่งลักซอร์",
+    "name_en": "Karnak Temple",
+    "country": "Egypt",
+    "continent": "Africa",
+    "lat": 25.7188,
+    "lng": 32.6573,
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Templo_de_Karnak%2C_Luxor%2C_Egipto%2C_2022-04-03%2C_DD_144.jpg/960px-Templo_de_Karnak%2C_Luxor%2C_Egipto%2C_2022-04-03%2C_DD_144.jpg"
+  },
+  {
+    "name_th": "ทะเลทรายสะฮารา",
+    "name_en": "Sahara Desert Dunes",
+    "country": "Morocco",
+    "continent": "Africa",
+    "lat": 31.0802,
+    "lng": -4.0133,
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Erg_Chebbi_sunset.jpg/960px-Erg_Chebbi_sunset.jpg"
+  },
+  {
+    "name_th": "ภูเขาโต๊ะ (เทเบิลเมาน์เทน)",
+    "name_en": "Table Mountain",
+    "country": "South Africa",
+    "continent": "Africa",
+    "lat": -33.9628,
+    "lng": 18.4098,
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Cape_Town_%28ZA%29%2C_Table_Mountain_--_2024_--_2825.jpg/960px-Cape_Town_%28ZA%29%2C_Table_Mountain_--_2024_--_2825.jpg"
+  },
+  {
+    "name_th": "น้ำตกวิกตอเรีย",
+    "name_en": "Victoria Falls",
+    "country": "Zambia",
+    "continent": "Africa",
+    "lat": -17.9243,
+    "lng": 25.8572,
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Mosi-oa-Tunya%2C_Livingstone_%2820260519-P1075700%29.jpg/960px-Mosi-oa-Tunya%2C_Livingstone_%2820260519-P1075700%29.jpg"
+  },
+  {
+    "name_th": "ยอดเขาคิลิมันจาโร",
+    "name_en": "Mount Kilimanjaro",
+    "country": "Tanzania",
+    "continent": "Africa",
+    "lat": -3.0674,
+    "lng": 37.3556,
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Uhuru_Peak_Mount_Kilimanjaro_Tanzania.jpg/960px-Uhuru_Peak_Mount_Kilimanjaro_Tanzania.jpg"
+  },
+  {
+    "name_th": "ซิดนีย์โอเปราเฮาส์",
+    "name_en": "Sydney Opera House",
+    "country": "Australia",
+    "continent": "Oceania",
+    "lat": -33.8568,
+    "lng": 151.2153,
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Sydney_Opera_House_-_Dec_2008.jpg/960px-Sydney_Opera_House_-_Dec_2008.jpg"
+  },
+  {
+    "name_th": "โขดหินศักดิ์สิทธิ์ อุลูรู",
+    "name_en": "Uluru (Ayers Rock)",
+    "country": "Australia",
+    "continent": "Oceania",
+    "lat": -25.3444,
+    "lng": 131.0369,
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Petermann_Ranges_%28AU%29%2C_Uluru-Kata_Tjuta_National_Park%2C_Uluru%2C_Kuniya_Walk_--_2019_--_3651.jpg/960px-Petermann_Ranges_%28AU%29%2C_Uluru-Kata_Tjuta_National_Park%2C_Uluru%2C_Kuniya_Walk_--_2019_--_3651.jpg"
+  },
+  {
+    "name_th": "แนวปะการังเกรตแบร์ริเออร์รีฟ",
+    "name_en": "Great Barrier Reef",
+    "country": "Australia",
+    "continent": "Oceania",
+    "lat": -18.2871,
+    "lng": 147.6992,
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Aerial_View_of_Great_Barrier_Reef_%28Ank_Kumar%29_08.jpg/960px-Aerial_View_of_Great_Barrier_Reef_%28Ank_Kumar%29_08.jpg"
+  }
+]
