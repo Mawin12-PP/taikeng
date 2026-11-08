@@ -9,6 +9,7 @@ import { CATS, gameById } from '@/lib/games'
 import type { MatchConfig, Question, WordleRow } from '@/lib/types'
 import { bangkokDay, mulberry, norm, shuffle, todayKey } from '@/lib/util'
 import { playBuffer, playClip, playMix, playMixPan, sfx, speak, stopAll } from '@/lib/audio'
+import { setQuestionCtx } from '@/lib/feedback-context'
 import { pushRecent, saveBest, saveDaily, useSettings, walletChanged } from '@/lib/store'
 
 type Phase = 'loading' | 'intro' | 'question' | 'reveal' | 'pass' | 'result' | 'error'
@@ -206,6 +207,18 @@ export function GameRunner({ config }: { config: MatchConfig }) {
   const q = qs[idx]
   const player = duel ? idx % 2 : 0
   const total = qs.length
+
+  // tell the feedback button which question is on screen
+  useEffect(() => {
+    if (!q || (phase !== 'question' && phase !== 'reveal')) { setQuestionCtx(null); return }
+    const s = q.stage
+    setQuestionCtx({
+      gameId: game.id, gameTitle: game.title, qid: q.id, index: idx + 1, total, phase,
+      prompt: s.prompt, text: s.text, sub: s.sub, media: s.image ?? s.audio?.src ?? s.mix?.join(' + ') ?? s.clip,
+      inputType: q.input.type, answer: q.reveal.answer, hintsUsed: hint,
+    })
+  }, [q, phase, idx, total, hint, game.id, game.title])
+  useEffect(() => () => setQuestionCtx(null), [])
 
   // per-question timer
   useEffect(() => {

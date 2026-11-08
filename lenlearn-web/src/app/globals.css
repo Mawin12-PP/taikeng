@@ -162,7 +162,7 @@ main.page { padding-top: 28px; padding-bottom: 64px; }
 /* ---------- play ---------- */
 .play-wrap { height: var(--vvh, 100dvh); display: flex; flex-direction: column; background: var(--bg); overflow: hidden; padding-top: env(safe-area-inset-top); }
 .play { flex: 1; min-height: 0; display: flex; flex-direction: column; width: 100%; max-width: 760px; margin: 0 auto; padding: 8px max(14px, env(safe-area-inset-left)) 0 max(14px, env(safe-area-inset-right)); }
-.play-top { display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center; }
+.play-top { padding-right: 50px; display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center; }
 .prog { display: flex; gap: 3px; }
 .prog i { flex: 1; height: 5px; border-radius: 5px; background: var(--line); }
 .prog i.d { background: var(--ok); } .prog i.w { background: var(--bad); } .prog i.c { background: var(--ink); }
@@ -394,3 +394,41 @@ main.page { padding-top: 28px; padding-bottom: 64px; }
 .prov.land-c.start { fill: #C8F169; }
 .prov.land-c.end { fill: #FBF0D3; stroke: #D9980F; stroke-width: 3; stroke-dasharray: 8 5; }
 .prov.land-c.next { fill: #C8F169; animation: pulse 1s ease-in-out infinite alternate; }
+
+/* ---------- feedback ---------- */
+.fb-fab { position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 40; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 99px; border: 1px solid var(--line); background: var(--ink); color: #fff; font-weight: 600; font-size: 14px; box-shadow: 0 6px 20px rgba(18, 19, 16, 0.22); }
+.fb-fab:hover { background: #2a2c26; }
+.fb-fab:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+@media (max-width: 767px) {
+  .fb-fab:not(.in-play) { bottom: calc(var(--tab-h) + 12px + env(safe-area-inset-bottom)); }
+  .fb-fab span { display: none; }
+  .fb-fab { width: 44px; padding: 0; justify-content: center; }
+}
+.fb-fab.in-play { bottom: auto; top: calc(env(safe-area-inset-top) + 8px); right: 12px; width: 40px; min-height: 40px; padding: 0; justify-content: center; opacity: 0.85; box-shadow: none; }
+.fb-fab.in-play span { display: none; }
+.fb-overlay { z-index: 60; }
+.fb-sub { font-size: 13px; }
+.fb-text { width: 100%; resize: vertical; min-height: 110px; padding: 12px; border-radius: var(--r-md); border: 1px solid var(--line); background: var(--surface); font: inherit; line-height: 1.5; color: var(--ink); }
+.fb-text:focus { outline: 2px solid var(--ink); outline-offset: 1px; }
+.fb-count { font-size: 12px; text-align: right; margin-top: 4px; }
+.fb-ctx { font-size: 13px; background: var(--surface-2); border-radius: var(--r-md); padding: 12px; display: grid; gap: 6px; }
+.fb-ctx code { font-family: var(--f-mono); font-size: 12px; word-break: break-all; }
+.fb-check { display: flex; gap: 10px; align-items: flex-start; }
+.fb-check input { margin-top: 4px; width: 18px; height: 18px; flex: none; accent-color: var(--ink); }
+.fb-check span { display: grid; gap: 2px; min-width: 0; }
+.fb-check small { color: var(--muted); font-size: 12px; overflow-wrap: anywhere; }
+.fb-err { color: var(--bad); font-size: 14px; display: flex; gap: 6px; align-items: center; }
+.fb-done { display: grid; gap: 14px; }
+.fb-admin .chip { text-decoration: none; }
+.fb-list { display: grid; gap: 12px; }
+.fb-item { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); padding: 14px; display: grid; gap: 8px; }
+.fb-item header { display: flex; justify-content: space-between; gap: 8px; align-items: center; font-size: 12px; }
+.fb-tag { padding: 2px 10px; border-radius: 99px; font-weight: 600; font-size: 12px; background: var(--surface-2); }
+.fb-tag.bug { background: var(--bad-soft); color: var(--bad); }
+.fb-tag.question { background: var(--gold-soft); color: #8A5F05; }
+.fb-tag.idea { background: var(--ok-soft); color: var(--ok); }
+.fb-msg { white-space: pre-wrap; overflow-wrap: anywhere; }
+.fb-item dl { display: grid; grid-template-columns: max-content 1fr; gap: 2px 12px; margin: 0; font-size: 13px; }
+.fb-item dt { color: var(--muted); }
+.fb-item dd { margin: 0; overflow-wrap: anywhere; }
+.fb-item code { font-family: var(--f-mono); font-size: 12px; }
