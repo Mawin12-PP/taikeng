@@ -108,7 +108,6 @@ trivia-backend/
 * **Music Wordle (Deduction)**: พิมพ์สืบหาเพลงปริศนา มีแถบสีเขียว/เหลือง/เทา ใบ้ตาม 5 คุณสมบัติ (ศิลปิน, แนวเพลง, ยุค, ภาษา, รูปแบบศิลปิน)
 * **Distorted Playback**: ปรับ Speed 1.5x, Slow 0.65x หรือ Reverse ผ่าน Web Audio API
 * **Karaoke Mode (Instrumental Track)**: ตัดเสียงร้องออก ฟังเฉพาะดนตรีบรรเลง รองรับทั้ง Web Audio DSP และ Offline Demucs Pipeline
-* **Fill in the Blank**: เติมคำที่หายไป 1 คำในท่อนฮุก (Strict Typing)
 * **Deadpan TTS**: ฟังบอท AI อ่านเนื้อเพลงเสียงโมโนโทน ไร้ทำนอง แล้วทายชื่อเพลง
 * **Cross-Translate (คำแปลฮุกข้ามภาษา)**: แปลเนื้อเพลงตรงตัวทีละบรรทัด (TH ↔ EN) พร้อมระบบเซนเซอร์ชื่อเพลง `[___]`
 * **Odd One Out**: หาเพลงแกะดำที่ไม่เข้าพวกจาก 4 ตัวเลือก (แนวเพลง, ยุค, ศิลปิน)

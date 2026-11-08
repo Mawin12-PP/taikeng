@@ -36,3 +36,5 @@ wheels/
 # Scratch & Logs
 scratch/
 *.log
+
+*.backup*.json

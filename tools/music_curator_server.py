@@ -15,6 +15,10 @@ import sys
 import json
 import webbrowser
 from http.server import HTTPServer, BaseHTTPRequestHandler
+try:
+    from http.server import ThreadingHTTPServer as ServerClass
+except ImportError:
+    from http.server import HTTPServer as ServerClass
 import urllib.parse
 import shutil
 
@@ -76,15 +80,46 @@ class CuratorHandler(BaseHTTPRequestHandler):
                 return
             file_size = os.path.getsize(filepath)
             mime = "audio/aac" if filename.endswith(".m4a") else "audio/mpeg"
-            self.send_response(200)
+            range_header = self.headers.get("Range")
+            start = 0
+            end = file_size - 1
+            status_code = 200
+
+            if range_header and range_header.startswith("bytes="):
+                status_code = 206
+                range_parts = range_header.replace("bytes=", "").split("-")
+                if range_parts[0]:
+                    start = int(range_parts[0])
+                if len(range_parts) > 1 and range_parts[1]:
+                    end = int(range_parts[1])
+
+            start = max(0, min(start, file_size - 1))
+            end = max(start, min(end, file_size - 1))
+            content_length = end - start + 1
+
+            self.send_response(status_code)
             self.send_header("Content-Type", mime)
-            self.send_header("Content-Length", str(file_size))
+            self.send_header("Content-Length", str(content_length))
             self.send_header("Accept-Ranges", "bytes")
+            if status_code == 206:
+                self.send_header("Content-Range", f"bytes {start}-{end}/{file_size}")
             self.send_header("Access-Control-Allow-Origin", "*")
             self.send_header("Cache-Control", "public, max-age=86400")
             self.end_headers()
-            with open(filepath, "rb") as f:
-                shutil.copyfileobj(f, self.wfile)
+
+            try:
+                with open(filepath, "rb") as f:
+                    f.seek(start)
+                    bytes_to_send = content_length
+                    chunk_size = 64 * 1024
+                    while bytes_to_send > 0:
+                        chunk = f.read(min(bytes_to_send, chunk_size))
+                        if not chunk:
+                            break
+                        self.wfile.write(chunk)
+                        bytes_to_send -= len(chunk)
+            except (ConnectionResetError, BrokenPipeError, ConnectionAbortedError):
+                pass
 
         else:
             self.send_error(404, "Not Found")
@@ -154,7 +189,7 @@ class CuratorHandler(BaseHTTPRequestHandler):
 
 def run():
     print(f"🎵 Music Curator Server starting...")
-    server = HTTPServer(("localhost", PORT), CuratorHandler)
+    server = ServerClass(("localhost", PORT), CuratorHandler)
     url = f"http://localhost:{PORT}"
     print(f"🚀 Server is live at: {url}")
     print(f"Opening browser automatically...")

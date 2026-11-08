@@ -137,12 +137,8 @@ CREATE TABLE IF NOT EXISTS public.music_tracks (
     
     -- Game Clues & Lyrics (JSONB)
     -- {
-    --   "hook_text": "3-5 บรรทัดท่อนฮุกติดหู",
-    --   "cross_translated": "เนื้อเพลงแปลตรงตัวอังกฤษ/ไทย",
-    --   "fill_in_the_blank": {
-    --     "sentence": "ประโยคท่อนฮุกที่เว้นคำ [___]",
-    --     "missing": "คำตอบที่ถูกต้อง"
-    --   }
+    --   "hook_text": "3-5 บรรทัดท่อนฮุกติดหู (Deadpan TTS)",
+    --   "cross_translated": "เนื้อเพลงแปลตรงตัวอังกฤษ/ไทย (Cross-Translate)"
     -- }
     lyrics JSONB DEFAULT '{}'::JSONB NOT NULL,
     lyrics_source VARCHAR(64) DEFAULT 'missing' NOT NULL,

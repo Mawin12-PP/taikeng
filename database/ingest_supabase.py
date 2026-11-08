@@ -107,11 +107,6 @@ def prepare_music_records(music_json_path: str) -> List[Dict[str, Any]]:
         }
         if r.get("lyrics_hook"):
             lyrics_payload["hook_text"] = r["lyrics_hook"]
-        if r.get("missing_word"):
-            lyrics_payload["fill_in_the_blank"] = {
-                "sentence": r.get("blank_sentence") or f"ท่อนฮุก: {r['lyrics_hook']}",
-                "missing": r["missing_word"]
-            }
         if r.get("translated_lyrics"):
             lyrics_payload["cross_translated"] = r["translated_lyrics"]
 
