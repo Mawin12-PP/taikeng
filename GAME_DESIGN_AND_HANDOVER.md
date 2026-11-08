@@ -51,7 +51,7 @@ pip install -r requirements.txt
      * ผู้เล่น 2 คนผลัดกันเล่น **คนละ 1 ข้อ สลับกันไปจนครบ**
      * **แต่ละคนจะได้เล่นตามจำนวนข้อที่เลือก** (เช่น เลือก 5 ข้อ = ผู้เล่น 1 เล่น 5 ข้อ และผู้เล่น 2 เล่น 5 ข้อ รวมทั้งแมตช์เป็น 10 ข้อ / เลือก 20 ข้อ = รวม 40 ข้อไม่ซ้ำกัน)
      * **โจทย์แยกอิสระ:** แต่ละคนจะได้คำถามคนละข้อที่ไม่ซ้ำกัน เพื่อไม่ให้คนที่ 2 เห็นคำใบ้หรือได้เปรียบ
-     * **หน้าจอคั่นสลับเทิร์น (Pass Screen):** มีหน้าจอคั่น *"ตาของผู้เล่น 2 — ส่งเครื่องให้เพื่อนแล้วกดเริ่ม"* โดยระบบจะหยุดเวลาไว้จนกว่าผู้เล่นคนถัดไปจะกดปุ่มพร้อม
+     * **หน้าจอคั่นสลับเทิร์น (Pass Screen) พร้อมระบบป้องกันนิ้วลั่น (Accidental Touch Guard):** มีหน้าจอคั่น *"ตาของผู้เล่น 2 — ส่งเครื่องให้เพื่อนแล้วกดเริ่ม"* โดยระบบจะหยุดเวลาไว้จนกว่าผู้เล่นคนถัดไปจะพร้อม แต่ **ห้ามใช้ปุ่มกดธรรมดา (Single Tap)** เพื่อป้องกันอุบัติเหตุนิ้วลั่นขณะยื่นมือถือให้กัน ต้องใช้ระบบ **กดค้าง 1 วินาที (Hold to Confirm)** หรือ **ปัดเพื่อเริ่ม (Slide to Unlock)**
      * **กติกาตัดสินกรณีคะแนนเท่ากัน (Tie-Breaker):** ตัดสินผู้ชนะจาก **เวลารวมที่ใช้ตอบน้อยกว่า** หรือให้กดเล่นโหมดตัดสิน **Sudden Death (ดวลต่อทีละข้อ)**
 * **ระบบป้องกันโจทย์ไม่พอ (Pool Size Guard):**
   * เมื่อผู้เล่นติ๊กเลือก Filter เฉพาะเจาะจง ระบบต้องนับจำนวนโจทย์ที่ตรงเงื่อนไขทันที หากจำนวนโจทย์มีน้อยกว่าที่ต้องใช้ในแมตช์ (เช่น Duel 20 ข้อ ต้องใช้ 40 ข้อ) ให้ Disable ปุ่มจำนวนข้อที่เกิน หรือแจ้งเตือนว่าจะสุ่มโจทย์หมวดอื่นมาเติมให้ครบ
@@ -131,6 +131,33 @@ pip install -r requirements.txt
    * **เอฟเฟกต์เมื่อต่อรางสำเร็จ:**
      * รางที่ลากเชื่อมต่อจะเรืองแสงเป็นเส้นเวกเตอร์สีประจำสาย (Glow Vector Track)
      * มีขบวนรถไฟฟ้าจำลองขนาดย่อม (Mini Train) วิ่งวนรับ-ส่งผู้โดยสารตามแนวรางที่ลากเชื่อมสำเร็จแบบเกม Mini Metro เพิ่มความมีชีวิตชีวาและเสียง Sound Effect รถไฟฟ้าแล่น
+
+### 6. สถาปัตยกรรมป้องกันบั๊กทางเทคนิค & UX มือถือ (Technical Guardrails & Mobile UX Architecture)
+
+เพื่อรับประกันว่าตัวเกมจะเล่นได้ลื่นไหล สมบูรณ์ และไม่มีปัญหากวนใจบนเบราว์เซอร์จริง (โดยเฉพาะบนจอมือถือ) ได้กำหนดมาตรฐานทางเทคนิคไว้ดังนี้:
+
+1. **📱 ป้องกันการชนกันของคำสั่งสัมผัสบนมือถือ (Touch Gesture Conflicts):**
+   * บนองค์ประกอบ Map (Leaflet/Mapbox) และ Canvas ลากต่อรางรถไฟฟ้า ให้กำหนด CSS `touch-action: none;` เพื่อตัดพฤติกรรม Default Scrolling/Paging ของบราวเซอร์
+   * ป้องกันปัญหา Pull-to-refresh ของมือถือเผลอดึงรีเฟรชหน้าเว็บขณะลากนิ้ว โดยตั้ง `overscroll-behavior-y: contain;` บนคอนเทนเนอร์หลัก
+
+2. **🧲 ระบบแม่เหล็กดูดราง & Offset Cursor (Fat-Finger & Magnetic Snapping Guard):**
+   * แก้ปัญหานิ้วบดบังสถานีเป้าหมายขณะลากต่อรางรถไฟฟ้า (`Metro Connect`):
+     * **Magnetic Snapping Radius:** กำหนดรัศมีแม่เหล็ก 24–32px รอบกึ่งกลางกล่องสถานี เมื่อปลายเส้นที่ลากเฉียดเข้ามาใกล้ ให้ Snapping ดูดเข้าจุดเชื่อมต่ออัตโนมัติ
+     * **Visual Pointer Offset:** แสดงปลายสายหรือไอคอนจำลองให้อยู่เยื้องขึ้นเหนือนิ้วจริงประมาณ 16–20px เพื่อให้ผู้เล่นมองเห็นกล่องสถานีที่กำลังจะปล่อยเชื่อมต่อได้ชัดเจน
+
+3. **⌨️ การรับมือคีย์บอร์ดเสมือนบดบังหน้าจอ (Virtual Keyboard Layout Shift):**
+   * ในหน้าจอที่มีทั้ง Map/Canvas ด้านบน และช่องพิมพ์ Smart Search ด้านล่าง:
+     * ใช้ `window.visualViewport` API เพื่อตรวจจับความสูงจริงเมื่อ Virtual Keyboard เด้งขึ้นมา
+     * ย่อขนาดแผนที่/Canvas เป็น **Mini-View** แบบ Smooth Transition อัตโนมัติเมื่อเริ่มพิมพ์ และดันแถบ Search Input พร้อม Dropdown Suggestions ให้ลอยเด่นอยู่เหนือแป้นพิมพ์เสมอ ป้องกันคีย์บอร์ดบังคำตอบ
+
+4. **🔊 การบริหารจัดการเสียง & ป้องกัน Memory Leak (Web Audio Lifecycle Guard):**
+   * **Autoplay Policy Unlocker:** ดักจับ User Gesture แรกของผู้เล่น (แตะหน้าจอ/กดเริ่มเกม) เพื่อปลดล็อก `AudioContext.resume()` ก่อนเริ่มเล่นเพลง
+   * **Instant Node Cleanup & Buffer Flush:** ทุกครั้งที่มีการกดข้ามข้อ (Skip) หรือเปลี่ยนข้อคำถาม ต้องสั่ง `sourceNode.stop()`, `sourceNode.disconnect()` และกวาดล้าง Audio Buffer ทันที ป้องกันปัญหาเสียงตีกัน และป้องกัน Memory Leak สะสมใน RAM บน Mobile Safari
+
+5. **⚡ Instant Feedback: คำนวณคณิตศาสตร์ฝั่ง Client (Client-Side Math Engine):**
+   * ฟังก์ชันคำนวณระยะทาง `calculate_haversine_distance_km()` และทิศทาง `calculate_bearing()` ในเกมทายพิกัด/จังหวัด:
+     * **ห้ามยิง Request ไปคำนวณบน Supabase ทุกครั้งที่เดาผิด** เพราะจะทำให้เกิด Network Latency (150–400ms) และแอนิเมชันลูกศรกระตุก
+     * ให้รันสูตรตรีโกณมิติ Haversine ด้วย TypeScript ฝั่ง Client โดยตรง ได้ผลลัพธ์ทันทีใน **0ms** ปักหมุดและระบายสีบนแผนที่ได้ลื่นไหลไร้รอยต่อ (เก็บบน Supabase ไว้เฉพาะตรวจสอบความถูกต้องตอน Claim Token จบแมตช์)
 
 ---
 
@@ -321,6 +348,26 @@ pip install -r requirements.txt
 7. **การจัดการเสียง TTS & Google Translate Audio บนเว็บเบราว์เซอร์**
    * **Web Speech API (`window.speechSynthesis`):** ใช้ใน `Deadpan TTS`, `Spelling Bee`, `Echo Dictation`, `Audio Scramble`, และ `Fill in the Sound` ตอนเขียนหน้าเว็บต้องรอ Event `speechSynthesis.onvoiceschanged` และตรวจว่าอุปกรณ์มีเสียง `th-TH` (สำหรับเพลงไทยใน Deadpan TTS) หรือไม่ หากเบราว์เซอร์มือถือบางรุ่นไม่มีเสียงไทย ให้ทำ API Route เล็กๆ ดึงเสียง TTS ส่งกลับมาแทน
    * **Phonetic Decoder (`audio_url` จาก `translate.google.com`):** ลิงก์ใช้งานได้จริง (`200 audio/mpeg`) แต่ตอนฝังในแท็ก `<audio>` บนเว็บจริง แนะนำให้ใส่ `referrerPolicy="no-referrer"` หรือเรียกผ่าน Next.js API Route Proxy เพื่อป้องกันปัญหา CORS / Referrer Blocking บนบางเบราว์เซอร์
+
+
+---
+
+### 🛡️ ระดับ Technical & UX Architecture — เช็กลิสต์ด้านวิศวกรรมหน้าบ้านก่อนและระหว่างพัฒนา
+
+8. **การล็อก Touch Action บนจอมือถือ (`touch-action: none` & `overscroll-behavior-y: contain`)**
+   * ต้องครอบให้กับ Component Canvas ของเกม `Metro Connect` และแผนที่ Leaflet ใน `Border Chain` ทันทีตั้งแต่เริ่ม Scaffold component เพื่อไม่ให้การแตะลากรางหรือเลื่อนแผนที่ไปติด Scroll ของเบราว์เซอร์
+
+9. **ระบบ Snapping แม่เหล็ก 24–32px และ Cursor Offset ใน Canvas ต่อราง**
+   * ต้องเขียน Hit-testing function ใน Canvas Loop ให้มี Snap tolerance ป้องกันผู้เล่นต่อไม่ติดเพราะนิ้วมือบังหน้าจอ
+
+10. **การปรับ Layout ตาม `visualViewport` เมื่อเปิดคีย์บอร์ด**
+    * เขียน Hook `useVisualViewport` คอยตรวจจับเมื่อคีย์บอร์ดเปิด เพื่อย่อขนาดแผนที่/Canvas เป็น Mini-View และดัน Search Bar ลอยขึ้นมา ไม่ให้จมหายไปใต้แป้นพิมพ์
+
+11. **โมดูล Web Audio Manager พร้อมระบบ Flush Buffer อัตโนมัติ**
+    * จัดการ AudioContext กลาง ปลดล็อกตอนแตะจอครั้งแรก และตัดเสียง/ล้าง Buffer ทันทีเมื่อเปลี่ยนข้อ ป้องกันเสียงซ้อนและ Memory Leak
+
+12. **ย้ายฟังก์ชัน Haversine & Bearing มาเป็น Client Utility (`utils/geo-math.ts`)**
+    * ให้ Client คำนวณระยะทางและทิศทางได้แบบ 0ms ไม่ต้องรอ Network round-trip ไปยัง Supabase ทุกครั้งที่เดาผิด
 
 ---
 
