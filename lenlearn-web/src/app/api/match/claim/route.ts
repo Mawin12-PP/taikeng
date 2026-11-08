@@ -27,7 +27,9 @@ export async function POST(req: Request) {
   const max = m.n * 10
   if (!Number.isInteger(score) || score < 0 || score > max) return NextResponse.json({ error: 'score out of range' }, { status: 400 })
   if (now - m.t0 < m.n * SECONDS_PER_QUESTION * 1000) return NextResponse.json({ error: 'finished too fast' }, { status: 400 })
-  if (!claimOnce(m.id, m.exp)) return NextResponse.json({ error: 'match already claimed' }, { status: 409 })
+  let fresh: boolean
+  try { fresh = await claimOnce(m.id, m.exp) } catch { return NextResponse.json({ error: 'storage unavailable' }, { status: 503 }) }
+  if (!fresh) return NextResponse.json({ error: 'match already claimed' }, { status: 409 })
 
   const today = bangkokDay()
   const earned = Math.floor(score / 10)

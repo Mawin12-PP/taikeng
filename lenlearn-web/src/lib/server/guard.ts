@@ -56,8 +56,30 @@ function load() {
 function persist() {
   try { fs.mkdirSync(DIR, { recursive: true }); fs.writeFileSync(FILE, JSON.stringify(Object.fromEntries(mem))) } catch {}
 }
+/* Redis (Upstash / Vercel KV REST) when configured, so one-time ids survive serverless. Falls back to the local file. */
+const REDIS_URL = process.env.UPSTASH_REDIS_REST_URL ?? process.env.KV_REST_API_URL
+const REDIS_TOKEN = process.env.UPSTASH_REDIS_REST_TOKEN ?? process.env.KV_REST_API_TOKEN
+
+async function claimRedis(id: string, expiresAt: number): Promise<boolean> {
+  const ttl = Math.max(1000, expiresAt - Date.now() + 60_000)
+  const res = await fetch(REDIS_URL!, {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${REDIS_TOKEN}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify(['SET', 'll:m:' + id, '1', 'NX', 'PX', String(ttl)]),
+    cache: 'no-store',
+  })
+  if (!res.ok) throw new Error('redis ' + res.status)
+  const data = (await res.json()) as { result: string | null }
+  return data.result === 'OK'
+}
+
 /** returns false when the id was already used */
-export function claimOnce(id: string, expiresAt: number): boolean {
+export async function claimOnce(id: string, expiresAt: number): Promise<boolean> {
+  if (REDIS_URL && REDIS_TOKEN) return claimRedis(id, expiresAt)
+  return claimLocal(id, expiresAt)
+}
+
+function claimLocal(id: string, expiresAt: number): boolean {
   load()
   const now = Date.now()
   for (const [k, v] of mem) if (v < now) mem.delete(k)
