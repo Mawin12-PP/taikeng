@@ -1,0 +1,177 @@
+'use client'
+// Central audio manager: stopAll() is called on every question change so nothing overlaps or leaks.
+let el: HTMLAudioElement | null = null
+let extra: HTMLAudioElement[] = []
+let ctx: AudioContext | null = null
+let clipTimer: ReturnType<typeof setTimeout> | null = null
+let metaHandler: (() => void) | null = null
+
+export function stopAll() {
+  try {
+    if (clipTimer) { clearTimeout(clipTimer); clipTimer = null }
+    if (el && metaHandler) { el.removeEventListener('loadedmetadata', metaHandler); metaHandler = null }
+    if (el) {
+      el.pause()
+      el.onerror = null
+      el.onended = null
+      el.removeAttribute('src')
+      el.load()
+    }
+    for (const a of extra) { a.pause(); a.removeAttribute('src'); a.load() }
+    stopWeb()
+    extra = []
+    if (typeof speechSynthesis !== 'undefined') speechSynthesis.cancel()
+  } catch {}
+}
+
+export function hasVoice(lang: string) {
+  if (typeof speechSynthesis === 'undefined') return false
+  const p = lang.slice(0, 2).toLowerCase()
+  return speechSynthesis.getVoices().some(v => v.lang.toLowerCase().startsWith(p))
+}
+
+export function waitVoices(ms = 1500): Promise<void> {
+  return new Promise(res => {
+    if (typeof speechSynthesis === 'undefined') return res()
+    if (speechSynthesis.getVoices().length) return res()
+    const done = () => { speechSynthesis.removeEventListener('voiceschanged', done); res() }
+    speechSynthesis.addEventListener('voiceschanged', done)
+    setTimeout(done, ms)
+  })
+}
+
+export function speak(text: string, lang: string, rate = 0.9, pitch = 1) {
+  if (typeof speechSynthesis === 'undefined') return false
+  speechSynthesis.cancel()
+  const u = new SpeechSynthesisUtterance(text)
+  u.lang = lang
+  u.rate = rate
+  u.pitch = pitch
+  const voices = speechSynthesis.getVoices()
+  const v = voices.find(x => x.lang.toLowerCase() === lang.toLowerCase()) ?? voices.find(x => x.lang.toLowerCase().startsWith(lang.slice(0, 2).toLowerCase()))
+  if (v) u.voice = v
+  speechSynthesis.speak(u)
+  return true
+}
+
+export function playClip(src: string, rate = 1, fallback?: () => void, maxMs?: number, startSec = 0) {
+  stopAll()
+  if (!el) {
+    el = new Audio()
+    el.preload = 'auto'
+  }
+  el.src = src
+  el.defaultPlaybackRate = rate
+  el.playbackRate = rate
+  ;(el as any).preservesPitch = false
+  el.onerror = () => fallback?.()
+  const e = el
+  if (startSec > 0) {
+    metaHandler = () => { try { e.currentTime = startSec } catch {} }
+    e.addEventListener('loadedmetadata', metaHandler, { once: true })
+  }
+  if (maxMs) clipTimer = setTimeout(() => e.pause(), maxMs)
+  return e.play().catch(() => fallback?.())
+}
+
+// Plays several clips at once (mashup). Cross-origin audio cannot be routed through WebAudio, so plain elements are used.
+export function playMix(srcs: string[], volume = 0.85, startSec = 0, durSec = 0) {
+  stopAll()
+  extra = srcs.map(s => {
+    const a = new Audio()
+    a.src = s
+    a.volume = volume
+    return a
+  })
+  extra.forEach(a => {
+    if (startSec > 0) a.addEventListener('loadedmetadata', () => { try { a.currentTime = startSec } catch {} }, { once: true })
+    a.play().catch(() => {})
+  })
+  if (durSec) clipTimer = setTimeout(() => extra.forEach(a => a.pause()), durSec * 1000)
+}
+
+export function sfx(kind: 'ok' | 'bad' | 'tick') {
+  try {
+    const AC = window.AudioContext || (window as any).webkitAudioContext
+    if (!AC) return
+    ctx = ctx ?? new AC()
+    if (ctx.state === 'suspended') ctx.resume()
+    const o = ctx.createOscillator()
+    const g = ctx.createGain()
+    const t = ctx.currentTime
+    const f = kind === 'ok' ? [660, 880] : kind === 'bad' ? [220, 160] : [520, 520]
+    o.type = 'sine'
+    o.frequency.setValueAtTime(f[0], t)
+    o.frequency.setValueAtTime(f[1], t + 0.09)
+    g.gain.setValueAtTime(0.0001, t)
+    g.gain.exponentialRampToValueAtTime(0.12, t + 0.02)
+    g.gain.exponentialRampToValueAtTime(0.0001, t + (kind === 'tick' ? 0.06 : 0.24))
+    o.connect(g).connect(ctx.destination)
+    o.start(t)
+    o.stop(t + 0.26)
+  } catch {}
+}
+
+// ---------- WebAudio helpers (same-origin files only: reverse playback and left/right panning) ----------
+let wctx: AudioContext | null = null
+let wsrc: AudioBufferSourceNode[] = []
+const bufCache = new Map<string, Promise<AudioBuffer>>()
+
+function audioCtx() {
+  const AC = window.AudioContext || (window as any).webkitAudioContext
+  wctx = wctx ?? new AC()
+  if (wctx.state === 'suspended') wctx.resume()
+  return wctx as AudioContext
+}
+function loadBuffer(src: string) {
+  if (!bufCache.has(src)) {
+    bufCache.set(src, fetch(src).then(r => r.arrayBuffer()).then(b => audioCtx().decodeAudioData(b)))
+  }
+  return bufCache.get(src) as Promise<AudioBuffer>
+}
+export function stopWeb() {
+  for (const s of wsrc) { try { s.stop() } catch {} }
+  wsrc = []
+}
+export async function playBuffer(src: string, o: { rate?: number; reverse?: boolean; start?: number; dur?: number }) {
+  stopAll()
+  stopWeb()
+  const c = audioCtx()
+  const buf = await loadBuffer(src)
+  const start = Math.min(o.start ?? 0, Math.max(0, buf.duration - 0.5))
+  const dur = Math.min(o.dur ?? buf.duration, buf.duration - start)
+  const sr = buf.sampleRate
+  const from = Math.floor(start * sr), len = Math.max(1, Math.floor(dur * sr))
+  const slice = c.createBuffer(buf.numberOfChannels, len, sr)
+  for (let ch = 0; ch < buf.numberOfChannels; ch++) {
+    const data = buf.getChannelData(ch).subarray(from, from + len)
+    const out = slice.getChannelData(ch)
+    if (o.reverse) for (let i = 0; i < len; i++) out[i] = data[len - 1 - i] ?? 0
+    else out.set(data)
+  }
+  const s = c.createBufferSource()
+  s.buffer = slice
+  s.playbackRate.value = o.rate ?? 1
+  s.connect(c.destination)
+  s.start()
+  wsrc = [s]
+}
+// Two songs at once; with pan on, song 1 plays only in the left speaker and song 2 only in the right.
+export async function playMixPan(srcs: [string, string], o: { pan: boolean; start?: number; dur?: number }) {
+  stopAll()
+  stopWeb()
+  const c = audioCtx()
+  const bufs = await Promise.all(srcs.map(loadBuffer))
+  wsrc = bufs.map((b, i) => {
+    const s = c.createBufferSource()
+    s.buffer = b
+    const p = c.createStereoPanner()
+    p.pan.value = o.pan ? (i === 0 ? -1 : 1) : 0
+    const g = c.createGain()
+    g.gain.value = 0.85
+    s.connect(g).connect(p).connect(c.destination)
+    const off = Math.min(o.start ?? 0, Math.max(0, b.duration - 0.5))
+    s.start(0, off, o.dur || undefined)
+    return s
+  })
+}
