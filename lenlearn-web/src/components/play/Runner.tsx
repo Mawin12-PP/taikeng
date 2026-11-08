@@ -1,0 +1,565 @@
+'use client'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import Link from 'next/link'
+import { useRouter } from 'next/navigation'
+import { Icon } from '../Icon'
+import { ChoiceGrid, HangmanPad, LettersInput, OrderInput, SearchInput, TypingInput, patternOf } from './inputs'
+import { ChainBoard, MetroBoard, PinBoard, RevealStage, Search2Input, WordleGrid } from './boards'
+import { CATS, gameById } from '@/lib/games'
+import type { MatchConfig, Question, WordleRow } from '@/lib/types'
+import { bangkokDay, mulberry, norm, shuffle, todayKey } from '@/lib/util'
+import { playBuffer, playClip, playMix, playMixPan, sfx, speak, stopAll } from '@/lib/audio'
+import { pushRecent, saveBest, saveDaily, useSettings, walletChanged } from '@/lib/store'
+
+type Phase = 'loading' | 'intro' | 'question' | 'reveal' | 'pass' | 'result' | 'error'
+type Res = { correct: boolean; points: number; player: number; ms: number; answer: string; q: string; reason: 'ok' | 'wrong' | 'skip' | 'time'; note?: string }
+
+const POINTS = [10, 7, 4]
+const TOKEN_ERR: Record<string, string> = {
+  offline: 'ไม่ได้รับ Token เพราะติดต่อเซิร์ฟเวอร์ไม่ได้',
+  'finished too fast': 'เล่นเร็วผิดปกติ จึงไม่ได้รับ Token',
+  'match already claimed': 'แมตช์นี้รับ Token ไปแล้ว',
+  'match expired': 'แมตช์หมดอายุ จึงไม่ได้รับ Token',
+  'too many claims': 'รับ Token ถี่เกินไป ลองใหม่ในอีกสักครู่',
+  'score out of range': 'คะแนนไม่ถูกต้อง จึงไม่ได้รับ Token',
+  'invalid token': 'ตรวจสอบแมตช์ไม่ผ่าน จึงไม่ได้รับ Token',
+}
+const REVEAL_MS = 4500
+
+function useVisualViewport() {
+  useEffect(() => {
+    const vv = window.visualViewport
+    const set = () => document.documentElement.style.setProperty('--vvh', (vv ? vv.height : window.innerHeight) + 'px')
+    set()
+    vv?.addEventListener('resize', set)
+    window.addEventListener('resize', set)
+    return () => {
+      vv?.removeEventListener('resize', set)
+      window.removeEventListener('resize', set)
+      document.documentElement.style.removeProperty('--vvh')
+    }
+  }, [])
+}
+
+/* ---------- hold to confirm ---------- */
+function HoldButton({ label, onDone }: { label: string; onDone: () => void }) {
+  const [p, setP] = useState(0)
+  const raf = useRef(0)
+  const t0 = useRef(0)
+  const done = useRef(false)
+  const stop = useCallback(() => { cancelAnimationFrame(raf.current); t0.current = 0; setP(0) }, [])
+  const start = useCallback(() => {
+    if (t0.current || done.current) return
+    t0.current = performance.now()
+    const tick = (now: number) => {
+      const v = Math.min(1, (now - t0.current) / 1000)
+      setP(v)
+      if (v >= 1) { done.current = true; onDone(); return }
+      raf.current = requestAnimationFrame(tick)
+    }
+    raf.current = requestAnimationFrame(tick)
+  }, [onDone])
+  useEffect(() => () => cancelAnimationFrame(raf.current), [])
+  return (
+    <button
+      type="button"
+      className="hold"
+      style={{ ['--p' as any]: p * 360 + 'deg' }}
+      onPointerDown={e => { try { e.currentTarget.setPointerCapture(e.pointerId) } catch {} start() }}
+      onPointerUp={stop}
+      onPointerCancel={stop}
+      onKeyDown={e => { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) { e.preventDefault(); start() } }}
+      onKeyUp={e => { if (e.key === ' ' || e.key === 'Enter') stop() }}
+      onContextMenu={e => e.preventDefault()}
+    >
+      <span><Icon name="play" size={22} />{label}</span>
+    </button>
+  )
+}
+
+/* ---------- stage ---------- */
+function StageView({ q, hint, progress, onPlay, onClip, onSolo }: { q: Question; hint: number; progress: number; onPlay: () => void; onClip: () => void; onSolo: (i: number) => void }) {
+  const s = q.stage
+  const [bad, setBad] = useState(false)
+  useEffect(() => setBad(false), [q.id])
+  const used = q.hints.slice(0, hint)
+  const zoomOut = used.some(h => h.zoomOut)
+  const showImage = s.image && !(s.imageAtHint && hint < s.imageAtHint)
+  const zoom = s.zoom ? { ...s.zoom, level: zoomOut ? Math.max(1, s.zoom.level * 0.5) : s.zoom.level } : null
+  const hasSound = !!(s.audio || s.tts || s.mix)
+  const soloOn = used.some(h => h.solo)
+  return (
+    <div className="stage">
+      <p className="stage-prompt">{s.prompt}</p>
+      {showImage && !bad && s.reveal && <RevealStage src={s.image as string} mode={s.reveal.mode} seed={s.reveal.seed} progress={progress} onBad={() => setBad(true)} />}
+      {showImage && !bad && !s.reveal && (
+        <div className={'stage-img ' + (s.imageClass ?? 'photo') + (zoom ? ' zoomed' : '')}>
+          <img
+            src={s.image}
+            alt=""
+            onError={() => setBad(true)}
+            referrerPolicy="no-referrer"
+            style={{
+              ...(zoom ? { transform: 'scale(' + zoom.level + ')', transformOrigin: zoom.x + '% ' + zoom.y + '%' } : {}),
+              ...(s.silhouette ? { filter: s.swatches && s.imageAtHint ? 'grayscale(1) blur(5px)' : 'grayscale(1)' } : {}),
+            }}
+          />
+        </div>
+      )}
+      {showImage && bad && <div className="stage-img-bad"><Icon name="alert" />โหลดรูปไม่ได้ กดข้ามได้เลย</div>}
+      {s.swatches && !s.text && (
+        <div className="stage-sw" aria-label="ชุดสี">{s.swatches.map(c => <span key={c} style={{ background: c }} />)}</div>
+      )}
+      {hasSound && (
+        <button type="button" className="sound" onClick={onPlay}>
+          <Icon name="volume" size={22} /><span>{s.mix ? 'ฟังสองเพลงซ้อนกัน' : 'ฟัง'}</span>
+        </button>
+      )}
+      {s.mix && soloOn && (
+        <div className="solo-row">
+          <button type="button" className="btn btn-sec" onClick={() => onSolo(0)}><Icon name="play" size={14} />เพลงที่ 1</button>
+          <button type="button" className="btn btn-sec" onClick={() => onSolo(1)}><Icon name="play" size={14} />เพลงที่ 2</button>
+        </div>
+      )}
+      {s.clip && hint >= 2 && (
+        <button type="button" className="btn btn-sec" onClick={onClip}><Icon name="volume" size={16} />ฟังเพลง 2 วินาที</button>
+      )}
+      {s.text && <p className={'stage-text' + (s.text.length > 40 ? ' long' : '')}>{s.text}</p>}
+      {s.sub && (
+        <p className="stage-sub">
+          {s.swatches && s.text && <span className="dot" style={{ background: s.swatches[0] }} />}
+          {s.sub}
+        </p>
+      )}
+      {s.note && <p className="stage-note">{s.note}</p>}
+    </div>
+  )
+}
+
+/* ---------- runner ---------- */
+export function GameRunner({ config }: { config: MatchConfig }) {
+  const router = useRouter()
+  useVisualViewport()
+  const game = gameById(config.game)!
+  const cat = CATS[game.category]
+  const duel = config.mode === 'duel'
+  const [settings] = useSettings()
+
+  const [phase, setPhase] = useState<Phase>('loading')
+  const [qs, setQs] = useState<Question[]>([])
+  const [idx, setIdx] = useState(0)
+  const [res, setRes] = useState<Res[]>([])
+  const [hint, setHint] = useState(0)
+  const [off, setOff] = useState<Set<string>>(new Set())
+  const [left, setLeft] = useState(0)
+  const [fb, setFb] = useState<string | null>(null)
+  const [rows, setRows] = useState<WordleRow[]>([])
+  const [remain, setRemain] = useState(game.timer)
+  const [confirmExit, setConfirmExit] = useState(false)
+  const t0 = useRef(0)
+  const credited = useRef(false)
+  const locked = useRef(false) // set once a question is resolved so a double tap cannot score it twice
+  const bank = useRef<{ items: any[]; pool: any[]; ctx: any; rnd: () => number } | null>(null)
+  const [reward, setReward] = useState<{ tokens: number; bonus: number; pending: boolean; error?: string; capped?: boolean }>({ tokens: 0, bonus: 0, pending: true })
+  const matchToken = useRef<string | null>(null)
+
+  // load + build
+  useEffect(() => {
+    let alive = true
+    ;(async () => {
+      try {
+        if (!game.load || !game.build) throw new Error('ยังไม่เปิดเกมนี้')
+        const { pool, ctx } = await game.load()
+        let items = pool
+        for (const f of game.filters ?? []) {
+          const sel = config.filters[f.key]
+          if (sel && sel.length) items = items.filter(it => sel.some(v => f.test(it, v)))
+        }
+        const need = config.n * (duel ? 2 : 1)
+        const rnd = config.daily ? mulberry(Number(bangkokDay())) : Math.random
+        let built = game.build(items, ctx, need, rnd, config.filters)
+        if (built.length < need && items.length < pool.length + 1) {
+          // pool guard: top up from the unfiltered pool
+          const extra = game.build(pool, ctx, need, rnd, config.filters).filter(q => !built.some(b => b.id === q.id))
+          built = [...built, ...extra].slice(0, need)
+        }
+        if (duel && built.length % 2) built = built.slice(0, -1)
+        if (!built.length) throw new Error('ไม่มีโจทย์ตรงกับตัวกรองที่เลือก')
+        if (!alive) return
+        bank.current = { items, pool, ctx, rnd }
+        if (!duel) {
+          fetch('/api/match/start', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ game: game.id, n: config.n, daily: !!config.daily }) })
+            .then(r => r.json()).then(j => { matchToken.current = j.token ?? null }).catch(() => { matchToken.current = null })
+        }
+        setQs(built)
+        pushRecent(game.id)
+        setPhase('intro')
+      } catch (e: any) {
+        if (alive) { setErr(e?.message ?? 'โหลดโจทย์ไม่สำเร็จ'); setPhase('error') }
+      }
+    })()
+    return () => { alive = false; stopAll() }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+  const [err, setErr] = useState('')
+
+  const q = qs[idx]
+  const player = duel ? idx % 2 : 0
+  const total = qs.length
+
+  // per-question timer
+  useEffect(() => {
+    if (phase !== 'question') return
+    const deadline = Date.now() + game.timer * 1000
+    const id = setInterval(() => {
+      const r = Math.max(0, Math.ceil((deadline - Date.now()) / 1000))
+      setRemain(r)
+      if (r <= 0) { clearInterval(id); resolveRef.current(false, 'time', '') }
+    }, 200)
+    return () => clearInterval(id)
+  }, [phase, idx, game.timer])
+
+  // sound on question start
+  const playStage = useCallback(() => {
+    const s = qs[idx]?.stage
+    if (!s) return
+    const easier = qs[idx].hints.slice(0, hint).some(h => h.easier)
+    const speakIt = () => s.tts && speak(s.tts.text, s.tts.lang, s.tts.rate, s.tts.pitch)
+    const pan = qs[idx].hints.slice(0, hint).some(h => h.pan)
+    if (s.mix) {
+      if (pan && s.mixLocal) playMixPan(s.mixLocal, { pan: true, start: s.mixWin?.start, dur: s.mixWin?.dur }).catch(() => playMix(s.mix as string[], 0.85, s.mixWin?.start ?? 0, s.mixWin?.dur ?? 0))
+      else playMix(s.mix, 0.85, s.mixWin?.start ?? 0, s.mixWin?.dur ?? 0)
+    } else if (s.audio?.reverse && s.audio.local) {
+      playBuffer(s.audio.local, { reverse: true, rate: easier ? 0.8 : 1, start: s.audio.start, dur: s.audio.dur }).catch(() => playClip(s.audio!.src, 1, speakIt, undefined, s.audio!.start ?? 0))
+    } else if (s.audio) {
+      const base = s.audio.rate ?? 1
+      playClip(s.audio.src, easier ? 1 + (base - 1) / 2 : base, speakIt, s.audio.dur ? (s.audio.dur / Math.abs(easier ? 1 + (base - 1) / 2 : base)) * 1000 : undefined, s.audio.start ?? 0)
+    } else speakIt()
+  }, [qs, idx, hint])
+  const playClipHint = useCallback(() => { const c = qs[idx]?.stage.clip; if (c) playClip(c, 1, undefined, 2000) }, [qs, idx])
+  const playSolo = useCallback((i: number) => { const m = qs[idx]?.stage.mix; if (m) playClip(m[i]) }, [qs, idx])
+  useEffect(() => {
+    if (phase === 'question') { const id = setTimeout(playStage, 250); return () => { clearTimeout(id); } }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [phase, idx])
+  useEffect(() => { if (phase !== 'question') stopAll() }, [phase])
+
+  const resolve = useCallback((ok: boolean, reason: Res['reason'], given: string, opts?: { points?: number; note?: string }) => {
+    if (phase !== 'question' || !q || locked.current) return
+    locked.current = true
+    stopAll()
+    const points = opts?.points ?? (ok ? POINTS[hint] : 0)
+    setRes(r => [...r, { note: opts?.note, correct: ok, points, player, ms: Date.now() - t0.current, answer: q.reveal.answer, q: q.stage.text ?? q.stage.prompt, reason: ok ? 'ok' : reason }])
+    if (ok) { if (settings.sound) sfx('ok') }
+    else { if (settings.sound) sfx('bad'); if (settings.haptics) navigator.vibrate?.(60) }
+    setPhase('reveal')
+    void given
+  }, [phase, q, hint, player, settings])
+  const resolveRef = useRef(resolve)
+  useEffect(() => { resolveRef.current = resolve }, [resolve])
+
+  const submit = useCallback((value: string) => {
+    if (phase !== 'question' || !q) return
+    if (q.split) {
+      let given: string[] = []
+      try { given = JSON.parse(value) } catch {}
+      const rest = [...q.answers]
+      let n = 0
+      for (const g of given) { const i = rest.findIndex(a => norm(a) === norm(g)); if (i >= 0) { rest.splice(i, 1); n++ } }
+      return resolve(n === q.answers.length, n ? 'ok' : 'wrong', value, { points: n * 5, note: 'ถูก ' + n + ' จาก ' + q.answers.length + ' เพลง' })
+    }
+    const ok = q.answers.some(a => norm(a) === norm(value))
+    if (ok) return resolve(true, 'ok', value)
+    if (q.attempts && left > 1) {
+      setLeft(l => l - 1)
+      const row = q.wordle?.grade(value)
+      if (row) setRows(r => [...r, row])
+      setFb(q.wordle ? 'ยังไม่ใช่ ดูช่องสีเพื่อบีบวง' : q.feedback?.(value) ?? 'ยังไม่ใช่ ลองใหม่อีกครั้ง')
+      if (settings.sound) sfx('bad')
+      if (settings.haptics) navigator.vibrate?.(40)
+      return
+    }
+    const row = q.wordle?.grade(value)
+    if (row) setRows(r => [...r, row])
+    resolve(false, 'wrong', value)
+  }, [phase, q, left, resolve, settings])
+
+  const next = useCallback(() => {
+    if (idx + 1 >= total) { setPhase('result'); return }
+    const n = idx + 1
+    setIdx(n)
+    if (duel && n % 2 !== idx % 2) setPhase('pass')
+    else setTimeout(() => setPhase('question'), 0)
+  }, [idx, total, duel])
+
+  // set per-question state whenever a new question is shown
+  useEffect(() => {
+    if (phase === 'question') {
+      locked.current = false
+      setHint(0); setOff(new Set()); setFb(null); setRows([])
+      setLeft(qs[idx]?.attempts ?? 1)
+      setRemain(game.timer)
+      t0.current = Date.now()
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [phase, idx])
+
+  // auto-advance after reveal
+  useEffect(() => {
+    if (phase !== 'reveal') return
+    const id = setTimeout(next, REVEAL_MS)
+    return () => clearTimeout(id)
+  }, [phase, next])
+
+  const useHint = () => {
+    if (!q || phase !== 'question' || hint >= 2) return
+    const h = q.hints[hint]
+    if (h.eliminate && q.input.type === 'choice') {
+      const wrong = q.input.choices.filter(c => !q.answers.some(a => norm(a) === norm(c)) && !off.has(c))
+      if (wrong.length > 1) setOff(new Set([...off, shuffle(wrong)[0]]))
+    }
+    setHint(hint + 1)
+  }
+
+  // result bookkeeping
+  const scores = useMemo(() => [0, 1].map(p => res.filter(r => r.player === p).reduce((a, r) => a + r.points, 0)), [res])
+  const times = useMemo(() => [0, 1].map(p => res.filter(r => r.player === p).reduce((a, r) => a + r.ms, 0)), [res])
+  useEffect(() => {
+    if (phase !== 'result' || credited.current) return
+    credited.current = true
+    if (!duel) {
+      saveBest(game.id, scores[0])
+      const tok = matchToken.current
+      if (!tok) { setReward({ tokens: 0, bonus: 0, pending: false, error: 'offline' }); return }
+      fetch('/api/match/claim', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ token: tok, score: scores[0] }) })
+        .then(async r => {
+          const j = await r.json()
+          if (r.ok) {
+            setReward({ tokens: j.tokens, bonus: j.bonus, pending: false, capped: j.capped })
+            if (config.daily && j.bonus > 0) saveDaily(todayKey(), scores[0])
+            walletChanged()
+          } else setReward({ tokens: 0, bonus: 0, pending: false, error: j.error ?? 'error' })
+        })
+        .catch(() => setReward({ tokens: 0, bonus: 0, pending: false, error: 'offline' }))
+    }
+  }, [phase, duel, scores, config.daily, game.id])
+
+  // Sudden death: one fresh question for each player; repeats while the scores stay level
+  const suddenDeath = () => {
+    const b = bank.current
+    if (!b) return
+    const used = new Set(qs.map(x => x.id))
+    let more = game.build!(b.items, b.ctx, 6, b.rnd, config.filters).filter(x => !used.has(x.id))
+    if (more.length < 2) more = game.build!(b.pool, b.ctx, 6, b.rnd, config.filters).filter(x => !used.has(x.id))
+    if (more.length < 2) return
+    const n = qs.length
+    setQs(q => [...q, more[0], more[1]])
+    setIdx(n)
+    setPhase('pass')
+  }
+  const leave = () => { stopAll(); router.push('/games/' + game.category) }
+  const again = () => { stopAll(); window.location.reload() }
+
+  /* ----- screens ----- */
+  if (phase === 'loading') return <div className="play-center"><div className="spinner" aria-label="กำลังโหลดโจทย์" /><p className="muted">กำลังเตรียมโจทย์</p></div>
+  if (phase === 'error')
+    return (
+      <div className="play-center">
+        <p className="h3">เริ่มเกมไม่ได้</p>
+        <p className="muted">{err}</p>
+        <Link className="btn btn-pri" href={'/games/' + game.category}>กลับหน้าหมวด</Link>
+      </div>
+    )
+
+  if (phase === 'intro' && !duel)
+    return (
+      <div className="play-center intro">
+        <span className="ic-tile" style={{ background: cat.tint, color: cat.color }}><Icon name={game.icon} size={28} /></span>
+        <h1 className="h2">{game.title}</h1>
+        <p className="muted">{game.how}</p>
+        <ul className="rules-mini">
+          <li><b>{total} ข้อ</b> ข้อละ {game.timer} วินาที</li>
+          <li>ตอบถูกไม่ใช้ใบ้ <b>10</b> · ใบ้ 1 <b>7</b> · ใบ้ 2 <b>4</b> คะแนน</li>
+          <li>ข้ามหรือหมดเวลา <b>0</b> คะแนน</li>
+        </ul>
+        <button className="btn btn-pri btn-lg" onClick={() => setPhase('question')}><Icon name="play" size={18} />เริ่มเล่น</button>
+        <button className="btn btn-ghost" onClick={leave}>กลับ</button>
+      </div>
+    )
+
+  if (phase === 'pass' || (phase === 'intro' && duel))
+    return (
+      <div className="pass">
+        <span className="k">DUEL · ข้อ {Math.min(idx + 1, total)} / {total}</span>
+        <div className="pass-sc">
+          <div className={player === 0 ? 'me' : ''}><small>ผู้เล่น 1</small><b>{scores[0]}</b></div>
+          <div className={player === 1 ? 'me' : ''}><small>ผู้เล่น 2</small><b>{scores[1]}</b></div>
+        </div>
+        <h2 className="pass-who">ตาของผู้เล่น {player + 1}</h2>
+        <p className="pass-sub">ส่งเครื่องให้เพื่อน แล้วกดค้างเพื่อเริ่ม</p>
+        <HoldButton label="กดค้าง 1 วิ" onDone={() => setPhase('question')} />
+        <p className="pass-foot">เวลาหยุดอยู่จนกว่าจะเริ่ม</p>
+      </div>
+    )
+
+  if (phase === 'result') {
+    const max = (duel ? config.n : total) * 10
+    const w = scores[0] === scores[1] ? (times[0] === times[1] ? -1 : times[0] < times[1] ? 0 : 1) : scores[0] > scores[1] ? 0 : 1
+    const rows = res.map((r, i) => ({ ...r, i }))
+    return (
+      <div className="result">
+        <div className="result-top">
+          <button className="icon-btn" onClick={leave} aria-label="กลับ"><Icon name="x" /></button>
+          <span className="muted">{game.title} · {duel ? 'Duel' : 'Solo'}</span>
+          <span style={{ width: 40 }} />
+        </div>
+        {!duel ? (
+          <div className="res-card">
+            <span className="muted">คะแนนรวม</span>
+            <span className="res-big">{scores[0]}</span>
+            <span className="muted mono">/ {max}</span>
+            <span className={'token-pill' + (reward.error ? ' err' : '')}><Icon name={reward.error ? 'alert' : 'coins'} size={16} />{reward.pending ? 'กำลังนับ Token' : reward.error ? TOKEN_ERR[reward.error] ?? 'ไม่ได้รับ Token' : '+' + (reward.tokens + reward.bonus) + ' Token' + (reward.bonus ? ' (รวมโบนัสชาเลนจ์ ' + reward.bonus + ')' : '') + (reward.capped ? ' · ถึงเพดานรายวันแล้ว' : '')}</span>
+          </div>
+        ) : (
+          <div className="res-card duel">
+            <span className="muted">{w < 0 ? 'เสมอ คะแนนและเวลาเท่ากัน' : 'ผู้เล่น ' + (w + 1) + ' ชนะ'}</span>
+            <div className="duel-sc">
+              {[0, 1].map(p => (
+                <div key={p} className={w === p ? 'win' : ''}>
+                  <small>ผู้เล่น {p + 1}</small><b>{scores[p]}</b><small className="mono">{(times[p] / 1000).toFixed(1)} วิ</small>
+                </div>
+              ))}
+            </div>
+            {scores[0] === scores[1] && w >= 0 && <span className="muted">คะแนนเท่ากัน ตัดสินด้วยเวลารวมที่น้อยกว่า หรือดวลต่อ</span>}
+            {scores[0] === scores[1] && <button className="btn btn-sec" onClick={suddenDeath}><Icon name="swords" size={16} />ดวลต่อทีละข้อ (Sudden Death)</button>}
+            <span className="muted small">โหมด Duel ยังไม่แจก Token</span>
+          </div>
+        )}
+        <div className="stat-row">
+          <div><b>{res.filter(r => r.correct && (duel || r.player === 0)).length}/{duel ? res.length : total}</b><small>ตอบถูก</small></div>
+          <div><b>{(duel ? times[0] + times[1] : times[0]) / 1000 | 0}</b><small>วินาทีรวม</small></div>
+          <div><b>{res.filter(r => r.reason === 'skip' || r.reason === 'time').length}</b><small>ข้าม/หมดเวลา</small></div>
+        </div>
+        <ul className="review">
+          {rows.map(r => (
+            <li key={r.i}>
+              <span className={r.correct ? 'ok' : 'no'}><Icon name={r.correct ? 'check' : 'x'} size={14} /></span>
+              <span className="rv-a">{r.answer}</span>
+              {duel && <span className="muted small">P{r.player + 1}</span>}
+              <span className="mono rv-p">{r.points}</span>
+            </li>
+          ))}
+        </ul>
+        <div className="result-actions">
+          <button className="btn btn-sec" onClick={leave}>กลับหน้าหมวด</button>
+          <button className="btn btn-pri" onClick={again}>เล่นอีกครั้ง</button>
+        </div>
+      </div>
+    )
+  }
+
+  if (!q) return null
+  const usedHints = q.hints.slice(0, hint)
+  const swapToChoices = usedHints.find(h => h.toChoices && h.toChoices.length)?.toChoices
+  const revealMode = [...usedHints].reverse().find(h => h.reveal)?.reveal
+  const answerRaw = q.answers[0]
+  const lastRes = res[res.length - 1]
+  const hintCost = [3, 6]
+  const boardInput = q.input.type === 'chain' || q.input.type === 'pin' || q.input.type === 'metro'
+  const baseProg = phase === 'question' ? 1 - remain / game.timer : 1
+  const progress = phase === 'question' ? Math.min(1, Math.max(0.04, baseProg * 0.9 + (usedHints.some(h => h.boost) ? 0.35 : 0))) : 1
+  const finishBoard = (ok: boolean, opts?: { points?: number; note?: string }) => resolve(ok, ok ? 'ok' : 'wrong', '', opts)
+
+  return (
+    <div className={'play' + (phase === 'reveal' ? ' is-reveal' : '')}>
+      <header className="play-top">
+        <button className="icon-btn" onClick={() => setConfirmExit(true)} aria-label="ออกจากเกม"><Icon name="x" /></button>
+        <div className="prog" aria-label={'ข้อ ' + (idx + 1) + ' จาก ' + total}>
+          {qs.map((_, i) => {
+            const r = res[i]
+            return <i key={i} className={r ? (r.correct ? 'd' : 'w') : i === idx ? 'c' : ''} />
+          })}
+        </div>
+        <span className="play-score mono">{duel ? scores[0] + ' · ' + scores[1] : scores[0]}</span>
+      </header>
+      <div className="timer">
+        <Icon name="timer" size={14} />
+        <div className="timer-bar"><i style={{ width: (phase === 'question' ? (remain / game.timer) * 100 : 0) + '%' }} className={remain <= 5 ? 'low' : ''} /></div>
+        <span className={'mono' + (remain <= 5 ? ' low' : '')}>{phase === 'question' ? remain : '–'}</span>
+      </div>
+      {duel && <p className="turn">ตาของผู้เล่น {player + 1} · ข้อ {Math.floor(idx / 2) + 1} / {config.n}</p>}
+
+      <div className={'play-stage' + (boardInput ? ' has-board' : '')}>
+        <StageView q={q} hint={hint} progress={progress} onPlay={playStage} onClip={playClipHint} onSolo={playSolo} />
+        {q.input.type === 'chain' && <ChainBoard key={q.id} start={q.input.start} end={q.input.end} mode={q.input.mode} names={q.input.names} hint={hint} onFinish={finishBoard} done={phase !== 'question'} />}
+        {q.input.type === 'pin' && <PinBoard key={q.id} lat={q.input.lat} lon={q.input.lon} hint={hint} onFinish={finishBoard} done={phase !== 'question'} />}
+        {q.input.type === 'metro' && <MetroBoard key={q.id} stations={q.input.stations} color={q.input.color} hint={hint} onFinish={finishBoard} done={phase !== 'question'} />}
+        {q.wordle && <WordleGrid cols={q.wordle.cols} rows={rows} max={q.attempts ?? 5} />}
+        {phase === 'question' && usedHints.map((h, i) => h.text && <p key={i} className="hint-out"><Icon name="bulb" size={14} />{h.text}</p>)}
+        {phase === 'question' && fb && <p className="fb"><Icon name="alert" size={14} />{fb} (เหลือ {left} ครั้ง)</p>}
+        {phase === 'reveal' && lastRes && (
+          <div className={'reveal ' + (lastRes.correct ? 'ok' : 'no')} role="status">
+            <div className="reveal-h"><Icon name={lastRes.correct ? 'check' : 'x'} size={18} />{lastRes.correct ? 'ถูกต้อง +' + lastRes.points : lastRes.reason === 'time' ? 'หมดเวลา' : lastRes.reason === 'skip' ? 'ข้ามข้อนี้' : 'ยังไม่ถูก'}</div>
+            <p className="reveal-a">{q.reveal.answer}</p>
+            {(lastRes.note || q.reveal.note) && <p className="reveal-n">{[lastRes.note, q.reveal.note].filter(Boolean).join(' · ')}</p>}
+            <div className="reveal-bar"><i style={{ animationDuration: REVEAL_MS + 'ms' }} /></div>
+            <button className="btn btn-pri" onClick={next}>{idx + 1 >= total ? 'ดูสรุปผล' : 'ข้อถัดไป'}<Icon name="arrow-right" size={16} /></button>
+          </div>
+        )}
+      </div>
+
+      {phase === 'question' && (
+        <div className="play-answer">
+          <div className="hintbar">
+            <button className="btn btn-sec" disabled={hint !== 0} onClick={useHint}><Icon name="bulb" size={16} />ใบ้ 1 <em>−{hintCost[0]}</em></button>
+            <button className="btn btn-sec" disabled={hint !== 1} onClick={useHint}><Icon name="bulb" size={16} />ใบ้ 2 <em>−{hintCost[1]}</em></button>
+            <button className="btn btn-sec" onClick={() => resolve(false, 'skip', '')}><Icon name="skip" size={16} />ข้าม</button>
+          </div>
+          {boardInput ? null : (
+          <>
+          {revealMode && q.input.type === 'typing' && !swapToChoices && <p className="pattern mono">{patternOf(answerRaw, revealMode)}</p>}
+          {!revealMode && q.input.type === 'typing' && <p className="pattern mono dim">{patternOf(answerRaw)}</p>}
+          {swapToChoices ? (
+            <ChoiceGrid choices={shuffledOnce(swapToChoices, q.id)} off={off} onPick={submit} />
+          ) : q.input.type === 'search' ? (
+            <SearchInput key={q.id + left} options={q.input.options} placeholder={q.input.placeholder} onSubmit={submit} />
+          ) : q.input.type === 'typing' ? (
+            <TypingInput key={q.id} placeholder={q.input.placeholder} onSubmit={submit} />
+          ) : q.input.type === 'choice' ? (
+            <ChoiceGrid choices={q.input.choices} swatch={q.input.swatch} off={off} onPick={submit} />
+          ) : q.input.type === 'hangman' ? (
+            <HangmanPad key={q.id} word={q.input.word} onDone={ok => resolve(ok, ok ? 'ok' : 'wrong', '')} />
+          ) : q.input.type === 'letters' ? (
+            <LettersInput key={q.id} letters={q.input.letters} length={q.input.length} onSubmit={submit} />
+          ) : q.input.type === 'search2' ? (
+            <Search2Input key={q.id} options={q.input.options} placeholder={q.input.placeholder} onSubmit={submit} />
+          ) : q.input.type === 'order' ? (
+            <OrderInput key={q.id} blocks={q.input.blocks} onSubmit={submit} />
+          ) : null}
+          </>
+          )}
+        </div>
+      )}
+
+      {confirmExit && (
+        <div className="overlay" role="dialog" aria-modal="true" aria-label="ออกจากเกม">
+          <div className="dialog">
+            <h2 className="h3">ออกจากเกมนี้</h2>
+            <p className="muted">คะแนนของแมตช์นี้จะไม่ถูกนับ</p>
+            <div className="dialog-actions">
+              <button className="btn btn-sec" onClick={() => setConfirmExit(false)}>เล่นต่อ</button>
+              <button className="btn btn-pri" onClick={leave}>ออก</button>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  )
+}
+
+const shuffleCache = new Map<string, string[]>()
+function shuffledOnce(choices: string[], key: string) {
+  const k = key + '|' + choices.join('|')
+  if (!shuffleCache.has(k)) shuffleCache.set(k, shuffle(choices))
+  return shuffleCache.get(k)!
+}

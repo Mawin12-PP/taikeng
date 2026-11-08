@@ -1,0 +1,847 @@
+<title>LenLearn Web Blueprint</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600&family=Figtree:wght@400;500;600&family=Anuphan:wght@400;500;600&family=Martian+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: tabbed blueprint. Light neutral ground with a faint lime bias, ink type, one lime accent used as a fill only. Mockups are fixed light product shots. */
+:root{
+  --bg:#F3F4EF; --surface:#FFFFFF; --surface-2:#ECEEE6; --ink:#121310; --muted:#5D6158; --line:#E0E3D8;
+  --accent:#C8F169; --accent-ink:#121310; --accent-strong:#3D6A00; --gold:#D9980F; --gold-soft:#FBF0D3;
+  --ok:#1F8F5B; --ok-soft:#E2F4EA; --bad:#C93A47; --bad-soft:#FBE6E8; --warn:#9A6A05;
+  --c-geo:#0F9D8F; --c-transit:#2F5FD0; --c-music:#E2573F; --c-logo:#D98B12; --c-pic:#CC3F7E; --c-word:#3B9548; --c-skill:#1E7FBF; --c-phon:#566A78;
+  --f-display:"Sora","Anuphan",system-ui,sans-serif; --f-body:"Figtree","Anuphan",system-ui,sans-serif; --f-mono:"Martian Mono",ui-monospace,Consolas,monospace;
+  --r-lg:16px; --r-md:12px; --r-sm:8px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#111210; --surface:#1A1B18; --surface-2:#232520; --ink:#F1F2EC; --muted:#A3A79C; --line:#2D3029;
+  --accent:#C8F169; --accent-ink:#121310; --accent-strong:#C8F169; --gold:#EDB43A; --gold-soft:#352C17;
+  --ok:#4CC88B; --ok-soft:#173326; --bad:#F06B76; --bad-soft:#3A1D21; --warn:#E8B13F; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#111210; --surface:#1A1B18; --surface-2:#232520; --ink:#F1F2EC; --muted:#A3A79C; --line:#2D3029;
+  --accent:#C8F169; --accent-ink:#121310; --accent-strong:#C8F169; --gold:#EDB43A; --gold-soft:#352C17;
+  --ok:#4CC88B; --ok-soft:#173326; --bad:#F06B76; --bad-soft:#3A1D21; --warn:#E8B13F; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.65}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--f-display);font-weight:500;line-height:1.25;letter-spacing:-.015em;text-wrap:balance;margin:0}
+h1{font-size:clamp(28px,4vw,42px);letter-spacing:-.03em} h2{font-size:clamp(22px,2.6vw,28px)} h3{font-size:17px}
+p{margin:0} .muted{color:var(--muted)}
+code{font-family:var(--f-mono);font-size:.78em;background:var(--surface-2);padding:2px 6px;border-radius:6px}
+.eyebrow{font-family:var(--f-mono);font-size:11px;letter-spacing:.04em;color:var(--muted)}
+.i{width:1em;height:1em;flex:none;vertical-align:-.15em}
+
+header.top{background:var(--surface);border-bottom:1px solid var(--line)}
+header.top .wrap{padding-block:32px 24px;display:grid;gap:10px}
+.lead{max-width:66ch;color:var(--muted)}
+nav.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+nav.tabs a{flex:none;position:relative;padding:14px 14px;color:var(--muted);text-decoration:none;font-weight:500;white-space:nowrap;transition:color .15s}
+nav.tabs a::after{content:"";position:absolute;left:14px;right:14px;bottom:0;height:2px;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .2s ease}
+nav.tabs a:hover{color:var(--ink)} nav.tabs a:hover::after{transform:scaleX(.4)}
+nav.tabs a[aria-current="page"]{color:var(--ink)} nav.tabs a[aria-current="page"]::after{transform:scaleX(1)}
+a:focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-radius:6px}
+
+main .wrap{padding-block:40px 72px}
+section.pane{display:grid;gap:48px}
+.block{display:grid;gap:18px}
+.block>header{display:grid;gap:6px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:20px;display:grid;gap:8px;align-content:start;min-width:0}
+.card ul{margin:0;padding-left:18px;display:grid;gap:4px}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--surface-2);color:var(--muted);width:max-content}
+.pill.ok{background:var(--ok-soft);color:var(--ok)} .pill.warn{background:var(--gold-soft);color:var(--warn)} .pill.bad{background:var(--bad-soft);color:var(--bad)}
+.num{font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+.decision{display:grid;gap:6px}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r-md);background:var(--surface)}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--f-mono);font-size:11px;color:var(--muted);background:var(--surface-2);font-weight:500}
+tr:last-child td{border-bottom:0}
+pre.tree{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:18px;overflow-x:auto;font-family:var(--f-mono);font-size:12px;line-height:1.8;color:var(--ink)}
+pre.tree b{color:var(--accent-strong);font-weight:500} pre.tree i{color:var(--muted);font-style:normal}
+
+.sitemap{display:grid;gap:10px}
+.sm-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px}
+.sm{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:14px;display:grid;gap:6px;align-content:start;min-width:0}
+.sm .route{font-family:var(--f-mono);font-size:11px;color:var(--muted)}
+.sm b{font-family:var(--f-display);font-weight:500;display:flex;gap:8px;align-items:center}
+.sm small{color:var(--muted);font-size:13px;line-height:1.5}
+.sm.tab{box-shadow:inset 0 3px 0 var(--ink)}
+.sm.immersive{box-shadow:inset 0 3px 0 var(--gold)}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.flow span{background:var(--surface-2);border-radius:99px;padding:6px 14px;font-weight:500;font-size:14px}
+.flow .i{color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:14px;height:3px;display:inline-block}
+
+.arch{display:grid;gap:12px}
+.layer{display:grid;grid-template-columns:130px 1fr;gap:12px;align-items:center}
+.layer>.lbl{font-family:var(--f-mono);font-size:11px;color:var(--muted)}
+.layer>.boxes{display:flex;flex-wrap:wrap;gap:8px}
+.box{background:var(--surface-2);border-radius:var(--r-sm);padding:8px 12px;font-size:14px;line-height:1.4}
+.box b{display:block;font-weight:600}
+.box small{color:var(--muted)}
+@media (max-width:640px){.layer{grid-template-columns:1fr;gap:6px}}
+.states{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;font-family:var(--f-mono)}
+.states span{padding:4px 10px;border-radius:6px;background:var(--surface-2)}
+.states span.alt{background:var(--gold-soft);color:var(--warn)}
+.states .i{color:var(--muted)}
+
+.swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:10px}
+.sw{border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden;background:var(--surface)}
+.sw div{height:48px;display:grid;place-items:center;color:#fff}
+.sw div .i{width:20px;height:20px}
+.sw p{padding:8px 10px;font-size:13px;line-height:1.35}
+.sw p small{color:var(--muted);display:block;font-family:var(--f-mono);font-size:10.5px}
+
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface);overflow:hidden}
+.rule{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;padding:16px 18px;border-bottom:1px solid var(--line);border-right:1px solid var(--line);margin:0 -1px -1px 0}
+.rule .no{grid-row:span 2;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--bad-soft);color:var(--bad)}
+.rule .no .i{width:13px;height:13px}
+.rule b{font-weight:600} .rule span{color:var(--muted);font-size:14px}
+
+/* ================= MOCKUPS (fixed light product shots) ================= */
+.mock-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:36px 24px;justify-items:center}
+.mock{display:grid;gap:12px;justify-items:center;align-content:start;margin:0;width:100%;max-width:290px}
+.mock-head{display:grid;gap:2px;width:100%}
+.mock-head b{font-family:var(--f-display);font-weight:500}
+.mock-head span{font-size:13px;color:var(--muted);line-height:1.5}
+.phone{width:290px;max-width:100%;height:600px;border-radius:40px;padding:9px;background:#121310;box-shadow:0 1px 2px rgba(0,0,0,.08),0 24px 48px -24px rgba(0,0,0,.35)}
+.screen{position:relative;width:100%;height:100%;border-radius:32px;overflow:hidden;background:#F3F4EF;color:#121310;display:flex;flex-direction:column;font-size:12px;line-height:1.45;font-family:var(--f-body)}
+.screen .i{width:14px;height:14px}
+.sbar{height:28px;flex:none}
+.scroll{flex:1;overflow:hidden;padding:0 14px;display:grid;gap:12px;align-content:start}
+.m-top{display:flex;justify-content:space-between;align-items:center}
+.m-logo{font-family:var(--f-display);font-size:16px;font-weight:600;letter-spacing:-.03em;color:#121310;display:flex;align-items:center;gap:6px}
+.m-logo i{width:18px;height:18px;border-radius:6px;background:#C8F169;display:inline-block;position:relative}
+.m-logo i::after{content:"";position:absolute;inset:5px;border-radius:50%;border:2px solid #121310}
+.m-token{display:flex;align-items:center;gap:6px;background:#fff;border:1px solid #E0E3D8;border-radius:99px;padding:3px 4px 3px 9px;font-family:var(--f-mono);font-weight:500;font-size:11px}
+.m-token .i{color:#D9980F}
+.m-token .av{width:22px;height:22px;border-radius:50%;background:#ECEEE6;display:grid;place-items:center;color:#5D6158}
+.m-token .av .i{width:12px;height:12px}
+.m-h{font-family:var(--f-display);font-size:14px;font-weight:500;display:flex;justify-content:space-between;align-items:baseline}
+.m-h small{font-family:var(--f-body);font-size:11px;color:#5D6158;font-weight:500}
+.m-hero{border-radius:18px;padding:14px;background:#121310;color:#F1F2EC;display:grid;gap:8px}
+.m-hero .row{display:flex;justify-content:space-between;align-items:center}
+.m-hero .k{font-family:var(--f-mono);font-size:10px;color:#A3A79C}
+.m-hero .t{font-family:var(--f-display);font-size:17px;letter-spacing:-.02em}
+.m-hero .s{color:#A3A79C;font-size:11px}
+.flags{display:flex;gap:5px}
+.fl{width:30px;height:20px;border-radius:3px;flex:none;box-shadow:0 0 0 1px rgba(0,0,0,.08)}
+.fl.th{background:linear-gradient(180deg,#A51931 0 16.6%,#F4F5F8 16.6% 33.3%,#2D2A4A 33.3% 66.6%,#F4F5F8 66.6% 83.3%,#A51931 83.3%)}
+.fl.jp{background:radial-gradient(circle at 50% 50%,#BC002D 0 28%,#fff 29%)}
+.fl.id{background:linear-gradient(180deg,#CE1126 50%,#fff 50%)}
+.fl.tw{background:linear-gradient(#000098,#000098) 0 0/50% 50% no-repeat,#FE0000}
+.fl.tj{background:linear-gradient(180deg,#CC0000 0 28.5%,#fff 28.5% 71.5%,#006600 71.5%)}
+.m-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:10px;padding:9px 14px;font-weight:600;font-size:12px;border:0}
+.m-btn.acc{background:#C8F169;color:#121310}
+.m-btn.ghost{background:#fff;color:#121310;border:1px solid #E0E3D8}
+.m-btn.full{width:100%}
+.m-hscroll{display:flex;gap:8px;overflow:hidden}
+.m-gc{flex:none;width:122px;background:#fff;border:1px solid #E0E3D8;border-radius:14px;padding:10px;display:grid;gap:6px}
+.m-ic{width:32px;height:32px;border-radius:9px;display:grid;place-items:center}
+.m-ic .i{width:16px;height:16px}
+.m-gc b{font-size:12.5px;font-family:var(--f-display);font-weight:500;letter-spacing:-.01em}
+.m-gc small{color:#5D6158;font-size:10.5px}
+.m-bar{height:3px;border-radius:3px;background:#ECEEE6;overflow:hidden}.m-bar i{display:block;height:100%;background:#121310}
+.m-cats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.m-cat{border-radius:14px;padding:10px;display:grid;gap:8px;background:#fff;border:1px solid #E0E3D8}
+.m-cat b{font-family:var(--f-display);font-weight:500;font-size:12.5px;display:block}
+.m-cat small{font-size:10.5px;color:#5D6158}
+.m-nav{flex:none;display:grid;grid-template-columns:repeat(5,1fr);background:#fff;border-top:1px solid #E0E3D8;padding:8px 4px 16px}
+.m-nav span{display:grid;justify-items:center;gap:2px;font-size:9.5px;color:#8B8F84;font-weight:500}
+.m-nav span .i{width:18px;height:18px}
+.m-nav span.on{color:#121310}
+.m-nav span.on .i{background:#C8F169;border-radius:8px;padding:2px 10px;box-sizing:content-box}
+.m-seg{display:flex;gap:6px;overflow:hidden}
+.m-seg span{flex:none;padding:6px 11px;border-radius:99px;background:#fff;border:1px solid #E0E3D8;font-weight:500;font-size:11px;color:#5D6158}
+.m-seg span.on{background:#121310;color:#fff;border-color:#121310}
+.m-list{display:grid;gap:8px}
+.m-li{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;background:#fff;border:1px solid #E0E3D8;border-radius:14px;padding:10px}
+.m-li b{font-family:var(--f-display);font-weight:500;font-size:12.5px;display:block}
+.m-li small{color:#5D6158;font-size:10.5px}
+.m-li .go{color:#8B8F84}
+.m-tag{font-size:9.5px;font-weight:600;padding:2px 7px;border-radius:99px;background:#ECEEE6;color:#5D6158}
+.m-head{padding:4px 14px 14px;display:grid;gap:8px;background:#fff;border-bottom:1px solid #E0E3D8}
+.m-back{display:flex;align-items:center;gap:4px;font-size:11px;color:#5D6158}
+.m-head .ttl{display:flex;align-items:center;gap:10px}
+.m-head .ttl b{font-family:var(--f-display);font-weight:500;font-size:19px;letter-spacing:-.02em;display:block}
+.m-head .ttl small{font-size:11px;color:#5D6158}
+.dim{position:absolute;inset:0;background:rgba(18,19,16,.45)}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:22px 22px 0 0;padding:10px 14px 18px;display:grid;gap:11px}
+.sheet .grab{width:36px;height:4px;border-radius:4px;background:#D6D9CE;justify-self:center}
+.steps{display:flex;gap:4px}.steps i{flex:1;height:3px;border-radius:3px;background:#E0E3D8}.steps i.on{background:#121310}
+.m-lbl{font-size:10.5px;font-weight:600;color:#5D6158}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{padding:6px 10px;border-radius:8px;border:1px solid #E0E3D8;font-weight:500;font-size:11px;background:#fff;display:inline-flex;gap:5px;align-items:center}
+.chips span em{font-style:normal;font-family:var(--f-mono);font-size:9.5px;color:#8B8F84}
+.chips span.on{border-color:#121310;background:#121310;color:#fff}.chips span.on em{color:#C8F169}
+.seg3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.seg3 span{text-align:center;padding:8px 0;border-radius:8px;border:1px solid #E0E3D8;font-family:var(--f-mono);font-weight:500}
+.seg3 span.on{border-color:#121310;background:#121310;color:#fff}
+.mode2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.mode2 div{border:1px solid #E0E3D8;border-radius:10px;padding:8px;display:grid;gap:2px}
+.mode2 div.on{border-color:#121310;box-shadow:inset 0 0 0 1px #121310}
+.mode2 b{font-size:12px;display:flex;align-items:center;gap:5px}.mode2 small{font-size:10px;color:#5D6158}
+.m-note{font-size:10.5px;color:#1F8F5B;background:#E2F4EA;border-radius:8px;padding:6px 8px;display:flex;gap:6px;align-items:center}
+.play-top{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:0 14px}
+.x{width:28px;height:28px;border-radius:8px;background:#fff;border:1px solid #E0E3D8;display:grid;place-items:center;color:#5D6158}
+.prog{display:flex;gap:3px}.prog i{flex:1;height:4px;border-radius:4px;background:#E0E3D8}.prog i.d{background:#1F8F5B}.prog i.w{background:#C93A47}.prog i.c{background:#121310}
+.score{font-family:var(--f-mono);font-weight:500;font-size:12px}
+.timer{margin:10px 14px 0;display:flex;align-items:center;gap:8px;font-family:var(--f-mono);font-size:10.5px;color:#5D6158}
+.timer div{flex:1;height:4px;border-radius:4px;background:#E0E3D8;overflow:hidden}.timer div i{display:block;height:100%;width:62%;background:#121310}
+.stage{margin:12px 14px 0;background:#fff;border:1px solid #E0E3D8;border-radius:18px;padding:16px 14px;display:grid;gap:12px;justify-items:center}
+.stage .fl{width:150px;height:100px;border-radius:6px;box-shadow:0 10px 24px -12px rgba(0,0,0,.35),0 0 0 1px rgba(0,0,0,.06)}
+.qtext{font-family:var(--f-display);font-size:14px;text-align:center;letter-spacing:-.01em}
+.hints{display:flex;gap:6px;padding:10px 14px 0}
+.hints span{flex:1;display:flex;align-items:center;justify-content:center;gap:4px;padding:7px 0;border-radius:8px;border:1px solid #E0E3D8;font-weight:600;font-size:10.5px;color:#121310;background:#fff}
+.hints span em{font-style:normal;font-family:var(--f-mono);color:#8B8F84;font-size:9.5px}
+.hints span.used{background:#FBF0D3;border-color:#F0D58E;color:#7A5504}
+.hint-out{margin:8px 14px 0;font-size:11px;background:#FBF0D3;border-radius:8px;padding:7px 10px;color:#7A5504;display:flex;gap:6px;align-items:center}
+.answer{margin-top:auto;background:#fff;border-top:1px solid #E0E3D8;padding:10px 14px 16px;display:grid;gap:6px;border-radius:20px 20px 0 0}
+.search{border:1.5px solid #121310;border-radius:10px;padding:8px 10px;font-weight:600;display:flex;gap:6px;align-items:center}
+.search em{font-style:normal;color:#8B8F84;font-weight:400;margin-left:auto;font-size:10.5px}
+.dd{display:grid;gap:2px}
+.dd div{padding:7px 8px;border-radius:8px;display:flex;gap:8px;align-items:center}
+.dd div.on{background:#ECEEE6}
+.dd .fl{width:20px;height:14px;border-radius:2px}
+.dd small{color:#8B8F84;margin-left:auto}
+.pass{background:#121310;color:#F1F2EC;align-items:center;justify-content:center;gap:16px;padding:20px;text-align:center}
+.pass .k{font-family:var(--f-mono);font-size:10px;color:#A3A79C}
+.pass .who{font-family:var(--f-display);font-size:22px;letter-spacing:-.02em}
+.pass .sc{display:flex;gap:8px}
+.pass .sc div{background:#1F211C;border-radius:12px;padding:8px 14px;display:grid}
+.pass .sc div.me{box-shadow:inset 0 0 0 1px #C8F169}
+.pass .sc b{font-size:20px;font-family:var(--f-mono);font-weight:500}
+.pass .sc small{color:#A3A79C;font-size:10px}
+.hold{width:118px;height:118px;border-radius:50%;display:grid;place-items:center;position:relative;font-weight:600;font-size:12px;background:conic-gradient(#C8F169 0 64%,#2D3029 64% 100%)}
+.hold::before{content:"";position:absolute;inset:6px;border-radius:50%;background:#121310}
+.hold span{position:relative;display:grid;justify-items:center;gap:4px}
+.hold .i{width:20px;height:20px;color:#C8F169}
+.res-hero{margin:0 14px;border-radius:18px;padding:18px 14px;text-align:center;background:#fff;border:1px solid #E0E3D8;display:grid;gap:4px;justify-items:center}
+.res-hero .big{font-family:var(--f-mono);font-size:40px;line-height:1.1;font-weight:500;letter-spacing:-.04em}
+.res-hero .tk{display:inline-flex;align-items:center;gap:6px;background:#121310;color:#fff;padding:5px 12px;border-radius:99px;font-weight:600;margin-top:6px}
+.res-hero .tk .i{color:#EDB43A}
+.stats{margin:0 14px;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.stats div{background:#fff;border:1px solid #E0E3D8;border-radius:10px;padding:8px;text-align:center;display:grid}
+.stats b{font-size:14px;font-family:var(--f-mono);font-weight:500}.stats small{font-size:10px;color:#5D6158}
+.review{margin:0 14px;display:grid;gap:6px}
+.review div{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #E0E3D8;border-radius:10px;padding:7px 10px}
+.review .ok,.review .no{width:18px;height:18px;border-radius:50%;display:grid;place-items:center;color:#fff}
+.review .ok{background:#1F8F5B}.review .no{background:#C93A47}
+.review .i{width:11px;height:11px}
+.review small{margin-left:auto;color:#5D6158;font-family:var(--f-mono)}
+
+.desk-scroll{overflow-x:auto;border-radius:16px}
+.desk{min-width:880px;border-radius:16px;border:1px solid var(--line);overflow:hidden;background:#121310}
+.desk .chrome{height:28px;display:flex;align-items:center;gap:6px;padding:0 12px}
+.desk .chrome i{width:9px;height:9px;border-radius:50%;background:#3A3D35}
+.desk-in{background:#F3F4EF;color:#121310;font-size:12.5px;line-height:1.45;font-family:var(--f-body)}
+.desk-in .i{width:15px;height:15px}
+.d-nav{display:flex;align-items:center;gap:22px;padding:12px 28px;background:#fff;border-bottom:1px solid #E0E3D8}
+.d-nav nav{display:flex;gap:4px;margin:0 auto}
+.d-nav nav span{padding:7px 13px;border-radius:8px;font-weight:500;color:#5D6158;display:flex;gap:6px;align-items:center}
+.d-nav nav span.on{background:#121310;color:#fff}
+.d-body{padding:24px 28px 28px;display:grid;grid-template-columns:1.7fr 1fr;gap:16px}
+.d-body .m-hero{padding:22px;grid-template-columns:1fr auto;align-items:end}
+.d-body .m-hero .t{font-size:24px}.d-body .m-hero .s{font-size:12.5px}
+.d-body .flags .fl{width:54px;height:36px}
+.d-side{display:grid;gap:12px;align-content:start}
+.d-panel{background:#fff;border:1px solid #E0E3D8;border-radius:16px;padding:14px;display:grid;gap:8px}
+.d-panel .big{font-family:var(--f-mono);font-size:24px;font-weight:500;display:flex;gap:8px;align-items:center}
+.d-panel .big .i{width:20px;height:20px;color:#D9980F}
+.d-panel .lb{display:flex;justify-content:space-between;font-family:var(--f-mono);font-size:11.5px}
+.d-panel .lb.me{color:#3D6A00;font-weight:500}
+.d-grid{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.d-grid .m-cat{padding:14px;grid-template-columns:auto 1fr;align-items:center;gap:12px}
+.d-grid .m-ic{width:40px;height:40px}
+.d-grid .m-cat b{font-size:14px}
+
+.phase{display:grid;grid-template-columns:auto 1fr;gap:16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:20px}
+.phase .n{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;font-family:var(--f-mono);font-size:15px;background:var(--ink);color:var(--bg)}
+.phase:first-child .n{background:var(--accent);color:var(--accent-ink)}
+.phase ul{margin:6px 0 0;padding-left:18px;display:grid;gap:3px}
+.phase .gl{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.q{display:grid;gap:4px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:16px 18px}
+.q b{font-family:var(--f-display);font-weight:500}
+@media (max-width:420px){.phase{grid-template-columns:1fr}}
+</style>
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none"><symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m-7-7l7 7l-7 7"/></symbol><symbol id="i-book-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 7v14m-9-3a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4a4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3a3 3 0 0 0-3-3z"/></symbol><symbol id="i-calendar-days" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M8 2v4m8-4v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01"/></g></symbol><symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 6L9 17l-5-5"/></symbol><symbol id="i-chevron-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m15 18l-6-6l6-6"/></symbol><symbol id="i-coins" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M13.744 17.736a6 6 0 1 1-7.48-7.48M15 6h1v4"/><path d="m6.134 14.768l.866-.5l2 3.464"/><circle cx="16" cy="8" r="6"/></g></symbol><symbol id="i-compass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76l-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/></g></symbol><symbol id="i-flag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528"/></symbol><symbol id="i-gamepad-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 11h4M8 9v4m7-1h.01M18 10h.01m-.69-5H6.68a4 4 0 0 0-3.978 3.59l-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258q-.01-.075-.017-.151A4 4 0 0 0 17.32 5"/></symbol><symbol id="i-house" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></g></symbol><symbol id="i-image" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15l-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></g></symbol><symbol id="i-landmark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 18v-7m1.12-8.802a2 2 0 0 1 1.76.006l7.866 3.847c.476.233.31.949-.22.949H3.474c-.53 0-.695-.716-.22-.949zM14 18v-7m4 7v-7M3 22h18M6 18v-7"/></symbol><symbol id="i-languages" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m5 8l6 6m-7 0l6-6l2-3M2 5h12M7 2h1m14 20l-5-10l-5 10m2-4h6"/></symbol><symbol id="i-lightbulb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 14c.2-1 .7-1.7 1.5-2.5c1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5c.7.7 1.3 1.5 1.5 2.5m0 4h6m-5 4h4"/></symbol><symbol id="i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></g></symbol><symbol id="i-map-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></g></symbol><symbol id="i-map" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0zm.894.211v15M9 3.236v15"/></symbol><symbol id="i-music" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></g></symbol><symbol id="i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></symbol><symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m21 21l-4.34-4.34"/><circle cx="11" cy="11" r="8"/></g></symbol><symbol id="i-shuffle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m18 14l4 4l-4 4m0-20l4 4l-4 4"/><path d="M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22M2 6h1.972a4 4 0 0 1 3.6 2.2M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45"/></g></symbol><symbol id="i-skip-forward" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 4v16M6.029 4.285A2 2 0 0 0 3 6v12a2 2 0 0 0 3.029 1.715l9.997-5.998a2 2 0 0 0 .003-3.432z"/></symbol><symbol id="i-spell-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m6 16l6-12l6 12M8 12h8m0 8l2 2l4-4"/></symbol><symbol id="i-swords" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.5 17.5L3 6V3h3l11.5 11.5M13 19l6-6m-3 3l4 4m-1 1l2-2M14.5 6.5L18 3h3v3l-3.5 3.5M5 14l4 4m-2-1l-3 3m-1-1l2 2"/></symbol><symbol id="i-tag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/></g></symbol><symbol id="i-timer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M10 2h4m-2 12l3-3"/><circle cx="12" cy="14" r="8"/></g></symbol><symbol id="i-train-front" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M8 3.1V7a4 4 0 0 0 8 0V3.1M9 15l-1-1m7 1l1-1"/><path d="M9 19c-2.8 0-5-2.2-5-5v-4a8 8 0 0 1 16 0v4c0 2.8-2.2 5-5 5Zm-1 0l-2 3m10-3l2 3"/></g></symbol><symbol id="i-trophy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M10 14.66v1.626a2 2 0 0 1-.976 1.696A5 5 0 0 0 7 21.978m7-7.318v1.626a2 2 0 0 0 .976 1.696A5 5 0 0 1 17 21.978M18 9h1.5a1 1 0 0 0 0-5H18M4 22h16"/><path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1zm0 0H4.5a1 1 0 0 1 0-5H6"/></g></symbol><symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></g></symbol><symbol id="i-volume-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298zM16 9a5 5 0 0 1 0 6m3.364 3.364a9 9 0 0 0 0-12.728"/></symbol><symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 6L6 18M6 6l12 12"/></symbol></svg>
+
+<header class="top">
+  <div class="wrap">
+    <span class="eyebrow">แผนโครงสร้างเว็บ · ฉบับร่าง v2 · อ้างอิง GAME_DESIGN_AND_HANDOVER.md</span>
+    <h1>LenLearn: พิมพ์เขียวเว็บเกมความรู้</h1>
+    <p class="lead">แผนสำหรับสร้างเว็บเล่นเกมจากชุดข้อมูล 8 หมวดใน <code>trivia-backend</code> ใช้ได้บนคอม ไอแพด และมือถือ ธีมสว่าง ใช้ไอคอนชุดเดียวแทน emoji และแยกเนื้อหาเป็นแท็บ</p>
+  </div>
+</header>
+<nav class="tabs" aria-label="หัวข้อแผน">
+  <div class="wrap">
+    <a href="#overview" data-tab="overview">ภาพรวม</a>
+    <a href="#sitemap" data-tab="sitemap">โครงสร้างเว็บ</a>
+    <a href="#arch" data-tab="arch">สถาปัตยกรรม</a>
+    <a href="#ui" data-tab="ui">หน้าตา UX/UI</a>
+    <a href="#screens" data-tab="screens">ตัวอย่างหน้าจอ</a>
+    <a href="#roadmap" data-tab="roadmap">แผนพัฒนา</a>
+  </div>
+</nav>
+
+<main><div class="wrap">
+
+<!-- ============ OVERVIEW ============ -->
+<section class="pane" id="p-overview">
+  <div class="block">
+    <header><span class="eyebrow">สรุปการตัดสินใจหลัก</span><h2>หกเรื่องที่แผนนี้เลือกไว้</h2></header>
+    <div class="grid2">
+      <div class="card decision"><span class="num">01</span><h3>แยกเป็น 5 แท็บหลัก</h3><p class="muted">หน้าแรก · เกม · วันนี้ · อันดับ · ฉัน มือถือใช้แถบล่าง ไอแพดและคอมใช้แถบบน แต่ละแท็บเป็นหน้าของตัวเอง</p></div>
+      <div class="card decision"><span class="num">02</span><h3>เข้าเกมแล้วเต็มจอ</h3><p class="muted">ระหว่างเล่นซ่อนเมนูทั้งหมด เหลือคำถาม เวลา คะแนน คำใบ้ และช่องตอบ</p></div>
+      <div class="card decision"><span class="num">03</span><h3>Game Shell เดียวใช้ทุกเกม</h3><p class="muted">36 เกมย่อยใช้โครงเดียวกัน (เวลา คะแนน คำใบ้ ข้าม เฉลย Duel) ต่างกันแค่ตัวแสดงโจทย์กับวิธีตอบที่เสียบเข้าไป</p></div>
+      <div class="card decision"><span class="num">04</span><h3>Next.js กับ Supabase</h3><p class="muted">ตรงกับ schema และสคริปต์ ingest ใน <code>database/</code> โฮสต์บน Vercel และติดตั้งลงมือถือแบบ PWA ได้</p></div>
+      <div class="card decision"><span class="num">05</span><h3>ตรวจคำตอบบนเครื่อง</h3><p class="muted">โหลดโจทย์ทั้งแมตช์ครั้งเดียว ตรวจคำตอบและคำนวณระยะทางทันที เซิร์ฟเวอร์ออก <code>match_token</code> และรับ Claim Token ตอนจบเท่านั้น</p></div>
+      <div class="card decision"><span class="num">06</span><h3>เปิดเกมตามความพร้อมของข้อมูล</h3><p class="muted">Picture Reveal, Full Logo และ Karaoke แสดงเป็น “เร็วๆ นี้” ผ่านแฟล็กใน Game Registry ไม่ต้องแก้โค้ด</p></div>
+    </div>
+  </div>
+
+  <div class="block">
+    <header><span class="eyebrow">หลักการออกแบบ</span><h2>ดูพรีเมียม แต่เข้าเล่นได้ในสามแตะ</h2></header>
+    <div class="grid3">
+      <div class="card"><h3>เล่นง่าย</h3><p class="muted">หน้าแรกถึงข้อแรกไม่เกิน 3 แตะ การ์ด “เล่นต่อ” จำค่าตั้งล่าสุดไว้ ข้ามขั้นตั้งค่าได้</p></div>
+      <div class="card"><h3>สบายตา</h3><p class="muted">พื้นเทาอ่อนอมเขียว การ์ดขาว ตัวอักษรเกือบดำ สีหมวดใช้แค่บนไอคอน สีเขียวมะนาวใช้กับปุ่มหลักเท่านั้น</p></div>
+      <div class="card"><h3>ดูพรีเมียมด้วยความเรียบ</h3><p class="muted">ไม่ใช้ gradient ไม่ใช้ emoji ไอคอนเส้นชุดเดียวทั้งเว็บ ตัวเลขคะแนนใช้ฟอนต์ mono ความหรูมาจากระยะห่างและตัวอักษร</p></div>
+      <div class="card"><h3>นิ้วโป้งเอื้อมถึง</h3><p class="muted">บนมือถือ ช่องตอบ ปุ่มคำใบ้ และปุ่มข้ามอยู่ครึ่งล่างของจอ เป้ากดสูงอย่างน้อย 44px</p></div>
+      <div class="card"><h3>ฟีดแบ็กชัด</h3><p class="muted">ถูกหรือผิดบอกด้วยสี ไอคอน เสียง และการสั่น ไม่พึ่งสีอย่างเดียว คนตาบอดสีก็อ่านได้</p></div>
+      <div class="card"><h3>ภาษาไทยก่อน</h3><p class="muted">UI เป็นภาษาไทย ชื่อเกมใช้ภาษาอังกฤษตามเอกสาร ฟอนต์ละตินกับไทยจับคู่ให้น้ำหนักเท่ากัน</p></div>
+    </div>
+  </div>
+
+  <div class="block">
+    <header><span class="eyebrow">ข้อมูลใน repo</span><h2>ความพร้อมของข้อมูลทั้ง 8 หมวด</h2><p class="muted">สรุปจาก Readiness Matrix ในเอกสารส่งมอบ ใช้จัดลำดับในแท็บแผนพัฒนา</p></header>
+    <div class="tbl"><table>
+      <thead><tr><th>หมวด</th><th>เกมย่อย</th><th>วิธีตอบหลัก</th><th>สถานะ</th></tr></thead>
+      <tbody>
+        <tr><td>1 ภูมิศาสตร์</td><td>Hint &amp; Distance, Border Chain, Target Radar, World Landmark, Flag Master</td><td>ค้นหา, แผนที่</td><td><span class="pill warn">85% · รูปจังหวัดเสีย</span></td></tr>
+        <tr><td>2 รถไฟฟ้า</td><td>Next Station, Landmark to Station, Metro Connect</td><td>ค้นหา, ลากต่อราง</td><td><span class="pill warn">90%</span></td></tr>
+        <tr><td>3 ทายเพลง</td><td>Music Wordle, ทายเพลงธรรมดา, Distorted, Karaoke, Deadpan TTS, Cross-Translate, Odd One Out, Mashup</td><td>ค้นหา, เสียง</td><td><span class="pill warn">90% · Karaoke รอ Demucs</span></td></tr>
+        <tr><td>4 โลโก้</td><td>Full Logo, Logo Snippet, Color Master, Color Palette</td><td>ค้นหา, เลือกสี</td><td><span class="pill warn">90% · Full Logo รอแฟล็ก</span></td></tr>
+        <tr><td>5 เปิดภาพทายคำ</td><td>Picture Reveal (Jigsaw, Unblur, Zoom)</td><td>ค้นหา</td><td><span class="pill bad">ใช้ได้ 24 จาก 210</span></td></tr>
+        <tr><td>6 อังกฤษ Word</td><td>Hangman, Spelling Bee, Anagram</td><td>พิมพ์สด, แป้น A–Z</td><td><span class="pill ok">พร้อม 100%</span></td></tr>
+        <tr><td>7 อังกฤษ Skills</td><td>8 โหมด (Visual Vocab ถึง Fill in the Sound)</td><td>4 ตัวเลือก, พิมพ์สด, ลากเรียง</td><td><span class="pill ok">พร้อม 100%</span></td></tr>
+        <tr><td>8 Phonetic Decoder</td><td>Phonetic Decoder</td><td>พิมพ์สด</td><td><span class="pill ok">พร้อม 100%</span></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<!-- ============ SITEMAP ============ -->
+<section class="pane" id="p-sitemap" hidden>
+  <div class="block">
+    <header><span class="eyebrow">Information Architecture</span><h2>แผนผังเว็บ</h2>
+      <div class="legend"><span><i style="background:var(--ink)"></i>แท็บหลัก มีเมนู</span><span><i style="background:var(--line)"></i>หน้าย่อยในแท็บ</span><span><i style="background:var(--gold)"></i>หน้าเล่นเต็มจอ ซ่อนเมนู</span></div>
+    </header>
+    <div class="sitemap">
+      <div class="sm-row">
+        <div class="sm tab"><span class="route">/</span><b><svg class="i"><use href="#i-house"/></svg>หน้าแรก</b><small>เล่นต่อ, ชาเลนจ์วันนี้, เกมที่เล่นล่าสุด (เก็บในเครื่อง), ทางลัดเข้าหมวด</small></div>
+        <div class="sm tab"><span class="route">/games</span><b><svg class="i"><use href="#i-gamepad-2"/></svg>เกม</b><small>คลังเกมทั้งหมด แท็บย่อยตามหมวด ค้นหาชื่อเกมได้</small></div>
+        <div class="sm tab"><span class="route">/daily</span><b><svg class="i"><use href="#i-calendar-days"/></svg>วันนี้</b><small>ชาเลนจ์วันละชุด ทุกคนได้โจทย์เดียวกัน และภารกิจรับ Token</small></div>
+        <div class="sm tab"><span class="route">/leaderboard</span><b><svg class="i"><use href="#i-trophy"/></svg>อันดับ</b><small>อันดับจาก <code>total_tokens_earned</code> รายสัปดาห์และทั้งหมด</small></div>
+        <div class="sm tab"><span class="route">/me</span><b><svg class="i"><use href="#i-user"/></svg>ฉัน</b><small>กระเป๋า Token, โปรไฟล์, ตั้งค่าเสียง การสั่น ขนาดตัวอักษร, เข้าสู่ระบบ</small></div>
+      </div>
+      <div class="sm-row">
+        <div class="sm"><span class="route">/games/[category]</span><b>หน้าหมวด</b><small>เช่น <code>/games/geo</code> หัวหมวด รายการเกมย่อย และสถานะพร้อมเล่น</small></div>
+        <div class="sm"><span class="route">/games/[category]/[game]</span><b>รายละเอียดเกม</b><small>วิธีเล่น 3 บรรทัด กติกาคะแนน ปุ่มตั้งค่าและเริ่ม</small></div>
+        <div class="sm"><span class="route">/me/settings</span><b>ตั้งค่า</b><small>เสียง TTS, ลดแอนิเมชัน, โหมดตัวใหญ่</small></div>
+      </div>
+      <div class="sm-row">
+        <div class="sm immersive"><span class="route">/play/[game]?setup</span><b>ตั้งค่าแมตช์</b><small>Bottom sheet 2 ขั้น: ตัวกรอง แล้วจำนวนข้อกับ Solo/Duel พร้อม Pool Size Guard</small></div>
+        <div class="sm immersive"><span class="route">/play/[game]</span><b>หน้าเล่น</b><small>Game Shell เต็มจอ และหน้าส่งเครื่องในโหมด Duel</small></div>
+        <div class="sm immersive"><span class="route">/play/[game]/result</span><b>สรุปผล</b><small>คะแนน, Token ที่ได้, ทวนเฉลยรายข้อ, เล่นอีกครั้ง</small></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="block">
+    <header><span class="eyebrow">User Flow</span><h2>เส้นทางเข้าเล่น</h2><p class="muted">ลำดับเดียวกับเอกสาร (หมวด, เกม, ตัวกรอง, ตั้งค่า, เล่น) แต่ย่อให้สั้นลง</p></header>
+    <div class="card" style="gap:12px">
+      <b>ครั้งแรก</b>
+      <div class="flow"><span>แท็บเกม</span><svg class="i"><use href="#i-arrow-right"/></svg><span>เลือกหมวด</span><svg class="i"><use href="#i-arrow-right"/></svg><span>เลือกเกม</span><svg class="i"><use href="#i-arrow-right"/></svg><span>ตัวกรอง</span><svg class="i"><use href="#i-arrow-right"/></svg><span>จำนวนข้อและโหมด</span><svg class="i"><use href="#i-arrow-right"/></svg><span>เล่น</span><svg class="i"><use href="#i-arrow-right"/></svg><span>สรุปผล</span></div>
+      <b>ครั้งต่อไป</b>
+      <div class="flow"><span>หน้าแรก</span><svg class="i"><use href="#i-arrow-right"/></svg><span>การ์ดเล่นต่อ</span><svg class="i"><use href="#i-arrow-right"/></svg><span>เล่นด้วยค่าตั้งเดิม</span></div>
+      <p class="muted">เกมที่ไม่มีตัวกรอง (โลโก้, Phonetic Decoder) ข้ามขั้นตัวกรองเอง bottom sheet เหลือขั้นเดียว</p>
+    </div>
+  </div>
+
+  <div class="block">
+    <header><span class="eyebrow">Navigation ตามอุปกรณ์</span><h2>เมนูเปลี่ยนตามขนาดจอ</h2></header>
+    <div class="tbl"><table>
+      <thead><tr><th>อุปกรณ์</th><th>ความกว้าง</th><th>เมนูหลัก</th><th>คลังเกม</th><th>หน้าเล่น</th></tr></thead>
+      <tbody>
+        <tr><td>มือถือ</td><td>&lt; 640px</td><td>แถบล่าง 5 ไอคอน</td><td>รายการ 1 คอลัมน์ หมวด 2 คอลัมน์</td><td>โจทย์บน ช่องตอบล่าง</td></tr>
+        <tr><td>ไอแพดแนวตั้ง</td><td>640–1023px</td><td>แถบบน แท็บย่อยเลื่อนข้าง</td><td>2 คอลัมน์</td><td>เหมือนมือถือ พื้นที่โจทย์ใหญ่ขึ้น</td></tr>
+        <tr><td>ไอแพดแนวนอน</td><td>1024px ขึ้นไป</td><td>แถบบน</td><td>3 คอลัมน์</td><td>โจทย์หรือแผนที่ซ้าย ช่องตอบและคำใบ้ขวา</td></tr>
+        <tr><td>คอม</td><td>1280px ขึ้นไป</td><td>แถบบนพร้อมกระเป๋า Token</td><td>4 คอลัมน์ แถบข้างตัวกรอง</td><td>เวทีกลาง 960px คีย์ลัด 1–4, Enter, H ใบ้, S ข้าม</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<!-- ============ ARCH ============ -->
+<section class="pane" id="p-arch" hidden>
+  <div class="block">
+    <header><span class="eyebrow">Tech Stack</span><h2>เทคโนโลยีที่เลือก</h2></header>
+    <div class="tbl"><table>
+      <thead><tr><th>ส่วน</th><th>เลือกใช้</th><th>เหตุผล</th></tr></thead>
+      <tbody>
+        <tr><td>Framework</td><td>Next.js (App Router), TypeScript</td><td>เอกสารอ้าง Next.js API Route แล้ว และ <code>audio_engine/*.tsx</code> เป็น React อยู่แล้ว</td></tr>
+        <tr><td>Styling</td><td>Tailwind CSS กับ CSS variables</td><td>คุมสี ระยะ และมุมโค้งที่ไฟล์ tokens เดียว</td></tr>
+        <tr><td>ไอคอน</td><td>Lucide (ชุดเส้นชุดเดียว) ผ่าน <code>lucide-react</code></td><td>เส้นหนาเท่ากันทุกตัว รับสีตัวอักษร โหลดเฉพาะตัวที่ใช้</td></tr>
+        <tr><td>UI primitives</td><td>Radix UI (Tabs, Dialog, Sheet)</td><td>ใช้คีย์บอร์ดและโปรแกรมอ่านจอได้ตั้งแต่ต้น</td></tr>
+        <tr><td>แอนิเมชัน</td><td>Framer Motion</td><td>เปลี่ยนข้อ ฟีดแบ็กถูกผิด bottom sheet</td></tr>
+        <tr><td>State แมตช์</td><td>Zustand กับ reducer แบบเครื่องสถานะ</td><td>ทดสอบ Game Shell ได้โดยไม่ต้องเปิดเบราว์เซอร์</td></tr>
+        <tr><td>ค้นหาคำตอบ</td><td>Fuse.js กับตัว normalize ไทย/อังกฤษ</td><td>Smart Search รวม <code>accept_aliases</code> ทำงานบนเครื่อง</td></tr>
+        <tr><td>แผนที่</td><td>MapLibre GL กับ GeoJSON จังหวัดและประเทศ</td><td>ฟรี ไม่ต้องมี key ระบายสีพื้นที่ได้ ซูมแพนลื่น</td></tr>
+        <tr><td>ต่อรางรถไฟฟ้า</td><td>SVG กับ Pointer Events</td><td>คมทุกจอ ทำ snap 28px และ offset 18px ตามสเปก</td></tr>
+        <tr><td>เสียง</td><td>AudioManager ห่อ <code>stem_audio_engine.ts</code></td><td>ปลดล็อก AudioContext ครั้งเดียว ล้าง buffer ทุกครั้งที่เปลี่ยนข้อ</td></tr>
+        <tr><td>Backend</td><td>Supabase (Postgres, Auth, Storage, Edge Functions)</td><td>มี <code>schema.sql</code> และ <code>ingest_supabase.py</code> แล้ว</td></tr>
+        <tr><td>Auth</td><td>Supabase Anonymous แล้วผูก Google หรือ LINE ทีหลัง</td><td>เล่นได้ทันที Token ไม่หายตอนผูกบัญชี</td></tr>
+        <tr><td>Hosting</td><td>Vercel, PWA</td><td>แคชชุดโจทย์และไฟล์เสียง เล่นซ้ำเร็ว</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <div class="block">
+    <header><span class="eyebrow">ภาพรวมระบบ</span><h2>ชั้นของระบบ</h2></header>
+    <div class="card arch">
+      <div class="layer"><div class="lbl">หน้าเว็บ</div><div class="boxes">
+        <div class="box"><b>App Shell</b><small>แท็บ, header, wallet</small></div>
+        <div class="box"><b>คลังเกม</b><small>/games, /games/[cat]</small></div>
+        <div class="box"><b>Setup Sheet</b><small>ตัวกรอง, Pool Guard</small></div>
+        <div class="box"><b>Result</b><small>สรุปและ Claim</small></div>
+      </div></div>
+      <div class="layer"><div class="lbl">Game Engine บนเครื่อง</div><div class="boxes">
+        <div class="box"><b>Game Registry</b><small>config 36 เกม</small></div>
+        <div class="box"><b>Match Machine</b><small>เวลา คะแนน ใบ้ ข้าม Duel</small></div>
+        <div class="box"><b>Renderers</b><small>รูป เสียง แผนที่ ราง ข้อความ</small></div>
+        <div class="box"><b>Input Adapters</b><small>Search, Typing, Choice, Map, Drag</small></div>
+        <div class="box"><b>Utils</b><small>geo-math, normalize, scoring</small></div>
+      </div></div>
+      <div class="layer"><div class="lbl">API / Edge</div><div class="boxes">
+        <div class="box"><b>POST /match/start</b><small>ออก match_token และโจทย์</small></div>
+        <div class="box"><b>POST /match/claim</b><small>ตรวจคะแนนกับเวลา แล้วบวก Token</small></div>
+        <div class="box"><b>GET /tts, /audio</b><small>proxy เสียง TTS</small></div>
+      </div></div>
+      <div class="layer"><div class="lbl">ข้อมูล</div><div class="boxes">
+        <div class="box"><b>Postgres</b><small>8 ตารางโจทย์, user_wallets, match_tokens</small></div>
+        <div class="box"><b>Storage</b><small>mp3 previews, รูปที่ซ่อมแล้ว, stems</small></div>
+        <div class="box"><b>Static packs</b><small>search index ต่อหมวด แคชบน CDN</small></div>
+      </div></div>
+    </div>
+  </div>
+
+  <div class="block">
+    <header><span class="eyebrow">หัวใจของระบบ</span><h2>Game Shell กับ Game Registry</h2><p class="muted">ทุกเกมประกาศตัวเองเป็น config ไฟล์เดียว Shell อ่านแล้วประกอบหน้าเล่นให้ เพิ่มเกมใหม่คือเพิ่ม config กับ renderer</p></header>
+    <div class="grid2">
+<pre class="tree"><i>// games/registry/flag-master.ts</i>
+export default defineGame({
+  id: <b>'flag-master'</b>,
+  category: <b>'geo'</b>,
+  icon: <b>'flag'</b>,             <i>// ชื่อไอคอน Lucide</i>
+  title: 'Flag Master',
+  tagline: 'ดูธง ทายประเทศ',
+  status: <b>'live'</b>,          <i>// live | soon | hidden</i>
+  filters: ['continent'],
+  timerSec: 25,
+  input: <b>'search'</b>,         <i>// search|typing|choice|map|drag</i>
+  scoring: 'standard',     <i>// 10 / 7 / 4</i>
+  hints: [
+    { level: 1, reveal: q =&gt; q.region },
+    { level: 2, reveal: q =&gt; q.hints.capital_th },
+  ],
+  Renderer: FlagStage,
+})</pre>
+      <div class="card">
+        <h3>เครื่องสถานะของแมตช์</h3>
+        <div class="states"><span>setup</span><svg class="i"><use href="#i-arrow-right"/></svg><span>ready</span><svg class="i"><use href="#i-arrow-right"/></svg><span>question</span><svg class="i"><use href="#i-arrow-right"/></svg><span>reveal</span><svg class="i"><use href="#i-arrow-right"/></svg><span class="alt">pass</span><svg class="i"><use href="#i-arrow-right"/></svg><span>result</span><svg class="i"><use href="#i-arrow-right"/></svg><span>claim</span></div>
+        <ul>
+          <li><b>question</b> เวลาเดิน รับคำตอบ ใบ้ หรือข้าม</li>
+          <li><b>reveal</b> เฉลยและเกร็ดความรู้ 2.5 วินาที แตะเพื่อไปต่อได้</li>
+          <li><b>pass</b> เฉพาะ Duel หยุดเวลา กดค้าง 1 วินาทีเพื่อเริ่มตาถัดไป</li>
+          <li>ตัวคิดคะแนนเป็นฟังก์ชันแยก: standard, distance (Target Radar), split (Mashup), attempts (Wordle, Hint &amp; Distance), hangman</li>
+          <li>คะแนนเท่ากัน: เวลารวมน้อยกว่าชนะ ถ้ายังเท่าเสนอ Sudden Death</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="block">
+    <header><span class="eyebrow">Data Flow</span><h2>ข้อมูลในหนึ่งแมตช์</h2></header>
+    <div class="grid3">
+      <div class="card"><span class="num">ก่อนเริ่ม</span><p>Setup Sheet เรียก <code>count_pool(game, filters)</code> ได้จำนวนโจทย์ทันที ปิดปุ่ม 20 ข้อถ้าไม่พอ (Duel ใช้สองเท่า)</p></div>
+      <div class="card"><span class="num">เริ่มแมตช์</span><p><code>/match/start</code> สุ่มโจทย์ไม่ซ้ำ บันทึก <code>start_time</code> และ <code>max_score</code> ส่ง match_token กับโจทย์ทั้งชุดกลับมา โหลดรูปและเสียงข้อถัดไปล่วงหน้า</p></div>
+      <div class="card"><span class="num">ระหว่างเล่น</span><p>ตรวจคำตอบ คำนวณ Haversine และทิศทาง และคิดคะแนนบนเครื่อง ไม่มี request ระหว่างข้อ ไม่บันทึกประวัติรายข้อ</p></div>
+      <div class="card"><span class="num">จบแมตช์</span><p><code>/match/claim</code> ส่งคะแนนกับเวลา Edge Function ตรวจแล้วอัปเดต <code>user_wallets</code> และลบ match_token ทิ้ง</p></div>
+      <div class="card"><span class="num">ประวัติในเครื่อง</span><p>เกมล่าสุดและค่าตั้งล่าสุดเก็บใน localStorage ตามแนวคิด stateless ไม่ใช้พื้นที่ฐานข้อมูล</p></div>
+      <div class="card"><span class="num">Duel</span><p>สองคนเล่นเครื่องเดียว จะให้ Token ใครหรือไม่ให้เลย <b>รอคุณตัดสินใจ</b></p></div>
+    </div>
+  </div>
+
+  <div class="block">
+    <header><span class="eyebrow">โครงโฟลเดอร์</span><h2>repo หน้าเว็บ แยกจาก trivia-backend</h2></header>
+<pre class="tree"><b>lenlearn-web/</b>
+├─ app/
+│  ├─ (tabs)/                 <i># หน้าที่มีเมนู</i>
+│  │  ├─ page.tsx             <i># หน้าแรก</i>
+│  │  ├─ games/[category]/[game]/page.tsx
+│  │  ├─ daily/ · leaderboard/ · me/
+│  │  └─ layout.tsx           <i># TopNav (≥640) / BottomTab (&lt;640)</i>
+│  ├─ (play)/play/[game]/     <i># เต็มจอ ไม่มีเมนู</i>
+│  │  └─ page.tsx · result/page.tsx
+│  └─ api/match/start · claim · tts
+├─ components/
+│  ├─ ui/                     <i># Button, Card, Chip, Sheet, Tabs, HoldButton, Icon</i>
+│  └─ shell/                  <i># GameShell, TimerBar, HintBar, RevealCard, PassScreen</i>
+├─ games/
+│  ├─ registry/               <i># ไฟล์ละเกม</i>
+│  ├─ renderers/              <i># ImageStage, AudioStage, MapStage, MetroCanvas, RevealImage</i>
+│  └─ inputs/                 <i># SmartSearch, StrictTyping, ChoiceGrid, LetterPad, DragSort, MapPin</i>
+├─ lib/
+│  ├─ engine/                 <i># match machine, scoring, pool-guard</i>
+│  ├─ audio/                  <i># AudioManager</i>
+│  ├─ geo-math.ts · normalize-th.ts · supabase.ts
+│  └─ hooks/useVisualViewport.ts
+└─ styles/tokens.css</pre>
+  </div>
+</section>
+
+<!-- ============ UI ============ -->
+<section class="pane" id="p-ui" hidden>
+  <div class="block">
+    <header><span class="eyebrow">ทิศทางภาพ</span><h2>จากภาพอ้างอิงสู่เวอร์ชันที่ดูตั้งใจทำ</h2><p class="muted">ภาพอ้างอิงมีข้อดีคือสว่าง การ์ดใหญ่ อ่านง่าย สิ่งที่เปลี่ยน:</p></header>
+    <div class="tbl"><table>
+      <thead><tr><th>ภาพอ้างอิง</th><th>ปรับเป็น</th></tr></thead>
+      <tbody>
+        <tr><td>ขอบดำหนาและเงาทึบใต้การ์ด</td><td>ขอบ 1px สีเทาอมเขียว ไม่มีเงา การ์ดที่กดได้ยกขึ้น 2px ตอน hover</td></tr>
+        <tr><td>พื้นครีม</td><td>พื้น <code>#F3F4EF</code> เทาอ่อนอมเขียว การ์ดขาว</td></tr>
+        <tr><td>ปุ่ม “กลับไปเกมนี้” ขอบดำซ้ำทุกใบ</td><td>การ์ดทั้งใบกดได้ มีแถบความคืบหน้าแทนปุ่มซ้ำ</td></tr>
+        <tr><td>ไอคอนภาพวาดคละสไตล์</td><td>ไอคอนเส้น Lucide ชุดเดียว วางบนช่องสีอ่อนของหมวด</td></tr>
+        <tr><td>emoji ในปุ่มและแท็บ</td><td>ไม่มี emoji ในเว็บเลย ทั้ง UI ข้อความแจ้งเตือน และตัวอย่างธง ธงใช้ภาพจริงจาก <code>flagcdn.com</code></td></tr>
+        <tr><td>ตัวกรองหมวดอยู่ล่างสุด</td><td>แท็บหมวดอยู่บนสุดของแท็บเกม และติดหัวจอเวลาเลื่อน</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <div class="block">
+    <header><span class="eyebrow">กฎกันงานดูเหมือน AI ทำ</span><h2>สิ่งที่เว็บนี้จะไม่ทำ</h2><p class="muted">อ้างอิงจากสกิล design-taste-frontend ปรับให้เข้ากับเว็บเกมธีมสว่าง</p></header>
+    <div class="rules">
+      <div class="rule"><span class="no"><svg class="i"><use href="#i-x"/></svg></span><b>ไม่มี emoji</b><span>ทุกสัญลักษณ์เป็นไอคอน Lucide หรือภาพจริง</span></div>
+      <div class="rule"><span class="no"><svg class="i"><use href="#i-x"/></svg></span><b>ไม่มี gradient ม่วง-น้ำเงิน</b><span>การ์ดเด่นใช้สีพื้นเรียบ (ดำหรือขาว) ไม่ใช้ gradient เป็นพื้นหลัง</span></div>
+      <div class="rule"><span class="no"><svg class="i"><use href="#i-x"/></svg></span><b>ไม่มีสีม่วงหรือลาเวนเดอร์</b><span>ทั้งสีหลักและสีหมวด หมวด Phonetic เปลี่ยนจากม่วงเป็นเทาอมฟ้า</span></div>
+      <div class="rule"><span class="no"><svg class="i"><use href="#i-x"/></svg></span><b>ไม่มีปุ่มหลายแบบ</b><span>ปุ่มหลักเขียวมะนาว ปุ่มรองขาวขอบเทา มีแค่สองแบบทั้งเว็บ</span></div>
+      <div class="rule"><span class="no"><svg class="i"><use href="#i-x"/></svg></span><b>ไม่มีการ์ดหลายสไตล์</b><span>การ์ดแบบเดียว มุมโค้งชุดเดียว (8 / 12 / 16) ลิงก์แบบเดียว</span></div>
+      <div class="rule"><span class="no"><svg class="i"><use href="#i-x"/></svg></span><b>ไม่ fade-in ตอนเลื่อน</b><span>เนื้อหาแสดงครบตั้งแต่โหลด ไม่มี parallax ไม่มีการ์ดเอียงตามเมาส์</span></div>
+      <div class="rule"><span class="no"><svg class="i"><use href="#i-x"/></svg></span><b>ไม่ใช้ภาพสต็อกหลอกตา</b><span>ใช้ภาพจริงจากชุดข้อมูล: ธง แลนด์มาร์ก ปกเพลง โลโก้แบรนด์จริง</span></div>
+      <div class="rule"><span class="no"><svg class="i"><use href="#i-x"/></svg></span><b>ไม่มีข้อความลอยๆ</b><span>หัวข้อบอกชื่อสิ่งของ ปุ่มเป็นกริยากับกรรม เช่น “เริ่มเล่น”, “ดูเฉลย”</span></div>
+      <div class="rule"><span class="no"><svg class="i"><use href="#i-x"/></svg></span><b>ไม่ปล่อยให้ตัวเลขกระตุก</b><span>คะแนน เวลา Token ใช้ฟอนต์ mono ความกว้างเท่ากันทุกหลัก</span></div>
+    </div>
+  </div>
+
+  <div class="block">
+    <header><span class="eyebrow">Design Tokens</span><h2>สีหลัก</h2><p class="muted">สกิลเสนอพื้นดำกับสีเขียวมะนาวสำหรับเว็บเกม แผนนี้เก็บสีเขียวมะนาวไว้เป็นสีปุ่มหลัก แต่วางบนพื้นสว่างตามที่คุณต้องการ</p></header>
+    <div class="swatches">
+      <div class="sw"><div style="background:#F3F4EF"></div><p>พื้นหลัง<small>#F3F4EF</small></p></div>
+      <div class="sw"><div style="background:#FFFFFF"></div><p>การ์ด<small>#FFFFFF</small></p></div>
+      <div class="sw"><div style="background:#121310"></div><p>ตัวอักษร<small>#121310</small></p></div>
+      <div class="sw"><div style="background:#C8F169"></div><p>ปุ่มหลัก<small>#C8F169</small></p></div>
+      <div class="sw"><div style="background:#D9980F"></div><p>Token<small>#D9980F</small></p></div>
+      <div class="sw"><div style="background:#1F8F5B"></div><p>ถูก<small>#1F8F5B</small></p></div>
+      <div class="sw"><div style="background:#C93A47"></div><p>ผิด<small>#C93A47</small></p></div>
+    </div>
+  </div>
+
+  <div class="block">
+    <header><span class="eyebrow">ไอคอนและสีหมวด</span><h2>หมวดละหนึ่งไอคอน หนึ่งสี</h2><p class="muted">สีหมวดใช้กับไอคอนและช่องพื้นหลังสีอ่อนหลังไอคอนเท่านั้น ไม่ใช้ระบายการ์ดทั้งใบ เกม Metro Connect ใช้ <code>line_color_hex</code> จริงตามเอกสาร</p></header>
+    <div class="swatches">
+      <div class="sw"><div style="background:var(--c-geo)"><svg class="i"><use href="#i-map"/></svg></div><p>ภูมิศาสตร์<small>map · #0F9D8F</small></p></div>
+      <div class="sw"><div style="background:var(--c-transit)"><svg class="i"><use href="#i-train-front"/></svg></div><p>รถไฟฟ้า<small>train-front · #2F5FD0</small></p></div>
+      <div class="sw"><div style="background:var(--c-music)"><svg class="i"><use href="#i-music"/></svg></div><p>ทายเพลง<small>music · #E2573F</small></p></div>
+      <div class="sw"><div style="background:var(--c-logo)"><svg class="i"><use href="#i-tag"/></svg></div><p>โลโก้<small>tag · #D98B12</small></p></div>
+      <div class="sw"><div style="background:var(--c-pic)"><svg class="i"><use href="#i-image"/></svg></div><p>เปิดภาพ<small>image · #CC3F7E</small></p></div>
+      <div class="sw"><div style="background:var(--c-word)"><svg class="i"><use href="#i-spell-check"/></svg></div><p>Word Games<small>spell-check · #3B9548</small></p></div>
+      <div class="sw"><div style="background:var(--c-skill)"><svg class="i"><use href="#i-book-open"/></svg></div><p>Skills &amp; Grammar<small>book-open · #1E7FBF</small></p></div>
+      <div class="sw"><div style="background:var(--c-phon)"><svg class="i"><use href="#i-languages"/></svg></div><p>Phonetic<small>languages · #566A78</small></p></div>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h3>ตัวอักษร</h3>
+      <p style="font-family:var(--f-display);font-size:26px;line-height:1.2;letter-spacing:-.03em">Sora คู่ Anuphan สำหรับหัวข้อและชื่อเกม</p>
+      <p style="font-size:17px">Figtree คู่ Anuphan สำหรับเนื้อหาและปุ่ม</p>
+      <p style="font-family:var(--f-mono);font-size:15px">Martian Mono 84 / 100 · 0:25</p>
+      <ul class="muted"><li>ตัวละตินใช้ Sora หรือ Figtree ตัวไทยตกไปที่ Anuphan ซึ่งเป็นเรขาคณิตเหมือนกัน</li><li>สเกล 12 / 14 / 16 / 20 / 24 / 32 / 44</li><li>คำถามในเกม 20–24px บนมือถือ 28px บนคอม</li></ul>
+    </div>
+    <div class="card">
+      <h3>รูปทรงและการเคลื่อนไหว</h3>
+      <ul>
+        <li>มุมโค้งสามขนาด: 8 ชิปและปุ่ม, 12 กล่อง, 16 การ์ด</li>
+        <li>ระยะฐาน 4px (8 / 12 / 16 / 24 / 32 / 48)</li>
+        <li>ไม่มีเงาบนการ์ด ใช้เงาเฉพาะ sheet และ dialog</li>
+        <li>hover: การ์ดยก 2px, รูปซูม 1.02 ในกรอบ, เส้นใต้ลิงก์ลากออก, ปุ่มกดยุบ 0.98</li>
+        <li>ตอบถูก: ช่องคำตอบเป็นสีเขียวพร้อมไอคอนถูก ผิด: สั่นเบา 150ms</li>
+        <li>เคารพ <code>prefers-reduced-motion</code> และสวิตช์ลดแอนิเมชัน</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="block">
+    <header><span class="eyebrow">Component สำคัญ</span><h2>ชิ้นส่วนที่ใช้ซ้ำ</h2></header>
+    <div class="grid3">
+      <div class="card"><h3>GameCard</h3><p class="muted">ไอคอนหมวด ชื่อ คำโปรย ป้าย (ใหม่, ยอดนิยม, เร็วๆ นี้) และแถบคืบหน้าถ้าเคยเล่น</p></div>
+      <div class="card"><h3>SetupSheet</h3><p class="muted">มือถือเป็น bottom sheet ไอแพดและคอมเป็น dialog กลางจอ จำค่าล่าสุด</p></div>
+      <div class="card"><h3>TimerBar</h3><p class="muted">แถบเวลาสีดำบาง ตัวเลขวินาทีข้างแถบ เปลี่ยนเป็นสีแดงเมื่อเหลือ 5 วินาที</p></div>
+      <div class="card"><h3>HintBar</h3><p class="muted">ปุ่มใบ้ 1, ใบ้ 2 และข้าม แสดงคะแนนที่จะเสียก่อนกดเสมอ</p></div>
+      <div class="card"><h3>SmartSearch</h3><p class="muted">ช่องพิมพ์ติดเหนือคีย์บอร์ดด้วย <code>useVisualViewport</code> dropdown สูงสุด 5 รายการ เลือกด้วยลูกศรและ Enter ได้</p></div>
+      <div class="card"><h3>StrictTyping</h3><p class="muted">ปิด autocomplete, autocorrect, spellcheck แสดงช่องตามจำนวนตัวอักษรเมื่อเปิดใบ้</p></div>
+      <div class="card"><h3>ChoiceGrid</h3><p class="muted">4 ตัวเลือก 2×2 บนมือถือ แถวเดียวบนคอม กดเลข 1–4 ได้</p></div>
+      <div class="card"><h3>HoldButton</h3><p class="muted">วงแหวนเติมเต็มใน 1 วินาที ใช้หน้าส่งเครื่อง Duel กันนิ้วลั่น</p></div>
+      <div class="card"><h3>Icon</h3><p class="muted">ห่อ <code>lucide-react</code> กำหนดขนาด 16 / 20 / 24 และเส้น 2px ทั้งเว็บ</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SCREENS ============ -->
+<section class="pane" id="p-screens" hidden>
+  <div class="block">
+    <header><span class="eyebrow">มือถือ</span><h2>หน้าจอหลัก 6 หน้า</h2><p class="muted">ภาพร่างระดับกลาง ใช้ยืนยันโครงและลำดับข้อมูล ธงในภาพร่างวาดด้วย CSS เว็บจริงใช้ภาพจาก flagcdn</p></header>
+    <div class="mock-row">
+
+      <figure class="mock">
+        <div class="mock-head"><b>แท็บหน้าแรก</b><span>ชาเลนจ์วันนี้ เล่นต่อ แล้วจึงหมวด เรียงตามสิ่งที่คนกดบ่อย</span></div>
+        <div class="phone"><div class="screen">
+          <div class="sbar"></div>
+          <div class="scroll">
+            <div class="m-top"><span class="m-logo"><i></i>LenLearn</span><span class="m-token"><svg class="i"><use href="#i-coins"/></svg>85<span class="av"><svg class="i"><use href="#i-user"/></svg></span></span></div>
+            <div class="m-hero">
+              <div class="row"><span class="k">ชาเลนจ์ · 8 พ.ย.</span><span class="k">+5 Token</span></div>
+              <span class="t">ธงชาติเอเชีย 10 ข้อ</span>
+              <div class="flags"><span class="fl th"></span><span class="fl jp"></span><span class="fl id"></span></div>
+              <span class="s">โจทย์ชุดเดียวกันทุกคน</span>
+              <span class="m-btn acc full"><svg class="i"><use href="#i-play"/></svg>เริ่มชาเลนจ์</span>
+            </div>
+            <div class="m-h">เล่นต่อ<small>ดูทั้งหมด</small></div>
+            <div class="m-hscroll">
+              <div class="m-gc"><span class="m-ic" style="background:#E0F3F1;color:#0F9D8F"><svg class="i"><use href="#i-compass"/></svg></span><b>Hint &amp; Distance</b><small>ภูมิศาสตร์ · ข้อ 6/10</small><div class="m-bar"><i style="width:60%"></i></div></div>
+              <div class="m-gc"><span class="m-ic" style="background:#E3F1E5;color:#3B9548"><svg class="i"><use href="#i-spell-check"/></svg></span><b>Spelling Bee</b><small>Word · ข้อ 2/5</small><div class="m-bar"><i style="width:40%"></i></div></div>
+              <div class="m-gc"><span class="m-ic" style="background:#FBE7E3;color:#E2573F"><svg class="i"><use href="#i-music"/></svg></span><b>Music Wordle</b><small>เพลง</small><div class="m-bar"><i style="width:80%"></i></div></div>
+            </div>
+            <div class="m-h">หมวดเกม</div>
+            <div class="m-cats">
+              <div class="m-cat"><span class="m-ic" style="background:#E0F3F1;color:#0F9D8F"><svg class="i"><use href="#i-map"/></svg></span><div><b>ภูมิศาสตร์</b><small>5 เกม</small></div></div>
+              <div class="m-cat"><span class="m-ic" style="background:#E4EAF8;color:#2F5FD0"><svg class="i"><use href="#i-train-front"/></svg></span><div><b>รถไฟฟ้า</b><small>3 เกม</small></div></div>
+            </div>
+          </div>
+          <div class="m-nav"><span class="on"><svg class="i"><use href="#i-house"/></svg>หน้าแรก</span><span><svg class="i"><use href="#i-gamepad-2"/></svg>เกม</span><span><svg class="i"><use href="#i-calendar-days"/></svg>วันนี้</span><span><svg class="i"><use href="#i-trophy"/></svg>อันดับ</span><span><svg class="i"><use href="#i-user"/></svg>ฉัน</span></div>
+        </div></div>
+      </figure>
+
+      <figure class="mock">
+        <div class="mock-head"><b>หน้าหมวด</b><span>แท็บย่อยกรองเกม เกมที่ข้อมูลยังไม่พร้อมแสดงจางพร้อมป้าย</span></div>
+        <div class="phone"><div class="screen">
+          <div class="m-head">
+            <div class="sbar" style="height:20px"></div>
+            <span class="m-back"><svg class="i"><use href="#i-chevron-left"/></svg>เกมทั้งหมด</span>
+            <div class="ttl"><span class="m-ic" style="background:#E0F3F1;color:#0F9D8F;width:40px;height:40px"><svg class="i" style="width:20px;height:20px"><use href="#i-map"/></svg></span><div><b>ภูมิศาสตร์</b><small>477 สถานที่ · จังหวัด ประเทศ แลนด์มาร์ก</small></div></div>
+          </div>
+          <div class="scroll" style="padding-top:12px">
+            <div class="m-seg"><span class="on">ทั้งหมด</span><span>ไทย</span><span>ต่างประเทศ</span><span>แผนที่</span></div>
+            <div class="m-list">
+              <div class="m-li"><span class="m-ic" style="background:#E0F3F1;color:#0F9D8F"><svg class="i"><use href="#i-flag"/></svg></span><div><b>Flag Master</b><small>ดูธง ทายประเทศ · 250 ข้อ</small></div><span class="m-tag">ยอดนิยม</span></div>
+              <div class="m-li"><span class="m-ic" style="background:#E0F3F1;color:#0F9D8F"><svg class="i"><use href="#i-compass"/></svg></span><div><b>Hint &amp; Distance</b><small>ใบ้คำขวัญ ทายจังหวัด</small></div><svg class="i go"><use href="#i-arrow-right"/></svg></div>
+              <div class="m-li"><span class="m-ic" style="background:#E0F3F1;color:#0F9D8F"><svg class="i"><use href="#i-link"/></svg></span><div><b>Border Chain</b><small>ต่อจังหวัดที่ติดกัน</small></div><span class="m-tag" style="background:#121310;color:#C8F169">ใหม่</span></div>
+              <div class="m-li"><span class="m-ic" style="background:#E0F3F1;color:#0F9D8F"><svg class="i"><use href="#i-landmark"/></svg></span><div><b>World Landmark</b><small>85 สถานที่ทั่วโลก</small></div><svg class="i go"><use href="#i-arrow-right"/></svg></div>
+              <div class="m-li" style="opacity:.5"><span class="m-ic" style="background:#ECEEE6;color:#5D6158"><svg class="i"><use href="#i-map-pin"/></svg></span><div><b>Target Radar</b><small>ปักหมุดบนแผนที่</small></div><span class="m-tag">เร็วๆ นี้</span></div>
+            </div>
+          </div>
+          <div class="m-nav"><span><svg class="i"><use href="#i-house"/></svg>หน้าแรก</span><span class="on"><svg class="i"><use href="#i-gamepad-2"/></svg>เกม</span><span><svg class="i"><use href="#i-calendar-days"/></svg>วันนี้</span><span><svg class="i"><use href="#i-trophy"/></svg>อันดับ</span><span><svg class="i"><use href="#i-user"/></svg>ฉัน</span></div>
+        </div></div>
+      </figure>
+
+      <figure class="mock">
+        <div class="mock-head"><b>ตั้งค่าแมตช์</b><span>ตัวกรองแสดงจำนวนโจทย์ทันที Pool Guard บอกว่าพอหรือไม่ก่อนเริ่ม</span></div>
+        <div class="phone"><div class="screen">
+          <div class="sbar"></div>
+          <div class="scroll">
+            <div class="m-list">
+              <div class="m-li"><span class="m-ic" style="background:#E0F3F1;color:#0F9D8F"><svg class="i"><use href="#i-flag"/></svg></span><div><b>Flag Master</b><small>ดูธง ทายประเทศ</small></div><span></span></div>
+              <div class="m-li"><span class="m-ic" style="background:#E0F3F1;color:#0F9D8F"><svg class="i"><use href="#i-compass"/></svg></span><div><b>Hint &amp; Distance</b><small>ใบ้คำขวัญ</small></div><span></span></div>
+            </div>
+          </div>
+          <div class="dim"></div>
+          <div class="sheet">
+            <span class="grab"></span>
+            <div style="display:flex;justify-content:space-between;align-items:center"><b style="font-family:var(--f-display);font-size:16px;font-weight:500">Flag Master</b><span style="color:#5D6158;font-size:10.5px;font-family:var(--f-mono)">2/2</span></div>
+            <div class="steps"><i class="on"></i><i class="on"></i></div>
+            <span class="m-lbl">ทวีป เลือกได้หลายอัน</span>
+            <div class="chips"><span class="on">เอเชีย <em>48</em></span><span class="on">ยุโรป <em>51</em></span><span>แอฟริกา <em>54</em></span><span>อเมริกา <em>35</em></span><span><svg class="i"><use href="#i-shuffle"/></svg>สุ่มทั้งหมด</span></div>
+            <span class="m-lbl">จำนวนข้อ</span>
+            <div class="seg3"><span>5</span><span class="on">10</span><span>20</span></div>
+            <span class="m-lbl">โหมด</span>
+            <div class="mode2"><div><b><svg class="i"><use href="#i-user"/></svg>Solo</b><small>เล่นคนเดียว</small></div><div class="on"><b><svg class="i"><use href="#i-swords"/></svg>Duel</b><small>สลับกันเครื่องเดียว</small></div></div>
+            <div class="m-note"><svg class="i"><use href="#i-check"/></svg>Duel 10 ข้อใช้ 20 ข้อ มี 99 ข้อ เพียงพอ</div>
+            <span class="m-btn acc full">เริ่มเล่น</span>
+          </div>
+        </div></div>
+      </figure>
+
+      <figure class="mock">
+        <div class="mock-head"><b>หน้าเล่น Smart Search</b><span>ไม่มีเมนู จุดคืบหน้าบอกถูกผิดรายข้อ ช่องตอบติดเหนือคีย์บอร์ด</span></div>
+        <div class="phone"><div class="screen">
+          <div class="sbar"></div>
+          <div class="play-top"><span class="x"><svg class="i"><use href="#i-x"/></svg></span><div class="prog"><i class="d"></i><i class="d"></i><i class="w"></i><i class="c"></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="score">27</span></div>
+          <div class="timer"><svg class="i"><use href="#i-timer"/></svg><div><i></i></div>0:15</div>
+          <div class="stage"><span style="font-size:10.5px;color:#5D6158;font-family:var(--f-mono)">ข้อ 4 / 10</span><span class="fl th"></span><span class="qtext">ธงนี้เป็นของประเทศอะไร</span></div>
+          <div class="hints"><span class="used"><svg class="i"><use href="#i-lightbulb"/></svg>ใบ้ 1 <em>−3</em></span><span><svg class="i"><use href="#i-lightbulb"/></svg>ใบ้ 2 <em>−6</em></span><span><svg class="i"><use href="#i-skip-forward"/></svg>ข้าม</span></div>
+          <div class="hint-out"><svg class="i"><use href="#i-lightbulb"/></svg>ทวีป: เอเชีย</div>
+          <div class="answer">
+            <div class="search"><svg class="i"><use href="#i-search"/></svg>ไท<em>พิมพ์ชื่อประเทศ</em></div>
+            <div class="dd"><div class="on"><span class="fl th"></span>ไทย<small>Thailand</small></div><div><span class="fl tw"></span>ไต้หวัน<small>Taiwan</small></div><div><span class="fl tj"></span>ทาจิกิสถาน<small>Tajikistan</small></div></div>
+          </div>
+        </div></div>
+      </figure>
+
+      <figure class="mock">
+        <div class="mock-head"><b>หน้าส่งเครื่อง Duel</b><span>พื้นดำต่างจากหน้าเล่นชัด กดค้างกันนิ้วลั่นตามสเปก</span></div>
+        <div class="phone"><div class="screen pass">
+          <span class="k">DUEL · ข้อ 5 / 10</span>
+          <div class="sc"><div><small>ผู้เล่น 1</small><b>34</b></div><div class="me"><small>ผู้เล่น 2</small><b>27</b></div></div>
+          <span class="who">ตาของผู้เล่น 2</span>
+          <span style="color:#A3A79C;font-size:12px">ส่งเครื่องให้เพื่อน แล้วกดค้างเพื่อเริ่ม</span>
+          <div class="hold"><span><svg class="i"><use href="#i-play"/></svg>กดค้าง 1 วิ</span></div>
+          <span style="color:#7D8176;font-size:10.5px">เวลาหยุดจนกว่าจะเริ่ม</span>
+        </div></div>
+      </figure>
+
+      <figure class="mock">
+        <div class="mock-head"><b>สรุปผล</b><span>คะแนนใหญ่ Token ที่ได้ ทวนเฉลยรายข้อจากหน่วยความจำ ไม่บันทึกลงฐานข้อมูล</span></div>
+        <div class="phone"><div class="screen">
+          <div class="sbar"></div>
+          <div class="scroll" style="gap:10px;padding:0">
+            <div style="padding:0 14px;display:flex;justify-content:space-between;align-items:center"><span class="x"><svg class="i"><use href="#i-x"/></svg></span><span style="font-weight:600;color:#5D6158">Flag Master · Solo</span><span style="width:28px"></span></div>
+            <div class="res-hero"><span style="font-size:11px;color:#5D6158;font-weight:600">คะแนนรวม</span><span class="big">84</span><span style="color:#5D6158;font-size:11px;font-family:var(--f-mono)">/ 100</span><span class="tk"><svg class="i"><use href="#i-coins"/></svg>+8 Token</span></div>
+            <div class="stats"><div><b>9/10</b><small>ถูก</small></div><div><b>2</b><small>ใช้ใบ้</small></div><div><b>3:12</b><small>เวลา</small></div></div>
+            <div class="review">
+              <div><span class="ok"><svg class="i"><use href="#i-check"/></svg></span>ไทย<small>10</small></div>
+              <div><span class="ok"><svg class="i"><use href="#i-check"/></svg></span>ญี่ปุ่น<small>7</small></div>
+              <div><span class="no"><svg class="i"><use href="#i-x"/></svg></span>ลัตเวีย<small>0</small></div>
+            </div>
+            <div style="padding:0 14px;display:grid;grid-template-columns:1fr 1fr;gap:8px"><span class="m-btn ghost">กลับหน้าหมวด</span><span class="m-btn acc">เล่นอีกครั้ง</span></div>
+          </div>
+        </div></div>
+      </figure>
+
+    </div>
+  </div>
+
+  <div class="block">
+    <header><span class="eyebrow">คอม / ไอแพดแนวนอน</span><h2>หน้าแรกบนจอใหญ่</h2><p class="muted">แถบบนแทนแถบล่าง เนื้อหาหลักซ้าย กระเป๋า Token และอันดับย่อขวา หมวดทั้ง 8 เรียงเต็มแถวล่าง</p></header>
+    <div class="desk-scroll">
+      <div class="desk"><div class="chrome"><i></i><i></i><i></i></div>
+        <div class="desk-in">
+          <div class="d-nav"><span class="m-logo"><i></i>LenLearn</span><nav><span class="on"><svg class="i"><use href="#i-house"/></svg>หน้าแรก</span><span><svg class="i"><use href="#i-gamepad-2"/></svg>เกม</span><span><svg class="i"><use href="#i-calendar-days"/></svg>วันนี้</span><span><svg class="i"><use href="#i-trophy"/></svg>อันดับ</span></nav><span class="m-token"><svg class="i"><use href="#i-coins"/></svg>85<span class="av"><svg class="i"><use href="#i-user"/></svg></span></span></div>
+          <div class="d-body">
+            <div style="display:grid;gap:14px;align-content:start;min-width:0">
+              <div class="m-hero">
+                <div style="display:grid;gap:8px"><span class="k">ชาเลนจ์ · 8 พ.ย. · +5 Token</span><span class="t">ธงชาติเอเชีย 10 ข้อ</span><span class="s">โจทย์ชุดเดียวกันทุกคน เล่นได้วันละครั้ง</span><span class="m-btn acc" style="width:max-content"><svg class="i"><use href="#i-play"/></svg>เริ่มชาเลนจ์</span></div>
+                <div class="flags"><span class="fl th"></span><span class="fl jp"></span><span class="fl id"></span></div>
+              </div>
+              <div class="m-h">เล่นต่อ<small>ดูทั้งหมด</small></div>
+              <div class="m-hscroll">
+                <div class="m-gc" style="width:150px"><span class="m-ic" style="background:#E0F3F1;color:#0F9D8F"><svg class="i"><use href="#i-compass"/></svg></span><b>Hint &amp; Distance</b><small>ภูมิศาสตร์ · ข้อ 6/10</small><div class="m-bar"><i style="width:60%"></i></div></div>
+                <div class="m-gc" style="width:150px"><span class="m-ic" style="background:#E3F1E5;color:#3B9548"><svg class="i"><use href="#i-spell-check"/></svg></span><b>Spelling Bee</b><small>Word · ข้อ 2/5</small><div class="m-bar"><i style="width:40%"></i></div></div>
+                <div class="m-gc" style="width:150px"><span class="m-ic" style="background:#FBE7E3;color:#E2573F"><svg class="i"><use href="#i-music"/></svg></span><b>Music Wordle</b><small>เพลง · ข้อ 8/10</small><div class="m-bar"><i style="width:80%"></i></div></div>
+                <div class="m-gc" style="width:150px"><span class="m-ic" style="background:#E8ECEF;color:#566A78"><svg class="i"><use href="#i-languages"/></svg></span><b>Phonetic Decoder</b><small>52 ภาษา</small><div class="m-bar"><i style="width:20%"></i></div></div>
+              </div>
+            </div>
+            <div class="d-side">
+              <div class="d-panel"><span class="m-lbl">กระเป๋าของฉัน</span><span class="big"><svg class="i"><use href="#i-coins"/></svg>85</span><small style="color:#5D6158">ได้รับทั้งหมด 312 Token</small></div>
+              <div class="d-panel"><span class="m-lbl">อันดับสัปดาห์นี้</span>
+                <div class="lb"><span>01 มะปราง</span><b>540</b></div><div class="lb"><span>02 ต้นกล้า</span><b>488</b></div><div class="lb me"><span>14 คุณ</span><b>85</b></div>
+              </div>
+            </div>
+            <div class="d-grid">
+              <div class="m-cat"><span class="m-ic" style="background:#E0F3F1;color:#0F9D8F"><svg class="i"><use href="#i-map"/></svg></span><div><b>ภูมิศาสตร์</b><small>5 เกม</small></div></div>
+              <div class="m-cat"><span class="m-ic" style="background:#E4EAF8;color:#2F5FD0"><svg class="i"><use href="#i-train-front"/></svg></span><div><b>รถไฟฟ้า</b><small>3 เกม</small></div></div>
+              <div class="m-cat"><span class="m-ic" style="background:#FBE7E3;color:#E2573F"><svg class="i"><use href="#i-music"/></svg></span><div><b>ทายเพลง</b><small>8 เกม</small></div></div>
+              <div class="m-cat"><span class="m-ic" style="background:#FAEED9;color:#D98B12"><svg class="i"><use href="#i-tag"/></svg></span><div><b>โลโก้</b><small>4 เกม</small></div></div>
+              <div class="m-cat" style="opacity:.55"><span class="m-ic" style="background:#F8E3EC;color:#CC3F7E"><svg class="i"><use href="#i-image"/></svg></span><div><b>เปิดภาพทายคำ</b><small>เร็วๆ นี้</small></div></div>
+              <div class="m-cat"><span class="m-ic" style="background:#E3F1E5;color:#3B9548"><svg class="i"><use href="#i-spell-check"/></svg></span><div><b>Word Games</b><small>3 เกม</small></div></div>
+              <div class="m-cat"><span class="m-ic" style="background:#E0EDF7;color:#1E7FBF"><svg class="i"><use href="#i-book-open"/></svg></span><div><b>Skills &amp; Grammar</b><small>8 เกม</small></div></div>
+              <div class="m-cat"><span class="m-ic" style="background:#E8ECEF;color:#566A78"><svg class="i"><use href="#i-languages"/></svg></span><div><b>Phonetic</b><small>52 ภาษา</small></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="block">
+    <header><span class="eyebrow">หน้าเล่นแบบพิเศษ</span><h2>เกมที่มีแผนที่ ราง หรือเสียง</h2></header>
+    <div class="grid3">
+      <div class="card"><h3>แผนที่</h3><p class="muted">Border Chain, Target Radar, Hint &amp; Distance บนมือถือแผนที่สูง 60% ช่องตอบล่าง เปิดคีย์บอร์ดแล้วแผนที่ย่อเป็น Mini-View บนไอแพดแนวนอนและคอมแผนที่เต็มซ้าย แผงตอบขวา 360px</p></div>
+      <div class="card"><h3>Metro Connect</h3><p class="muted">ผืน SVG เต็มจอ แนะนำให้หมุนมือถือแนวนอน snap 28px ปลายเส้นเยื้องขึ้น 18px เหนือนิ้ว รถไฟจำลองวิ่งเมื่อต่อครบ</p></div>
+      <div class="card"><h3>เกมเสียง</h3><p class="muted">ปุ่มเล่นวงกลมใหญ่กลางจอพร้อมแถบคลื่นเสียง ปุ่มฟังซ้ำอยู่ข้างช่องตอบ ข้อแรกของแมตช์มีปุ่มแตะเพื่อเปิดเสียงเพื่อปลดล็อก AudioContext</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ROADMAP ============ -->
+<section class="pane" id="p-roadmap" hidden>
+  <div class="block">
+    <header><span class="eyebrow">ลำดับการสร้าง</span><h2>สี่เฟส เริ่มจากเกมที่ข้อมูลพร้อม 100%</h2><p class="muted">เฟสแรกสร้างโครงทั้งหมดและพิสูจน์ Game Shell กับวิธีตอบสี่แบบ ก่อนทำแผนที่และรถไฟฟ้าซึ่งซับซ้อนที่สุด</p></header>
+    <div class="phase"><span class="n">1</span><div><h3>รากฐานและเกมที่พร้อมเล่น</h3>
+      <ul><li>ตั้ง repo Next.js, tokens, ไอคอน Lucide, App Shell 5 แท็บ, เมนูตามขนาดจอ</li><li>Supabase: รัน schema และ ingest, เพิ่มคอลัมน์ <code>difficulty_tier</code> และ <code>is_playable</code>, Anonymous Auth, <code>user_wallets</code></li><li>Game Shell, Match Machine, Setup Sheet, Pool Guard, Result, Duel กับ HoldButton</li><li>Input: ChoiceGrid, StrictTyping, SmartSearch, LetterPad, DragSort</li><li><code>/match/start</code> และ <code>/match/claim</code></li></ul>
+      <div class="gl"><span class="pill ok">หมวด 6 ทั้ง 3 เกม</span><span class="pill ok">หมวด 7 ทั้ง 8 เกม</span><span class="pill ok">Phonetic Decoder</span><span class="pill ok">Flag Master</span><span class="pill ok">World Landmark</span></div></div></div>
+    <div class="phase"><span class="n">2</span><div><h3>เพลงและโลโก้</h3>
+      <ul><li>AudioManager ห่อ <code>stem_audio_engine.ts</code> และอัปโหลด mp3 ขึ้น Storage</li><li>ทายเพลงธรรมดา, Distorted, Music Wordle, Odd One Out, Mashup, Cross-Translate, Deadpan TTS พร้อม TTS proxy</li><li>Logo Snippet, Color Master, Color Palette แล้วเพิ่มแฟล็ก <code>is_symbol_only</code> เพื่อเปิด Full Logo</li></ul></div></div>
+    <div class="phase"><span class="n">3</span><div><h3>แผนที่และรถไฟฟ้า</h3>
+      <ul><li>MapLibre กับ GeoJSON, <code>geo-math.ts</code>, <code>useVisualViewport</code></li><li>Hint &amp; Distance, Border Chain, Target Radar หลังซ่อมรูปจังหวัดและที่เที่ยวไทย</li><li>Next Station, Landmark to Station หลังซ่อม 21 ลิงก์, Metro Connect</li></ul></div></div>
+    <div class="phase"><span class="n">4</span><div><h3>ระบบชุมชนและเกมที่รอข้อมูล</h3>
+      <ul><li>Daily Challenge, Leaderboard รายสัปดาห์, ผูกบัญชี Google หรือ LINE</li><li>Picture Reveal หลังซ่อมรูป 186 ข้อ, Karaoke หลังรัน Demucs</li><li>PWA offline cache และวัด Core Web Vitals บนมือถือรุ่นกลาง</li></ul></div></div>
+  </div>
+
+  <div class="block">
+    <header><span class="eyebrow">ต้องการคำตอบจากคุณ</span><h2>คำถามที่ยังเปิดอยู่</h2></header>
+    <div class="grid2">
+      <div class="q"><b>Token เอาไปใช้ทำอะไร</b><span class="muted">ตอนนี้มีแค่สะสม ถ้าจะแลกของ ปลดล็อกธีม หรืออวตาร ต้องเพิ่มหน้าร้านค้าในแท็บฉัน</span></div>
+      <div class="q"><b>ต้องล็อกอินก่อนเล่นไหม</b><span class="muted">แผนนี้เสนอให้เล่นแบบ Guest ได้เลย และขอผูกบัญชีตอนเก็บ Token ครั้งแรก</span></div>
+      <div class="q"><b>Duel ได้ Token หรือไม่</b><span class="muted">สองคนเล่นเครื่องเดียว ใครควรได้ Token หรือไม่ให้เลย</span></div>
+      <div class="q"><b>ใช้ชื่อ LenLearn ต่อไหม</b><span class="muted">ภาพอ้างอิงใช้ชื่อนี้ เอกสารเรียก Trivia Game ถ้ามีโลโก้หรือมาสคอตเดิมจะใช้ต่อ</span></div>
+      <div class="q"><b>หน้าเว็บอยู่ repo ไหน</b><span class="muted">แนะนำแยก <code>lenlearn-web</code> ให้ <code>trivia-backend</code> เป็นแหล่งข้อมูลและสคริปต์ หรือรวมเป็น monorepo</span></div>
+      <div class="q"><b>“กิจกรรมวันนี้” คืออะไร</b><span class="muted">แผนนี้ตีความเป็นชาเลนจ์และภารกิจรายวัน ถ้าหมายถึงอย่างอื่นจะปรับแท็บวันนี้</span></div>
+    </div>
+  </div>
+</section>
+
+</div></main>
+
+<script>
+(function(){
+  var ids=["overview","sitemap","arch","ui","screens","roadmap"];
+  function show(){
+    var h=(location.hash||"").replace("#","");
+    if(ids.indexOf(h)<0)h="overview";
+    ids.forEach(function(id){
+      document.getElementById("p-"+id).hidden=(id!==h);
+      var a=document.querySelector('[data-tab="'+id+'"]');
+      if(id===h){a.setAttribute("aria-current","page");a.scrollIntoView({block:"nearest",inline:"nearest"});}else a.removeAttribute("aria-current");
+    });
+  }
+  window.addEventListener("hashchange",function(){show();window.scrollTo(0,0);});
+  show();
+})();
+</script>

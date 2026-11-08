@@ -1,0 +1,231 @@
+'use client'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { Icon } from '../Icon'
+import type { Option } from '@/lib/types'
+import { norm } from '@/lib/util'
+
+/* ---------- Smart search ---------- */
+function rank(opts: Option[], q: string): Option[] {
+  const n = norm(q)
+  if (!n) return []
+  const scored: { o: Option; s: number }[] = []
+  for (const o of opts) {
+    const names = [o.label, ...(o.aliases ?? []), o.sub ?? ''].map(norm)
+    let s = 99
+    for (const nm of names) {
+      if (!nm) continue
+      if (nm === n) s = Math.min(s, 0)
+      else if (nm.startsWith(n)) s = Math.min(s, 1)
+      else if (nm.includes(n)) s = Math.min(s, 2)
+    }
+    if (s < 99) scored.push({ o, s })
+  }
+  scored.sort((a, b) => a.s - b.s || a.o.label.length - b.o.label.length)
+  return scored.slice(0, 5).map(x => x.o)
+}
+
+export function SearchInput({ options, placeholder, onSubmit, disabled }: { options: Option[]; placeholder?: string; onSubmit: (v: string) => void; disabled?: boolean }) {
+  const [q, setQ] = useState('')
+  const [cur, setCur] = useState(0)
+  const ref = useRef<HTMLInputElement>(null)
+  const list = useMemo(() => rank(options, q), [options, q])
+  useEffect(() => setCur(0), [q])
+  useEffect(() => { ref.current?.focus({ preventScroll: true }) }, [])
+  const pick = (o: Option) => { setQ(''); onSubmit(o.value) }
+  return (
+    <div className="search">
+      {list.length > 0 && (
+        <ul className="dd" role="listbox" aria-label="ตัวเลือกคำตอบ">
+          {list.map((o, i) => (
+            <li key={o.value} role="option" aria-selected={i === cur}>
+              <button type="button" className={'dd-row' + (i === cur ? ' on' : '')} onMouseEnter={() => setCur(i)} onClick={() => pick(o)} disabled={disabled}>
+                {o.flag && <img src={o.flag} alt="" className="dd-flag" loading="lazy" />}
+                <span className="dd-main">{o.label}</span>
+                {o.sub && <span className="dd-sub">{o.sub}</span>}
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+      <label className="field">
+        <Icon name="search" size={18} />
+        <input
+          ref={ref}
+          value={q}
+          onChange={e => setQ(e.target.value)}
+          placeholder={placeholder ?? 'พิมพ์เพื่อค้นหา'}
+          autoComplete="off"
+          autoCorrect="off"
+          autoCapitalize="off"
+          spellCheck={false}
+          enterKeyHint="go"
+          disabled={disabled}
+          onKeyDown={e => {
+            if (e.key === 'ArrowDown') { e.preventDefault(); setCur(c => Math.min(c + 1, list.length - 1)) }
+            else if (e.key === 'ArrowUp') { e.preventDefault(); setCur(c => Math.max(c - 1, 0)) }
+            else if (e.key === 'Enter' && list[cur]) { e.preventDefault(); pick(list[cur]) }
+          }}
+        />
+      </label>
+    </div>
+  )
+}
+
+/* ---------- Strict typing ---------- */
+export function patternOf(answer: string, reveal?: 'first' | 'edges') {
+  const chars = answer.split('')
+  return chars
+    .map((c, i) => {
+      if (c === ' ') return ' '
+      if (reveal === 'first' && i === 0) return c
+      if (reveal === 'edges' && (i === 0 || i === chars.length - 1)) return c
+      return '_'
+    })
+    .join(' ')
+}
+
+export function TypingInput({ placeholder, onSubmit, disabled }: { placeholder?: string; onSubmit: (v: string) => void; disabled?: boolean }) {
+  const [v, setV] = useState('')
+  const ref = useRef<HTMLInputElement>(null)
+  useEffect(() => { ref.current?.focus({ preventScroll: true }) }, [])
+  return (
+    <form className="field-row" onSubmit={e => { e.preventDefault(); if (v.trim()) onSubmit(v.trim()) }}>
+      <label className="field">
+        <input
+          ref={ref}
+          value={v}
+          onChange={e => setV(e.target.value)}
+          placeholder={placeholder ?? 'พิมพ์คำตอบ'}
+          autoComplete="off"
+          autoCorrect="off"
+          autoCapitalize="off"
+          spellCheck={false}
+          enterKeyHint="go"
+          disabled={disabled}
+        />
+      </label>
+      <button className="btn btn-pri" type="submit" disabled={disabled || !v.trim()}>ตอบ</button>
+    </form>
+  )
+}
+
+/* ---------- Choice grid ---------- */
+export function ChoiceGrid({ choices, swatch, off, onPick, disabled }: { choices: string[]; swatch?: boolean; off: Set<string>; onPick: (v: string) => void; disabled?: boolean }) {
+  useEffect(() => {
+    const h = (e: KeyboardEvent) => {
+      const i = Number(e.key) - 1
+      if (i >= 0 && i < choices.length && !off.has(choices[i]) && !disabled) onPick(choices[i])
+    }
+    window.addEventListener('keydown', h)
+    return () => window.removeEventListener('keydown', h)
+  }, [choices, off, onPick, disabled])
+  return (
+    <div className={'choices' + (swatch ? ' choices-sw' : '')} role="group" aria-label="ตัวเลือก">
+      {choices.map((c, i) => (
+        <button key={c} type="button" className={'choice' + (off.has(c) ? ' off' : '')} disabled={disabled || off.has(c)} onClick={() => onPick(c)}>
+          <span className="choice-k">{i + 1}</span>
+          {swatch ? <span className="choice-sw" style={{ background: c }} aria-label={'สี ' + c} /> : <span className="choice-t">{c}</span>}
+        </button>
+      ))}
+    </div>
+  )
+}
+
+/* ---------- Hangman ---------- */
+const ABC = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('')
+function Gallows({ wrong }: { wrong: number }) {
+  return (
+    <svg viewBox="0 0 120 120" className="gallows" aria-label={'ผิดแล้ว ' + wrong + ' จาก 6'}>
+      <g fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round">
+        <path d="M14 108h64M30 108V12h50v16" opacity=".35" />
+        {wrong > 0 && <circle cx="80" cy="40" r="11" />}
+        {wrong > 1 && <path d="M80 51v28" />}
+        {wrong > 2 && <path d="M80 58l-14 14" />}
+        {wrong > 3 && <path d="M80 58l14 14" />}
+        {wrong > 4 && <path d="M80 79l-12 18" />}
+        {wrong > 5 && <path d="M80 79l12 18" />}
+      </g>
+    </svg>
+  )
+}
+export function HangmanPad({ word, onDone, disabled }: { word: string; onDone: (ok: boolean) => void; disabled?: boolean }) {
+  const [guessed, setGuessed] = useState<string[]>([])
+  const wrong = guessed.filter(g => !word.includes(g)).length
+  const won = word.split('').every(c => guessed.includes(c))
+  const doneRef = useRef(false)
+  const press = (c: string) => {
+    if (guessed.includes(c) || doneRef.current || disabled) return
+    setGuessed(g => [...g, c])
+  }
+  useEffect(() => {
+    if (doneRef.current) return
+    if (won) { doneRef.current = true; onDone(true) }
+    else if (wrong >= 6) { doneRef.current = true; onDone(false) }
+  }, [won, wrong, onDone])
+  useEffect(() => {
+    const h = (e: KeyboardEvent) => { const k = e.key.toUpperCase(); if (ABC.includes(k)) press(k) }
+    window.addEventListener('keydown', h)
+    return () => window.removeEventListener('keydown', h)
+  })
+  return (
+    <div className="hang">
+      <div className="hang-top">
+        <Gallows wrong={wrong} />
+        <div className="hang-word" aria-label="คำที่ซ่อนอยู่">
+          {word.split('').map((c, i) => <span key={i} className="hang-slot">{guessed.includes(c) || wrong >= 6 ? c : ''}</span>)}
+        </div>
+      </div>
+      <div className="pad">
+        {ABC.map(c => {
+          const used = guessed.includes(c)
+          const bad = used && !word.includes(c)
+          return <button key={c} type="button" className={'key' + (used ? (bad ? ' bad' : ' good') : '')} disabled={used || disabled} onClick={() => press(c)}>{c}</button>
+        })}
+      </div>
+    </div>
+  )
+}
+
+/* ---------- Letter tiles (anagram) ---------- */
+export function LettersInput({ letters, length, onSubmit, disabled }: { letters: string[]; length: number; onSubmit: (v: string) => void; disabled?: boolean }) {
+  const [used, setUsed] = useState<number[]>([])
+  const word = used.map(i => letters[i]).join('')
+  return (
+    <div className="tiles">
+      <div className="slots" aria-live="polite">
+        {Array.from({ length }).map((_, i) => (
+          <button key={i} type="button" className={'slot' + (used[i] !== undefined ? ' on' : '')} disabled={used[i] === undefined || disabled} onClick={() => setUsed(u => u.filter((_, j) => j !== i))}>
+            {used[i] !== undefined ? letters[used[i]] : ''}
+          </button>
+        ))}
+      </div>
+      <div className="pool">
+        {letters.map((c, i) => <button key={i} type="button" className="tile" disabled={used.includes(i) || disabled} onClick={() => setUsed(u => (u.length < length ? [...u, i] : u))}>{c}</button>)}
+      </div>
+      <div className="tile-actions">
+        <button type="button" className="btn btn-sec" onClick={() => setUsed([])} disabled={!used.length || disabled}><Icon name="undo" size={16} />ล้าง</button>
+        <button type="button" className="btn btn-pri" onClick={() => onSubmit(word)} disabled={used.length < length || disabled}>ตรวจคำตอบ</button>
+      </div>
+    </div>
+  )
+}
+
+/* ---------- Order blocks ---------- */
+export function OrderInput({ blocks, onSubmit, disabled }: { blocks: string[]; onSubmit: (v: string) => void; disabled?: boolean }) {
+  const [used, setUsed] = useState<number[]>([])
+  return (
+    <div className="order">
+      <div className="order-line" aria-live="polite">
+        {used.length === 0 && <span className="order-empty">แตะบล็อกคำเพื่อเรียงประโยค</span>}
+        {used.map((bi, i) => <button key={i} type="button" className="block on" disabled={disabled} onClick={() => setUsed(u => u.filter((_, j) => j !== i))}>{blocks[bi]}</button>)}
+      </div>
+      <div className="order-pool">
+        {blocks.map((b, i) => <button key={i} type="button" className="block" disabled={used.includes(i) || disabled} onClick={() => setUsed(u => [...u, i])}>{b}</button>)}
+      </div>
+      <div className="tile-actions">
+        <button type="button" className="btn btn-sec" onClick={() => setUsed([])} disabled={!used.length || disabled}><Icon name="undo" size={16} />ล้าง</button>
+        <button type="button" className="btn btn-pri" onClick={() => onSubmit(used.map(i => blocks[i]).join(' '))} disabled={used.length < blocks.length || disabled}>ตรวจคำตอบ</button>
+      </div>
+    </div>
+  )
+}
