@@ -16,7 +16,7 @@ export default function MePage() {
     window.location.reload()
   }
   return (
-    <div className="stack" style={{ maxWidth: 640 }}>
+    <div className="stack" style={{ maxWidth: 640, margin: '0 auto', gap: 16 }}>
       <div><h1 className="h2">ฉัน</h1><p className="muted">กระเป๋า Token เก็บบนเซิร์ฟเวอร์และแก้จากเบราว์เซอร์ไม่ได้ ส่วนการตั้งค่าเก็บในเครื่องนี้</p></div>
       <div className="card side-card">
         <span className="eyebrow">กระเป๋าของฉัน</span>

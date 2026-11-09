@@ -8,10 +8,9 @@ export const CATS: Record<Category, { title: string; blurb: string; icon: string
   transit: { title: 'รถไฟฟ้า', blurb: 'สถานีและสายรถไฟฟ้า กทม.', icon: 'train', color: '#2F5FD0', tint: '#E4EAF8' },
   music: { title: 'ทายเพลง', blurb: 'ฟังเพลง ทายชื่อ ทายยุค', icon: 'music', color: '#E2573F', tint: '#FBE7E3' },
   logo: { title: 'โลโก้แบรนด์', blurb: 'โลโก้ สี และสัญลักษณ์แบรนด์', icon: 'tag', color: '#D98B12', tint: '#FAEED9' },
-  picture: { title: 'เปิดภาพทายคำ', blurb: 'ค่อยๆ เปิดภาพแล้วทายคำ', icon: 'image', color: '#CC3F7E', tint: '#F8E3EC' },
   word: { title: 'Word Games', blurb: 'เกมคำศัพท์อังกฤษ', icon: 'spell', color: '#3B9548', tint: '#E3F1E5' },
   skill: { title: 'Skills & Grammar', blurb: 'ฟัง อ่าน แกรมม่า อังกฤษ', icon: 'book', color: '#1E7FBF', tint: '#E0EDF7' },
-  phon: { title: 'Phonetic Decoder', blurb: 'ฟังคำต่างชาติ ถอดเสียงเป็นตัวอักษร', icon: 'languages', color: '#566A78', tint: '#E8ECEF' },
+  other: { title: 'อื่นๆ', blurb: 'เปิดภาพทายคำ และถอดเสียงคำต่างชาติ', icon: 'shapes', color: '#566A78', tint: '#E8ECEF' },
 }
 
 const REGION_TH: Record<string, string> = {
@@ -489,7 +488,7 @@ const fillSound: GameDef = {
 
 // ---------- phonetic ----------
 const phonetic: GameDef = {
-  id: 'phonetic-decoder', category: 'phon', title: 'Phonetic Decoder', tagline: 'ฟังคำต่างชาติ ถอดเป็นตัวอักษร', icon: 'languages',
+  id: 'phonetic-decoder', category: 'other', title: 'Phonetic Decoder', tagline: 'ฟังคำต่างชาติ ถอดเป็นตัวอักษร', icon: 'languages',
   status: 'live', timer: 45, input: 'typing', how: 'ฟังเสียงคำศัพท์ภาษาต่างประเทศ แล้วพิมพ์คำอ่านเป็นตัวอักษรอังกฤษ (a–z)',
   filters: [{
     key: 'region', label: 'ภูมิภาค',
@@ -512,7 +511,11 @@ const soon = (id: string, category: Category, title: string, tagline: string, ic
   id, category, title, tagline, icon, status: 'soon', soonReason: reason, timer: 30, input, how: tagline,
 })
 
-export const GAMES: GameDef[] = [
+/* Categories switched off for now: hidden from menus, and their games cannot be opened or played. Remove from this list to reopen. */
+export const CLOSED: Category[] = ['music']
+export const OPEN_CATS = (Object.keys(CATS) as Category[]).filter(k => !CLOSED.includes(k))
+
+const ALL_GAMES: GameDef[] = [
   flagMaster, hintDistance, landmark,
   borderChain, targetRadar,
   nextStation,
@@ -534,5 +537,6 @@ export const GAMES: GameDef[] = [
   phonetic,
 ]
 
+export const GAMES: GameDef[] = ALL_GAMES.filter(g => !CLOSED.includes(g.category))
 export const gameById = (id: string) => GAMES.find(g => g.id === id)
 export const gamesIn = (c: Category) => GAMES.filter(g => g.category === c)

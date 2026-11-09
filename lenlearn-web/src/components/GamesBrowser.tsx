@@ -3,7 +3,7 @@ import { useState } from 'react'
 import Link from 'next/link'
 import { Icon } from './Icon'
 import { SetupSheet } from './SetupSheet'
-import { CATS, GAMES } from '@/lib/games'
+import { CATS, GAMES, OPEN_CATS } from '@/lib/games'
 import type { Category, GameDef } from '@/lib/types'
 import { useBest } from '@/lib/store'
 
@@ -45,7 +45,7 @@ export function GamesBrowser({ category }: { category?: Category }) {
       </div>
       <nav className="seg" aria-label="หมวดเกม">
         <Link href="/games" aria-current={!category ? 'page' : undefined}>ทั้งหมด</Link>
-        {(Object.keys(CATS) as Category[]).map(k => (
+        {OPEN_CATS.map(k => (
           <Link key={k} href={'/games/' + k} aria-current={category === k ? 'page' : undefined}>
             <Icon name={CATS[k].icon} size={15} />{CATS[k].title}
           </Link>

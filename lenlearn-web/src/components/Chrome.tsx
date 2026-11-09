@@ -38,10 +38,9 @@ export function Chrome({ children }: { children: React.ReactNode }) {
               </Link>
             ))}
           </nav>
-          <Link href="/me" className="token" aria-label={'Token ของฉัน ' + w.balance}>
+          <span className="token" role="status" aria-label={'Token ของฉัน ' + w.balance}>
             <span className="coin"><Icon name="coins" size={16} /></span>{w.balance}
-            <span className="av"><Icon name="user" size={14} /></span>
-          </Link>
+          </span>
         </div>
       </header>
       <main id="main" className="page wrap">{children}</main>

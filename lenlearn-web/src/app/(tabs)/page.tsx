@@ -2,82 +2,92 @@
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { Icon } from '@/components/Icon'
-import { CATS, GAMES, gameById } from '@/lib/games'
-import type { Category } from '@/lib/types'
-import { useBest, useRecents, useWallet } from '@/lib/store'
+import { CATS, gameById } from '@/lib/games'
+import { useBest, useRecents, useStats, useWallet, readSetup, streakOf } from '@/lib/store'
 import { configToQuery } from '@/components/SetupSheet'
-import { readSetup } from '@/lib/store'
+
+const ago = (t: number) => {
+  const m = Math.max(0, Math.round((Date.now() - t) / 60000))
+  if (m < 1) return 'เมื่อกี้'
+  if (m < 60) return m + ' นาทีที่แล้ว'
+  const h = Math.round(m / 60)
+  return h < 24 ? h + ' ชม.ที่แล้ว' : Math.round(h / 24) + ' วันที่แล้ว'
+}
+const mins = (ms: number) => (ms < 3600000 ? Math.round(ms / 60000) + ' นาที' : (ms / 3600000).toFixed(1) + ' ชม.')
 
 export default function Home() {
   const router = useRouter()
   const [recents] = useRecents()
   const [wallet] = useWallet()
   const [best] = useBest()
+  const [st] = useStats()
 
   const resume = (id: string) => {
     const s = readSetup(id) ?? { filters: {}, n: 10, mode: 'solo' }
     router.push('/play/' + id + '?' + configToQuery({ game: id, ...s }))
   }
-  const top = Object.entries(best).sort((a, b) => b[1] - a[1]).slice(0, 3)
-  const live = GAMES.filter(g => g.status === 'live').length
+  const acc = st.questions ? Math.round((st.correct / st.questions) * 100) : 0
+  const avg = st.max ? Math.round((st.score / st.max) * 100) : 0
+  const fav = Object.entries(st.byGame).sort((a, b) => b[1] - a[1])[0]
+  const top = Object.entries(best).sort((a, b) => b[1] - a[1])[0]
+  const streak = streakOf(st.days)
+
+  const tiles: { label: string; value: string; sub?: string }[] = [
+    { label: 'แมตช์ที่เล่น', value: String(st.plays), sub: st.perfect ? 'เต็มทุกข้อ ' + st.perfect + ' ครั้ง' : undefined },
+    { label: 'ตอบถูก', value: st.plays ? acc + '%' : '-', sub: st.questions ? st.correct + ' จาก ' + st.questions + ' ข้อ' : undefined },
+    { label: 'คะแนนเฉลี่ย', value: st.plays ? avg + '%' : '-', sub: 'ของคะแนนเต็ม' },
+    { label: 'เล่นติดต่อกัน', value: streak + ' วัน', sub: st.plays ? 'เวลาเล่นรวม ' + mins(st.ms) : undefined },
+  ]
 
   return (
-    <div className="stack">
-      <div className="home-grid">
-        <div className="stack" style={{ gap: 32 }}>
-          <section aria-labelledby="resume-t">
-            <div className="sec-h"><h2 className="h3" id="resume-t">เล่นต่อ</h2><Link href="/games">ดูทุกเกม</Link></div>
-            {recents.length === 0 ? (
-              <div className="card muted">ยังไม่มีเกมที่เล่นล่าสุด เลือกเกมจากหมวดด้านล่างเพื่อเริ่มได้เลย</div>
-            ) : (
-              <div className="hscroll">
-                {recents.map(r => {
-                  const g = gameById(r.game)
-                  if (!g) return null
-                  const c = CATS[g.category]
-                  return (
-                    <button key={r.game} className="game-card" onClick={() => resume(r.game)}>
-                      <div className="gc-top"><span className="ic-tile" style={{ background: c.tint, color: c.color }}><Icon name={g.icon} size={22} /></span>{best[g.id] != null && <span className="tag best">สูงสุด {best[g.id]}</span>}</div>
-                      <div><b>{g.title}</b><p>{c.title}</p></div>
-                    </button>
-                  )
-                })}
-              </div>
-            )}
-          </section>
-
-          <section aria-labelledby="cats-t">
-            <div className="sec-h"><h2 className="h3" id="cats-t">หมวดเกม</h2><span className="muted small">{live} เกมพร้อมเล่น</span></div>
-            <div className="grid-cats">
-              {(Object.keys(CATS) as Category[]).map(k => {
-                const c = CATS[k]
-                const gs = GAMES.filter(g => g.category === k)
-                const n = gs.filter(g => g.status === 'live').length
-                return (
-                  <Link key={k} href={'/games/' + k} className="cat-card">
-                    <span className="ic-tile" style={{ background: c.tint, color: c.color }}><Icon name={c.icon} size={22} /></span>
-                    <span><b>{c.title}</b><small>{n > 0 ? n + ' เกม' : 'เร็วๆ นี้'} · {c.blurb}</small></span>
-                  </Link>
-                )
-              })}
-            </div>
-          </section>
+    <div className="home-one">
+      <section className="card home-wallet" aria-label="กระเป๋าของฉัน">
+        <div>
+          <span className="eyebrow">กระเป๋าของฉัน</span>
+          <span className="big-num"><Icon name="coins" size={22} />{wallet.balance}</span>
         </div>
+        <p className="muted small">ได้รับทั้งหมด {wallet.total} Token · 10 คะแนน = 1 Token</p>
+        <Link className="btn btn-pri" href="/games">เล่นเกม</Link>
+      </section>
 
-        <aside className="stack" style={{ gap: 12 }}>
-          <div className="card side-card">
-            <span className="eyebrow">กระเป๋าของฉัน</span>
-            <span className="big-num"><Icon name="coins" size={22} />{wallet.balance}</span>
-            <p className="muted small">ได้รับทั้งหมด {wallet.total} Token · 10 คะแนน = 1 Token</p>
+      <section aria-label="สถิติการเล่น">
+        <div className="sec-h"><h2 className="h3">สถิติการเล่น</h2></div>
+        <div className="stat-tiles">
+          {tiles.map(t => (
+            <div className="card stat-tile" key={t.label}>
+              <small>{t.label}</small><b className="mono">{t.value}</b>{t.sub && <small className="muted">{t.sub}</small>}
+            </div>
+          ))}
+        </div>
+        {(fav || top) && (
+          <div className="home-facts">
+            {fav && gameById(fav[0]) && <span><Icon name="game" size={14} />เกมที่เล่นบ่อยสุด <b>{gameById(fav[0])!.title}</b> ({fav[1]} ครั้ง)</span>}
+            {top && gameById(top[0]) && <span><Icon name="trophy" size={14} />คะแนนสูงสุด <b>{gameById(top[0])!.title}</b> {top[1]}</span>}
           </div>
-          <div className="card side-card">
-            <span className="eyebrow">คะแนนสูงสุดของฉัน</span>
-            {top.length === 0 ? <p className="muted small">เล่นให้จบแมตช์เพื่อบันทึกคะแนนสูงสุด</p> : top.map(([id, s]) => (
-              <div className="lb-row" key={id}><span>{gameById(id)?.title ?? id}</span><b className="mono">{s}</b></div>
-            ))}
+        )}
+      </section>
+
+      <section aria-label="เกมที่เล่นล่าสุด">
+        <div className="sec-h"><h2 className="h3">เล่นล่าสุด</h2><Link href="/games">ดูทุกเกม</Link></div>
+        {recents.length === 0 ? (
+          <div className="card muted">ยังไม่มีเกมที่เล่น กด "เล่นเกม" เพื่อเริ่มได้เลย</div>
+        ) : (
+          <div className="recent-list">
+            {recents.slice(0, 4).map(r => {
+              const g = gameById(r.game)
+              if (!g) return null
+              const c = CATS[g.category]
+              return (
+                <button key={r.game} className="recent-row" onClick={() => resume(r.game)}>
+                  <span className="ic-tile" style={{ background: c.tint, color: c.color }}><Icon name={g.icon} size={20} /></span>
+                  <span className="rr-t"><b>{g.title}</b><small className="muted">{ago(r.at)}{r.score != null ? ' · ล่าสุด ' + r.score + (r.max ? '/' + r.max : '') : ''}</small></span>
+                  <span className="rr-go"><Icon name="play" size={16} />เล่นอีก</span>
+                </button>
+              )
+            })}
           </div>
-        </aside>
-      </div>
+        )}
+      </section>
     </div>
   )
 }

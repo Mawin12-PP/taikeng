@@ -70,7 +70,7 @@ export type FilterDef = {
   test: (item: any, value: string) => boolean
 }
 
-export type Category = 'geo' | 'transit' | 'music' | 'logo' | 'picture' | 'word' | 'skill' | 'phon'
+export type Category = 'geo' | 'transit' | 'music' | 'logo' | 'word' | 'skill' | 'other'
 
 export type GameDef = {
   id: string

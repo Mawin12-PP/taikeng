@@ -10,10 +10,10 @@ import type { MatchConfig, Question, WordleRow } from '@/lib/types'
 import { norm, shuffle } from '@/lib/util'
 import { playBuffer, playClip, playMix, playMixPan, sfx, speak, stopAll } from '@/lib/audio'
 import { setQuestionCtx } from '@/lib/feedback-context'
-import { pushRecent, saveBest, useSettings, walletChanged } from '@/lib/store'
+import { pushRecent, recordMatch, saveBest, useSettings, walletChanged } from '@/lib/store'
 
 type Phase = 'loading' | 'question' | 'reveal' | 'result' | 'error'
-type Res = { correct: boolean; points: number; player: number; ms: number; answer: string; q: string; reason: 'ok' | 'wrong' | 'skip' | 'time'; note?: string }
+type Res = { qi: number; correct: boolean; points: number; player: number; ms: number; answer: string; q: string; reason: 'ok' | 'wrong' | 'skip' | 'time'; note?: string }
 
 const POINTS = [10, 7, 4]
 const TOKEN_ERR: Record<string, string> = {
@@ -236,12 +236,12 @@ export function GameRunner({ config }: { config: MatchConfig }) {
     locked.current = true
     stopAll()
     const points = opts?.points ?? (ok ? Math.max(1, Math.round(POINTS[hint] * (opts?.scale ?? 1))) : 0)
-    setRes(r => [...r, { note: opts?.note, correct: ok, points, player, ms: Date.now() - t0.current, answer: q.reveal.answer, q: q.stage.text ?? q.stage.prompt, reason: ok ? 'ok' : reason }])
+    setRes(r => [...r, { qi: idx, note: opts?.note, correct: ok, points, player, ms: Date.now() - t0.current, answer: q.reveal.answer, q: q.stage.text ?? q.stage.prompt, reason: ok ? 'ok' : reason }])
     if (ok) { if (settings.sound) sfx('ok') }
     else { if (settings.sound) sfx('bad'); if (settings.haptics) navigator.vibrate?.(60) }
     setPhase('reveal')
     void given
-  }, [phase, q, hint, player, settings])
+  }, [phase, q, idx, hint, player, settings])
   const resolveRef = useRef(resolve)
   useEffect(() => { resolveRef.current = resolve }, [resolve])
 
@@ -279,7 +279,10 @@ export function GameRunner({ config }: { config: MatchConfig }) {
     if (settings.haptics) navigator.vibrate?.(40)
   }, [phase, q, left, wrongs, resolve, settings])
 
+  const advanced = useRef(-1) // last idx already advanced from, so a timer and an Enter press cannot skip a question
   const next = useCallback(() => {
+    if (advanced.current === idx) return
+    advanced.current = idx
     if (idx + 1 >= total) { setPhase('result'); return }
     setIdx(idx + 1)
     setTimeout(() => setPhase('question'), 0) // duel: the next question is the other player's turn straight away
@@ -335,6 +338,7 @@ export function GameRunner({ config }: { config: MatchConfig }) {
     credited.current = true
     if (!duel) {
       saveBest(game.id, scores[0])
+      recordMatch({ game: game.id, score: scores[0], max: total * 10, correct: res.filter(r => r.correct).length, total, ms: times[0] })
       const tok = matchToken.current
       if (!tok) { setReward({ tokens: 0, bonus: 0, pending: false, error: 'offline' }); return }
       fetch('/api/match/claim', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ token: tok, score: scores[0] }) })
@@ -379,7 +383,8 @@ export function GameRunner({ config }: { config: MatchConfig }) {
   if (phase === 'result') {
     const max = (duel ? config.n : total) * 10
     const w = scores[0] === scores[1] ? (times[0] === times[1] ? -1 : times[0] < times[1] ? 0 : 1) : scores[0] > scores[1] ? 0 : 1
-    const rows = res.map((r, i) => ({ ...r, i }))
+    const rows = qs.map((_, i) => ({ i, r: res.filter(x => x.qi === i).pop() }))
+    const answered = rows.filter(x => x.r).length
     return (
       <div className="result">
         <div className="result-top">
@@ -390,8 +395,7 @@ export function GameRunner({ config }: { config: MatchConfig }) {
         {!duel ? (
           <div className="res-card">
             <span className="muted">คะแนนรวม</span>
-            <span className="res-big">{scores[0]}</span>
-            <span className="muted mono">/ {max}</span>
+            <span className="res-score"><span className="res-big">{scores[0]}</span><span className="muted mono">/ {max}</span></span>
             <span className={'token-pill' + (reward.error ? ' err' : '')}><Icon name={reward.error ? 'alert' : 'coins'} size={16} />{reward.pending ? 'กำลังนับ Token' : reward.error ? TOKEN_ERR[reward.error] ?? 'ไม่ได้รับ Token' : '+' + (reward.tokens + reward.bonus) + ' Token' + (reward.bonus ? ' (รวมโบนัสชาเลนจ์ ' + reward.bonus + ')' : '') + (reward.capped ? ' · ถึงเพดานรายวันแล้ว' : '')}</span>
           </div>
         ) : (
@@ -410,17 +414,17 @@ export function GameRunner({ config }: { config: MatchConfig }) {
           </div>
         )}
         <div className="stat-row">
-          <div><b>{res.filter(r => r.correct && (duel || r.player === 0)).length}/{duel ? res.length : total}</b><small>ตอบถูก</small></div>
+          <div><b>{res.filter(r => r.correct).length}/{total}</b><small>ตอบถูก</small></div>
           <div><b>{(duel ? times[0] + times[1] : times[0]) / 1000 | 0}</b><small>วินาทีรวม</small></div>
-          <div><b>{res.filter(r => r.reason === 'skip' || r.reason === 'time').length}</b><small>ข้าม/หมดเวลา</small></div>
+          <div><b>{total - answered + res.filter(r => r.reason === 'skip' || r.reason === 'time').length}</b><small>ข้าม/หมดเวลา</small></div>
         </div>
         <ul className="review">
-          {rows.map(r => (
-            <li key={r.i}>
-              <span className={r.correct ? 'ok' : 'no'}><Icon name={r.correct ? 'check' : 'x'} size={14} /></span>
-              <span className="rv-a">{r.answer}</span>
-              {duel && <span className="muted small">P{r.player + 1}</span>}
-              <span className="mono rv-p">{r.points}</span>
+          {rows.map(({ i, r }) => (
+            <li key={i} title={r ? r.answer : 'ไม่ได้ตอบ'}>
+              <span className={r?.correct ? 'ok' : 'no'}><Icon name={r?.correct ? 'check' : 'x'} size={12} /></span>
+              <span className="rv-a">{i + 1}. {r ? r.answer : 'ไม่ได้ตอบ'}</span>
+              {duel && r && <span className="muted small">P{r.player + 1}</span>}
+              <span className="mono rv-p">{r ? r.points : 0}</span>
             </li>
           ))}
         </ul>

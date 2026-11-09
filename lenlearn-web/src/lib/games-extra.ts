@@ -185,7 +185,7 @@ export const deadpan: GameDef = {
 
 /* ---------------- Picture Reveal ---------------- */
 export const pictureReveal: GameDef = {
-  id: 'picture-reveal', category: 'picture', title: 'Picture Reveal', tagline: 'ค่อยๆ เปิดภาพ แล้วทายคำ', icon: 'image',
+  id: 'picture-reveal', category: 'other', title: 'Picture Reveal', tagline: 'ค่อยๆ เปิดภาพ แล้วทายคำ', icon: 'image',
   status: 'live', timer: 40, input: 'search',
   how: 'เลือกรูปแบบเปิดภาพได้ (จิ๊กซอว์ที่แตะเปิดเอง ภาพเบลอ หรือซูมถอยที่ค่อยๆ ชัดขึ้นตามเวลา) เลือกหลายแบบจะสุ่ม ยิ่งตอบเร็วยิ่งดี รูปทั้งหมดค้นจาก Wikimedia Commons และผ่านการตรวจว่าตรงกับคำตอบ',
   filters: [{

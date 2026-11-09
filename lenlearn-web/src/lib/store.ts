@@ -2,7 +2,7 @@
 import { useEffect, useState, useCallback } from 'react'
 
 type Wallet = { balance: number; total: number }
-type Recent = { game: string; at: number }
+type Recent = { game: string; at: number; score?: number; max?: number }
 type Best = Record<string, number>
 
 function read<T>(key: string, fallback: T): T {
@@ -71,4 +71,32 @@ export function readSetup(game: string) {
 }
 export function saveSetup(game: string, v: any) {
   write('ll.setup.' + game, v)
+}
+
+/* Play statistics, kept on this device only */
+export type Stats = { plays: number; correct: number; questions: number; ms: number; score: number; max: number; perfect: number; byGame: Record<string, number>; days: string[] }
+export const EMPTY_STATS: Stats = { plays: 0, correct: 0, questions: 0, ms: 0, score: 0, max: 0, perfect: 0, byGame: {}, days: [] }
+export const useStats = () => useStore<Stats>('ll.stats', EMPTY_STATS)
+
+const dayKey = (t: number) => { const d = new Date(t); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0') }
+export function recordMatch(m: { game: string; score: number; max: number; correct: number; total: number; ms: number }) {
+  const s = { ...EMPTY_STATS, ...read<Stats>('ll.stats', EMPTY_STATS) }
+  const today = dayKey(Date.now())
+  write('ll.stats', {
+    plays: s.plays + 1, correct: s.correct + m.correct, questions: s.questions + m.total, ms: s.ms + m.ms,
+    score: s.score + m.score, max: s.max + m.max, perfect: s.perfect + (m.correct === m.total && m.total > 0 ? 1 : 0),
+    byGame: { ...s.byGame, [m.game]: (s.byGame[m.game] ?? 0) + 1 },
+    days: [...s.days.filter(d => d !== today), today].slice(-60),
+  })
+  const r = read<Recent[]>('ll.recent', []).map(x => (x.game === m.game ? { ...x, score: m.score, max: m.max } : x))
+  write('ll.recent', r)
+}
+/** consecutive days played, counting back from today (or yesterday) */
+export function streakOf(days: string[]) {
+  const set = new Set(days)
+  const d = new Date()
+  if (!set.has(dayKey(d.getTime()))) d.setDate(d.getDate() - 1)
+  let n = 0
+  while (set.has(dayKey(d.getTime()))) { n++; d.setDate(d.getDate() - 1) }
+  return n
 }
