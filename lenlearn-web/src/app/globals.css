@@ -435,7 +435,7 @@ main.page { padding-top: 28px; padding-bottom: 64px; }
 
 /* strip of a metro line (Next Station) */
 .strip { position: relative; display: flex; align-items: flex-start; width: min(100%, 440px); padding: 8px 0 2px; }
-.strip::before { content: ""; position: absolute; left: 6%; right: 6%; top: 21px; height: 8px; border-radius: 4px; background: var(--c); }
+.strip::before { content: ""; position: absolute; left: 10%; right: 10%; top: 21px; height: 8px; border-radius: 4px; background: var(--c); }
 .sn { position: relative; flex: 1; min-width: 0; display: grid; justify-items: center; gap: 6px; }
 .sn i { width: 26px; height: 26px; border-radius: 50%; background: #fff; border: 6px solid var(--c); box-sizing: border-box; }
 .sn.cur i { background: var(--c); box-shadow: 0 0 0 3px #fff, 0 0 0 5px #121310; }
@@ -443,7 +443,7 @@ main.page { padding-top: 28px; padding-bottom: 64px; }
 .sn span { font-size: 12px; font-weight: 600; text-align: center; line-height: 1.25; overflow-wrap: anywhere; padding: 0 2px; }
 .sn.q span { color: var(--muted); font-size: 18px; }
 /* Metro Connect: names dragged onto an unlabeled line */
-.mc { position: relative; width: 100%; height: min(34dvh, 300px); min-height: 220px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+.mc { position: relative; width: 100%; height: min(30dvh, 230px); min-height: 190px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
 .mc-dot { position: absolute; transform: translate(-50%, -50%); width: 36px; height: 36px; border-radius: 50%; border: 0; padding: 0; display: grid; place-items: center; box-shadow: 0 0 0 2px #fff, 0 0 0 3px rgba(0, 0, 0, 0.22); }
 .mc-dot span { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 700; }
 .mc-dot.target:not(.on) { animation: pulse2 0.9s ease-in-out infinite alternate; box-shadow: 0 0 0 3px #fff, 0 0 0 6px #C8F169; }

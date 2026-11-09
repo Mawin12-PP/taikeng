@@ -65,6 +65,8 @@ export function RevealStage({ src, mode, seed, progress, onBad }: { src: string;
   const order = useMemo(() => shuffle(Array.from({ length: cols * rowsN }, (_, i) => i), mulberry(seed)), [seed])
   const hidden = new Set(order.slice(0, Math.max(0, Math.round((1 - progress) * cols * rowsN))))
   const p = Math.min(1, Math.max(0, progress))
+  // zoom and blur finish early (about 60% of the time) and start gently, so the subject is readable long before the timer ends
+  const e = 1 - Math.pow(1 - Math.min(1, p * 1.6), 2)
   return (
     <div className="reveal-box" aria-label="ภาพปริศนา">
       <img
@@ -72,14 +74,14 @@ export function RevealStage({ src, mode, seed, progress, onBad }: { src: string;
         alt=""
         referrerPolicy="no-referrer"
         onError={onBad}
-        style={mode === 'unblur' ? { filter: 'blur(' + (1 - p) * 26 + 'px)', transform: 'scale(1.08)' } : mode === 'zoom' ? { transform: 'scale(' + (1 + (1 - p) * 4) + ')', transformOrigin: '38% 42%' } : undefined}
+        style={mode === 'unblur' ? { filter: 'blur(' + ((1 - e) * 18).toFixed(1) + 'px)', transform: 'scale(1.05)' } : mode === 'zoom' ? { transform: 'scale(' + (1 + (1 - e) * 1.6).toFixed(3) + ')', transformOrigin: '50% 50%' } : undefined}
       />
       {mode === 'jigsaw' && (
         <div className="jig" style={{ gridTemplateColumns: 'repeat(' + cols + ', 1fr)' }}>
           {Array.from({ length: cols * rowsN }, (_, i) => <i key={i} className={hidden.has(i) ? 'on' : ''} />)}
         </div>
       )}
-      <span className="reveal-tag">{mode === 'jigsaw' ? 'จิ๊กซอว์' : mode === 'unblur' ? 'ภาพเบลอ' : 'ซูมถอย'}</span>
+      <span className="reveal-tag">{mode === 'jigsaw' ? 'จิ๊กซอว์' : mode === 'unblur' ? 'ภาพเบลอ' : 'ซูมถอยจากกลางภาพ'}</span>
     </div>
   )
 }
@@ -94,6 +96,7 @@ export function ChainBoard({ start, end, mode = 'province', names, hint, onFinis
   const [failed, setFailed] = useState(false)
   const [nodes, setNodes] = useState<Node[]>([])
   const [chain, setChain] = useState<string[]>([start])
+  const [links, setLinks] = useState<[string, string][]>([])
   const [wrong, setWrong] = useState(0)
   const [msg, setMsg] = useState<string | null>(null)
   const finished = useRef(false)
@@ -118,34 +121,44 @@ export function ChainBoard({ start, end, mode = 'province', names, hint, onFinis
   const shortest = useMemo(() => (adj.size ? bfs(adj, start, end).length - 1 : 0), [adj, start, end])
   const last = chain[chain.length - 1]
   const centroid = useMemo(() => new Map((map?.shapes ?? []).map(p => [p.id, p])), [map])
-  const nextOnPath = useMemo(() => (adj.size ? bfs(adj, last, end)[1] ?? null : null), [adj, last, end])
-  const options = useMemo<Option[]>(() => nodes.filter(n => adj.has(n.id)).map(n => ({ value: n.id, label: n.label, sub: n.sub, aliases: [n.sub] })), [nodes, adj])
+  // the chain is a growing group: a new place only has to touch ANY place already in it. From the group, the
+  // member that is closest to the end (fewest steps) drives the hints.
+  const anchor = useMemo(() => {
+    if (!adj.size) return last
+    let best = last, bd = 1e9
+    for (const c of chain) { const p = bfs(adj, c, end); const d = p.length ? p.length - 1 : 1e9; if (d < bd || (d === bd && c === last)) { bd = d; best = c } }
+    return best
+  }, [adj, chain, end, last])
+  const nextOnPath = useMemo(() => (adj.size ? bfs(adj, anchor, end)[1] ?? null : null), [adj, anchor, end])
+  const options = useMemo<Option[]>(() => nodes.filter(n => adj.has(n.id) && !chain.includes(n.id)).map(n => ({ value: n.id, label: n.label, sub: n.sub, aliases: [n.sub] })), [nodes, adj, chain])
 
   const attempt = useCallback((id: string) => {
-    if (done || finished.current || !adj.size) return
+    if (done || finished.current || !adj.size || !adj.has(id)) return
     if (chain.includes(id)) { setMsg(label(id) + ' อยู่ในเส้นทางแล้ว'); return }
-    if (!(adj.get(last) ?? []).includes(id)) {
+    const touching = chain.filter(c => (adj.get(c) ?? []).includes(id))
+    if (!touching.length) {
       const w = wrong + 1
       setWrong(w)
-      setMsg(label(id) + ' ไม่ติดกับ ' + label(last) + ' (เหลือ ' + (5 - w) + ' ครั้ง)')
+      setMsg(label(id) + ' ไม่ติดกับพื้นที่ใดที่ต่อไว้แล้ว (เหลือ ' + (5 - w) + ' ครั้ง)')
       if (w >= 5) { finished.current = true; onFinish(false) }
       return
     }
     const next = [...chain, id]
     setChain(next)
+    setLinks(l => [...l, [touching[touching.length - 1], id]])
     setMsg(null)
     if (id === end) { finished.current = true; onFinish(true, { note: 'ใช้ ' + (next.length - 1) + ' ก้าว (สั้นที่สุด ' + shortest + ')' }); return }
     if (next.length - 1 >= shortest + 4) { finished.current = true; onFinish(false, { note: 'ก้าวเยอะเกินไป' }) }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [done, adj, chain, last, wrong, end, shortest, onFinish, nm])
+  }, [done, adj, chain, wrong, end, shortest, onFinish, nm])
 
   const dir = useMemo(() => {
-    const a = centroid.get(last), b = centroid.get(end)
+    const a = centroid.get(anchor), b = centroid.get(end)
     if (!a || !b) return ''
     const ang = (Math.atan2(a.cy - b.cy, b.cx - a.cx) * 180) / Math.PI
     const dn = ['ทิศตะวันออก', 'ทิศตะวันออกเฉียงเหนือ', 'ทิศเหนือ', 'ทิศตะวันตกเฉียงเหนือ', 'ทิศตะวันตก', 'ทิศตะวันตกเฉียงใต้', 'ทิศใต้', 'ทิศตะวันออกเฉียงใต้']
     return dn[Math.round(((ang + 360) % 360) / 45) % 8]
-  }, [centroid, last, end])
+  }, [centroid, anchor, end])
 
   const vb = useMemo(() => {
     if (!map) return '0 0 100 100'
@@ -169,11 +182,11 @@ export function ChainBoard({ start, end, mode = 'province', names, hint, onFinis
         {map.shapes.map(p => {
           const inChain = chain.includes(p.id)
           const cls = 'prov' + (world ? ' land-c' : '') + (p.id === start ? ' start' : '') + (p.id === end ? ' end' : '') + (inChain ? ' chain' : '') + (hint >= 2 && p.id === nextOnPath && !done ? ' next' : '')
-          return <path key={p.id} d={p.d} className={cls} onClick={() => attempt(p.id)} />
+          return <path key={p.id} d={p.d} className={cls} />
         })}
-        {chain.slice(1).map((n, i) => {
-          const a = centroid.get(chain[i]), b = centroid.get(n)
-          return a && b ? <line key={n} x1={a.cx} y1={a.cy} x2={b.cx} y2={b.cy} className="link" style={world ? { strokeWidth: 9 } : undefined} /> : null
+        {links.map(([from, to]) => {
+          const a = centroid.get(from), b = centroid.get(to)
+          return a && b ? <line key={to} x1={a.cx} y1={a.cy} x2={b.cx} y2={b.cy} className="link" style={world ? { strokeWidth: 9 } : undefined} /> : null
         })}
         {[...new Set([start, end, ...chain])].map(n => {
           const c = centroid.get(n)
@@ -182,11 +195,11 @@ export function ChainBoard({ start, end, mode = 'province', names, hint, onFinis
       </svg>
       <div className="board-info">
         <p className="chain-path" aria-live="polite">{chain.map(label).join(' → ')}</p>
-        {hint >= 1 && !done && dir && <p className="hint-out"><Icon name="compass" size={14} />ปลายทาง {label(end)} อยู่{dir}ของ {label(last)}</p>}
+        {hint >= 1 && !done && dir && <p className="hint-out"><Icon name="compass" size={14} />ปลายทาง {label(end)} อยู่{dir}ของ {label(anchor)}</p>}
         {hint >= 2 && !done && nextOnPath && <p className="hint-out"><Icon name="bulb" size={14} />ก้าวถัดไปที่สั้นที่สุดคือ {label(nextOnPath)}</p>}
         {msg && <p className="fb"><Icon name="alert" size={14} />{msg}</p>}
       </div>
-      {!done && <SearchInput key={chain.length + '-' + wrong} options={options} placeholder={'พิมพ์' + (world ? 'ประเทศ' : 'จังหวัด') + 'ที่ติดกับ ' + label(last)} onSubmit={attempt} />}
+      {!done && <SearchInput key={chain.length + '-' + wrong} options={options} placeholder={'พิมพ์' + (world ? 'ประเทศ' : 'จังหวัด') + 'ที่ติดกับพื้นที่ที่ต่อไว้แล้ว'} onSubmit={attempt} />}
     </div>
   )
 }
@@ -384,7 +397,7 @@ export function MetroBoard({ stations, color, hint, onFinish, done }: { stations
               <button type="button" className={'mc-dot' + (on ? ' on' : '') + (sel !== null && !on ? ' target' : '')} style={{ left: p.x, top: p.y, background: ring }} onClick={() => sel !== null && place(sel, i)} disabled={on || done} aria-label={on ? s.th : 'ช่องว่างสถานีที่ ' + (i + 1)}>
                 <span style={{ background: on ? s.color : '#fff', color: '#121310' }}>{!on && hint >= 1 ? Array.from(s.th)[0] : ''}</span>
               </button>
-              {on && <span className={'mc-lbl ' + (s.y < 50 ? 'up' : 'dn')} style={{ left: p.x, top: p.y, background: s.color, color: ink(s.color) }}>{s.th}</span>}
+              {on && <span className={'mc-lbl ' + (i % 2 === 0 ? 'up' : 'dn')} style={{ left: p.x, top: p.y, background: s.color, color: ink(s.color) }}>{s.th}</span>}
             </div>
           )
         })}

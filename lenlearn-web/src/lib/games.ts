@@ -1,5 +1,5 @@
 import { pack } from './data'
-import { clipFor, levelOf, linesFor, LEVEL_TH, musicFilters, borderChain, deadpan, karaoke, landmarkStation, mashup, metroConnect, musicWordle, pictureReveal, targetRadar } from './games-extra'
+import { clipFor, levelOf, linesFor, LEVEL_TH, musicFilters, borderChain, deadpan, landmarkStation, mashup, metroConnect, musicWordle, pictureReveal, targetRadar } from './games-extra'
 import type { Category, FilterDef, GameDef, Hint, Option, Question } from './types'
 import { bearingDeg, dirName, haversineKm, hexToHsl, hslToHex, norm, pick, shuffle } from './util'
 
@@ -62,19 +62,41 @@ const flagMaster: GameDef = {
   })),
 }
 
-const worldLandmark: GameDef = {
-  id: 'world-landmark', category: 'geo', title: 'World Landmark', tagline: 'ดูภาพ ทายสถานที่ทั่วโลก', icon: 'landmark',
-  status: 'live', timer: 30, input: 'search', how: 'ดูรูปสถานที่สำคัญระดับโลก แล้วพิมพ์ทายชื่อ',
-  filters: [continentFilter()],
-  load: async () => { const all = await pack('landmarks'); return { pool: all, ctx: { options: landmarkOptions(all) } } },
-  build: (pool, ctx, n, rnd) => take(pool, n, rnd).map(l => ({
-    id: l.id,
-    stage: { prompt: 'สถานที่นี้คืออะไร', image: l.photo, imageClass: 'photo' },
-    input: { type: 'search', options: ctx.options, placeholder: 'พิมพ์ชื่อสถานที่' },
-    answers: [l.id],
-    reveal: { answer: l.th + ' (' + l.en + ')', note: 'ประเทศ: ' + (l.country ?? '-') },
-    hints: [H('ทวีป: ' + (REGION_TH[l.continent] ?? l.continent ?? '-')), H('ประเทศ: ' + (l.country ?? '-'))],
-  })),
+const landmark: GameDef = {
+  id: 'landmark', category: 'geo', title: 'Landmark', tagline: 'ดูภาพ ทายสถานที่ในไทยและทั่วโลก', icon: 'landmark',
+  status: 'live', timer: 30, input: 'search',
+  how: 'ดูรูปสถานที่สำคัญ แล้วพิมพ์ทายชื่อ เลือกได้ว่าจะเล่นสถานที่ในไทย สถานที่ทั่วโลก หรือสุ่มทั้งสองแบบ (เลือกทวีปได้เมื่อเล่นสถานที่ทั่วโลก)',
+  filters: [
+    { key: 'kind', label: 'หมวด', options: [{ value: 'thai', label: 'สถานที่ในไทย' }, { value: 'world', label: 'สถานที่ทั่วโลก' }], test: (x, v) => x.kind === v },
+    { ...continentFilter(), label: 'ทวีป (เฉพาะหมวดทั่วโลก)', test: (x, v) => x.kind === 'world' && (x.region === v || x.continent === v) },
+  ],
+  load: async () => {
+    const [world, thai] = await Promise.all([pack('landmarks'), pack('thai-landmarks').catch(() => [])])
+    const all = [
+      ...(thai as any[]).filter(l => l.photo).map(l => ({ ...l, kind: 'thai' })),
+      ...(world as any[]).map(l => ({ ...l, kind: 'world' })),
+    ]
+    return { pool: all, ctx: { options: landmarkOptions(all) } }
+  },
+  build: (pool, ctx, n, rnd) => {
+    // equal odds for the two kinds when neither is picked, so the Thai places are not drowned by the world ones
+    const thai = shuffle(pool.filter(l => l.kind === 'thai'), rnd), world = shuffle(pool.filter(l => l.kind === 'world'), rnd)
+    const mixed: any[] = []
+    while (mixed.length < n && (thai.length || world.length)) {
+      const useThai = thai.length > 0 && (world.length === 0 || rnd() < 0.5)
+      mixed.push(useThai ? thai.pop() : world.pop())
+    }
+    return mixed.map((l): Question => ({
+      id: l.id,
+      stage: { prompt: l.kind === 'thai' ? 'สถานที่ในไทยนี้คืออะไร' : 'สถานที่นี้คืออะไร', image: l.photo, imageClass: 'photo' },
+      input: { type: 'search', options: ctx.options, placeholder: 'พิมพ์ชื่อสถานที่' },
+      answers: [l.id],
+      reveal: { answer: l.th + ' (' + l.en + ')', note: l.kind === 'thai' ? 'จังหวัด: ' + (l.region ?? '-') : 'ประเทศ: ' + (l.country ?? '-') },
+      hints: l.kind === 'thai'
+        ? [H('จังหวัด: ' + (l.region ?? '-')), H(l.clue ?? 'อยู่ในประเทศไทย')]
+        : [H('ทวีป: ' + (REGION_TH[l.continent] ?? l.continent ?? '-')), H('ประเทศ: ' + (l.country ?? '-'))],
+    }))
+  },
 }
 
 const hintDistance: GameDef = {
@@ -134,22 +156,22 @@ const nextStation: GameDef = {
     if (s.next && ctx.names.has(s.next)) dirs.push('next')
     const d = pick(dirs, rnd)
     const ans: string = s[d]
-    // a strip of the line in travel direction with the asked station left blank, so the neighbours still show
+    // strip of the line in its natural order (left to right = towards the last station), always 5 stations,
+    // so "next" is the blank on the right of the current station and "previous" the blank on the left
     const arr: any[] = ctx.lines.get(s.line) ?? []
     const i = arr.findIndex(x => x.id === s.id)
     const j = arr.findIndex(x => x.th === ans)
     let strip: Question['stage']['strip']
     let dirNote: string | undefined
-    if (i >= 0 && j >= 0 && Math.abs(i - j) === 1) {
-      const step = j > i ? 1 : -1
-      const idxs = [i - step, i, j, j + step, j + 2 * step].filter(k => k >= 0 && k < arr.length)
+    if (i >= 0 && j >= 0 && Math.abs(i - j) === 1 && arr.length >= 5) {
+      const from = Math.max(0, Math.min(arr.length - 5, Math.min(i, j) - 1 - Math.floor(rnd() * 2)))
+      const idxs = [0, 1, 2, 3, 4].map(k => from + k)
       strip = { color: s.color, items: idxs.map(k => ({ label: k === j ? null : arr[k].th.replace('สถานี', ''), cur: k === i })) }
-      const end = step > 0 ? arr[arr.length - 1] : arr[0]
-      dirNote = 'เดินทางไปทางสถานี ' + end.th.replace('สถานี', '')
+      dirNote = 'ซ้ายไปขวา = ไปทาง ' + arr[arr.length - 1].th.replace('สถานี', '')
     }
     return {
       id: s.id + d,
-      stage: { prompt: d === 'next' ? 'สถานีถัดไปจากสถานีนี้คือ' : 'สถานีก่อนหน้าสถานีนี้คือ', text: s.th, sub: s.line, swatches: [s.color], strip, note: strip ? 'ดูสถานีข้างเคียงบนสายแล้วเติมช่องว่าง · ' + dirNote : undefined },
+      stage: { prompt: d === 'next' ? 'สถานีถัดไปจากสถานีนี้คือ' : 'สถานีก่อนหน้าสถานีนี้คือ', text: s.th, sub: s.line, swatches: [s.color], strip, note: strip ? 'ดูสถานีข้างเคียงบนสายแล้วเติมช่องว่าง (' + dirNote + ')' : undefined },
       input: { type: 'search', options: ctx.options, placeholder: 'พิมพ์ชื่อสถานี' },
       answers: [ans],
       reveal: { answer: ans, note: s.line },
@@ -287,32 +309,35 @@ const logoSnippet: GameDef = {
   })),
 }
 
-function decoyColors(hex: string, rnd: () => number) {
-  const [h, s, l] = hexToHsl(hex)
-  const out = new Set<string>()
+const rgbOf = (hex: string): [number, number, number] => { const m = hex.replace('#', ''); return [parseInt(m.slice(0, 2), 16), parseInt(m.slice(2, 4), 16), parseInt(m.slice(4, 6), 16)] }
+const rgbDist = (a: string, b: string) => { const x = rgbOf(a), y = rgbOf(b); return Math.hypot(x[0] - y[0], x[1] - y[1], x[2] - y[2]) }
+const isNeutral = (hex: string) => { const [r, g, b] = rgbOf(hex); const mx = Math.max(r, g, b); return mx - Math.min(r, g, b) <= 15 || (mx > 0 && (mx - Math.min(r, g, b)) / mx < 0.1) }
+
+// decoys that are clearly different from EVERY colour of the brand (a logo has several, any of them is a right answer)
+function decoyColors(avoid: string[], like: string, rnd: () => number) {
+  const [h, s, l] = hexToHsl(like)
+  const out: string[] = []
   let guard = 0
-  while (out.size < 3 && guard++ < 40) {
-    const dh = (rnd() < 0.5 ? -1 : 1) * (10 + rnd() * 18)
-    const dl = (rnd() < 0.5 ? -1 : 1) * (6 + rnd() * 10)
-    const ns = Math.max(8, Math.min(100, s + (rnd() - 0.5) * 24))
-    const c = hslToHex((h + dh + 360) % 360, ns, Math.max(8, Math.min(92, l + dl)))
-    if (c !== hex.toUpperCase()) out.add(c)
+  while (out.length < 3 && guard++ < 200) {
+    const c = hslToHex(Math.floor(rnd() * 360), Math.max(35, Math.min(95, s + (rnd() - 0.5) * 30)), Math.max(25, Math.min(75, l + (rnd() - 0.5) * 30)))
+    if (avoid.every(a => rgbDist(a, c) > 90) && out.every(o => rgbDist(o, c) > 70)) out.push(c)
   }
-  return [...out]
+  return out
 }
 
 const colorMaster: GameDef = {
   id: 'color-master', category: 'logo', title: 'Color Master', tagline: 'ตาเทพแยกสีแบรนด์', icon: 'palette',
-  status: 'live', timer: 20, input: 'choice', how: 'ดูเงาโลโก้และชื่อแบรนด์ แล้วเลือกเฉดสีหลักของแบรนด์ให้ตรงที่สุดจาก 4 ตัวเลือก',
-  load: loadLogo((l: any) => l.colorOk),
+  status: 'live', timer: 20, input: 'choice', how: 'โลโก้ของแบรนด์มักมีหลายสี ดูเงาโลโก้และชื่อแบรนด์ แล้วเลือกสีที่เป็นหนึ่งในสีประจำแบรนด์ (ในโลโก้มีให้เลือกแค่สีเดียว ส่วนอีก 3 ตัวเลือกเป็นสีที่แบรนด์ไม่ได้ใช้)',
+  load: loadLogo((l: any) => l.colorOk && l.palette.some((c: string) => !isNeutral(c))),
   build: (pool, ctx, n, rnd) => take(pool, n, rnd).map(l => {
-    const main = l.palette[0].toUpperCase()
-    const choices = shuffle([main, ...decoyColors(main, rnd)], rnd)
+    const brandCols: string[] = l.palette.map((c: string) => c.toUpperCase())
+    const main = pick(brandCols.filter(c => !isNeutral(c)), rnd)
+    const choices = shuffle([main, ...decoyColors(brandCols, main, rnd)], rnd)
     return {
       id: l.id,
-      stage: { prompt: 'สีหลักของแบรนด์นี้คือสีไหน', text: l.brand, image: l.url, imageClass: 'logo', silhouette: true },
+      stage: { prompt: 'สีไหนเป็นสีประจำของแบรนด์นี้', text: l.brand, image: l.url, imageClass: 'logo', silhouette: true },
       input: { type: 'choice', choices, swatch: true },
-      answers: [main], reveal: { answer: l.brand + ' ' + main, image: l.url },
+      answers: [main], reveal: { answer: l.brand + ' ' + main, note: 'สีประจำแบรนด์: ' + brandCols.join(', '), image: l.url },
       hints: [{ eliminate: true, text: 'ตัดตัวเลือกที่ผิดออก 1 สี' }, { eliminate: true, text: 'ตัดตัวเลือกที่ผิดออกอีก 1 สี' }],
     } as Question
   }),
@@ -488,13 +513,12 @@ const soon = (id: string, category: Category, title: string, tagline: string, ic
 })
 
 export const GAMES: GameDef[] = [
-  flagMaster, hintDistance, worldLandmark,
+  flagMaster, hintDistance, landmark,
   borderChain, targetRadar,
   nextStation,
   landmarkStation, metroConnect,
   musicNormal, distorted,
   musicWordle,
-  karaoke,
   deadpan,
   crossTranslate, oddOne,
   mashup,

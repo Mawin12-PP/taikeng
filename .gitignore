@@ -38,3 +38,5 @@ scratch/
 *.log
 
 *.backup*.json
+tools/expansion/cache/
+data/expansion/

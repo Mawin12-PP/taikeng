@@ -296,6 +296,19 @@ export function GameRunner({ config }: { config: MatchConfig }) {
     return () => clearTimeout(id)
   }, [phase, next, duel])
 
+  // Enter goes to the next question while the answer is shown (ignores key repeat and the Enter that just submitted the answer)
+  useEffect(() => {
+    if (phase !== 'reveal') return
+    const shown = Date.now()
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Enter' || e.repeat || Date.now() - shown < 350) return
+      e.preventDefault()
+      next()
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [phase, next])
+
   const useHint = () => {
     if (!q || phase !== 'question' || hint >= 2) return
     const h = q.hints[hint]
@@ -473,7 +486,7 @@ export function GameRunner({ config }: { config: MatchConfig }) {
             {q.reveal.image && <img className="reveal-logo" src={q.reveal.image} alt="" referrerPolicy="no-referrer" onError={e => { e.currentTarget.style.display = 'none' }} />}
             {(lastRes.note || q.reveal.note) && <p className="reveal-n">{[lastRes.note, q.reveal.note].filter(Boolean).join(' · ')}</p>}
             <div className="reveal-bar"><i style={{ animationDuration: REVEAL_MS + 'ms' }} /></div>
-            <button className="btn btn-pri" onClick={next}>{idx + 1 >= total ? 'ดูสรุปผล' : 'ข้อถัดไป'}<Icon name="arrow-right" size={16} /></button>
+            <button className="btn btn-pri" onClick={next}>{idx + 1 >= total ? 'ดูสรุปผล' : 'ข้อถัดไป (Enter)'}<Icon name="arrow-right" size={16} /></button>
           </div>
         )}
       </div>

@@ -246,7 +246,7 @@ const CONTINENT_TH: Record<string, string> = { Asia: 'เอเชีย', Europ
 export const borderChain: GameDef = {
   id: 'border-chain', category: 'geo', title: 'Border Chain', tagline: 'ต่อจังหวัดหรือประเทศที่ติดกันให้ถึงปลายทาง', icon: 'link',
   status: 'live', timer: 100, input: 'map',
-  how: 'ระบบสุ่มต้นทางและปลายทาง คุณพิมพ์หรือแตะพื้นที่ที่มีเขตแดนติดกันต่อกันไปทีละก้าวจนถึงปลายทาง ก้าวผิดได้ 5 ครั้ง เลือกหมวดได้ 2 แบบ คือ จังหวัดไทย หรือ ประเทศทั่วโลก (ไม่รวมประเทศเกาะ) ไม่เลือกคือสุ่มทั้งสองหมวด',
+  how: 'ระบบสุ่มต้นทางและปลายทาง คุณพิมพ์ชื่อพื้นที่ที่มีเขตแดนติดกับพื้นที่ใดก็ได้ที่ต่อไว้แล้ว (ไม่ต้องติดกับต้นทางอย่างเดียว) ไปทีละก้าวจนถึงปลายทาง ก้าวผิดได้ 5 ครั้ง เลือกหมวดได้ 2 แบบ คือ จังหวัดไทย หรือ ประเทศทั่วโลก (ไม่รวมประเทศเกาะ) ไม่เลือกคือสุ่มทั้งสองหมวด',
   filters: [
     {
       key: 'kind', label: 'หมวด',
@@ -369,7 +369,7 @@ const IX_COLOR = (name: string): string => {
 export const metroConnect: GameDef = {
   id: 'metro-connect', category: 'transit', title: 'Metro Connect', tagline: 'ลากชื่อสถานีมาเติมบนสายรถไฟฟ้า', icon: 'route',
   status: 'live', timer: 90, input: 'drag',
-  how: 'ระบบสุ่มสถานี 6 สถานีติดกันบนสายที่เลือก วาดเป็นแผนผังสายที่ไม่มีชื่อ (เหลือสถานีแรก) ลากชื่อสถานีที่ปนกันอยู่ด้านล่างไปวางบนวงกลมให้ถูกลำดับ วางผิดได้ 3 ครั้ง',
+  how: 'ระบบสุ่มสถานี 6 สถานีติดกันบนสายที่เลือก วาดเป็นแผนผังสายที่ไม่มีชื่อ (เหลือสถานีแรก) ลากชื่อสถานีที่ปนกันอยู่ด้านล่างไปวางบนวงกลมบนเส้นตรงให้ถูกลำดับ วางผิดได้ 3 ครั้ง',
   filters: [{
     key: 'line', label: 'สายรถไฟฟ้า',
     options: ['BTS สายสุขุมวิท', 'BTS สายสีลม', 'MRT สายสีน้ำเงิน', 'MRT สายสีม่วง', 'MRT สายสีเหลือง', 'MRT สายสีชมพู', 'Airport Rail Link', 'SRT สายสีแดงเข้ม'].map(v => ({ value: v, label: v })),
@@ -387,8 +387,8 @@ export const metroConnect: GameDef = {
   build: (pool, ctx, n, rnd) => {
     const have = Array.from(new Set(pool.map((s: any) => s.line)))
     const out: Question[] = []
-    // fixed snake layout (x, y in %) so the track never crosses itself or covers a station
-    const SPOT: [number, number][] = [[16, 30], [50, 30], [84, 30], [84, 72], [50, 72], [16, 72]]
+    // one long straight line, evenly spaced (x, y in %); labels alternate above and below the line
+    const SPOT: [number, number][] = [[9, 50], [26, 50], [43, 50], [60, 50], [77, 50], [94, 50]]
     for (let i = 0; i < n * 3 && out.length < n; i++) {
       const line = pick(have as string[], rnd)
       const arr: any[] = ctx.lines.get(line)
