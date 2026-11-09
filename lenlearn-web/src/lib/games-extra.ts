@@ -242,32 +242,57 @@ function bfs(adj: Map<string, string[]>, a: string, b: string): string[] {
   for (let c: string | null | undefined = b; c; c = prev.get(c)) path.unshift(c)
   return path[0] === a ? path : []
 }
+const CONTINENT_TH: Record<string, string> = { Asia: 'เอเชีย', Europe: 'ยุโรป', Africa: 'แอฟริกา', Americas: 'อเมริกา', Oceania: 'โอเชียเนีย' }
 export const borderChain: GameDef = {
-  id: 'border-chain', category: 'geo', title: 'Border Chain', tagline: 'ต่อจังหวัดที่ติดกันให้ถึงปลายทาง', icon: 'link',
-  status: 'live', timer: 90, input: 'map',
-  how: 'ระบบสุ่มจังหวัดต้นทางและปลายทาง คุณพิมพ์หรือแตะจังหวัดที่มีเขตแดนติดกันต่อกันไปทีละก้าวจนถึงปลายทาง ก้าวผิดได้ 5 ครั้ง',
+  id: 'border-chain', category: 'geo', title: 'Border Chain', tagline: 'ต่อจังหวัดหรือประเทศที่ติดกันให้ถึงปลายทาง', icon: 'link',
+  status: 'live', timer: 100, input: 'map',
+  how: 'ระบบสุ่มต้นทางและปลายทาง คุณพิมพ์หรือแตะพื้นที่ที่มีเขตแดนติดกันต่อกันไปทีละก้าวจนถึงปลายทาง ก้าวผิดได้ 5 ครั้ง เลือกหมวดได้ 2 แบบ คือ จังหวัดไทย หรือ ประเทศทั่วโลก (ไม่รวมประเทศเกาะ) ไม่เลือกคือสุ่มทั้งสองหมวด',
+  filters: [
+    {
+      key: 'kind', label: 'หมวด',
+      options: [{ value: 'province', label: 'จังหวัดไทย' }, { value: 'country', label: 'ประเทศทั่วโลก' }],
+      test: (x, v) => x.kind === v,
+    },
+    {
+      key: 'continent', label: 'ทวีป (เฉพาะหมวดประเทศ)',
+      options: Object.entries(CONTINENT_TH).filter(([k]) => k !== 'Oceania').map(([value, label]) => ({ value, label })),
+      test: (x, v) => x.kind === 'country' && x.region === v,
+    },
+  ],
   load: async () => {
-    const ps = await pack('provinces')
-    const adj = new Map<string, string[]>()
-    for (const p of ps) adj.set(p.th, [])
-    for (const p of ps) for (const a of p.adj) { if (adj.has(a)) { adj.get(p.th)!.push(a); if (!adj.get(a)!.includes(p.th)) adj.get(a)!.push(p.th) } }
-    const linked = ps.filter((p: any) => (adj.get(p.th) ?? []).length > 0)
-    return { pool: linked, ctx: { adj, ps } }
+    const [ps, cs, wm] = await Promise.all([pack('provinces'), pack('countries'), packObj<any>('world-countries')])
+    const provAdj = chainAdj(ps)
+    const provinces = ps.filter((p: any) => (provAdj.get(p.th) ?? []).length > 0).map((p: any) => ({ ...p, kind: 'province', key: p.th }))
+    const inMap = new Set<string>(wm.countries.map((c: any) => c.id))
+    const nodes = cs.filter((c: any) => inMap.has(c.id)).map((c: any) => ({ ...c, adj: (c.adj ?? []).filter((a: string) => inMap.has(a)) }))
+    const worldAdj = new Map<string, string[]>()
+    for (const c of nodes) worldAdj.set(c.id, [])
+    for (const c of nodes) for (const a of c.adj) { if (worldAdj.has(a)) { worldAdj.get(c.id)!.push(a); if (!worldAdj.get(a)!.includes(c.id)) worldAdj.get(a)!.push(c.id) } }
+    const countries = nodes.filter((c: any) => (worldAdj.get(c.id) ?? []).length > 0).map((c: any) => ({ ...c, kind: 'country', key: c.id }))
+    return { pool: [...provinces, ...countries], ctx: { provAdj, worldAdj, names: Object.fromEntries(nodes.map((c: any) => [c.id, c.th])) } }
   },
   build: (pool, ctx, n, rnd) => {
     const out: Question[] = []
+    const byKind = { province: pool.filter(x => x.kind === 'province'), country: pool.filter(x => x.kind === 'country') }
+    const kinds = (['province', 'country'] as const).filter(k => byKind[k].length > 1)
     let tries = 0
-    while (out.length < n && tries++ < 400) {
-      const a = pick(pool, rnd), b = pick(pool, rnd)
-      if (a.th === b.th) continue
-      const path = bfs(ctx.adj, a.th, b.th)
+    while (kinds.length && out.length < n && tries++ < 1000) {
+      const kind = pick([...kinds], rnd)
+      const world = kind === 'country'
+      const list = byKind[kind]
+      const a = pick(list, rnd), b = pick(list, rnd)
+      if (a.key === b.key) continue
+      const adj: Map<string, string[]> = world ? ctx.worldAdj : ctx.provAdj
+      const path = bfs(adj, a.key, b.key)
       if (path.length < 3 || path.length > 6) continue
-      if (out.some(q => q.id === a.th + '>' + b.th)) continue
+      const id = kind + ':' + a.key + '>' + b.key
+      if (out.some(q => q.id === id)) continue
+      const nm = (k: string): string => (world ? ctx.names[k] : k)
       out.push({
-        id: a.th + '>' + b.th,
-        stage: { prompt: 'ต่อจังหวัดที่ติดกัน จาก ' + a.th + ' ไป ' + b.th, note: 'ใช้ ' + (path.length - 1) + ' ก้าวสั้นที่สุด' },
-        input: { type: 'chain', start: a.th, end: b.th },
-        answers: [], reveal: { answer: path.join(' → '), note: 'เส้นทางที่สั้นที่สุด ' + (path.length - 1) + ' ก้าว' },
+        id,
+        stage: { prompt: 'ต่อ' + (world ? 'ประเทศ' : 'จังหวัด') + 'ที่ติดกัน จาก ' + nm(a.key) + ' ไป ' + nm(b.key), note: 'ใช้ ' + (path.length - 1) + ' ก้าวสั้นที่สุด' },
+        input: world ? { type: 'chain', start: a.key, end: b.key, mode: 'country', names: ctx.names } : { type: 'chain', start: a.key, end: b.key },
+        answers: [], reveal: { answer: path.map(nm).join(' → '), note: 'เส้นทางที่สั้นที่สุด ' + (path.length - 1) + ' ก้าว' },
         hints: [{}, {}],
       })
     }
@@ -282,68 +307,51 @@ export const chainAdj = (ps: any[]) => {
 }
 export { bfs }
 
-/* ---------------- Border Chain: countries ---------------- */
-export const borderChainWorld: GameDef = {
-  id: 'border-chain-world', category: 'geo', title: 'Border Chain โลก', tagline: 'ต่อประเทศที่มีพรมแดนติดกัน', icon: 'link',
-  status: 'live', timer: 100, input: 'map',
-  how: 'ระบบสุ่มประเทศต้นทางและปลายทาง คุณพิมพ์หรือแตะประเทศที่มีพรมแดนทางบกติดกันต่อกันไปทีละก้าวจนถึงปลายทาง ก้าวผิดได้ 5 ครั้ง (ไม่รวมประเทศเกาะ)',
-  filters: [{
-    key: 'continent', label: 'ทวีป',
-    options: ['Asia', 'Europe', 'Africa', 'Americas'].map(v => ({ value: v, label: ({ Asia: 'เอเชีย', Europe: 'ยุโรป', Africa: 'แอฟริกา', Americas: 'อเมริกา' } as any)[v] })),
-    test: (x, v) => x.region === v,
-  }],
-  load: async () => {
-    const [cs, wm] = await Promise.all([pack('countries'), packObj<any>('world-countries')])
-    const inMap = new Set<string>(wm.countries.map((c: any) => c.id))
-    const nodes = cs.filter((c: any) => inMap.has(c.id)).map((c: any) => ({ ...c, adj: (c.adj ?? []).filter((a: string) => inMap.has(a)) }))
-    const adj = new Map<string, string[]>()
-    for (const c of nodes) adj.set(c.id, [])
-    for (const c of nodes) for (const a of c.adj) { if (adj.has(a)) { adj.get(c.id)!.push(a); if (!adj.get(a)!.includes(c.id)) adj.get(a)!.push(c.id) } }
-    const linked = nodes.filter((c: any) => (adj.get(c.id) ?? []).length > 0)
-    return { pool: linked, ctx: { adj, names: Object.fromEntries(nodes.map((c: any) => [c.id, c.th])) } }
-  },
-  build: (pool, ctx, n, rnd) => {
-    const out: Question[] = []
-    let tries = 0
-    while (out.length < n && tries++ < 600) {
-      const a = pick(pool, rnd), b = pick(pool, rnd)
-      if (a.id === b.id) continue
-      const path = bfs(ctx.adj, a.id, b.id)
-      if (path.length < 3 || path.length > 6) continue
-      if (out.some(q => q.id === a.id + '>' + b.id)) continue
-      out.push({
-        id: a.id + '>' + b.id,
-        stage: { prompt: 'ต่อประเทศที่ติดกัน จาก ' + a.th + ' ไป ' + b.th, note: 'ใช้ ' + (path.length - 1) + ' ก้าวสั้นที่สุด' },
-        input: { type: 'chain', start: a.id, end: b.id, mode: 'country', names: ctx.names },
-        answers: [], reveal: { answer: path.map((p: string) => ctx.names[p]).join(' → '), note: 'เส้นทางที่สั้นที่สุด ' + (path.length - 1) + ' ก้าว' },
-        hints: [{}, {}],
-      })
-    }
-    return out
-  },
-}
-
 /* ---------------- Target Radar ---------------- */
 export const targetRadar: GameDef = {
-  id: 'target-radar', category: 'geo', title: 'Target Radar', tagline: 'ดูภาพ แล้วปักหมุดบนแผนที่โลก', icon: 'map-pin',
+  id: 'target-radar', category: 'geo', title: 'Target Radar', tagline: 'ดูภาพ แล้วปักหมุดบนแผนที่เปล่า', icon: 'map-pin',
   status: 'live', timer: 60, input: 'map',
-  how: 'ดูรูปสถานที่สำคัญระดับโลก แล้วปักหมุดบนแผนที่เปล่าให้ใกล้ตำแหน่งจริงที่สุด คะแนน 0–10 ตามระยะห่าง ซูมและเลื่อนแผนที่ได้',
-  filters: [{
-    key: 'continent', label: 'ทวีป',
-    options: ['Asia', 'Europe', 'Africa', 'Americas', 'Oceania'].map(v => ({ value: v, label: ({ Asia: 'เอเชีย', Europe: 'ยุโรป', Africa: 'แอฟริกา', Americas: 'อเมริกา', Oceania: 'โอเชียเนีย' } as any)[v] })),
-    test: (x, v) => x.continent === v || x.region === v,
-  }],
+  how: 'ดูรูปสถานที่ แล้วปักหมุดบนแผนที่เปล่าให้ใกล้ตำแหน่งจริงที่สุด คะแนน 0–10 ตามระยะห่าง เลือกหมวดได้ 2 แบบ คือ สถานที่ในไทย (แผนที่จังหวัด) หรือ สถานที่ทั่วโลก (แผนที่โลก) ไม่เลือกคือสุ่มทั้งสองหมวด ซูมและเลื่อนแผนที่ได้',
+  filters: [
+    {
+      key: 'kind', label: 'หมวด',
+      options: [{ value: 'thai', label: 'สถานที่ในไทย' }, { value: 'world', label: 'สถานที่ทั่วโลก' }],
+      test: (x, v) => x.kind === v,
+    },
+    {
+      key: 'continent', label: 'ทวีป (เฉพาะหมวดทั่วโลก)',
+      options: Object.entries(CONTINENT_TH).map(([value, label]) => ({ value, label })),
+      test: (x, v) => x.kind === 'world' && (x.continent === v || x.region === v),
+    },
+  ],
   load: async () => {
-    const ls = await pack('landmarks')
-    return { pool: ls.filter((l: any) => typeof l.lat === 'number' && typeof l.lon === 'number'), ctx: {} }
+    const [ls, th] = await Promise.all([pack('landmarks'), pack('thai-landmarks').catch(() => [])])
+    const world = ls.filter((l: any) => typeof l.lat === 'number' && typeof l.lon === 'number').map((l: any) => ({ ...l, kind: 'world' }))
+    const thai = (th as any[]).filter(l => typeof l.lat === 'number' && typeof l.lon === 'number' && l.photo).map(l => ({ ...l, kind: 'thai' }))
+    return { pool: [...thai, ...world], ctx: {} }
   },
-  build: (pool, _c, n, rnd) => take(pool, n, rnd).map(l => ({
-    id: l.id,
-    stage: { prompt: 'ปักหมุดตำแหน่งของสถานที่นี้', image: l.photo, imageClass: 'photo' },
-    input: { type: 'pin', lat: l.lat, lon: l.lon, label: l.th },
-    answers: [], reveal: { answer: l.th + ' (' + l.en + ')', note: l.country ?? '' },
-    hints: [H('ประเทศ: ' + (l.country ?? '-') + ' · ทวีป: ' + (l.continent ?? '-')), H('อยู่ซีก' + (l.lat >= 0 ? 'โลกเหนือ' : 'โลกใต้') + ' และ' + (l.lon >= 0 ? 'ตะวันออก' : 'ตะวันตก') + 'ของเส้นเมริเดียนแรก')],
-  })),
+  build: (pool, _c, n, rnd) => {
+    // both categories are drawn at random with equal odds, so the Thai places are not drowned by the world ones
+    const thai = shuffle(pool.filter(l => l.kind === 'thai'), rnd), world = shuffle(pool.filter(l => l.kind === 'world'), rnd)
+    const mixed: any[] = []
+    while (mixed.length < n && (thai.length || world.length)) {
+      const useThai = thai.length > 0 && (world.length === 0 || rnd() < 0.5)
+      mixed.push(useThai ? thai.pop() : world.pop())
+    }
+    return mixed.map((l): Question => l.kind === 'thai' ? {
+      id: l.id,
+      stage: { prompt: 'ปักหมุดตำแหน่งของสถานที่นี้ในประเทศไทย', image: l.photo, imageClass: 'photo' },
+      input: { type: 'pin', lat: l.lat, lon: l.lon, label: l.th, thai: true },
+      answers: [], reveal: { answer: l.th + (l.en ? ' (' + l.en + ')' : ''), note: l.region ?? '' },
+      hints: [H('จังหวัด: ' + (l.region ?? '-')), H(l.clue ?? ('อยู่ซีก' + (l.lat >= 15 ? 'เหนือ' : 'ใต้') + 'ของละติจูด 15 องศาเหนือ'))],
+    } : {
+      id: l.id,
+      stage: { prompt: 'ปักหมุดตำแหน่งของสถานที่นี้', image: l.photo, imageClass: 'photo' },
+      input: { type: 'pin', lat: l.lat, lon: l.lon, label: l.th },
+      answers: [], reveal: { answer: l.th + ' (' + l.en + ')', note: l.country ?? '' },
+      hints: [H('ประเทศ: ' + (l.country ?? '-') + ' · ทวีป: ' + (l.continent ?? '-')), H('อยู่ซีก' + (l.lat >= 0 ? 'โลกเหนือ' : 'โลกใต้') + ' และ' + (l.lon >= 0 ? 'ตะวันออก' : 'ตะวันตก') + 'ของเส้นเมริเดียนแรก')],
+    })
+  },
 }
 
 /* ---------------- Metro Connect ---------------- */
@@ -359,9 +367,9 @@ const IX_COLOR = (name: string): string => {
   return '#193E94'
 }
 export const metroConnect: GameDef = {
-  id: 'metro-connect', category: 'transit', title: 'Metro Connect', tagline: 'ลากต่อรางรถไฟฟ้าตามลำดับสถานี', icon: 'route',
+  id: 'metro-connect', category: 'transit', title: 'Metro Connect', tagline: 'ลากชื่อสถานีมาเติมบนสายรถไฟฟ้า', icon: 'route',
   status: 'live', timer: 90, input: 'drag',
-  how: 'ระบบสุ่มสถานี 6 สถานีติดกันบนสายที่เลือก วางกระจายบนแผง แตะสถานีเริ่มต้นแล้วลากเส้นรางไปยังสถานีถัดไปตามลำดับเส้นทางจริง ต่อผิดได้ 3 ครั้ง',
+  how: 'ระบบสุ่มสถานี 6 สถานีติดกันบนสายที่เลือก วาดเป็นแผนผังสายที่ไม่มีชื่อ (เหลือสถานีแรก) ลากชื่อสถานีที่ปนกันอยู่ด้านล่างไปวางบนวงกลมให้ถูกลำดับ วางผิดได้ 3 ครั้ง',
   filters: [{
     key: 'line', label: 'สายรถไฟฟ้า',
     options: ['BTS สายสุขุมวิท', 'BTS สายสีลม', 'MRT สายสีน้ำเงิน', 'MRT สายสีม่วง', 'MRT สายสีเหลือง', 'MRT สายสีชมพู', 'Airport Rail Link', 'SRT สายสีแดงเข้ม'].map(v => ({ value: v, label: v })),
@@ -379,23 +387,25 @@ export const metroConnect: GameDef = {
   build: (pool, ctx, n, rnd) => {
     const have = Array.from(new Set(pool.map((s: any) => s.line)))
     const out: Question[] = []
+    // fixed snake layout (x, y in %) so the track never crosses itself or covers a station
+    const SPOT: [number, number][] = [[16, 30], [50, 30], [84, 30], [84, 72], [50, 72], [16, 72]]
     for (let i = 0; i < n * 3 && out.length < n; i++) {
       const line = pick(have as string[], rnd)
       const arr: any[] = ctx.lines.get(line)
       const N = 6
       const start = Math.floor(rnd() * (arr.length - N + 1))
-      const run = arr.slice(start, start + N)
-      const key = line + start
+      let run = arr.slice(start, start + N)
+      if (rnd() < 0.5) run = run.slice().reverse() // either direction of travel
+      const key = line + start + (run[0] === arr[start] ? 'f' : 'r')
       if (out.some(q => q.id === key)) continue
-      // scatter on a jittered 3x2 grid so boxes never overlap
-      const cells = shuffle([0, 1, 2, 3, 4, 5], rnd)
-      const stations: MetroStation[] = run.map((s, k) => {
-        const c = cells[k]
-        return { id: s.id, th: s.th.replace('สถานี', ''), color: s.color, ix: Array.from(new Set((s.ix as string[]).map(IX_COLOR))).filter((c2: string) => c2.toLowerCase() !== String(s.color).toLowerCase()), x: 17 + (c % 3) * 33 + (rnd() - 0.5) * 8, y: 24 + Math.floor(c / 3) * 46 + (rnd() - 0.5) * 10 }
-      })
+      const stations: MetroStation[] = run.map((s, k) => ({
+        id: s.id, th: s.th.replace('สถานี', ''), color: s.color,
+        ix: Array.from(new Set((s.ix as string[]).map(IX_COLOR))).filter((c2: string) => c2.toLowerCase() !== String(s.color).toLowerCase()),
+        x: SPOT[k][0], y: SPOT[k][1],
+      }))
       out.push({
         id: key,
-        stage: { prompt: 'ต่อรางตามลำดับสถานีของ ' + line, note: 'เริ่มที่สถานี ' + stations[0].th + ' แล้วลากไปสถานีถัดไป' },
+        stage: { prompt: 'วางชื่อสถานีให้ถูกลำดับบน ' + line, note: 'สถานีแรกคือ ' + stations[0].th + ' ลากชื่อไปวางบนวงกลม หรือแตะชื่อแล้วแตะวงกลม' },
         input: { type: 'metro', stations, color: run[0].color, line },
         answers: [], reveal: { answer: stations.map(s => s.th).join(' → '), note: line },
         hints: [{}, {}],
@@ -405,4 +415,4 @@ export const metroConnect: GameDef = {
   },
 }
 
-export const EXTRA_GAMES: GameDef[] = [borderChainWorld, karaoke, musicWordle, mashup, deadpan, pictureReveal, landmarkStation, borderChain, targetRadar, metroConnect]
+export const EXTRA_GAMES: GameDef[] = [karaoke, musicWordle, mashup, deadpan, pictureReveal, landmarkStation, borderChain, targetRadar, metroConnect]

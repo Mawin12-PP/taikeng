@@ -2,24 +2,17 @@
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { Icon } from '@/components/Icon'
-import { CATS, DAILY_GAME, GAMES, gameById } from '@/lib/games'
+import { CATS, GAMES, gameById } from '@/lib/games'
 import type { Category } from '@/lib/types'
-import { useBest, useDaily, useRecents, useWallet } from '@/lib/store'
+import { useBest, useRecents, useWallet } from '@/lib/store'
 import { configToQuery } from '@/components/SetupSheet'
 import { readSetup } from '@/lib/store'
-import { todayKey } from '@/lib/util'
-
-const FLAGS = ['th', 'jp', 'kr', 'id', 'in']
-const THAI_MONTH = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.']
 
 export default function Home() {
   const router = useRouter()
   const [recents] = useRecents()
   const [wallet] = useWallet()
   const [best] = useBest()
-  const [daily] = useDaily()
-  const now = new Date()
-  const done = daily?.day === todayKey()
 
   const resume = (id: string) => {
     const s = readSetup(id) ?? { filters: {}, n: 10, mode: 'solo' }
@@ -30,20 +23,6 @@ export default function Home() {
 
   return (
     <div className="stack">
-      <section className="hero" aria-labelledby="hero-t">
-        <div>
-          <span className="eyebrow">ชาเลนจ์วันนี้ · {now.getDate()} {THAI_MONTH[now.getMonth()]}</span>
-          <h1 id="hero-t">ธงชาติเอเชีย 10 ข้อ</h1>
-          <p>ทุกคนได้โจทย์ชุดเดียวกัน เล่นวันละครั้งเพื่อรับโบนัส 5 Token {done && '· วันนี้เล่นแล้ว ได้ ' + daily?.score + ' คะแนน'}</p>
-          <Link className="btn btn-pri btn-lg" href={'/play/' + DAILY_GAME + '?daily=1&n=10&mode=solo&f.continent=Asia'}>
-            <Icon name="play" size={18} />{done ? 'เล่นอีกรอบ (ไม่มีโบนัส)' : 'เริ่มชาเลนจ์'}
-          </Link>
-        </div>
-        <div className="flags" aria-hidden>
-          {FLAGS.slice(0, 3).map(f => <img key={f} src={'https://flagcdn.com/w80/' + f + '.png'} alt="" />)}
-        </div>
-      </section>
-
       <div className="home-grid">
         <div className="stack" style={{ gap: 32 }}>
           <section aria-labelledby="resume-t">

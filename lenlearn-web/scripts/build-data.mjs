@@ -18,6 +18,12 @@ w('landmarks', geo.filter(x => x.type === 'world_landmark' && x.media_urls?.phot
   id: x.code, th: x.name_th, en: x.name_en, region: x.region, photo: x.media_urls.photo,
   country: x.hints?.country ?? null, continent: x.hints?.continent ?? null, lat: x.latitude, lon: x.longitude,
 })))
+// photos come from scripts/fetch-thai-landmarks.mjs (the master-data links are mostly dead); places without a working photo are left out
+const thImg = fs.existsSync('scripts/thai-landmark-images.json') ? JSON.parse(fs.readFileSync('scripts/thai-landmark-images.json', 'utf8')) : {}
+w('thai-landmarks', geo.filter(x => x.type === 'thai_landmark' && thImg[x.code]).map(x => ({
+  id: x.code, th: x.name_th, en: x.name_en, region: x.region, photo: thImg[x.code], clue: x.hints?.clue ?? null,
+  lat: x.latitude, lon: x.longitude,
+})))
 w('provinces', geo.filter(x => x.type === 'province').map(x => ({
   id: x.code, th: x.name_th, en: x.name_en, region: x.region, lat: x.latitude, lon: x.longitude,
   slogan: x.hints?.masked_slogan ?? null, adj: x.adjacent_to ?? [],

@@ -10,7 +10,6 @@ export function configToQuery(c: MatchConfig) {
   const p = new URLSearchParams()
   p.set('n', String(c.n))
   p.set('mode', c.mode)
-  if (c.daily) p.set('daily', '1')
   for (const [k, v] of Object.entries(c.filters)) if (v.length) p.set('f.' + k, v.join('~'))
   return p.toString()
 }

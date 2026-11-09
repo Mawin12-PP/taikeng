@@ -31,18 +31,19 @@ export type Stage = {
   reveal?: { mode: 'jigsaw' | 'unblur' | 'zoom'; seed: number }
   tts?: { text: string; lang: string; rate?: number; pitch?: number }
   note?: string
+  strip?: { color: string; items: { label: string | null; cur?: boolean }[] } // a stretch of a metro line; label null = the station to guess
 }
 
 export type InputSpec =
   | { type: 'search'; options: Option[]; placeholder?: string }
   | { type: 'typing'; length?: number; placeholder?: string }
-  | { type: 'choice'; choices: string[]; swatch?: boolean }
+  | { type: 'choice'; choices: string[]; swatch?: boolean; covers?: string[] }
   | { type: 'hangman'; word: string }
   | { type: 'letters'; letters: string[]; length: number }
   | { type: 'order'; blocks: string[] }
   | { type: 'search2'; options: Option[]; placeholder?: string }
   | { type: 'chain'; start: string; end: string; mode?: 'province' | 'country'; names?: Record<string, string> }
-  | { type: 'pin'; lat: number; lon: number; label: string }
+  | { type: 'pin'; lat: number; lon: number; label: string; thai?: boolean }
   | { type: 'metro'; stations: MetroStation[]; color: string; line: string }
 
 export type MetroStation = { id: string; th: string; color: string; ix: string[]; x: number; y: number }
@@ -54,7 +55,7 @@ export type Question = {
   stage: Stage
   input: InputSpec
   answers: string[] // accepted raw values (normalised on compare)
-  reveal: { answer: string; note?: string }
+  reveal: { answer: string; note?: string; image?: string }
   hints: [Hint, Hint]
   attempts?: number
   feedback?: (value: string) => string | null
@@ -92,5 +93,4 @@ export type MatchConfig = {
   filters: Record<string, string[]>
   n: number
   mode: 'solo' | 'duel'
-  daily?: boolean
 }

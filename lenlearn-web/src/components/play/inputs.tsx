@@ -109,8 +109,48 @@ export function TypingInput({ placeholder, onSubmit, disabled }: { placeholder?:
   )
 }
 
+/* ---------- Type straight into the blanks ---------- */
+export function SlotTyping({ answer, reveal, onSubmit, disabled }: { answer: string; reveal?: 'first' | 'edges'; onSubmit: (v: string) => void; disabled?: boolean }) {
+  const chars = Array.from(answer)
+  const fixed = (i: number) => chars[i] === ' ' || (reveal === 'first' && i === 0) || (reveal === 'edges' && (i === 0 || i === chars.length - 1))
+  const free = chars.map((_, i) => i).filter(i => !fixed(i))
+  const [typed, setTyped] = useState('')
+  const ref = useRef<HTMLInputElement>(null)
+  const t = Array.from(typed).slice(0, free.length)
+  useEffect(() => { ref.current?.focus({ preventScroll: true }) }, [])
+  const build = () => { let k = 0; return chars.map((c, i) => (fixed(i) ? c : t[k++] ?? '')).join('') }
+  const cursor = free[t.length]
+  let k = 0
+  return (
+    <form className="tslots-wrap" onSubmit={e => { e.preventDefault(); if (t.length && !disabled) onSubmit(build()) }}>
+      <div className="tslots" onClick={() => ref.current?.focus()} aria-label={'ช่องคำตอบ ' + free.length + ' ช่อง'}>
+        {chars.map((c, i) => {
+          if (c === ' ') return <span key={i} className="tgap" />
+          const isFixed = fixed(i)
+          const ch = isFixed ? c : t[k++] ?? ''
+          return <span key={i} className={'tslot' + (isFixed ? ' fx' : ch ? ' on' : '') + (i === cursor ? ' cur' : '')}>{ch}</span>
+        })}
+        <input
+          ref={ref}
+          className="tinput"
+          value={typed}
+          onChange={e => setTyped(Array.from(e.target.value.replace(/\s/g, '')).slice(0, free.length).join(''))}
+          autoComplete="off"
+          autoCorrect="off"
+          autoCapitalize="off"
+          spellCheck={false}
+          enterKeyHint="go"
+          disabled={disabled}
+          aria-label="พิมพ์คำตอบ"
+        />
+      </div>
+      <button className="btn btn-pri" type="submit" disabled={disabled || !t.length}>ตอบ</button>
+    </form>
+  )
+}
+
 /* ---------- Choice grid ---------- */
-export function ChoiceGrid({ choices, swatch, off, onPick, disabled }: { choices: string[]; swatch?: boolean; off: Set<string>; onPick: (v: string) => void; disabled?: boolean }) {
+export function ChoiceGrid({ choices, swatch, covers, off, onPick, disabled }: { choices: string[]; swatch?: boolean; covers?: string[]; off: Set<string>; onPick: (v: string) => void; disabled?: boolean }) {
   useEffect(() => {
     const h = (e: KeyboardEvent) => {
       const i = Number(e.key) - 1
@@ -124,6 +164,7 @@ export function ChoiceGrid({ choices, swatch, off, onPick, disabled }: { choices
       {choices.map((c, i) => (
         <button key={c} type="button" className={'choice' + (off.has(c) ? ' off' : '')} disabled={disabled || off.has(c)} onClick={() => onPick(c)}>
           <span className="choice-k">{i + 1}</span>
+          {covers?.[i] && <img className="choice-cover" src={covers[i]} alt="" referrerPolicy="no-referrer" onError={e => { e.currentTarget.style.display = 'none' }} />}
           {swatch ? <span className="choice-sw" style={{ background: c }} aria-label={'สี ' + c} /> : <span className="choice-t">{c}</span>}
         </button>
       ))}

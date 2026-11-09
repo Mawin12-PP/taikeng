@@ -1,5 +1,5 @@
 import { pack } from './data'
-import { borderChainWorld, clipFor, levelOf, linesFor, LEVEL_TH, musicFilters, borderChain, deadpan, karaoke, landmarkStation, mashup, metroConnect, musicWordle, pictureReveal, targetRadar } from './games-extra'
+import { clipFor, levelOf, linesFor, LEVEL_TH, musicFilters, borderChain, deadpan, karaoke, landmarkStation, mashup, metroConnect, musicWordle, pictureReveal, targetRadar } from './games-extra'
 import type { Category, FilterDef, GameDef, Hint, Option, Question } from './types'
 import { bearingDeg, dirName, haversineKm, hexToHsl, hslToHex, norm, pick, shuffle } from './util'
 
@@ -43,7 +43,7 @@ function splitPrompt(q: string) {
 }
 
 // ---------- geography ----------
-const countryOptions = (cs: any[]): Option[] => cs.map(c => ({ value: c.id, label: c.th, sub: c.en, aliases: [c.en], flag: c.flag }))
+const countryOptions = (cs: any[]): Option[] => cs.map(c => ({ value: c.id, label: c.th, sub: c.en, aliases: [c.en] }))
 const landmarkOptions = (ls: any[]): Option[] => ls.map(l => ({ value: l.id, label: l.th, sub: l.en, aliases: [l.en] }))
 const provinceOptions = (ps: any[]): Option[] => ps.map(p => ({ value: p.id, label: p.th, sub: p.en, aliases: [p.en] }))
 
@@ -123,7 +123,10 @@ const nextStation: GameDef = {
     const options: Option[] = []
     for (const s of all) if (!seen.has(s.th)) { seen.add(s.th); options.push({ value: s.th, label: s.th, sub: s.en }) }
     const pool = all.filter((s: any) => (s.prev && names.has(s.prev)) || (s.next && names.has(s.next)))
-    return { pool, ctx: { options, names } }
+    const lines = new Map<string, any[]>()
+    for (const s of all) { if (!lines.has(s.line)) lines.set(s.line, []); lines.get(s.line)!.push(s) }
+    for (const arr of lines.values()) arr.sort((a, b) => a.seq - b.seq)
+    return { pool, ctx: { options, names, lines } }
   },
   build: (pool, ctx, n, rnd) => take(pool, n, rnd).map(s => {
     const dirs: ('prev' | 'next')[] = []
@@ -131,9 +134,22 @@ const nextStation: GameDef = {
     if (s.next && ctx.names.has(s.next)) dirs.push('next')
     const d = pick(dirs, rnd)
     const ans: string = s[d]
+    // a strip of the line in travel direction with the asked station left blank, so the neighbours still show
+    const arr: any[] = ctx.lines.get(s.line) ?? []
+    const i = arr.findIndex(x => x.id === s.id)
+    const j = arr.findIndex(x => x.th === ans)
+    let strip: Question['stage']['strip']
+    let dirNote: string | undefined
+    if (i >= 0 && j >= 0 && Math.abs(i - j) === 1) {
+      const step = j > i ? 1 : -1
+      const idxs = [i - step, i, j, j + step, j + 2 * step].filter(k => k >= 0 && k < arr.length)
+      strip = { color: s.color, items: idxs.map(k => ({ label: k === j ? null : arr[k].th.replace('สถานี', ''), cur: k === i })) }
+      const end = step > 0 ? arr[arr.length - 1] : arr[0]
+      dirNote = 'เดินทางไปทางสถานี ' + end.th.replace('สถานี', '')
+    }
     return {
       id: s.id + d,
-      stage: { prompt: d === 'next' ? 'สถานีถัดไปจากสถานีนี้คือ' : 'สถานีก่อนหน้าสถานีนี้คือ', text: s.th, sub: s.line, swatches: [s.color] },
+      stage: { prompt: d === 'next' ? 'สถานีถัดไปจากสถานีนี้คือ' : 'สถานีก่อนหน้าสถานีนี้คือ', text: s.th, sub: s.line, swatches: [s.color], strip, note: strip ? 'ดูสถานีข้างเคียงบนสายแล้วเติมช่องว่าง · ' + dirNote : undefined },
       input: { type: 'search', options: ctx.options, placeholder: 'พิมพ์ชื่อสถานี' },
       answers: [ans],
       reveal: { answer: ans, note: s.line },
@@ -221,12 +237,13 @@ const oddOne: GameDef = {
       if (!others.length) continue
       const odd = pick(others, rnd)
       const all = shuffle([...same, odd], rnd)
-      const choices = all.map(songAnswer)
+      const choices = all.map((t: any) => t.title)
+      if (new Set(choices).size < 4) continue // identical titles could not be told apart
       out.push({
         id: 'odd-' + odd.id + out.length,
-        stage: { prompt: 'เพลงไหนไม่เข้าพวก', note: 'ดูที่ ' + label[c] + ' ของแต่ละเพลง' },
-        input: { type: 'choice', choices },
-        answers: [songAnswer(odd)],
+        stage: { prompt: 'เพลงไหนไม่เข้าพวก', note: 'ดูจากปกและชื่อเพลง แล้วคิดว่าอะไรที่เหมือนกัน' },
+        input: { type: 'choice', choices, covers: all.map((t: any) => t.cover ?? '') },
+        answers: [odd.title],
         reveal: { answer: songAnswer(odd), note: 'อีกสามเพลงเหมือนกันที่' + label[c] + ': ' + (c === 'genre' ? GENRE_TH[key] ?? key : key) },
         hints: [H('สังเกตที่' + label[c]), { eliminate: true, text: 'ตัดตัวเลือกที่เข้าพวกออก 1 ข้อ' }],
       })
@@ -295,7 +312,7 @@ const colorMaster: GameDef = {
       id: l.id,
       stage: { prompt: 'สีหลักของแบรนด์นี้คือสีไหน', text: l.brand, image: l.url, imageClass: 'logo', silhouette: true },
       input: { type: 'choice', choices, swatch: true },
-      answers: [main], reveal: { answer: l.brand + ' ' + main },
+      answers: [main], reveal: { answer: l.brand + ' ' + main, image: l.url },
       hints: [{ eliminate: true, text: 'ตัดตัวเลือกที่ผิดออก 1 สี' }, { eliminate: true, text: 'ตัดตัวเลือกที่ผิดออกอีก 1 สี' }],
     } as Question
   }),
@@ -309,7 +326,7 @@ const colorPalette: GameDef = {
     id: l.id,
     stage: { prompt: 'ชุดสีนี้เป็นของแบรนด์อะไร', swatches: l.palette, image: l.url, imageClass: 'logo', silhouette: true, imageAtHint: 2 },
     input: { type: 'search', options: ctx.options, placeholder: 'พิมพ์ชื่อแบรนด์' },
-    answers: [l.id], reveal: { answer: l.brand, note: l.cat },
+    answers: [l.id], reveal: { answer: l.brand, note: l.cat, image: l.url },
     hints: [H('หมวดธุรกิจ: ' + l.cat), { text: 'แสดงเงาโลโก้แบบเบลอ', easier: true }],
   })),
 }
@@ -472,7 +489,7 @@ const soon = (id: string, category: Category, title: string, tagline: string, ic
 
 export const GAMES: GameDef[] = [
   flagMaster, hintDistance, worldLandmark,
-  borderChain, borderChainWorld, targetRadar,
+  borderChain, targetRadar,
   nextStation,
   landmarkStation, metroConnect,
   musicNormal, distorted,
@@ -495,4 +512,3 @@ export const GAMES: GameDef[] = [
 
 export const gameById = (id: string) => GAMES.find(g => g.id === id)
 export const gamesIn = (c: Category) => GAMES.filter(g => g.category === c)
-export const DAILY_GAME = 'flag-master'

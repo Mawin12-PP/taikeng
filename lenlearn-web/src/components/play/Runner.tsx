@@ -3,16 +3,16 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { Icon } from '../Icon'
-import { ChoiceGrid, HangmanPad, LettersInput, OrderInput, SearchInput, TypingInput, patternOf } from './inputs'
+import { ChoiceGrid, HangmanPad, LettersInput, OrderInput, SearchInput, SlotTyping } from './inputs'
 import { ChainBoard, MetroBoard, PinBoard, RevealStage, Search2Input, WordleGrid } from './boards'
 import { CATS, gameById } from '@/lib/games'
 import type { MatchConfig, Question, WordleRow } from '@/lib/types'
-import { bangkokDay, mulberry, norm, shuffle, todayKey } from '@/lib/util'
+import { norm, shuffle } from '@/lib/util'
 import { playBuffer, playClip, playMix, playMixPan, sfx, speak, stopAll } from '@/lib/audio'
 import { setQuestionCtx } from '@/lib/feedback-context'
-import { pushRecent, saveBest, saveDaily, useSettings, walletChanged } from '@/lib/store'
+import { pushRecent, saveBest, useSettings, walletChanged } from '@/lib/store'
 
-type Phase = 'loading' | 'intro' | 'question' | 'reveal' | 'pass' | 'result' | 'error'
+type Phase = 'loading' | 'intro' | 'question' | 'reveal' | 'result' | 'error'
 type Res = { correct: boolean; points: number; player: number; ms: number; answer: string; q: string; reason: 'ok' | 'wrong' | 'skip' | 'time'; note?: string }
 
 const POINTS = [10, 7, 4]
@@ -40,42 +40,6 @@ function useVisualViewport() {
       document.documentElement.style.removeProperty('--vvh')
     }
   }, [])
-}
-
-/* ---------- hold to confirm ---------- */
-function HoldButton({ label, onDone }: { label: string; onDone: () => void }) {
-  const [p, setP] = useState(0)
-  const raf = useRef(0)
-  const t0 = useRef(0)
-  const done = useRef(false)
-  const stop = useCallback(() => { cancelAnimationFrame(raf.current); t0.current = 0; setP(0) }, [])
-  const start = useCallback(() => {
-    if (t0.current || done.current) return
-    t0.current = performance.now()
-    const tick = (now: number) => {
-      const v = Math.min(1, (now - t0.current) / 1000)
-      setP(v)
-      if (v >= 1) { done.current = true; onDone(); return }
-      raf.current = requestAnimationFrame(tick)
-    }
-    raf.current = requestAnimationFrame(tick)
-  }, [onDone])
-  useEffect(() => () => cancelAnimationFrame(raf.current), [])
-  return (
-    <button
-      type="button"
-      className="hold"
-      style={{ ['--p' as any]: p * 360 + 'deg' }}
-      onPointerDown={e => { try { e.currentTarget.setPointerCapture(e.pointerId) } catch {} start() }}
-      onPointerUp={stop}
-      onPointerCancel={stop}
-      onKeyDown={e => { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) { e.preventDefault(); start() } }}
-      onKeyUp={e => { if (e.key === ' ' || e.key === 'Enter') stop() }}
-      onContextMenu={e => e.preventDefault()}
-    >
-      <span><Icon name="play" size={22} />{label}</span>
-    </button>
-  )
 }
 
 /* ---------- stage ---------- */
@@ -132,6 +96,16 @@ function StageView({ q, hint, progress, onPlay, onClip, onSolo }: { q: Question;
           {s.sub}
         </p>
       )}
+      {s.strip && (
+        <div className="strip" style={{ ['--c' as any]: s.strip.color }} aria-label="สถานีบนสาย">
+          {s.strip.items.map((it, i) => (
+            <div key={i} className={'sn' + (it.cur ? ' cur' : '') + (it.label === null ? ' q' : '')}>
+              <i />
+              <span>{it.label ?? '?'}</span>
+            </div>
+          ))}
+        </div>
+      )}
       {s.note && <p className="stage-note">{s.note}</p>}
     </div>
   )
@@ -177,7 +151,7 @@ export function GameRunner({ config }: { config: MatchConfig }) {
           if (sel && sel.length) items = items.filter(it => sel.some(v => f.test(it, v)))
         }
         const need = config.n * (duel ? 2 : 1)
-        const rnd = config.daily ? mulberry(Number(bangkokDay())) : Math.random
+        const rnd = Math.random // question order is always random
         let built = game.build(items, ctx, need, rnd, config.filters)
         if (built.length < need && items.length < pool.length + 1) {
           // pool guard: top up from the unfiltered pool
@@ -189,12 +163,12 @@ export function GameRunner({ config }: { config: MatchConfig }) {
         if (!alive) return
         bank.current = { items, pool, ctx, rnd }
         if (!duel) {
-          fetch('/api/match/start', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ game: game.id, n: config.n, daily: !!config.daily }) })
+          fetch('/api/match/start', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ game: game.id, n: config.n }) })
             .then(r => r.json()).then(j => { matchToken.current = j.token ?? null }).catch(() => { matchToken.current = null })
         }
         setQs(built)
         pushRecent(game.id)
-        setPhase('intro')
+        setPhase(duel ? 'question' : 'intro')
       } catch (e: any) {
         if (alive) { setErr(e?.message ?? 'โหลดโจทย์ไม่สำเร็จ'); setPhase('error') }
       }
@@ -299,11 +273,9 @@ export function GameRunner({ config }: { config: MatchConfig }) {
 
   const next = useCallback(() => {
     if (idx + 1 >= total) { setPhase('result'); return }
-    const n = idx + 1
-    setIdx(n)
-    if (duel && n % 2 !== idx % 2) setPhase('pass')
-    else setTimeout(() => setPhase('question'), 0)
-  }, [idx, total, duel])
+    setIdx(idx + 1)
+    setTimeout(() => setPhase('question'), 0) // duel: the next question is the other player's turn straight away
+  }, [idx, total])
 
   // set per-question state whenever a new question is shown
   useEffect(() => {
@@ -319,10 +291,10 @@ export function GameRunner({ config }: { config: MatchConfig }) {
 
   // auto-advance after reveal
   useEffect(() => {
-    if (phase !== 'reveal') return
+    if (phase !== 'reveal' || duel) return // in a duel the players tap next themselves
     const id = setTimeout(next, REVEAL_MS)
     return () => clearTimeout(id)
-  }, [phase, next])
+  }, [phase, next, duel])
 
   const useHint = () => {
     if (!q || phase !== 'question' || hint >= 2) return
@@ -349,13 +321,12 @@ export function GameRunner({ config }: { config: MatchConfig }) {
           const j = await r.json()
           if (r.ok) {
             setReward({ tokens: j.tokens, bonus: j.bonus, pending: false, capped: j.capped })
-            if (config.daily && j.bonus > 0) saveDaily(todayKey(), scores[0])
             walletChanged()
           } else setReward({ tokens: 0, bonus: 0, pending: false, error: j.error ?? 'error' })
         })
         .catch(() => setReward({ tokens: 0, bonus: 0, pending: false, error: 'offline' }))
     }
-  }, [phase, duel, scores, config.daily, game.id])
+  }, [phase, duel, scores, game.id])
 
   // Sudden death: one fresh question for each player; repeats while the scores stay level
   const suddenDeath = () => {
@@ -368,7 +339,7 @@ export function GameRunner({ config }: { config: MatchConfig }) {
     const n = qs.length
     setQs(q => [...q, more[0], more[1]])
     setIdx(n)
-    setPhase('pass')
+    setPhase('question')
   }
   const leave = () => { stopAll(); router.push('/games/' + game.category) }
   const again = () => { stopAll(); window.location.reload() }
@@ -397,21 +368,6 @@ export function GameRunner({ config }: { config: MatchConfig }) {
         </ul>
         <button className="btn btn-pri btn-lg" onClick={() => setPhase('question')}><Icon name="play" size={18} />เริ่มเล่น</button>
         <button className="btn btn-ghost" onClick={leave}>กลับ</button>
-      </div>
-    )
-
-  if (phase === 'pass' || (phase === 'intro' && duel))
-    return (
-      <div className="pass">
-        <span className="k">DUEL · ข้อ {Math.min(idx + 1, total)} / {total}</span>
-        <div className="pass-sc">
-          <div className={player === 0 ? 'me' : ''}><small>ผู้เล่น 1</small><b>{scores[0]}</b></div>
-          <div className={player === 1 ? 'me' : ''}><small>ผู้เล่น 2</small><b>{scores[1]}</b></div>
-        </div>
-        <h2 className="pass-who">ตาของผู้เล่น {player + 1}</h2>
-        <p className="pass-sub">ส่งเครื่องให้เพื่อน แล้วกดค้างเพื่อเริ่ม</p>
-        <HoldButton label="กดค้าง 1 วิ" onDone={() => setPhase('question')} />
-        <p className="pass-foot">เวลาหยุดอยู่จนกว่าจะเริ่ม</p>
       </div>
     )
 
@@ -505,7 +461,7 @@ export function GameRunner({ config }: { config: MatchConfig }) {
       <div className={'play-stage' + (boardInput ? ' has-board' : '')}>
         <StageView q={q} hint={hint} progress={progress} onPlay={playStage} onClip={playClipHint} onSolo={playSolo} />
         {q.input.type === 'chain' && <ChainBoard key={q.id} start={q.input.start} end={q.input.end} mode={q.input.mode} names={q.input.names} hint={hint} onFinish={finishBoard} done={phase !== 'question'} />}
-        {q.input.type === 'pin' && <PinBoard key={q.id} lat={q.input.lat} lon={q.input.lon} hint={hint} onFinish={finishBoard} done={phase !== 'question'} />}
+        {q.input.type === 'pin' && <PinBoard key={q.id} lat={q.input.lat} lon={q.input.lon} thai={q.input.thai} hint={hint} onFinish={finishBoard} done={phase !== 'question'} />}
         {q.input.type === 'metro' && <MetroBoard key={q.id} stations={q.input.stations} color={q.input.color} hint={hint} onFinish={finishBoard} done={phase !== 'question'} />}
         {q.wordle && <WordleGrid cols={q.wordle.cols} rows={rows} max={q.attempts ?? 5} />}
         {phase === 'question' && usedHints.map((h, i) => h.text && <p key={i} className="hint-out"><Icon name="bulb" size={14} />{h.text}</p>)}
@@ -514,6 +470,7 @@ export function GameRunner({ config }: { config: MatchConfig }) {
           <div className={'reveal ' + (lastRes.correct ? 'ok' : 'no')} role="status">
             <div className="reveal-h"><Icon name={lastRes.correct ? 'check' : 'x'} size={18} />{lastRes.correct ? 'ถูกต้อง +' + lastRes.points : lastRes.reason === 'time' ? 'หมดเวลา' : lastRes.reason === 'skip' ? 'ข้ามข้อนี้' : 'ยังไม่ถูก'}</div>
             <p className="reveal-a">{q.reveal.answer}</p>
+            {q.reveal.image && <img className="reveal-logo" src={q.reveal.image} alt="" referrerPolicy="no-referrer" onError={e => { e.currentTarget.style.display = 'none' }} />}
             {(lastRes.note || q.reveal.note) && <p className="reveal-n">{[lastRes.note, q.reveal.note].filter(Boolean).join(' · ')}</p>}
             <div className="reveal-bar"><i style={{ animationDuration: REVEAL_MS + 'ms' }} /></div>
             <button className="btn btn-pri" onClick={next}>{idx + 1 >= total ? 'ดูสรุปผล' : 'ข้อถัดไป'}<Icon name="arrow-right" size={16} /></button>
@@ -530,16 +487,14 @@ export function GameRunner({ config }: { config: MatchConfig }) {
           </div>
           {boardInput ? null : (
           <>
-          {revealMode && q.input.type === 'typing' && !swapToChoices && <p className="pattern mono">{patternOf(answerRaw, revealMode)}</p>}
-          {!revealMode && q.input.type === 'typing' && <p className="pattern mono dim">{patternOf(answerRaw)}</p>}
           {swapToChoices ? (
             <ChoiceGrid choices={shuffledOnce(swapToChoices, q.id)} off={off} onPick={submit} />
           ) : q.input.type === 'search' ? (
             <SearchInput key={q.id + left} options={q.input.options} placeholder={q.input.placeholder} onSubmit={submit} />
           ) : q.input.type === 'typing' ? (
-            <TypingInput key={q.id} placeholder={q.input.placeholder} onSubmit={submit} />
+            <SlotTyping key={q.id} answer={answerRaw} reveal={revealMode} onSubmit={submit} />
           ) : q.input.type === 'choice' ? (
-            <ChoiceGrid choices={q.input.choices} swatch={q.input.swatch} off={off} onPick={submit} />
+            <ChoiceGrid choices={q.input.choices} swatch={q.input.swatch} covers={q.input.covers} off={off} onPick={submit} />
           ) : q.input.type === 'hangman' ? (
             <HangmanPad key={q.id} word={q.input.word} onDone={ok => resolve(ok, ok ? 'ok' : 'wrong', '')} />
           ) : q.input.type === 'letters' ? (

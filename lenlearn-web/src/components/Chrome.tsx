@@ -7,7 +7,6 @@ import { useWallet } from '@/lib/store'
 const TABS = [
   { href: '/', label: 'หน้าแรก', icon: 'home' },
   { href: '/games', label: 'เกม', icon: 'game' },
-  { href: '/daily', label: 'วันนี้', icon: 'calendar' },
   { href: '/me', label: 'ฉัน', icon: 'user' },
 ]
 

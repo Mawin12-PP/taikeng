@@ -55,7 +55,6 @@ export function useWallet(): [Wallet, () => void] {
 }
 export const useRecents = () => useStore<Recent[]>('ll.recent', [])
 export const useBest = () => useStore<Best>('ll.best', {})
-export const useDaily = () => useStore<{ day: string; score: number } | null>('ll.daily', null)
 export const useSettings = () =>
   useStore<{ sound: boolean; haptics: boolean; reduce: boolean }>('ll.settings', { sound: true, haptics: true, reduce: false })
 
@@ -66,12 +65,6 @@ export function pushRecent(game: string) {
 export function saveBest(game: string, score: number) {
   const b = read<Best>('ll.best', {})
   if (score > (b[game] ?? -1)) write('ll.best', { ...b, [game]: score })
-}
-export function saveDaily(day: string, score: number) {
-  write('ll.daily', { day, score })
-}
-export function readDaily() {
-  return read<{ day: string; score: number } | null>('ll.daily', null)
 }
 export function readSetup(game: string) {
   return read<any>('ll.setup.' + game, null)

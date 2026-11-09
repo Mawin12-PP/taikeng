@@ -15,7 +15,6 @@ function Inner({ game }: { game: string }) {
       filters,
       n: [5, 10, 20].includes(n) ? n : 10,
       mode: sp.get('mode') === 'duel' ? 'duel' : 'solo',
-      daily: sp.get('daily') === '1',
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [game, sp.toString()])

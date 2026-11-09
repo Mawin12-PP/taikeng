@@ -169,7 +169,7 @@ export function ChainBoard({ start, end, mode = 'province', names, hint, onFinis
         {map.shapes.map(p => {
           const inChain = chain.includes(p.id)
           const cls = 'prov' + (world ? ' land-c' : '') + (p.id === start ? ' start' : '') + (p.id === end ? ' end' : '') + (inChain ? ' chain' : '') + (hint >= 2 && p.id === nextOnPath && !done ? ' next' : '')
-          return <path key={p.id} d={p.d} className={cls} onClick={() => attempt(p.id)}><title>{label(p.id)}</title></path>
+          return <path key={p.id} d={p.d} className={cls} onClick={() => attempt(p.id)} />
         })}
         {chain.slice(1).map((n, i) => {
           const a = centroid.get(chain[i]), b = centroid.get(n)
@@ -192,19 +192,25 @@ export function ChainBoard({ start, end, mode = 'province', names, hint, onFinis
 }
 
 /* ---------- Target Radar ---------- */
-export function PinBoard({ lat, lon, hint, onFinish, done }: { lat: number; lon: number; hint: number; onFinish: Finish; done: boolean }) {
-  const [map, setMap] = useState<{ w: number; h: number; d: string } | null>(null)
-  const [view, setView] = useState({ x: 0, y: 0, w: 3600 })
+const TH_K = Math.cos((13 * Math.PI) / 180) // same projection as scripts/build-maps.mjs
+export function PinBoard({ lat, lon, thai = false, hint, onFinish, done }: { lat: number; lon: number; thai?: boolean; hint: number; onFinish: Finish; done: boolean }) {
+  // world: 3600x1800 equirectangular; Thailand: 828x1510 province outlines with no names
+  const W = thai ? 828 : 3600, HH = thai ? 1510 : 1800
+  const [map, setMap] = useState<string[] | null>(null)
+  const [view, setView] = useState({ x: 0, y: 0, w: W })
   const [pin, setPin] = useState<{ lat: number; lon: number } | null>(null)
   const [result, setResult] = useState<{ km: number } | null>(null)
   const ref = useRef<SVGSVGElement>(null)
   const drag = useRef<{ x: number; y: number; vx: number; vy: number; moved: number } | null>(null)
   const [failed, setFailed] = useState(false)
-  useEffect(() => { packObj<any>('world-map').then(setMap).catch(() => setFailed(true)) }, [])
-  const H = (v: { w: number }) => v.w / 2
-  const clamp = (v: { x: number; y: number; w: number }) => ({ w: v.w, x: Math.max(0, Math.min(3600 - v.w, v.x)), y: Math.max(0, Math.min(1800 - H(v), v.y)) })
+  useEffect(() => {
+    if (thai) packObj<any>('th-map').then(m => setMap(m.provinces.map((p: any) => p.d))).catch(() => setFailed(true))
+    else packObj<any>('world-map').then(m => setMap([m.d])).catch(() => setFailed(true))
+  }, [thai])
+  const H = (v: { w: number }) => (v.w * HH) / W
+  const clamp = (v: { x: number; y: number; w: number }) => ({ w: v.w, x: Math.max(0, Math.min(W - v.w, v.x)), y: Math.max(0, Math.min(HH - H(v), v.y)) })
   const zoom = (f: number, cx = 0.5, cy = 0.5) => setView(v => {
-    const w = Math.max(240, Math.min(3600, v.w * f))
+    const w = Math.max(thai ? 90 : 240, Math.min(W, v.w * f))
     return clamp({ w, x: v.x + (v.w - w) * cx, y: v.y + (H(v) - H({ w })) * cy })
   })
   const toMap = (e: { clientX: number; clientY: number }) => {
@@ -225,18 +231,18 @@ export function PinBoard({ lat, lon, hint, onFinish, done }: { lat: number; lon:
     drag.current = null
     if (!d || d.moved > 6 || done) return
     const m = toMap(e)
-    setPin({ lat: 90 - m.y / 10, lon: m.x / 10 - 180 })
+    setPin(thai ? { lat: 20.6 - m.y / 100, lon: m.x / (100 * TH_K) + 97.2 } : { lat: 90 - m.y / 10, lon: m.x / 10 - 180 })
   }
   const submit = () => {
     if (!pin || done) return
     const km = Math.round(haversineKm(pin.lat, pin.lon, lat, lon))
-    const base = Math.round(10 * Math.exp(-km / 2000))
+    const base = Math.round(10 * Math.exp(-km / (thai ? 120 : 2000)))
     const pts = Math.max(0, base - [0, 3, 6][hint])
     setResult({ km })
     onFinish(pts >= 5, { points: pts, note: 'ห่างจากตำแหน่งจริง ' + km.toLocaleString() + ' กม. · ได้ ' + pts + ' คะแนน' })
   }
-  const P = (la: number, lo: number) => ({ x: (lo + 180) * 10, y: (90 - la) * 10 })
-  const r = view.w / 90
+  const P = (la: number, lo: number) => (thai ? { x: (lo - 97.2) * 100 * TH_K, y: (20.6 - la) * 100 } : { x: (lo + 180) * 10, y: (90 - la) * 10 })
+  const r = view.w / (thai ? 25 : 90)
   const t = P(lat, lon)
   const p = pin ? P(pin.lat, pin.lon) : null
   if (failed) return <p className="fb"><Icon name="alert" size={14} />โหลดแผนที่ไม่ได้ กดข้ามข้อนี้ได้เลย</p>
@@ -247,17 +253,17 @@ export function PinBoard({ lat, lon, hint, onFinish, done }: { lat: number; lon:
         <svg
           ref={ref}
           viewBox={view.x + ' ' + view.y + ' ' + view.w + ' ' + H(view)}
-          className="map-svg world"
+          className={'map-svg ' + (thai ? 'thai-pin' : 'world')}
           role="img"
-          aria-label="แผนที่โลกเปล่า แตะเพื่อปักหมุด"
+          aria-label={thai ? 'แผนที่ประเทศไทยเปล่า แตะเพื่อปักหมุด' : 'แผนที่โลกเปล่า แตะเพื่อปักหมุด'}
           onPointerDown={onDown}
           onPointerMove={onMove}
           onPointerUp={onUp}
           onPointerCancel={() => (drag.current = null)}
           onWheel={e => { const rect = ref.current!.getBoundingClientRect(); zoom(e.deltaY > 0 ? 1.25 : 0.8, (e.clientX - rect.left) / rect.width, (e.clientY - rect.top) / rect.height) }}
         >
-          <rect x="0" y="0" width="3600" height="1800" className="sea" />
-          <path d={map.d} className="land" />
+          <rect x="0" y="0" width={W} height={HH} className="sea" />
+          {map.map((d, i) => <path key={i} d={d} className="land" />)}
           {result && p && <line x1={p.x} y1={p.y} x2={t.x} y2={t.y} className="pin-line" strokeWidth={r * 0.35} />}
           {p && <circle cx={p.x} cy={p.y} r={r} className="pin" />}
           {result && <circle cx={t.x} cy={t.y} r={r} className="pin truth" />}
@@ -286,13 +292,17 @@ function ink(hex: string) {
 }
 export function MetroBoard({ stations, color, hint, onFinish, done }: { stations: MetroStation[]; color: string; hint: number; onFinish: Finish; done: boolean }) {
   const box = useRef<HTMLDivElement>(null)
-  const [size, setSize] = useState({ w: 320, h: 300 })
-  const [conn, setConn] = useState<number[]>([0])
+  const [size, setSize] = useState({ w: 320, h: 240 })
+  const [filled, setFilled] = useState<number[]>([0]) // the first station is given
   const [wrong, setWrong] = useState(0)
-  const [ptr, setPtr] = useState<{ x: number; y: number } | null>(null)
   const [msg, setMsg] = useState<string | null>(null)
+  const [sel, setSel] = useState<number | null>(null)
+  const [drag, setDrag] = useState<{ i: number; x: number; y: number; moved: boolean } | null>(null)
+  const start = useRef({ x: 0, y: 0 })
+  const dragRef = useRef<{ i: number; moved: boolean } | null>(null)
   const finished = useRef(false)
   const autoed = useRef(false)
+  const chips = useMemo(() => shuffle(stations.map((_, i) => i).slice(1)), [stations])
   useEffect(() => {
     const el = box.current
     if (!el) return
@@ -302,87 +312,96 @@ export function MetroBoard({ stations, color, hint, onFinish, done }: { stations
     return () => ro.disconnect()
   }, [])
   const pos = (i: number) => ({ x: (stations[i].x / 100) * size.w, y: (stations[i].y / 100) * size.h })
-  const head = conn[conn.length - 1]
-  const complete = conn.length === stations.length
 
-  const link = useCallback((to: number) => {
-    setConn(c => {
-      const n = [...c, to]
-      if (n.length === stations.length && !finished.current) { finished.current = true; setTimeout(() => onFinish(true, { note: 'ต่อรางครบทุกสถานี' }), 0) }
-      return n
-    })
-  }, [stations.length, onFinish])
+  const place = useCallback((chip: number, dot: number) => {
+    if (done || finished.current || filled.includes(dot) || filled.includes(chip)) return
+    setSel(null)
+    if (chip === dot) {
+      setMsg(null)
+      setFilled(f => {
+        const n = [...f, dot]
+        if (n.length === stations.length && !finished.current) { finished.current = true; setTimeout(() => onFinish(true, { note: 'วางครบทุกสถานี' }), 0) }
+        return n
+      })
+    } else {
+      const w = wrong + 1
+      setWrong(w)
+      setMsg('ชื่อนี้ไม่ใช่สถานีตรงนี้ (เหลือ ' + (3 - w) + ' ครั้ง)')
+      if (w >= 3 && !finished.current) { finished.current = true; onFinish(false) }
+    }
+  }, [done, filled, stations.length, wrong, onFinish])
 
   useEffect(() => {
-    if (hint >= 2 && !autoed.current && !done && !finished.current) { autoed.current = true; link(conn.length) }
+    if (hint >= 2 && !autoed.current && !done && !finished.current) {
+      autoed.current = true
+      const nx = stations.findIndex((_, i) => !filled.includes(i))
+      if (nx > 0) place(nx, nx)
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [hint])
 
-  const down = (e: React.PointerEvent) => {
-    if (done || complete) return
-    const r = box.current!.getBoundingClientRect()
-    const x = e.clientX - r.left, y = e.clientY - r.top
-    const h = pos(head)
-    if (Math.hypot(x - h.x, y - h.y) > 56) return
+  const down = (e: React.PointerEvent, i: number) => {
+    if (done) return
     try { (e.currentTarget as Element).setPointerCapture?.(e.pointerId) } catch {}
-    setPtr({ x, y: e.pointerType === 'touch' ? y - 18 : y })
+    start.current = { x: e.clientX, y: e.clientY }
+    dragRef.current = { i, moved: false }
+    setDrag({ i, x: e.clientX, y: e.clientY, moved: false })
   }
   const move = (e: React.PointerEvent) => {
-    if (!ptr) return
+    if (dragRef.current && Math.hypot(e.clientX - start.current.x, e.clientY - start.current.y) > 8) dragRef.current.moved = true
+    setDrag(d => d && { ...d, x: e.clientX, y: e.clientY, moved: d.moved || Math.hypot(e.clientX - start.current.x, e.clientY - start.current.y) > 8 })
+  }
+  const up = (e: React.PointerEvent) => {
+    const d = dragRef.current
+    dragRef.current = null
+    setDrag(null)
+    if (!d) return
+    if (!d.moved) { setSel(s => (s === d.i ? null : d.i)); return }
     const r = box.current!.getBoundingClientRect()
-    setPtr({ x: e.clientX - r.left, y: e.pointerType === 'touch' ? e.clientY - r.top - 18 : e.clientY - r.top })
-  }
-  const nearest = (p: { x: number; y: number }) => {
     let best = -1, bd = 1e9
-    stations.forEach((_, i) => { if (conn.includes(i)) return; const q = pos(i); const d = Math.hypot(p.x - q.x, p.y - q.y); if (d < bd) { bd = d; best = i } })
-    return bd <= 38 ? best : -1
+    stations.forEach((_, k) => {
+      if (filled.includes(k)) return
+      const p = pos(k)
+      const dist = Math.hypot(e.clientX - (r.left + p.x), e.clientY - (r.top + p.y))
+      if (dist < bd) { bd = dist; best = k }
+    })
+    if (best >= 0 && bd <= 56) place(d.i, best)
   }
-  const up = () => {
-    if (!ptr) return
-    const i = nearest(ptr)
-    setPtr(null)
-    if (i < 0) return
-    if (i === conn.length) { setMsg(null); link(i) }
-    else {
-      const w = wrong + 1
-      setWrong(w)
-      setMsg('สถานีนี้ไม่ใช่สถานีถัดไป (เหลือ ' + (3 - w) + ' ครั้ง)')
-      if (w >= 3 && !finished.current) { finished.current = true; onFinish(false) }
-    }
-  }
-  const snap = ptr ? nearest(ptr) : -1
-  const pts = conn.map(pos)
-  const d = pts.length > 1 ? 'M' + pts.map(p => p.x.toFixed(1) + ' ' + p.y.toFixed(1)).join('L') : ''
+
+  const d = 'M' + stations.map((_, i) => { const p = pos(i); return p.x.toFixed(1) + ' ' + p.y.toFixed(1) }).join('L')
   return (
     <div className="board">
-      <div ref={box} className="metro" onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={() => setPtr(null)} role="application" aria-label="แผงต่อรางรถไฟฟ้า">
+      <div ref={box} className="mc" role="application" aria-label="แผนผังสายรถไฟฟ้า">
         <svg className="metro-svg" width={size.w} height={size.h}>
-          {d && <path d={d} className="track" style={{ stroke: color, filter: 'drop-shadow(0 0 5px ' + color + ')' }} />}
-          {ptr && <line x1={pos(head).x} y1={pos(head).y} x2={snap >= 0 ? pos(snap).x : ptr.x} y2={snap >= 0 ? pos(snap).y : ptr.y} className="drag-line" style={{ stroke: color }} />}
-          {ptr && <circle cx={ptr.x} cy={ptr.y} r="9" fill={color} fillOpacity=".35" stroke={color} />}
-          {complete && d && (
-            <g>
-              <path id="metro-path" d={d} fill="none" />
-              <rect width="22" height="12" rx="4" x="-11" y="-6" fill="#121310" stroke={color} strokeWidth="2">
-                <animateMotion dur="3.2s" repeatCount="indefinite" rotate="auto"><mpath href="#metro-path" /></animateMotion>
-              </rect>
-            </g>
-          )}
+          <path d={d} className="track" style={{ stroke: color }} />
         </svg>
         {stations.map((s, i) => {
           const p = pos(i)
-          const on = conn.includes(i)
-          const nextHint = hint >= 1 && i === conn.length && !done
-          const ringBg = s.ix.length ? 'linear-gradient(90deg, ' + [s.color, ...s.ix].map((c, k, a) => c + ' ' + (k / a.length) * 100 + '% ' + ((k + 1) / a.length) * 100 + '%').join(',') + ')' : s.color
+          const on = filled.includes(i)
+          const ring = s.ix.length ? 'linear-gradient(90deg, ' + [s.color, ...s.ix].map((c, k, a) => c + ' ' + (k / a.length) * 100 + '% ' + ((k + 1) / a.length) * 100 + '%').join(',') + ')' : s.color
           return (
-            <div key={s.id} className={'st' + (i === head && !complete ? ' head' : '') + (snap === i ? ' snap' : '') + (nextHint ? ' hintnext' : '') + (on ? ' on' : '')} style={{ left: p.x, top: p.y, background: ringBg }}>
-              <span style={{ background: s.color, color: ink(s.color) }}>{s.th}</span>
+            <div key={s.id}>
+              <button type="button" className={'mc-dot' + (on ? ' on' : '') + (sel !== null && !on ? ' target' : '')} style={{ left: p.x, top: p.y, background: ring }} onClick={() => sel !== null && place(sel, i)} disabled={on || done} aria-label={on ? s.th : 'ช่องว่างสถานีที่ ' + (i + 1)}>
+                <span style={{ background: on ? s.color : '#fff', color: '#121310' }}>{!on && hint >= 1 ? Array.from(s.th)[0] : ''}</span>
+              </button>
+              {on && <span className={'mc-lbl ' + (s.y < 50 ? 'up' : 'dn')} style={{ left: p.x, top: p.y, background: s.color, color: ink(s.color) }}>{s.th}</span>}
             </div>
           )
         })}
       </div>
+      <div className="mc-chips" aria-label="ชื่อสถานีที่ต้องวาง">
+        {chips.map(i => {
+          const used = filled.includes(i)
+          return (
+            <button key={i} type="button" className={'mc-chip' + (used ? ' used' : '') + (sel === i ? ' sel' : '') + (drag?.i === i && drag.moved ? ' lift' : '')} disabled={used || done} onPointerDown={e => down(e, i)} onPointerMove={move} onPointerUp={up} onPointerCancel={() => { dragRef.current = null; setDrag(null) }}>
+              {stations[i].th}
+            </button>
+          )
+        })}
+      </div>
+      {drag?.moved && <div className="mc-ghost" style={{ left: drag.x, top: drag.y }}>{stations[drag.i].th}</div>}
       <div className="board-info">
-        <p className="muted small">เริ่มที่ {stations[0].th} · แตะสถานีที่เรืองแสงแล้วลากไปสถานีถัดไป ต่อแล้ว {conn.length - 1}/{stations.length - 1} ช่วง</p>
+        <p className="muted small">ลากชื่อไปวางบนวงกลม หรือแตะชื่อแล้วแตะวงกลม · วางแล้ว {filled.length - 1}/{stations.length - 1}{hint >= 1 ? ' · วงกลมแสดงตัวอักษรแรกของชื่อ' : ''}</p>
         {msg && <p className="fb"><Icon name="alert" size={14} />{msg}</p>}
       </div>
     </div>

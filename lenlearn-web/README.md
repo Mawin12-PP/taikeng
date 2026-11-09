@@ -21,7 +21,7 @@ npm start          # http://localhost:3100
 
 เล่นได้ครบ 33 เกมในเอกสาร และเพิ่ม Border Chain โลก อีก 1 เกม (รวม 34)
 
-- ภูมิศาสตร์: Flag Master, Hint & Distance, World Landmark, Border Chain (แผนที่จังหวัดจริง), Border Chain โลก (ต่อประเทศที่ติดกัน), Target Radar (แผนที่โลก ซูมและเลื่อนได้)
+- ภูมิศาสตร์: Flag Master, Hint & Distance, World Landmark, Border Chain (2 หมวด: จังหวัดไทย / ประเทศทั่วโลก), Target Radar (2 หมวด: สถานที่ในไทยบนแผนที่จังหวัด / สถานที่ทั่วโลกบนแผนที่โลก ซูมและเลื่อนได้)
 - รถไฟฟ้า: Next Station, Landmark to Station, Metro Connect (ลากต่อราง)
 - เพลง: ทายเพลงธรรมดา, Distorted, Karaoke Mode, Music Wordle, Mashup Chaos, Deadpan TTS, Cross-Translate, Odd One Out
 - โลโก้: Full Logo (เฉพาะแบรนด์ที่คัดไว้), Logo Snippet, Color Master, Color Palette
