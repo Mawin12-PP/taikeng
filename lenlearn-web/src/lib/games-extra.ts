@@ -104,7 +104,7 @@ export const musicWordle: GameDef = {
 /* ---------------- Karaoke Mode ---------------- */
 export const karaoke: GameDef = {
   id: 'karaoke', category: 'music', title: 'Karaoke Mode', tagline: 'ฟังดนตรีที่ลดเสียงร้อง ทายชื่อเพลง', icon: 'mic',
-  status: 'live', timer: 40, input: 'search',
+  status: 'soon', soonReason: 'กำลังปรับปรุงเสียงดนตรี', timer: 40, input: 'search',
   how: 'ฟังเพลงที่ตัดเสียงร้องส่วนใหญ่ออกแล้ว เหลือเสียงดนตรี แล้วทายชื่อเพลง (ตัดเสียงด้วยวิธี center-cut จึงอาจเหลือเสียงร้องจางๆ)',
   filters: musicFilters(),
   load: async () => {

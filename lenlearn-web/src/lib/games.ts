@@ -512,7 +512,7 @@ const soon = (id: string, category: Category, title: string, tagline: string, ic
 })
 
 /* Categories switched off for now: hidden from menus, and their games cannot be opened or played. Remove from this list to reopen. */
-export const CLOSED: Category[] = ['music']
+export const CLOSED: Category[] = []
 export const OPEN_CATS = (Object.keys(CATS) as Category[]).filter(k => !CLOSED.includes(k))
 
 const ALL_GAMES: GameDef[] = [
