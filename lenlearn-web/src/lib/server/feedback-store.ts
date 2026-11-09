@@ -68,8 +68,8 @@ export async function listFeedback(limit = 300): Promise<FeedbackRecord[]> {
   return out
 }
 
-/* Owner review of a feedback item that Claude marked as fixed (src/lib/feedback-fixes.json). */
-export type Review = { state: 'approved' | 'rejected'; at: number }
+/* Owner's status for a feedback item; no record means still waiting to be fixed. */
+export type Review = { state: 'done' | 'failed'; at: number }
 const REVIEW_HASH = 'll:feedback:review'
 const REVIEW_FILE = path.join(process.cwd(), '.data', 'feedback-review.json')
 
@@ -85,7 +85,7 @@ export async function listReviews(): Promise<Record<string, Review>> {
   return out
 }
 
-/** state null clears the review (back to waiting for approval) */
+/** state null clears the status (back to waiting) */
 export async function setReview(id: string, state: Review['state'] | null): Promise<void> {
   if (hasRedis()) {
     if (state) await redis(['HSET', REVIEW_HASH, id, JSON.stringify({ state, at: Date.now() })])

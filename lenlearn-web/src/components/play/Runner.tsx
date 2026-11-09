@@ -56,7 +56,7 @@ function StageView({ q, hint, progress, onPlay, onClip, onSolo }: { q: Question;
   return (
     <div className="stage">
       <p className="stage-prompt">{s.prompt}</p>
-      {showImage && !bad && s.reveal && <RevealStage key={s.image as string} src={s.image as string} mode={s.reveal.mode} seed={s.reveal.seed} progress={progress} onBad={() => setBad(true)} />}
+      {showImage && !bad && s.reveal && <RevealStage key={s.image as string} src={s.image as string} mode={s.reveal.mode} seed={s.reveal.seed} boost={used.some(h => h.boost)} progress={progress} onBad={() => setBad(true)} />}
       {showImage && !bad && !s.reveal && (
         <div className={'stage-img ' + (s.imageClass ?? 'photo') + (zoom ? ' zoomed' : '')}>
           <img
@@ -127,7 +127,7 @@ export function GameRunner({ config }: { config: MatchConfig }) {
   const [off, setOff] = useState<Set<string>>(new Set())
   const [left, setLeft] = useState(0)
   const [wrongs, setWrongs] = useState(0) // wrong tries on this question; every one costs 25% of the points
-  const [fb, setFb] = useState<string | null>(null)
+  const [fbs, setFbs] = useState<string[]>([]) // feedback from earlier wrong tries (kept so distance clues pile up)
   const [rows, setRows] = useState<WordleRow[]>([])
   const [remain, setRemain] = useState(game.timer)
   const [confirmExit, setConfirmExit] = useState(false)
@@ -257,22 +257,24 @@ export function GameRunner({ config }: { config: MatchConfig }) {
     }
     const ok = q.answers.some(a => norm(a) === norm(value))
     if (ok) return resolve(true, 'ok', value, wrongs ? { scale: Math.max(0.25, 1 - 0.25 * wrongs), note: 'ตอบผิด ' + wrongs + ' ครั้งก่อนหน้า คะแนนลด' } : undefined)
-    if (q.attempts && left > 1) {
-      setLeft(l => l - 1)
-      const row = q.wordle?.grade(value)
+    if (q.wordle) {
+      const row = q.wordle.grade(value)
       if (row) setRows(r => [...r, row])
-      setFb(q.wordle ? 'ยังไม่ใช่ ดูช่องสีเพื่อบีบวง' : q.feedback?.(value) ?? 'ยังไม่ใช่ ลองใหม่อีกครั้ง')
-      if (settings.sound) sfx('bad')
-      if (settings.haptics) navigator.vibrate?.(40)
-      return
+      if (left > 1) {
+        setLeft(l => l - 1)
+        setFbs(['ยังไม่ใช่ ดูช่องสีเพื่อบีบวง'])
+        if (settings.sound) sfx('bad')
+        if (settings.haptics) navigator.vibrate?.(40)
+        return
+      }
+      return resolve(false, 'wrong', value)
     }
-    const row = q.wordle?.grade(value)
-    if (row) setRows(r => [...r, row])
     // every other answer type: keep trying until right, skip, or time runs out; each wrong try costs points
     if (q.input.type === 'hangman') return resolve(false, 'wrong', value)
     setWrongs(w => w + 1)
     setOff(o => new Set([...o, value]))
-    setFb(q.feedback?.(value) ?? 'ยังไม่ถูก ลองใหม่ได้ (ตอบผิดแล้วคะแนนลด) หรือกดข้าม')
+    const m = q.feedback?.(value)
+    setFbs(l => (m ? [...l, m] : ['ยังไม่ถูก ลองใหม่ได้ (ตอบผิดแล้วคะแนนลด) หรือกดข้าม']))
     if (settings.sound) sfx('bad')
     if (settings.haptics) navigator.vibrate?.(40)
   }, [phase, q, left, wrongs, resolve, settings])
@@ -287,7 +289,7 @@ export function GameRunner({ config }: { config: MatchConfig }) {
   useEffect(() => {
     if (phase === 'question') {
       locked.current = false
-      setHint(0); setOff(new Set()); setFb(null); setRows([]); setWrongs(0)
+      setHint(0); setOff(new Set()); setFbs([]); setRows([]); setWrongs(0)
       setLeft(qs[idx]?.attempts ?? 1)
       setRemain(game.timer)
       t0.current = Date.now()
@@ -456,7 +458,7 @@ export function GameRunner({ config }: { config: MatchConfig }) {
       </header>
       <div className="timer">
         <Icon name="timer" size={14} />
-        <div className="timer-bar"><i style={{ width: (phase === 'question' ? (remain / game.timer) * 100 : 0) + '%' }} className={remain <= 5 ? 'low' : ''} /></div>
+        <div className="timer-bar"><i key={idx} style={phase === 'question' ? { animation: 'timerbar ' + game.timer + 's linear forwards' } : { width: 0, transition: 'none' }} className={remain <= 5 ? 'low' : ''} /></div>
         <span className={'mono' + (remain <= 5 ? ' low' : '')}>{phase === 'question' ? remain : '–'}</span>
       </div>
       {duel && <p className="turn">ตาของผู้เล่น {player + 1} · ข้อ {Math.floor(idx / 2) + 1} / {config.n}</p>}
@@ -468,7 +470,7 @@ export function GameRunner({ config }: { config: MatchConfig }) {
         {q.input.type === 'metro' && <MetroBoard key={q.id} stations={q.input.stations} color={q.input.color} hint={hint} onFinish={finishBoard} done={phase !== 'question'} />}
         {q.wordle && <WordleGrid cols={q.wordle.cols} rows={rows} max={q.attempts ?? 5} />}
         {phase === 'question' && usedHints.map((h, i) => h.text && <p key={i} className="hint-out"><Icon name="bulb" size={14} />{h.text}</p>)}
-        {phase === 'question' && fb && <p className="fb"><Icon name="alert" size={14} />{fb}{q.attempts ? ' (เหลือ ' + left + ' ครั้ง)' : ''}</p>}
+        {phase === 'question' && fbs.map((m, i) => <p key={i} className={'fb' + (i < fbs.length - 1 ? ' old' : '')}><Icon name="alert" size={14} />{m}</p>)}
         {phase === 'reveal' && lastRes && (
           <div className={'reveal ' + (lastRes.correct ? 'ok' : 'no')} role="status">
             <div className="reveal-h"><Icon name={lastRes.correct ? 'check' : 'x'} size={18} />{lastRes.correct ? 'ถูกต้อง +' + lastRes.points : lastRes.reason === 'time' ? 'หมดเวลา' : lastRes.reason === 'skip' ? 'ข้ามข้อนี้' : 'ยังไม่ถูก'}</div>

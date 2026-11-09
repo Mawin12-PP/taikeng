@@ -187,20 +187,24 @@ export const deadpan: GameDef = {
 export const pictureReveal: GameDef = {
   id: 'picture-reveal', category: 'picture', title: 'Picture Reveal', tagline: 'ค่อยๆ เปิดภาพ แล้วทายคำ', icon: 'image',
   status: 'live', timer: 40, input: 'search',
-  how: 'ภาพจะค่อยๆ ชัดขึ้นตามเวลา (จิ๊กซอว์ ภาพเบลอ หรือซูมถอย) ยิ่งตอบเร็วยิ่งดี รูปทั้งหมดค้นจาก Wikimedia Commons และผ่านการตรวจว่าตรงกับคำตอบ',
+  how: 'เลือกรูปแบบเปิดภาพได้ (จิ๊กซอว์ที่แตะเปิดเอง ภาพเบลอ หรือซูมถอยที่ค่อยๆ ชัดขึ้นตามเวลา) เลือกหลายแบบจะสุ่ม ยิ่งตอบเร็วยิ่งดี รูปทั้งหมดค้นจาก Wikimedia Commons และผ่านการตรวจว่าตรงกับคำตอบ',
   filters: [{
     key: 'cat', label: 'หมวดภาพ',
     options: [['Anime & Manga', 'อนิเมะ/มังงะ'], ['K-Pop & T-Pop Idols', 'ไอดอล'], ['Thai Celebs & Artists', 'คนดังไทย'], ['Movies & Series', 'ภาพยนตร์/ซีรีส์'], ['Food & Snacks', 'อาหาร/ขนม'], ['Animals & Viral Creatures', 'สัตว์'], ['Everyday Items', 'ของใช้']].map(([value, label]) => ({ value, label })),
     test: (x, v) => x.cat === v,
+  }, {
+    key: 'mode', label: 'รูปแบบเปิดภาพ · เลือกหลายแบบจะสุ่มระหว่างที่เลือก',
+    options: [{ value: 'jigsaw', label: 'จิ๊กซอว์ (แตะเปิดเอง)' }, { value: 'unblur', label: 'ภาพเบลอ' }, { value: 'zoom', label: 'ซูมถอย' }],
+    test: () => true, // only picks how the picture is shown, never narrows the pool
   }],
   load: async () => {
     const all = await pack('pictures')
     const options: Option[] = all.map((p: any) => ({ value: p.id, label: p.a.replace(/\s*\(.*\)\s*$/, ''), sub: (p.a.match(/\((.*)\)/)?.[1] ?? ''), aliases: p.aliases }))
     return { pool: all, ctx: { options } }
   },
-  build: (pool, ctx, n, rnd) => take(pool, n, rnd).map((p, i) => ({
+  build: (pool, ctx, n, rnd, sel) => take(pool, n, rnd).map(p => ({
     id: p.id,
-    stage: { prompt: 'ภาพนี้คืออะไร', image: p.img, imageClass: 'photo', reveal: { mode: (['jigsaw', 'unblur', 'zoom'] as const)[i % 3], seed: Math.floor(rnd() * 1e9) } },
+    stage: { prompt: 'ภาพนี้คืออะไร', image: p.img, imageClass: 'photo', reveal: { mode: pick((sel?.mode?.length ? sel.mode : ['jigsaw', 'unblur', 'zoom']) as ('jigsaw' | 'unblur' | 'zoom')[], rnd), seed: Math.floor(rnd() * 1e9) } },
     input: { type: 'search', options: ctx.options, placeholder: 'พิมพ์คำตอบ' },
     answers: [p.id], reveal: { answer: p.a, note: p.cat },
     hints: [H(p.hint), { text: 'เปิดภาพเพิ่มให้ทันที', boost: true }],

@@ -27,7 +27,7 @@ export function WordleGrid({ cols, rows, max }: { cols: string[]; rows: WordleRo
           </div>
         </div>
       ))}
-      <p className="muted small">เหลืออีก {Math.max(0, max - rows.length)} ครั้ง · เขียว = ตรง · เหลือง = ใกล้เคียง · เทา = ไม่ตรง</p>
+      <p className="muted small">เขียว = ตรง · เหลือง = ใกล้เคียง · เทา = ไม่ตรง</p>
     </div>
   )
 }
@@ -60,12 +60,23 @@ export function Search2Input({ options, placeholder, onSubmit }: { options: Opti
 }
 
 /* ---------- picture reveal ---------- */
-export function RevealStage({ src, mode, seed, progress, onBad }: { src: string; mode: 'jigsaw' | 'unblur' | 'zoom'; seed: number; progress: number; onBad: () => void }) {
+const OPEN_GAP_MS = 2500 // minimum wait between two manually opened jigsaw tiles
+export function RevealStage({ src, mode, seed, progress, boost, onBad }: { src: string; mode: 'jigsaw' | 'unblur' | 'zoom'; seed: number; progress: number; boost?: boolean; onBad: () => void }) {
   const cols = 5, rowsN = 4
   const order = useMemo(() => shuffle(Array.from({ length: cols * rowsN }, (_, i) => i), mulberry(seed)), [seed])
-  const [opened, setOpened] = useState<Set<number>>(new Set()) // tiles the player chose to uncover (jigsaw)
-  const hidden = new Set(order.slice(0, Math.max(0, Math.round((1 - progress) * cols * rowsN))))
+  const [opened, setOpened] = useState<Set<number>>(new Set()) // jigsaw: tiles are uncovered only by the player, never by the clock
+  const [cool, setCool] = useState(false)
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null)
+  useEffect(() => () => { if (timer.current) clearTimeout(timer.current) }, [])
+  const hidden = new Set(Array.from({ length: cols * rowsN }, (_, i) => i))
   for (const i of opened) hidden.delete(i)
+  if (boost) for (const i of order.slice(0, 6)) hidden.delete(i) // the second hint opens six tiles
+  const open = (i: number) => {
+    if (cool || !hidden.has(i)) return
+    setOpened(o => new Set(o).add(i))
+    setCool(true)
+    timer.current = setTimeout(() => setCool(false), OPEN_GAP_MS)
+  }
   const p = Math.min(1, Math.max(0, progress))
   // zoom and blur finish early (about 60% of the time) and start gently, so the subject is readable long before the timer ends
   const e = 1 - Math.pow(1 - Math.min(1, p * 1.6), 2)
@@ -79,11 +90,11 @@ export function RevealStage({ src, mode, seed, progress, onBad }: { src: string;
         style={mode === 'unblur' ? { filter: 'blur(' + ((1 - e) * 18).toFixed(1) + 'px)', transform: 'scale(1.05)' } : mode === 'zoom' ? { transform: 'scale(' + (1 + (1 - e) * 1.6).toFixed(3) + ')', transformOrigin: '50% 50%' } : undefined}
       />
       {mode === 'jigsaw' && (
-        <div className="jig" style={{ gridTemplateColumns: 'repeat(' + cols + ', 1fr)' }}>
-          {Array.from({ length: cols * rowsN }, (_, i) => <i key={i} className={hidden.has(i) ? 'on' : ''} onClick={() => hidden.has(i) && setOpened(o => new Set(o).add(i))} />)}
+        <div className={'jig' + (cool ? ' cool' : '')} style={{ gridTemplateColumns: 'repeat(' + cols + ', 1fr)' }}>
+          {Array.from({ length: cols * rowsN }, (_, i) => <i key={i} className={hidden.has(i) ? 'on' : ''} onClick={() => open(i)} />)}
         </div>
       )}
-      <span className="reveal-tag">{mode === 'jigsaw' ? 'จิ๊กซอว์ แตะช่องเพื่อเปิด' : mode === 'unblur' ? 'ภาพเบลอ' : 'ซูมถอยจากกลางภาพ'}</span>
+      <span className="reveal-tag">{mode === 'jigsaw' ? (cool ? 'รอสักครู่ก่อนเปิดช่องถัดไป' : 'จิ๊กซอว์ แตะช่องเพื่อเปิด') : mode === 'unblur' ? 'ภาพเบลอ' : 'ซูมถอยจากกลางภาพ'}</span>
     </div>
   )
 }
@@ -141,8 +152,7 @@ export function ChainBoard({ start, end, mode = 'province', names, hint, onFinis
     if (!touching.length) {
       const w = wrong + 1
       setWrong(w)
-      setMsg(label(id) + ' ไม่ติดกับพื้นที่ใดที่ต่อไว้แล้ว (เหลือ ' + (5 - w) + ' ครั้ง)')
-      if (w >= 5) { finished.current = true; onFinish(false) }
+      setMsg(label(id) + ' ไม่ติดกับพื้นที่ใดที่ต่อไว้แล้ว')
       return
     }
     const next = [...chain, id]
@@ -347,8 +357,7 @@ export function MetroBoard({ stations, color, hint, onFinish, done }: { stations
     } else {
       const w = wrong + 1
       setWrong(w)
-      setMsg('ชื่อนี้ไม่ใช่สถานีตรงนี้ (เหลือ ' + (3 - w) + ' ครั้ง)')
-      if (w >= 3 && !finished.current) { finished.current = true; onFinish(false) }
+      setMsg('ชื่อนี้ไม่ใช่สถานีตรงนี้')
     }
   }, [done, filled, stations.length, wrong, onFinish])
 

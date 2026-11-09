@@ -1,15 +1,14 @@
 import crypto from 'node:crypto'
 import { notFound } from 'next/navigation'
 import { listFeedback, listReviews } from '@/lib/server/feedback-store'
-import FIXES from '@/lib/feedback-fixes.json'
 import { reviewFeedback } from './actions'
 
 export const dynamic = 'force-dynamic'
 export const metadata = { title: 'Feedback · LenLearn', robots: { index: false, follow: false } }
 
 const KIND: Record<string, string> = { bug: 'บัค', question: 'คำถามผิด', idea: 'ข้อเสนอแนะ', other: 'อื่นๆ' }
-type Status = 'open' | 'fixed' | 'approved' | 'rejected'
-const STATUS: Record<Status, string> = { open: 'ยังไม่แก้', fixed: 'แก้แล้ว รอตรวจ', approved: 'อนุมัติแล้ว', rejected: 'ไม่ผ่าน ต้องแก้ใหม่' }
+type Status = 'pending' | 'failed' | 'done'
+const STATUS: Record<Status, string> = { pending: 'รอแก้', failed: 'แก้ไม่สำเร็จ', done: 'แก้สำเร็จ' }
 
 function same(a: string, b: string) {
   const x = Buffer.from(a), y = Buffer.from(b)
@@ -22,13 +21,7 @@ export default async function FeedbackAdmin({ searchParams }: { searchParams: Pr
   if (!admin || !sp.key || !same(sp.key, admin)) notFound()
 
   const [all, reviews] = await Promise.all([listFeedback(500), listReviews()])
-  const fixes = FIXES as Record<string, { note: string; at: number }>
-  const statusOf = (id: string): Status => {
-    const fix = fixes[id]
-    if (!fix) return 'open'
-    const r = reviews[id]
-    return r && r.at > fix.at ? r.state : 'fixed'
-  }
+  const statusOf = (id: string): Status => reviews[id]?.state ?? 'pending'
   const games = [...new Set(all.map(f => f.question?.gameId).filter(Boolean) as string[])].sort()
   const items = all.filter(f => (!sp.kind || f.kind === sp.kind) && (!sp.game || f.question?.gameId === sp.game) && (!sp.status || statusOf(f.id) === sp.status))
   const href = (o: { kind?: string; game?: string; status?: string }) => {
@@ -61,13 +54,12 @@ export default async function FeedbackAdmin({ searchParams }: { searchParams: Pr
       <div className="fb-list">
         {items.map(f => {
           const st = statusOf(f.id)
-          const fix = fixes[f.id]
-          const act = (state: string, label: string, cls = 'btn') => (
+          const act = (state: Status) => (
             <form action={reviewFeedback}>
               <input type="hidden" name="key" value={sp.key} />
               <input type="hidden" name="id" value={f.id} />
               <input type="hidden" name="state" value={state} />
-              <button type="submit" className={cls}>{label}</button>
+              <button type="submit" className={'btn ' + (st === state ? 'btn-pri' : 'btn-sec')} disabled={st === state}>{STATUS[state]}</button>
             </form>
           )
           return (
@@ -93,16 +85,7 @@ export default async function FeedbackAdmin({ searchParams }: { searchParams: Pr
               )}
               <dt>อุปกรณ์</dt><dd className="muted">{f.device.w}×{f.device.h} · {f.device.ua}</dd>
             </dl>
-            {fix && (
-              <div className="fb-fix">
-                <p><strong>Claude แก้แล้ว:</strong> {fix.note}</p>
-                <div className="fb-actions">
-                  {st !== 'approved' && act('approved', 'อนุมัติ', 'btn btn-pri')}
-                  {st === 'fixed' && act('rejected', 'ไม่ผ่าน')}
-                  {(st === 'approved' || st === 'rejected') && act('clear', 'ยกเลิกการตัดสิน')}
-                </div>
-              </div>
-            )}
+            <div className="fb-actions">{(Object.keys(STATUS) as Status[]).map(k => <span key={k}>{act(k)}</span>)}</div>
           </article>
           )
         })}
