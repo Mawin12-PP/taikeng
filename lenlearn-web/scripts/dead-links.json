@@ -454,5 +454,13 @@
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Ganesha_Shrine_Huai_Khwang.jpg/800px-Ganesha_Shrine_Huai_Khwang.jpg",
   "kind": "img",
   "status": 400
+ },
+ {
+  "pack": "pictures",
+  "id": "pic_celeb_015",
+  "field": "img",
+  "url": "Chompoo-Veth-(3).jpg",
+  "kind": "img",
+  "status": "wrong-subject (photo is Wat Chompoo Veth, not Araya)"
  }
 ]

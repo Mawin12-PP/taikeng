@@ -7,7 +7,7 @@ import { bfs } from '@/lib/games-extra'
 import type { MetroStation, Option, WordleRow } from '@/lib/types'
 import { haversineKm, mulberry, shuffle } from '@/lib/util'
 
-export type Finish = (ok: boolean, opts?: { points?: number; note?: string }) => void
+export type Finish = (ok: boolean, opts?: { points?: number; scale?: number; note?: string }) => void
 
 /* ---------- wordle rows ---------- */
 export function WordleGrid({ cols, rows, max }: { cols: string[]; rows: WordleRow[]; max: number }) {
@@ -63,7 +63,9 @@ export function Search2Input({ options, placeholder, onSubmit }: { options: Opti
 export function RevealStage({ src, mode, seed, progress, onBad }: { src: string; mode: 'jigsaw' | 'unblur' | 'zoom'; seed: number; progress: number; onBad: () => void }) {
   const cols = 5, rowsN = 4
   const order = useMemo(() => shuffle(Array.from({ length: cols * rowsN }, (_, i) => i), mulberry(seed)), [seed])
+  const [opened, setOpened] = useState<Set<number>>(new Set()) // tiles the player chose to uncover (jigsaw)
   const hidden = new Set(order.slice(0, Math.max(0, Math.round((1 - progress) * cols * rowsN))))
+  for (const i of opened) hidden.delete(i)
   const p = Math.min(1, Math.max(0, progress))
   // zoom and blur finish early (about 60% of the time) and start gently, so the subject is readable long before the timer ends
   const e = 1 - Math.pow(1 - Math.min(1, p * 1.6), 2)
@@ -78,10 +80,10 @@ export function RevealStage({ src, mode, seed, progress, onBad }: { src: string;
       />
       {mode === 'jigsaw' && (
         <div className="jig" style={{ gridTemplateColumns: 'repeat(' + cols + ', 1fr)' }}>
-          {Array.from({ length: cols * rowsN }, (_, i) => <i key={i} className={hidden.has(i) ? 'on' : ''} />)}
+          {Array.from({ length: cols * rowsN }, (_, i) => <i key={i} className={hidden.has(i) ? 'on' : ''} onClick={() => hidden.has(i) && setOpened(o => new Set(o).add(i))} />)}
         </div>
       )}
-      <span className="reveal-tag">{mode === 'jigsaw' ? 'จิ๊กซอว์' : mode === 'unblur' ? 'ภาพเบลอ' : 'ซูมถอยจากกลางภาพ'}</span>
+      <span className="reveal-tag">{mode === 'jigsaw' ? 'จิ๊กซอว์ แตะช่องเพื่อเปิด' : mode === 'unblur' ? 'ภาพเบลอ' : 'ซูมถอยจากกลางภาพ'}</span>
     </div>
   )
 }
@@ -147,7 +149,13 @@ export function ChainBoard({ start, end, mode = 'province', names, hint, onFinis
     setChain(next)
     setLinks(l => [...l, [touching[touching.length - 1], id]])
     setMsg(null)
-    if (id === end) { finished.current = true; onFinish(true, { note: 'ใช้ ' + (next.length - 1) + ' ก้าว (สั้นที่สุด ' + shortest + ')' }); return }
+    if (id === end) {
+      finished.current = true
+      // any route is accepted; every step beyond the shortest costs 20% of the points (floor 40%)
+      const extra = Math.max(0, next.length - 1 - shortest)
+      onFinish(true, { scale: Math.max(0.4, 1 - 0.2 * extra), note: 'ใช้ ' + (next.length - 1) + ' ก้าว (สั้นที่สุด ' + shortest + ')' + (extra ? ' · อ้อม ' + extra + ' ก้าว คะแนนลด' : '') })
+      return
+    }
     if (next.length - 1 >= shortest + 4) { finished.current = true; onFinish(false, { note: 'ก้าวเยอะเกินไป' }) }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [done, adj, chain, wrong, end, shortest, onFinish, nm])

@@ -1,5 +1,5 @@
 'use client'
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { Icon } from './Icon'
 import { CATS } from '@/lib/games'
@@ -31,7 +31,10 @@ export function SetupSheet({ game, onClose }: { game: GameDef; onClose: () => vo
   }, [game])
 
   useEffect(() => {
-    const h = (e: KeyboardEvent) => e.key === 'Escape' && onClose()
+    const h = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose()
+      else if (e.key === 'Enter' && !e.repeat && !startDisabled.current) { e.preventDefault(); startRef.current() } // Enter starts the game
+    }
     window.addEventListener('keydown', h)
     return () => window.removeEventListener('keydown', h)
   }, [onClose])
@@ -62,6 +65,10 @@ export function SetupSheet({ game, onClose }: { game: GameDef; onClose: () => vo
     router.push('/play/' + game.id + '?' + configToQuery(cfg))
   }
   const cur = state(n)
+  const startRef = useRef(start)
+  const startDisabled = useRef(false)
+  startRef.current = start
+  startDisabled.current = filtered === 0 && (pool?.length ?? 0) === 0
 
   return (
     <div className="overlay" role="dialog" aria-modal="true" aria-label={'ตั้งค่า ' + game.title} onClick={e => e.target === e.currentTarget && onClose()}>
@@ -115,7 +122,7 @@ export function SetupSheet({ game, onClose }: { game: GameDef; onClose: () => vo
           </p>
         )}
         <button className="btn btn-pri btn-lg" onClick={start} disabled={filtered === 0 && (pool?.length ?? 0) === 0}>
-          <Icon name="play" size={18} />เริ่มเล่น
+          <Icon name="play" size={18} />เริ่มเล่น (Enter)
         </button>
       </div>
     </div>

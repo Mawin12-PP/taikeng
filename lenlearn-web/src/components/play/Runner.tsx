@@ -5,14 +5,14 @@ import { useRouter } from 'next/navigation'
 import { Icon } from '../Icon'
 import { ChoiceGrid, HangmanPad, LettersInput, OrderInput, SearchInput, SlotTyping } from './inputs'
 import { ChainBoard, MetroBoard, PinBoard, RevealStage, Search2Input, WordleGrid } from './boards'
-import { CATS, gameById } from '@/lib/games'
+import { gameById } from '@/lib/games'
 import type { MatchConfig, Question, WordleRow } from '@/lib/types'
 import { norm, shuffle } from '@/lib/util'
 import { playBuffer, playClip, playMix, playMixPan, sfx, speak, stopAll } from '@/lib/audio'
 import { setQuestionCtx } from '@/lib/feedback-context'
 import { pushRecent, saveBest, useSettings, walletChanged } from '@/lib/store'
 
-type Phase = 'loading' | 'intro' | 'question' | 'reveal' | 'result' | 'error'
+type Phase = 'loading' | 'question' | 'reveal' | 'result' | 'error'
 type Res = { correct: boolean; points: number; player: number; ms: number; answer: string; q: string; reason: 'ok' | 'wrong' | 'skip' | 'time'; note?: string }
 
 const POINTS = [10, 7, 4]
@@ -56,7 +56,7 @@ function StageView({ q, hint, progress, onPlay, onClip, onSolo }: { q: Question;
   return (
     <div className="stage">
       <p className="stage-prompt">{s.prompt}</p>
-      {showImage && !bad && s.reveal && <RevealStage src={s.image as string} mode={s.reveal.mode} seed={s.reveal.seed} progress={progress} onBad={() => setBad(true)} />}
+      {showImage && !bad && s.reveal && <RevealStage key={s.image as string} src={s.image as string} mode={s.reveal.mode} seed={s.reveal.seed} progress={progress} onBad={() => setBad(true)} />}
       {showImage && !bad && !s.reveal && (
         <div className={'stage-img ' + (s.imageClass ?? 'photo') + (zoom ? ' zoomed' : '')}>
           <img
@@ -116,7 +116,6 @@ export function GameRunner({ config }: { config: MatchConfig }) {
   const router = useRouter()
   useVisualViewport()
   const game = gameById(config.game)!
-  const cat = CATS[game.category]
   const duel = config.mode === 'duel'
   const [settings] = useSettings()
 
@@ -127,6 +126,7 @@ export function GameRunner({ config }: { config: MatchConfig }) {
   const [hint, setHint] = useState(0)
   const [off, setOff] = useState<Set<string>>(new Set())
   const [left, setLeft] = useState(0)
+  const [wrongs, setWrongs] = useState(0) // wrong tries on this question; every one costs 25% of the points
   const [fb, setFb] = useState<string | null>(null)
   const [rows, setRows] = useState<WordleRow[]>([])
   const [remain, setRemain] = useState(game.timer)
@@ -168,7 +168,7 @@ export function GameRunner({ config }: { config: MatchConfig }) {
         }
         setQs(built)
         pushRecent(game.id)
-        setPhase(duel ? 'question' : 'intro')
+        setPhase('question')
       } catch (e: any) {
         if (alive) { setErr(e?.message ?? 'โหลดโจทย์ไม่สำเร็จ'); setPhase('error') }
       }
@@ -231,11 +231,11 @@ export function GameRunner({ config }: { config: MatchConfig }) {
   }, [phase, idx])
   useEffect(() => { if (phase !== 'question') stopAll() }, [phase])
 
-  const resolve = useCallback((ok: boolean, reason: Res['reason'], given: string, opts?: { points?: number; note?: string }) => {
+  const resolve = useCallback((ok: boolean, reason: Res['reason'], given: string, opts?: { points?: number; scale?: number; note?: string }) => {
     if (phase !== 'question' || !q || locked.current) return
     locked.current = true
     stopAll()
-    const points = opts?.points ?? (ok ? POINTS[hint] : 0)
+    const points = opts?.points ?? (ok ? Math.max(1, Math.round(POINTS[hint] * (opts?.scale ?? 1))) : 0)
     setRes(r => [...r, { note: opts?.note, correct: ok, points, player, ms: Date.now() - t0.current, answer: q.reveal.answer, q: q.stage.text ?? q.stage.prompt, reason: ok ? 'ok' : reason }])
     if (ok) { if (settings.sound) sfx('ok') }
     else { if (settings.sound) sfx('bad'); if (settings.haptics) navigator.vibrate?.(60) }
@@ -256,7 +256,7 @@ export function GameRunner({ config }: { config: MatchConfig }) {
       return resolve(n === q.answers.length, n ? 'ok' : 'wrong', value, { points: n * 5, note: 'ถูก ' + n + ' จาก ' + q.answers.length + ' เพลง' })
     }
     const ok = q.answers.some(a => norm(a) === norm(value))
-    if (ok) return resolve(true, 'ok', value)
+    if (ok) return resolve(true, 'ok', value, wrongs ? { scale: Math.max(0.25, 1 - 0.25 * wrongs), note: 'ตอบผิด ' + wrongs + ' ครั้งก่อนหน้า คะแนนลด' } : undefined)
     if (q.attempts && left > 1) {
       setLeft(l => l - 1)
       const row = q.wordle?.grade(value)
@@ -268,8 +268,14 @@ export function GameRunner({ config }: { config: MatchConfig }) {
     }
     const row = q.wordle?.grade(value)
     if (row) setRows(r => [...r, row])
-    resolve(false, 'wrong', value)
-  }, [phase, q, left, resolve, settings])
+    // every other answer type: keep trying until right, skip, or time runs out; each wrong try costs points
+    if (q.input.type === 'hangman') return resolve(false, 'wrong', value)
+    setWrongs(w => w + 1)
+    setOff(o => new Set([...o, value]))
+    setFb(q.feedback?.(value) ?? 'ยังไม่ถูก ลองใหม่ได้ (ตอบผิดแล้วคะแนนลด) หรือกดข้าม')
+    if (settings.sound) sfx('bad')
+    if (settings.haptics) navigator.vibrate?.(40)
+  }, [phase, q, left, wrongs, resolve, settings])
 
   const next = useCallback(() => {
     if (idx + 1 >= total) { setPhase('result'); return }
@@ -281,7 +287,7 @@ export function GameRunner({ config }: { config: MatchConfig }) {
   useEffect(() => {
     if (phase === 'question') {
       locked.current = false
-      setHint(0); setOff(new Set()); setFb(null); setRows([])
+      setHint(0); setOff(new Set()); setFb(null); setRows([]); setWrongs(0)
       setLeft(qs[idx]?.attempts ?? 1)
       setRemain(game.timer)
       t0.current = Date.now()
@@ -368,22 +374,6 @@ export function GameRunner({ config }: { config: MatchConfig }) {
       </div>
     )
 
-  if (phase === 'intro' && !duel)
-    return (
-      <div className="play-center intro">
-        <span className="ic-tile" style={{ background: cat.tint, color: cat.color }}><Icon name={game.icon} size={28} /></span>
-        <h1 className="h2">{game.title}</h1>
-        <p className="muted">{game.how}</p>
-        <ul className="rules-mini">
-          <li><b>{total} ข้อ</b> ข้อละ {game.timer} วินาที</li>
-          <li>ตอบถูกไม่ใช้ใบ้ <b>10</b> · ใบ้ 1 <b>7</b> · ใบ้ 2 <b>4</b> คะแนน</li>
-          <li>ข้ามหรือหมดเวลา <b>0</b> คะแนน</li>
-        </ul>
-        <button className="btn btn-pri btn-lg" onClick={() => setPhase('question')}><Icon name="play" size={18} />เริ่มเล่น</button>
-        <button className="btn btn-ghost" onClick={leave}>กลับ</button>
-      </div>
-    )
-
   if (phase === 'result') {
     const max = (duel ? config.n : total) * 10
     const w = scores[0] === scores[1] ? (times[0] === times[1] ? -1 : times[0] < times[1] ? 0 : 1) : scores[0] > scores[1] ? 0 : 1
@@ -450,7 +440,7 @@ export function GameRunner({ config }: { config: MatchConfig }) {
   const boardInput = q.input.type === 'chain' || q.input.type === 'pin' || q.input.type === 'metro'
   const baseProg = phase === 'question' ? 1 - remain / game.timer : 1
   const progress = phase === 'question' ? Math.min(1, Math.max(0.04, baseProg * 0.9 + (usedHints.some(h => h.boost) ? 0.35 : 0))) : 1
-  const finishBoard = (ok: boolean, opts?: { points?: number; note?: string }) => resolve(ok, ok ? 'ok' : 'wrong', '', opts)
+  const finishBoard = (ok: boolean, opts?: { points?: number; scale?: number; note?: string }) => resolve(ok, ok ? 'ok' : 'wrong', '', opts)
 
   return (
     <div className={'play' + (phase === 'reveal' ? ' is-reveal' : '')}>
@@ -478,7 +468,7 @@ export function GameRunner({ config }: { config: MatchConfig }) {
         {q.input.type === 'metro' && <MetroBoard key={q.id} stations={q.input.stations} color={q.input.color} hint={hint} onFinish={finishBoard} done={phase !== 'question'} />}
         {q.wordle && <WordleGrid cols={q.wordle.cols} rows={rows} max={q.attempts ?? 5} />}
         {phase === 'question' && usedHints.map((h, i) => h.text && <p key={i} className="hint-out"><Icon name="bulb" size={14} />{h.text}</p>)}
-        {phase === 'question' && fb && <p className="fb"><Icon name="alert" size={14} />{fb} (เหลือ {left} ครั้ง)</p>}
+        {phase === 'question' && fb && <p className="fb"><Icon name="alert" size={14} />{fb}{q.attempts ? ' (เหลือ ' + left + ' ครั้ง)' : ''}</p>}
         {phase === 'reveal' && lastRes && (
           <div className={'reveal ' + (lastRes.correct ? 'ok' : 'no')} role="status">
             <div className="reveal-h"><Icon name={lastRes.correct ? 'check' : 'x'} size={18} />{lastRes.correct ? 'ถูกต้อง +' + lastRes.points : lastRes.reason === 'time' ? 'หมดเวลา' : lastRes.reason === 'skip' ? 'ข้ามข้อนี้' : 'ยังไม่ถูก'}</div>
@@ -503,19 +493,19 @@ export function GameRunner({ config }: { config: MatchConfig }) {
           {swapToChoices ? (
             <ChoiceGrid choices={shuffledOnce(swapToChoices, q.id)} off={off} onPick={submit} />
           ) : q.input.type === 'search' ? (
-            <SearchInput key={q.id + left} options={q.input.options} placeholder={q.input.placeholder} onSubmit={submit} />
+            <SearchInput key={q.id + '-' + left + '-' + wrongs} options={q.input.options} placeholder={q.input.placeholder} onSubmit={submit} />
           ) : q.input.type === 'typing' ? (
-            <SlotTyping key={q.id} answer={answerRaw} reveal={revealMode} onSubmit={submit} />
+            <SlotTyping key={q.id + '-' + wrongs} answer={answerRaw} reveal={revealMode} onSubmit={submit} />
           ) : q.input.type === 'choice' ? (
             <ChoiceGrid choices={q.input.choices} swatch={q.input.swatch} covers={q.input.covers} off={off} onPick={submit} />
           ) : q.input.type === 'hangman' ? (
             <HangmanPad key={q.id} word={q.input.word} onDone={ok => resolve(ok, ok ? 'ok' : 'wrong', '')} />
           ) : q.input.type === 'letters' ? (
-            <LettersInput key={q.id} letters={q.input.letters} length={q.input.length} onSubmit={submit} />
+            <LettersInput key={q.id + '-' + wrongs} letters={q.input.letters} length={q.input.length} onSubmit={submit} />
           ) : q.input.type === 'search2' ? (
-            <Search2Input key={q.id} options={q.input.options} placeholder={q.input.placeholder} onSubmit={submit} />
+            <Search2Input key={q.id + '-' + wrongs} options={q.input.options} placeholder={q.input.placeholder} onSubmit={submit} />
           ) : q.input.type === 'order' ? (
-            <OrderInput key={q.id} blocks={q.input.blocks} onSubmit={submit} />
+            <OrderInput key={q.id + '-' + wrongs} blocks={q.input.blocks} onSubmit={submit} />
           ) : null}
           </>
           )}

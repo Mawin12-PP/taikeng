@@ -258,7 +258,6 @@ main.page { padding-top: 28px; padding-bottom: 64px; }
 .block:disabled { opacity: 0.25; }
 
 .play-center { min-height: var(--vvh, 100dvh); display: grid; align-content: center; justify-items: center; gap: 14px; padding: 24px; text-align: center; max-width: 480px; margin: 0 auto; }
-.play-center.intro .muted { max-width: 38ch; }
 .rules-mini { list-style: none; margin: 0; padding: 14px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; display: grid; gap: 6px; text-align: left; font-size: 14px; }
 .spinner { width: 28px; height: 28px; border-radius: 50%; border: 3px solid var(--line); border-top-color: var(--ink); animation: spin 0.8s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
@@ -345,7 +344,9 @@ main.page { padding-top: 28px; padding-bottom: 64px; }
 .reveal-box img { width: 100%; height: 100%; object-fit: contain; display: block; transition: filter 0.6s linear, transform 0.6s linear; }
 .jig { position: absolute; inset: 0; display: grid; grid-template-rows: repeat(4, 1fr); grid-auto-flow: row; }
 .jig i { background: var(--ink); border: 1px solid #2A2C26; opacity: 0; transition: opacity 0.4s; }
-.jig i.on { opacity: 1; }
+.jig i.on { opacity: 1; cursor: pointer; }
+.jig i.on:hover { opacity: 0.8; }
+.jig i:not(.on) { pointer-events: none; }
 .reveal-tag { position: absolute; left: 8px; top: 8px; font-size: 11px; font-weight: 600; background: rgba(255, 255, 255, 0.9); border-radius: 99px; padding: 2px 10px; }
 .board { display: grid; gap: 10px; }
 .board-load { display: grid; place-items: center; min-height: 160px; }
@@ -427,6 +428,15 @@ main.page { padding-top: 28px; padding-bottom: 64px; }
 .fb-tag.bug { background: var(--bad-soft); color: var(--bad); }
 .fb-tag.question { background: var(--gold-soft); color: #8A5F05; }
 .fb-tag.idea { background: var(--ok-soft); color: var(--ok); }
+.fb-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+.fb-st { padding: 2px 10px; border-radius: 99px; font-weight: 600; font-size: 12px; background: var(--surface-2); color: var(--muted); }
+.fb-st.fixed { background: var(--gold-soft); color: #8A5F05; }
+.fb-st.approved { background: var(--ok-soft); color: var(--ok); }
+.fb-st.rejected { background: var(--bad-soft); color: var(--bad); }
+.fb-item.st-approved { opacity: 0.7; }
+.fb-fix { border-top: 1px dashed var(--line); padding-top: 10px; display: grid; gap: 8px; font-size: 14px; }
+.fb-fix p { margin: 0; overflow-wrap: anywhere; }
+.fb-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 .fb-msg { white-space: pre-wrap; overflow-wrap: anywhere; }
 .fb-item dl { display: grid; grid-template-columns: max-content 1fr; gap: 2px 12px; margin: 0; font-size: 13px; }
 .fb-item dt { color: var(--muted); }

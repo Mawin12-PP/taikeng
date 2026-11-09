@@ -68,6 +68,37 @@ export async function listFeedback(limit = 300): Promise<FeedbackRecord[]> {
   return out
 }
 
+/* Owner review of a feedback item that Claude marked as fixed (src/lib/feedback-fixes.json). */
+export type Review = { state: 'approved' | 'rejected'; at: number }
+const REVIEW_HASH = 'll:feedback:review'
+const REVIEW_FILE = path.join(process.cwd(), '.data', 'feedback-review.json')
+
+function readReviewFile(): Record<string, Review> {
+  try { return JSON.parse(fs.readFileSync(REVIEW_FILE, 'utf8')) } catch { return {} }
+}
+
+export async function listReviews(): Promise<Record<string, Review>> {
+  if (!hasRedis()) return readReviewFile()
+  const flat = ((await redis(['HGETALL', REVIEW_HASH])) as string[]) ?? []
+  const out: Record<string, Review> = {}
+  for (let i = 0; i + 1 < flat.length; i += 2) { try { out[flat[i]] = JSON.parse(flat[i + 1]) } catch {} }
+  return out
+}
+
+/** state null clears the review (back to waiting for approval) */
+export async function setReview(id: string, state: Review['state'] | null): Promise<void> {
+  if (hasRedis()) {
+    if (state) await redis(['HSET', REVIEW_HASH, id, JSON.stringify({ state, at: Date.now() })])
+    else await redis(['HDEL', REVIEW_HASH, id])
+    return
+  }
+  const all = readReviewFile()
+  if (state) all[id] = { state, at: Date.now() }
+  else delete all[id]
+  fs.mkdirSync(path.dirname(REVIEW_FILE), { recursive: true })
+  fs.writeFileSync(REVIEW_FILE, JSON.stringify(all))
+}
+
 /** per-IP rate limit; Redis when available so it holds across serverless instances */
 const mem = new Map<string, number[]>()
 export async function feedbackRateLimited(who: string, max = 5, windowSec = 60): Promise<boolean> {
