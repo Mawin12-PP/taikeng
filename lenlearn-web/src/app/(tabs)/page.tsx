@@ -70,7 +70,7 @@ export default function Home() {
       <section aria-label="เกมที่เล่นล่าสุด">
         <div className="sec-h"><h2 className="h3">เล่นล่าสุด</h2><Link href="/games">ดูทุกเกม</Link></div>
         {recents.length === 0 ? (
-          <div className="card muted">ยังไม่มีเกมที่เล่น กด "เล่นเกม" เพื่อเริ่มได้เลย</div>
+          <div className="card muted">ยังไม่มีเกมที่เล่น กดปุ่มเล่นเกม เพื่อเริ่มได้เลย</div>
         ) : (
           <div className="recent-list">
             {recents.slice(0, 4).map(r => {
