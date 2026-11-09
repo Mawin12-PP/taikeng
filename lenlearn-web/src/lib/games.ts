@@ -17,8 +17,8 @@ const REGION_TH: Record<string, string> = {
   Asia: 'เอเชีย', Europe: 'ยุโรป', Africa: 'แอฟริกา', Americas: 'อเมริกา', Oceania: 'โอเชียเนีย', Antarctic: 'แอนตาร์กติกา',
 }
 const GENRE_TH: Record<string, string> = {
-  'thai-rock': 'ร็อกไทย', indy: 'อินดี้', 't-pop': 'T-Pop', isan: 'อีสาน', 'luk-thung': 'ลูกทุ่ง', lukthung: 'ลูกทุ่ง',
-  'phua-cheewit': 'เพื่อชีวิต', 'hip-hop': 'ฮิปฮอป', rock: 'ร็อก', 'k-pop': 'K-Pop', western: 'สากล',
+  'thai-rock': 'ร็อกไทย', indy: 'อินดี้', 't-pop': 'T-Pop', isan: 'ลูกทุ่ง/อีสาน', 'luk-thung': 'ลูกทุ่ง/อีสาน', lukthung: 'ลูกทุ่ง/อีสาน',
+  'phua-cheewit': 'เพื่อชีวิต', 'hip-hop': 'ฮิปฮอป', rock: 'ร็อก', 'luk-krung': 'ลูกกรุง', 'k-pop': 'K-Pop', western: 'สากล',
 }
 const H = (text: string): Hint => ({ text })
 

@@ -1,5 +1,5 @@
 'use client'
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { Icon } from '../Icon'
@@ -58,7 +58,10 @@ function StageView({ q, hint, progress, onPlay, onClip, onSolo }: { q: Question;
       <p className="stage-prompt">{s.prompt}</p>
       {showImage && !bad && s.reveal && <RevealStage key={s.image as string} src={s.image as string} mode={s.reveal.mode} seed={s.reveal.seed} boost={used.some(h => h.boost)} progress={progress} onBad={() => setBad(true)} />}
       {showImage && !bad && !s.reveal && (
-        <div className={'stage-img ' + (s.imageClass ?? 'photo') + (zoom ? ' zoomed' : '')}>
+        <div
+          className={'stage-img ' + (s.imageClass ?? 'photo') + (zoom ? ' zoomed' : '')}
+          style={(s.imageClass ?? 'photo') === 'photo' && !zoom ? ({ '--bg': 'url("' + s.image + '")' } as CSSProperties) : undefined}
+        >
           <img
             src={s.image}
             alt=""

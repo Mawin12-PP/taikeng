@@ -4,10 +4,10 @@ import { pick, shuffle } from './util'
 import { hasVoice, waitVoices } from './audio'
 
 const GENRE_TH: Record<string, string> = {
-  'thai-rock': 'ร็อกไทย', indy: 'อินดี้', 't-pop': 'T-Pop', isan: 'อีสาน', 'luk-thung': 'ลูกทุ่ง', lukthung: 'ลูกทุ่ง',
-  'phua-cheewit': 'เพื่อชีวิต', 'hip-hop': 'ฮิปฮอป', rock: 'ร็อก', 'k-pop': 'K-Pop', western: 'สากล',
+  'thai-rock': 'ร็อกไทย', indy: 'อินดี้', 't-pop': 'T-Pop', isan: 'ลูกทุ่ง/อีสาน', 'luk-thung': 'ลูกทุ่ง/อีสาน', lukthung: 'ลูกทุ่ง/อีสาน',
+  'phua-cheewit': 'เพื่อชีวิต', 'hip-hop': 'ฮิปฮอป', rock: 'ร็อก', 'luk-krung': 'ลูกกรุง', 'k-pop': 'K-Pop', western: 'สากล',
 }
-const GENRES = ['thai-rock', 'indy', 't-pop', 'isan', 'luk-thung', 'phua-cheewit', 'hip-hop', 'rock', 'k-pop', 'western']
+const GENRES = ['thai-rock', 'indy', 't-pop', 'lukthung', 'phua-cheewit', 'hip-hop', 'luk-krung', 'k-pop', 'western']
 const LANG_TH: Record<string, string> = { th: 'ไทย', en: 'อังกฤษ', kr: 'เกาหลี' }
 const KIND_TH: Record<string, string> = { band: 'วงดนตรี', solo: 'เดี่ยว', duo: 'คู่', group: 'กลุ่ม' }
 const VOCAL_TH: Record<string, string> = { 'male-vocal': 'เสียงชาย', 'female-vocal': 'เสียงหญิง', mixed: 'ชายหญิง' }
