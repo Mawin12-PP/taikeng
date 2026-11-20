@@ -56,6 +56,23 @@ def main():
     keys = {norm(r["artist"]) + "|" + norm(clean_title(r["title"])) for r in master}
     errs, warns = [], []
     seen_id, seen_key = set(), set()
+    url_status = {}
+    if "--check-urls" in sys.argv:
+        import concurrent.futures
+        urls_to_check = set()
+        for r in rows:
+            for f in ("audio_preview_url", "cover_image_url"):
+                u = r.get(f)
+                if u: urls_to_check.add(u)
+        print(f"Checking {len(urls_to_check)} unique URLs in parallel...")
+        with concurrent.futures.ThreadPoolExecutor(max_workers=40) as ex:
+            f_map = {ex.submit(head_ok, u): u for u in urls_to_check}
+            for fut in concurrent.futures.as_completed(f_map):
+                u = f_map[fut]
+                try:
+                    url_status[u] = fut.result()
+                except Exception:
+                    url_status[u] = False
     for r in rows:
         tid = r.get("track_id", "?")
         e = lambda m: errs.append(f"{tid} {r.get('artist')} - {r.get('title')}: {m}")  # noqa: E731
@@ -95,7 +112,7 @@ def main():
         if not tr and r.get("language") in ("th", "en"): warns.append(f"{tid}: translated_lyrics empty")
         if "--check-urls" in sys.argv:
             for f in ("audio_preview_url", "cover_image_url"):
-                if r.get(f) and not head_ok(r[f]): e(f"{f} not reachable")
+                if r.get(f) and not url_status.get(r[f], False): e(f"{f} not reachable")
     print(f"rows={len(rows)} errors={len(errs)} warnings={len(warns)}")
     for m in errs[:80]: print("ERROR", m)
     for m in warns[:20]: print("warn ", m)

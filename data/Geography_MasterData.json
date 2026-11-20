@@ -2603,7 +2603,7 @@
       "clue": "วัดคู่บ้านคู่เมืองในพระบรมมหาราชวัง ประดิษฐานพระแก้วมรกต ไม่มีพระสงฆ์จำพรรษา"
     },
     "media_urls": {
-      "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/Wat_Phra_Kaew_Bangkok.jpg/800px-Wat_Phra_Kaew_Bangkok.jpg"
+      "photo": "/img/fix/landmark/TLM_001_TEMPLEOFTH.jpg"
     },
     "tags": [
       "thai-landmark",
@@ -2629,33 +2629,7 @@
       "clue": "พระปรางค์ริมแม่น้ำเจ้าพระยา ประดับด้วยกระเบื้องเคลือบและถ้วยชามเบญจรงค์โบราณ"
     },
     "media_urls": {
-      "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/13/Wat_Arun_Bangkok_Sunset.jpg/800px-Wat_Arun_Bangkok_Sunset.jpg"
-    },
-    "tags": [
-      "thai-landmark",
-      "landmark",
-      "tourism",
-      "ภาคกลาง",
-      "mode-radar",
-      "mode-landmark"
-    ]
-  },
-  {
-    "type": "thai_landmark",
-    "code": "TLM_003_WATPHORECL",
-    "name_th": "วัดพระเชตุพนวิมลมังคลาราม (วัดโพธิ์)",
-    "name_en": "Wat Pho (Reclining Buddha)",
-    "region": "กรุงเทพมหานคร",
-    "latitude": 13.7465,
-    "longitude": 100.4933,
-    "adjacent_to": [
-      "กรุงเทพมหานคร"
-    ],
-    "hints": {
-      "clue": "พระนอนองค์ใหญ่ปิดทองอร่าม ต้นกำเนิดการนวดแผนไทยและมหาวิทยาลัยแห่งแรกของประเทศ"
-    },
-    "media_urls": {
-      "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/Wat_Pho_Reclining_Buddha.jpg/800px-Wat_Pho_Reclining_Buddha.jpg"
+      "photo": "/img/fix/landmark/TLM_002_WATARUNTEM.jpg"
     },
     "tags": [
       "thai-landmark",
@@ -2681,7 +2655,7 @@
       "clue": "สถาปัตยกรรมไม้สีแดงชาดใจกลางพระนคร โบราณสถานประกอบพิธีโล้ชิงช้าในศาสนาพราหมณ์-ฮินดู"
     },
     "media_urls": {
-      "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fa/Giant_Swing_Bangkok.jpg/800px-Giant_Swing_Bangkok.jpg"
+      "photo": "/img/fix/landmark/TLM_004_THEGIANTSW.jpg"
     },
     "tags": [
       "thai-landmark",
@@ -2707,39 +2681,13 @@
       "clue": "เจดีย์สีทองอร่ามบนภูเขาจำลองใจกลางพระนคร มีบันไดเวียน 344 ขั้น ชมวิว 360 องศา"
     },
     "media_urls": {
-      "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/Wat_Saket_Golden_Mount.jpg/800px-Wat_Saket_Golden_Mount.jpg"
+      "photo": "/img/fix/landmark/TLM_005_GOLDENMOUN.jpg"
     },
     "tags": [
       "thai-landmark",
       "landmark",
       "tourism",
       "ภาคกลาง",
-      "mode-radar",
-      "mode-landmark"
-    ]
-  },
-  {
-    "type": "thai_landmark",
-    "code": "TLM_006_DOIINTHANO",
-    "name_th": "อุทยานแห่งชาติดอยอินทนนท์",
-    "name_en": "Doi Inthanon National Park",
-    "region": "เชียงใหม่",
-    "latitude": 18.5888,
-    "longitude": 98.487,
-    "adjacent_to": [
-      "เชียงใหม่"
-    ],
-    "hints": {
-      "clue": "จุดสูงสุดแดนสยาม ยอดเขาสูง 2,565 เมตร มีพระมหาธาตุนภเมทนีดลและนภพลภูมิสิริ"
-    },
-    "media_urls": {
-      "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Doi_Inthanon_Peak.jpg/800px-Doi_Inthanon_Peak.jpg"
-    },
-    "tags": [
-      "thai-landmark",
-      "landmark",
-      "tourism",
-      "ภาคเหนือ",
       "mode-radar",
       "mode-landmark"
     ]
@@ -2759,7 +2707,7 @@
       "clue": "เจดีย์สีทองอร่ามศักดิ์สิทธิ์คู่เมืองเชียงใหม่ มีบันไดนาค 306 ขั้นทอดขึ้นสู่ยอดดอย"
     },
     "media_urls": {
-      "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/Wat_Phra_That_Doi_Suthep_Golden_Chedi.jpg/800px-Wat_Phra_That_Doi_Suthep_Golden_Chedi.jpg"
+      "photo": "/img/fix/landmark/TLM_007_WATPHRATHA.jpg"
     },
     "tags": [
       "thai-landmark",
@@ -2785,59 +2733,7 @@
       "clue": "กำแพงเมืองโบราณก่อด้วยอิฐสีส้ม จุดนัดพบยอดฮิตของนักท่องเที่ยวและจุดเริ่มถนนคนเดินวันอาทิตย์"
     },
     "media_urls": {
-      "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/Tha_Phae_Gate_Chiang_Mai.jpg/800px-Tha_Phae_Gate_Chiang_Mai.jpg"
-    },
-    "tags": [
-      "thai-landmark",
-      "landmark",
-      "tourism",
-      "ภาคเหนือ",
-      "mode-radar",
-      "mode-landmark"
-    ]
-  },
-  {
-    "type": "thai_landmark",
-    "code": "TLM_009_DOIANGKHAN",
-    "name_th": "ดอยอ่างขาง",
-    "name_en": "Doi Ang Khang",
-    "region": "เชียงใหม่",
-    "latitude": 19.8997,
-    "longitude": 99.0436,
-    "adjacent_to": [
-      "เชียงใหม่"
-    ],
-    "hints": {
-      "clue": "สถานีเกษตรหลวงแห่งแรกในไทย ชมซากุระเมืองไทยและสวนดอกไม้เมืองหนาวท่ามกลางหุบเขา"
-    },
-    "media_urls": {
-      "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Doi_Ang_Khang_Garden.jpg/800px-Doi_Ang_Khang_Garden.jpg"
-    },
-    "tags": [
-      "thai-landmark",
-      "landmark",
-      "tourism",
-      "ภาคเหนือ",
-      "mode-radar",
-      "mode-landmark"
-    ]
-  },
-  {
-    "type": "thai_landmark",
-    "code": "TLM_010_PHACHORCAN",
-    "name_th": "ผาช่อ (แกรนด์แคนยอนเมืองไทย)",
-    "name_en": "Pha Chor Canyon",
-    "region": "เชียงใหม่",
-    "latitude": 18.5186,
-    "longitude": 98.7428,
-    "adjacent_to": [
-      "เชียงใหม่"
-    ],
-    "hints": {
-      "clue": "ปรากฏการณ์ประติมากรรมเสาดินและหน้าผาหินตะกอนเปลี่ยนทางน้ำ สูงกว่า 30 เมตร"
-    },
-    "media_urls": {
-      "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Pha_Chor_Chiang_Mai.jpg/800px-Pha_Chor_Chiang_Mai.jpg"
+      "photo": "/img/fix/landmark/TLM_008_THAPHAEGAT.jpg"
     },
     "tags": [
       "thai-landmark",
@@ -2863,7 +2759,7 @@
       "clue": "พระบรมราชานุสาวรีย์ของพญามังราย พญางำเมือง และพ่อขุนรามคำแหง ผู้ร่วมสร้างเวียงเชียงใหม่"
     },
     "media_urls": {
-      "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Three_Kings_Monument_Chiang_Mai.jpg/800px-Three_Kings_Monument_Chiang_Mai.jpg"
+      "photo": "/img/fix/landmark/TLM_011_THREEKINGS.jpg"
     },
     "tags": [
       "thai-landmark",
@@ -2889,111 +2785,7 @@
       "clue": "พุทธศิลป์สีขาวบริสุทธิ์ประดับกระจกเงา ผลงานชิ้นเอกของอาจารย์เฉลิมชัย โฆษิตพิพัฒน์"
     },
     "media_urls": {
-      "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Wat_Rong_Khun_White_Temple_Chiang_Rai.jpg/800px-Wat_Rong_Khun_White_Temple_Chiang_Rai.jpg"
-    },
-    "tags": [
-      "thai-landmark",
-      "landmark",
-      "tourism",
-      "ภาคเหนือ",
-      "mode-radar",
-      "mode-landmark"
-    ]
-  },
-  {
-    "type": "thai_landmark",
-    "code": "TLM_013_PHUCHIFA",
-    "name_th": "ภูชี้ฟ้า",
-    "name_en": "Phu Chi Fa",
-    "region": "เชียงราย",
-    "latitude": 19.8517,
-    "longitude": 100.4533,
-    "adjacent_to": [
-      "เชียงราย"
-    ],
-    "hints": {
-      "clue": "หน้าผาปลายแหลมชี้ขึ้นสู่ท้องฟ้า จุดชมทะเลหมอกและพระอาทิตย์ขึ้นเหนือชายแดนไทย-ลาว"
-    },
-    "media_urls": {
-      "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/Phu_Chi_Fa_Sunset.jpg/800px-Phu_Chi_Fa_Sunset.jpg"
-    },
-    "tags": [
-      "thai-landmark",
-      "landmark",
-      "tourism",
-      "ภาคเหนือ",
-      "mode-radar",
-      "mode-landmark"
-    ]
-  },
-  {
-    "type": "thai_landmark",
-    "code": "TLM_014_DOIPHATANG",
-    "name_th": "ดอยผาตั้ง",
-    "name_en": "Doi Pha Tang",
-    "region": "เชียงราย",
-    "latitude": 19.9322,
-    "longitude": 100.5167,
-    "adjacent_to": [
-      "เชียงราย"
-    ],
-    "hints": {
-      "clue": "จุดชมวิวแม่น้ำโขงสองฝั่งไทย-ลาว มีช่องเขาขาดและผาบ่องเป็นแลนด์มาร์กสำคัญ"
-    },
-    "media_urls": {
-      "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Doi_Pha_Tang_Chiang_Rai.jpg/800px-Doi_Pha_Tang_Chiang_Rai.jpg"
-    },
-    "tags": [
-      "thai-landmark",
-      "landmark",
-      "tourism",
-      "ภาคเหนือ",
-      "mode-radar",
-      "mode-landmark"
-    ]
-  },
-  {
-    "type": "thai_landmark",
-    "code": "TLM_015_GOLDENTRIA",
-    "name_th": "สามเหลี่ยมทองคำ",
-    "name_en": "Golden Triangle",
-    "region": "เชียงราย",
-    "latitude": 20.3533,
-    "longitude": 100.0828,
-    "adjacent_to": [
-      "เชียงราย"
-    ],
-    "hints": {
-      "clue": "จุดบรรจบของพรมแดน 3 ประเทศ ได้แก่ ไทย ลาว เมียนมา ณ สบรวก ริมแม่น้ำโขง"
-    },
-    "media_urls": {
-      "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/Golden_Triangle_Thailand.jpg/800px-Golden_Triangle_Thailand.jpg"
-    },
-    "tags": [
-      "thai-landmark",
-      "landmark",
-      "tourism",
-      "ภาคเหนือ",
-      "mode-radar",
-      "mode-landmark"
-    ]
-  },
-  {
-    "type": "thai_landmark",
-    "code": "TLM_016_THAMLUANGN",
-    "name_th": "ถ้ำหลวง-ขุนน้ำนางนอน",
-    "name_en": "Tham Luang Nang Non",
-    "region": "เชียงราย",
-    "latitude": 20.3814,
-    "longitude": 99.8678,
-    "adjacent_to": [
-      "เชียงราย"
-    ],
-    "hints": {
-      "clue": "ถ้ำหินปูนยาวใต้เทือกเขาดอยนางนอน สถานที่ปฏิบัติการกู้ภัยระดับโลก 13 ชีวิตทีมหมูป่า"
-    },
-    "media_urls": {
-      "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Tham_Luang_Cave_Entrance.jpg/800px-Tham_Luang_Cave_Entrance.jpg"
+      "photo": "/img/fix/landmark/TLM_012_WATRONGKHU.jpg"
     },
     "tags": [
       "thai-landmark",
@@ -3019,111 +2811,7 @@
       "clue": "อ่างเก็บน้ำท่ามกลางป่าสนทิวเขาสลับซับซ้อน ไอหมอกลอยเหนือน้ำ ได้รับฉายาสวิตเซอร์แลนด์เมืองไทย"
     },
     "media_urls": {
-      "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Pang_Ung_Lake_Mae_Hong_Son.jpg/800px-Pang_Ung_Lake_Mae_Hong_Son.jpg"
-    },
-    "tags": [
-      "thai-landmark",
-      "landmark",
-      "tourism",
-      "ภาคเหนือ",
-      "mode-radar",
-      "mode-landmark"
-    ]
-  },
-  {
-    "type": "thai_landmark",
-    "code": "TLM_018_SUTONGPAEB",
-    "name_th": "สะพานซูตองเป้",
-    "name_en": "Su Tong Pae Bridge",
-    "region": "แม่ฮ่องสอน",
-    "latitude": 19.3878,
-    "longitude": 97.9256,
-    "adjacent_to": [
-      "แม่ฮ่องสอน"
-    ],
-    "hints": {
-      "clue": "สะพานไม้ไผ่ที่ยาวที่สุดในประเทศไทย ทอดยาวข้ามทุ่งนาเขียวขจีเชื่อมวัดกู่คำ ความหมายคือ อธิษฐานสำเร็จสัมฤทธิ์ผล"
-    },
-    "media_urls": {
-      "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/Su_Tong_Pae_Bamboo_Bridge.jpg/800px-Su_Tong_Pae_Bamboo_Bridge.jpg"
-    },
-    "tags": [
-      "thai-landmark",
-      "landmark",
-      "tourism",
-      "ภาคเหนือ",
-      "mode-radar",
-      "mode-landmark"
-    ]
-  },
-  {
-    "type": "thai_landmark",
-    "code": "TLM_019_KWANPHAYAO",
-    "name_th": "กว๊านพะเยา",
-    "name_en": "Kwan Phayao Lake",
-    "region": "พะเยา",
-    "latitude": 19.1667,
-    "longitude": 99.8833,
-    "adjacent_to": [
-      "พะเยา"
-    ],
-    "hints": {
-      "clue": "ทะเลสาบน้ำจืดรูปพระจันทร์เสี้ยวที่ใหญ่ที่สุดในภาคเหนือ มีวัดติโลกอารามจมอยู่ใต้น้ำใจกลางกว๊าน"
-    },
-    "media_urls": {
-      "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Kwan_Phayao_Sunset.jpg/800px-Kwan_Phayao_Sunset.jpg"
-    },
-    "tags": [
-      "thai-landmark",
-      "landmark",
-      "tourism",
-      "ภาคเหนือ",
-      "mode-radar",
-      "mode-landmark"
-    ]
-  },
-  {
-    "type": "thai_landmark",
-    "code": "TLM_020_WATPHRASIR",
-    "name_th": "วัดพระศรีรัตนมหาธาตุวรมหาวิหาร (วัดใหญ่)",
-    "name_en": "Wat Phra Si Rattana Mahathat (Phitsanulok)",
-    "region": "พิษณุโลก",
-    "latitude": 16.8239,
-    "longitude": 100.2619,
-    "adjacent_to": [
-      "พิษณุโลก"
-    ],
-    "hints": {
-      "clue": "พระอารามหลวงริมแม่น้ำน่าน ประดิษฐานพระพุทธชินราช พระพุทธรูปที่ได้รับการยกย่องว่างดงามที่สุดในสยาม"
-    },
-    "media_urls": {
-      "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/Phra_Phuttha_Chinnarat.jpg/800px-Phra_Phuttha_Chinnarat.jpg"
-    },
-    "tags": [
-      "thai-landmark",
-      "landmark",
-      "tourism",
-      "ภาคเหนือ",
-      "mode-radar",
-      "mode-landmark"
-    ]
-  },
-  {
-    "type": "thai_landmark",
-    "code": "TLM_021_SUKHOTHAIH",
-    "name_th": "อุทยานประวัติศาสตร์สุโขทัย (วัดมหาธาตุ)",
-    "name_en": "Sukhothai Historical Park (Wat Mahathat)",
-    "region": "สุโขทัย",
-    "latitude": 17.0186,
-    "longitude": 99.7039,
-    "adjacent_to": [
-      "สุโขทัย"
-    ],
-    "hints": {
-      "clue": "มรดกโลกเมืองหลวงแห่งแรกของไทย เจดีย์ทรงพุ่มข้าวบิณฑ์และพระศากยมุนี"
-    },
-    "media_urls": {
-      "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/Wat_Mahathat_Sukhothai.jpg/800px-Wat_Mahathat_Sukhothai.jpg"
+      "photo": "/img/fix/landmark/TLM_017_PANGUNGMAE.jpg"
     },
     "tags": [
       "thai-landmark",
@@ -3149,7 +2837,7 @@
       "clue": "น้ำตกภูเขาหินปูนขนาดมหึมาที่ใหญ่และสูงที่สุดในประเทศไทย ซ่อนตัวอยู่ในเขตรักษาพันธุ์สัตว์ป่าอุ้มผาง"
     },
     "media_urls": {
-      "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/Thi_Lo_Su_Waterfall_Tak.jpg/800px-Thi_Lo_Su_Waterfall_Tak.jpg"
+      "photo": "/img/fix/landmark/TLM_022_THILOSUWAT.jpg"
     },
     "tags": [
       "thai-landmark",
@@ -3175,33 +2863,7 @@
       "clue": "ภูเขารูปใบบัวคว่ำ ยอดตัดราบบนยอดเขา มีผาหล่มสักจุดถ่ายรูปยอดสนริมหน้าผาชื่อดัง"
     },
     "media_urls": {
-      "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Pha_Lom_Sak_Phu_Kradueng.jpg/800px-Pha_Lom_Sak_Phu_Kradueng.jpg"
-    },
-    "tags": [
-      "thai-landmark",
-      "landmark",
-      "tourism",
-      "ภาคตะวันออกเฉียงเหนือ",
-      "mode-radar",
-      "mode-landmark"
-    ]
-  },
-  {
-    "type": "thai_landmark",
-    "code": "TLM_024_PHUTHAPBOE",
-    "name_th": "ภูทับเบิก",
-    "name_en": "Phu Thap Boek",
-    "region": "เพชรบูรณ์",
-    "latitude": 16.9036,
-    "longitude": 101.1042,
-    "adjacent_to": [
-      "เพชรบูรณ์"
-    ],
-    "hints": {
-      "clue": "ยอดเขาสูงที่สุดในเพชรบูรณ์ แหล่งปลูกกะหล่ำปลีที่ใหญ่ที่สุดในโลก และจุดชมทะเลหมอกสุดอลังการ"
-    },
-    "media_urls": {
-      "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/Phu_Thap_Boek_Cabbage_Fields.jpg/800px-Phu_Thap_Boek_Cabbage_Fields.jpg"
+      "photo": "/img/fix/landmark/TLM_023_PHUKRADUEN.jpg"
     },
     "tags": [
       "thai-landmark",
@@ -3227,7 +2889,7 @@
       "clue": "พระพุทธเจ้า 5 พระองค์สีขาวบริสุทธิ์ซ้อนเรียงกัน และเจดีย์ประดับด้วยถ้วยกระเบื้องและหินสีบนยอดดอยเขาค้อ"
     },
     "media_urls": {
-      "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Wat_Pha_Sorn_Kaew_Phetchabun.jpg/800px-Wat_Pha_Sorn_Kaew_Phetchabun.jpg"
+      "photo": "/img/fix/landmark/TLM_025_WATPHRATHA.jpg"
     },
     "tags": [
       "thai-landmark",
@@ -3253,7 +2915,7 @@
       "clue": "เทวสถานขอมโบราณสร้างบนปากปล่องภูเขาไฟที่ดับแล้ว มีปรากฏการณ์แสงอาทิตย์ส่องลอด 15 ช่องประตู"
     },
     "media_urls": {
-      "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/Phanom_Rung_Historical_Park_Buriram.jpg/800px-Phanom_Rung_Historical_Park_Buriram.jpg"
+      "photo": "/img/fix/landmark/TLM_026_PHANOMRUNG.jpg"
     },
     "tags": [
       "thai-landmark",
@@ -3279,85 +2941,7 @@
       "clue": "ปราสาทหินทรายพุทธศาสนานิกายมหายานที่ใหญ่ที่สุดในประเทศไทย ต้นแบบสถาปัตยกรรมของนครวัด"
     },
     "media_urls": {
-      "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Prasat_Hin_Phimai_Nakhon_Ratchasima.jpg/800px-Prasat_Hin_Phimai_Nakhon_Ratchasima.jpg"
-    },
-    "tags": [
-      "thai-landmark",
-      "landmark",
-      "tourism",
-      "ภาคตะวันออกเฉียงเหนือ",
-      "mode-radar",
-      "mode-landmark"
-    ]
-  },
-  {
-    "type": "thai_landmark",
-    "code": "TLM_028_KHAOYAINAT",
-    "name_th": "อุทยานแห่งชาติเขาใหญ่",
-    "name_en": "Khao Yai National Park",
-    "region": "นครราชสีมา",
-    "latitude": 14.4392,
-    "longitude": 101.3722,
-    "adjacent_to": [
-      "นครราชสีมา"
-    ],
-    "hints": {
-      "clue": "อุทยานแห่งชาติแห่งแรกของประเทศไทย มรดกโลกดงพญาเย็น-เขาใหญ่ แหล่งส่องสัตว์และน้ำตกเหวนรก"
-    },
-    "media_urls": {
-      "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/Haew_Narok_Waterfall_Khao_Yai.jpg/800px-Haew_Narok_Waterfall_Khao_Yai.jpg"
-    },
-    "tags": [
-      "thai-landmark",
-      "landmark",
-      "tourism",
-      "ภาคตะวันออกเฉียงเหนือ",
-      "mode-radar",
-      "mode-landmark"
-    ]
-  },
-  {
-    "type": "thai_landmark",
-    "code": "TLM_029_REDLOTUSSE",
-    "name_th": "ทะเลบัวแดง หนองหานกุมภวาปี",
-    "name_en": "Red Lotus Sea (Nong Han Kumphawapi)",
-    "region": "อุดรธานี",
-    "latitude": 17.2189,
-    "longitude": 103.0375,
-    "adjacent_to": [
-      "อุดรธานี"
-    ],
-    "hints": {
-      "clue": "บึงน้ำธรรมชาติขนาดใหญ่ที่มีดอกบัวแดงบานสะพรั่งเต็มผืนน้ำนับหมื่นไร่ ยามเช้าตรู่ของฤดูหนาว"
-    },
-    "media_urls": {
-      "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b2/Red_Lotus_Lake_Udon_Thani.jpg/800px-Red_Lotus_Lake_Udon_Thani.jpg"
-    },
-    "tags": [
-      "thai-landmark",
-      "landmark",
-      "tourism",
-      "ภาคตะวันออกเฉียงเหนือ",
-      "mode-radar",
-      "mode-landmark"
-    ]
-  },
-  {
-    "type": "thai_landmark",
-    "code": "TLM_030_KHAMCHANOD",
-    "name_th": "คำชะโนด (วังนาคินทร์)",
-    "name_en": "Kham Chanod",
-    "region": "อุดรธานี",
-    "latitude": 17.7436,
-    "longitude": 103.3592,
-    "adjacent_to": [
-      "อุดรธานี"
-    ],
-    "hints": {
-      "clue": "เกาะลอยน้ำกลางป่าต้นชะโนด ดินแดนศักดิ์สิทธิ์ตามตำนานพญานาคราชปู่ศรีสุทโธและย่าศรีปทุมมา"
-    },
-    "media_urls": {
-      "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Kham_Chanod_Forest.jpg/800px-Kham_Chanod_Forest.jpg"
+      "photo": "/img/fix/landmark/TLM_027_PHIMAIHIST.jpg"
     },
     "tags": [
       "thai-landmark",
@@ -3383,7 +2967,7 @@
       "clue": "พระธาตุคู่บ้านคู่เมืองสองฝั่งโขง รูปทรงสี่เหลี่ยมสูงสง่า ปิดทองคำเปลวอร่าม ประดิษฐานพระอุรังคธาตุ"
     },
     "media_urls": {
-      "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/Wat_Phra_That_Phanom_Nakhon_Phanom.jpg/800px-Wat_Phra_That_Phanom_Nakhon_Phanom.jpg"
+      "photo": "/img/fix/landmark/TLM_031_WATPHRATHA.jpg"
     },
     "tags": [
       "thai-landmark",
@@ -3409,7 +2993,7 @@
       "clue": "แก่งหินใต้ลำน้ำโขงที่ถูกกระแสน้ำกัดเซาะจนเกิดเป็นหลุมโบกมากกว่า 3,000 แอ่ง โผล่พ้นน้ำช่วงฤดูแล้ง"
     },
     "media_urls": {
-      "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Sam_Phan_Bok_Ubon_Ratchathani.jpg/800px-Sam_Phan_Bok_Ubon_Ratchathani.jpg"
+      "photo": "/img/fix/landmark/TLM_032_SAMPHANBOK.jpg"
     },
     "tags": [
       "thai-landmark",
@@ -3435,7 +3019,7 @@
       "clue": "ภาพเขียนสีก่อนประวัติศาสตร์อายุราวกว่า 3,000 ปี บนหน้าผาหินทรายริมแม่น้ำโขง จุดเห็นพระอาทิตย์ขึ้นก่อนใครในสยาม"
     },
     "media_urls": {
-      "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/Pha_Taem_Cliff_Painting.jpg/800px-Pha_Taem_Cliff_Painting.jpg"
+      "photo": "/img/fix/landmark/TLM_033_PHATAEMNAT.jpg"
     },
     "tags": [
       "thai-landmark",
@@ -3461,7 +3045,7 @@
       "clue": "หอคอยชมเมืองรูปทรงเครื่องดนตรีพื้นบ้านอีสาน (โหวด) สูง 101 เมตร มีสะพานกระจกสกายวอล์ค"
     },
     "media_urls": {
-      "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/Roi_Et_Tower_Ho_Vot.jpg/800px-Roi_Et_Tower_Ho_Vot.jpg"
+      "photo": "/img/fix/landmark/TLM_034_ROIETTOWER.jpg"
     },
     "tags": [
       "thai-landmark",
@@ -3487,7 +3071,7 @@
       "clue": "พระเจดีย์ทรงระฆังคว่ำสีทองอร่ามที่สูงและใหญ่ที่สุดในประเทศไทย สัญลักษณ์ของจังหวัดนครปฐม"
     },
     "media_urls": {
-      "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Phra_Pathommachedi_Nakhon_Pathom.jpg/800px-Phra_Pathommachedi_Nakhon_Pathom.jpg"
+      "photo": "/img/fix/landmark/TLM_035_PHRAPATHOM.jpg"
     },
     "tags": [
       "thai-landmark",
@@ -3513,59 +3097,7 @@
       "clue": "พระปรางค์ประธานทรงขอมโบราณริมแม่น้ำเจ้าพระยา สถานที่ถ่ายทำละครบุพเพสันนิวาส"
     },
     "media_urls": {
-      "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Wat_Chaiwatthanaram_Ayutthaya.jpg/800px-Wat_Chaiwatthanaram_Ayutthaya.jpg"
-    },
-    "tags": [
-      "thai-landmark",
-      "landmark",
-      "tourism",
-      "ภาคกลาง",
-      "mode-radar",
-      "mode-landmark"
-    ]
-  },
-  {
-    "type": "thai_landmark",
-    "code": "TLM_037_WATMAHATHA",
-    "name_th": "วัดมหาธาตุ (เศียรพระในรากโพธิ์)",
-    "name_en": "Wat Mahathat (Buddha Head in Tree Roots)",
-    "region": "พระนครศรีอยุธยา",
-    "latitude": 14.3569,
-    "longitude": 100.5675,
-    "adjacent_to": [
-      "พระนครศรีอยุธยา"
-    ],
-    "hints": {
-      "clue": "เศียรพระพุทธรูปหินทรายที่ถูกรากต้นโพธิ์โอบอุ้มไว้อย่างน่าอัศจรรย์ หนึ่งในภาพจำระดับโลกของไทย"
-    },
-    "media_urls": {
-      "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Buddha_head_in_tree_roots_Wat_Mahathat_Ayutthaya.jpg/800px-Buddha_head_in_tree_roots_Wat_Mahathat_Ayutthaya.jpg"
-    },
-    "tags": [
-      "thai-landmark",
-      "landmark",
-      "tourism",
-      "ภาคกลาง",
-      "mode-radar",
-      "mode-landmark"
-    ]
-  },
-  {
-    "type": "thai_landmark",
-    "code": "TLM_038_BANGPAINRO",
-    "name_th": "พระราชวังบางปะอิน",
-    "name_en": "Bang Pa-In Royal Palace",
-    "region": "พระนครศรีอยุธยา",
-    "latitude": 14.2322,
-    "longitude": 100.5786,
-    "adjacent_to": [
-      "พระนครศรีอยุธยา"
-    ],
-    "hints": {
-      "clue": "พระราชวังฤดูร้อนผสมผสานสถาปัตยกรรมไทย จีน และยุโรป มีพระที่นั่งไอศวรรย์ทิพยอาสน์กลางสระน้ำ"
-    },
-    "media_urls": {
-      "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/Aisawan_Dhiphya-Asana_Pavilion_Bang_Pa-In.jpg/800px-Aisawan_Dhiphya-Asana_Pavilion_Bang_Pa-In.jpg"
+      "photo": "/img/fix/landmark/TLM_036_WATCHAIWAT.jpg"
     },
     "tags": [
       "thai-landmark",
@@ -3591,7 +3123,7 @@
       "clue": "ตลาดน้ำที่เก่าแก่และมีชื่อเสียงที่สุดในไทย พ่อค้าแม่ค้าพายเรือขายผลไม้และอาหารในคลองซอย"
     },
     "media_urls": {
-      "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Damnoen_Saduak_Floating_Market_Ratchaburi.jpg/800px-Damnoen_Saduak_Floating_Market_Ratchaburi.jpg"
+      "photo": "/img/fix/landmark/TLM_039_DAMNOENSAD.jpg"
     },
     "tags": [
       "thai-landmark",
@@ -3617,33 +3149,7 @@
       "clue": "สะพานประวัติศาสตร์สงครามโลกครั้งที่ 2 อนุสรณ์สถานทางรถไฟสายมรณะข้ามแม่น้ำแควใหญ่"
     },
     "media_urls": {
-      "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/Bridge_Over_The_River_Kwai_Kanchanaburi.jpg/800px-Bridge_Over_The_River_Kwai_Kanchanaburi.jpg"
-    },
-    "tags": [
-      "thai-landmark",
-      "landmark",
-      "tourism",
-      "ภาคตะวันตก",
-      "mode-radar",
-      "mode-landmark"
-    ]
-  },
-  {
-    "type": "thai_landmark",
-    "code": "TLM_041_MONBRIDGES",
-    "name_th": "สะพานมอญ (สะพานอุตตมานุสรณ์) สังขละบุรี",
-    "name_en": "Mon Bridge (Sangkhlaburi)",
-    "region": "กาญจนบุรี",
-    "latitude": 15.1433,
-    "longitude": 98.4497,
-    "adjacent_to": [
-      "กาญจนบุรี"
-    ],
-    "hints": {
-      "clue": "สะพานไม้ที่ยาวที่สุดในประเทศไทยและยาวเป็นอันดับ 2 ของโลก ข้ามแม่น้ำซองกาเลียสู่หมู่บ้านมอญ"
-    },
-    "media_urls": {
-      "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/Mon_Bridge_Sangkhlaburi_Kanchanaburi.jpg/800px-Mon_Bridge_Sangkhlaburi_Kanchanaburi.jpg"
+      "photo": "/img/fix/landmark/TLM_040_BRIDGEOVER.jpg"
     },
     "tags": [
       "thai-landmark",
@@ -3669,7 +3175,7 @@
       "clue": "น้ำตกหินปูน 7 ชั้น น้ำใสสีเขียวมรกต ชั้นบนสุดมีรูปร่างคล้ายเศียรช้างเอราวัณ 3 เศียร"
     },
     "media_urls": {
-      "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Erawan_Waterfall_Kanchanaburi.jpg/800px-Erawan_Waterfall_Kanchanaburi.jpg"
+      "photo": "/img/fix/landmark/TLM_042_ERAWANWATE.jpg"
     },
     "tags": [
       "thai-landmark",
@@ -3695,39 +3201,13 @@
       "clue": "พลับพลาจตุรมุขสร้างในสมัย ร.5 ซ่อนตัวอยู่ในโถงถ้ำที่มีลำแสงตะวันส่องลอดเพดานถ้ำลงมา"
     },
     "media_urls": {
-      "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Phraya_Nakhon_Cave_Kuha_Karuhas_Pavilion.jpg/800px-Phraya_Nakhon_Cave_Kuha_Karuhas_Pavilion.jpg"
+      "photo": "/img/fix/landmark/TLM_043_PHRAYANAKH.jpg"
     },
     "tags": [
       "thai-landmark",
       "landmark",
       "tourism",
       "ภาคตะวันตก",
-      "mode-radar",
-      "mode-landmark"
-    ]
-  },
-  {
-    "type": "thai_landmark",
-    "code": "TLM_044_SANCTUARYO",
-    "name_th": "ปราสาทสัจธรรม",
-    "name_en": "Sanctuary of Truth",
-    "region": "ชลบุรี",
-    "latitude": 12.9728,
-    "longitude": 100.8892,
-    "adjacent_to": [
-      "ชลบุรี"
-    ],
-    "hints": {
-      "clue": "ปราสาทไม้แกะสลักทั้งหลังที่ใหญ่ที่สุดในโลก ติดริมทะเลพัทยา สร้างโดยไม่ใช้ตะปูโลหะแม้แต่ตัวเดียว"
-    },
-    "media_urls": {
-      "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Sanctuary_of_Truth_Pattaya.jpg/800px-Sanctuary_of_Truth_Pattaya.jpg"
-    },
-    "tags": [
-      "thai-landmark",
-      "landmark",
-      "tourism",
-      "ภาคตะวันออก",
       "mode-radar",
       "mode-landmark"
     ]
@@ -3747,7 +3227,7 @@
       "clue": "สวนพฤกษศาสตร์ระดับโลก มีสวนฝรั่งเศส หุบเขาไดโนเสาร์จำลอง และคอลเลกชันพันธุ์ไม้เขตร้อน"
     },
     "media_urls": {
-      "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Nong_Nooch_Garden_Pattaya.jpg/800px-Nong_Nooch_Garden_Pattaya.jpg"
+      "photo": "/img/fix/landmark/TLM_045_NONGNOOCHT.jpg"
     },
     "tags": [
       "thai-landmark",
@@ -3773,111 +3253,7 @@
       "clue": "พระพุทธรูปแกะสลักลายเส้นเลเซอร์ฝังทองคำบนหน้าผาหินปูนที่ใหญ่ที่สุดในโลก"
     },
     "media_urls": {
-      "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/Khao_Chi_Chan_Buddha_Laser.jpg/800px-Khao_Chi_Chan_Buddha_Laser.jpg"
-    },
-    "tags": [
-      "thai-landmark",
-      "landmark",
-      "tourism",
-      "ภาคตะวันออก",
-      "mode-radar",
-      "mode-landmark"
-    ]
-  },
-  {
-    "type": "thai_landmark",
-    "code": "TLM_047_WATSAMANRA",
-    "name_th": "วัดสมานรัตนาราม",
-    "name_en": "Wat Saman Rattanaram",
-    "region": "ฉะเชิงเทรา",
-    "latitude": 13.7019,
-    "longitude": 101.1411,
-    "adjacent_to": [
-      "ฉะเชิงเทรา"
-    ],
-    "hints": {
-      "clue": "วัดริมแม่น้ำบางปะกง ประดิษฐานพระพิฆเนศปางนอนเสวยสุขสีชมพูองค์ใหญ่ที่สุดในประเทศไทย"
-    },
-    "media_urls": {
-      "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/Ganesha_Wat_Saman_Rattanaram.jpg/800px-Ganesha_Wat_Saman_Rattanaram.jpg"
-    },
-    "tags": [
-      "thai-landmark",
-      "landmark",
-      "tourism",
-      "ภาคตะวันออก",
-      "mode-radar",
-      "mode-landmark"
-    ]
-  },
-  {
-    "type": "thai_landmark",
-    "code": "TLM_048_KHAOKHITCH",
-    "name_th": "เขาคิชฌกูฏ",
-    "name_en": "Khao Khitchakut (Footprint of the Buddha)",
-    "region": "จันทบุรี",
-    "latitude": 12.7917,
-    "longitude": 102.1639,
-    "adjacent_to": [
-      "จันทบุรี"
-    ],
-    "hints": {
-      "clue": "รอยพระพุทธบาทพลวงบนยอดเขาสูง มีหินลูกบาตรก้อนยักษ์ริมหน้าผา เปิดให้ขึ้นนมัสการปีละครั้ง"
-    },
-    "media_urls": {
-      "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Khao_Khitchakut_Rock.jpg/800px-Khao_Khitchakut_Rock.jpg"
-    },
-    "tags": [
-      "thai-landmark",
-      "landmark",
-      "tourism",
-      "ภาคตะวันออก",
-      "mode-radar",
-      "mode-landmark"
-    ]
-  },
-  {
-    "type": "thai_landmark",
-    "code": "TLM_049_KOHCHANG",
-    "name_th": "เกาะช้าง",
-    "name_en": "Koh Chang",
-    "region": "ตราด",
-    "latitude": 12.1128,
-    "longitude": 102.2747,
-    "adjacent_to": [
-      "ตราด"
-    ],
-    "hints": {
-      "clue": "เกาะที่มีขนาดใหญ่เป็นอันดับ 2 ของประเทศไทย รองจากเกาะภูเก็ต มีเทือกเขาสูงสลับป่าดงดิบและหาดทราย"
-    },
-    "media_urls": {
-      "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Koh_Chang_Island_Trat.jpg/800px-Koh_Chang_Island_Trat.jpg"
-    },
-    "tags": [
-      "thai-landmark",
-      "landmark",
-      "tourism",
-      "ภาคตะวันออก",
-      "mode-radar",
-      "mode-landmark"
-    ]
-  },
-  {
-    "type": "thai_landmark",
-    "code": "TLM_050_KOHKOOD",
-    "name_th": "เกาะกูด",
-    "name_en": "Koh Kood",
-    "region": "ตราด",
-    "latitude": 11.6606,
-    "longitude": 102.5447,
-    "adjacent_to": [
-      "ตราด"
-    ],
-    "hints": {
-      "clue": "เกาะสุดท้ายทางทิศตะวันออกในน่านน้ำไทย ฉายาอันดามันแห่งทะเลตะวันออก น้ำทะเลใสราวกระจก"
-    },
-    "media_urls": {
-      "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f2/Koh_Kood_Beach_Trat.jpg/800px-Koh_Kood_Beach_Trat.jpg"
+      "photo": "/img/fix/landmark/TLM_046_KHAOCHICHA.jpg"
     },
     "tags": [
       "thai-landmark",
@@ -3903,111 +3279,7 @@
       "clue": "จุดชมพระอาทิตย์ตกดินที่มีชื่อเสียงที่สุดในประเทศไทย ยื่นลงไปในทะเลอันดามันทางใต้สุดของเกาะ"
     },
     "media_urls": {
-      "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/Promthep_Cape_Phuket.jpg/800px-Promthep_Cape_Phuket.jpg"
-    },
-    "tags": [
-      "thai-landmark",
-      "landmark",
-      "tourism",
-      "ภาคใต้",
-      "mode-radar",
-      "mode-landmark"
-    ]
-  },
-  {
-    "type": "thai_landmark",
-    "code": "TLM_052_PHUKETOLDT",
-    "name_th": "ย่านเมืองเก่าภูเก็ต (ตึกชิโนโปรตุกีส)",
-    "name_en": "Phuket Old Town",
-    "region": "ภูเก็ต",
-    "latitude": 7.8847,
-    "longitude": 98.3889,
-    "adjacent_to": [
-      "ภูเก็ต"
-    ],
-    "hints": {
-      "clue": "ย่านประวัติศาสตร์ยุคเหมืองแร่ดีบุก อาคารสไตล์ชิโน-โปรตุกีสสีพาสเทลและสตรีทอาร์ต"
-    },
-    "media_urls": {
-      "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/Phuket_Old_Town_Sino_Portuguese.jpg/800px-Phuket_Old_Town_Sino_Portuguese.jpg"
-    },
-    "tags": [
-      "thai-landmark",
-      "landmark",
-      "tourism",
-      "ภาคใต้",
-      "mode-radar",
-      "mode-landmark"
-    ]
-  },
-  {
-    "type": "thai_landmark",
-    "code": "TLM_053_MAYABAYKOH",
-    "name_th": "อ่าวมาหยา / เกาะพีพีเล",
-    "name_en": "Maya Bay (Koh Phi Phi Leh)",
-    "region": "กระบี่",
-    "latitude": 7.6783,
-    "longitude": 98.7667,
-    "adjacent_to": [
-      "กระบี่"
-    ],
-    "hints": {
-      "clue": "อ่าวเวิ้งรูปเกือกม้าโอบล้อมด้วยผาหินปูนสูงตระหง่าน น้ำทะเลสีมรกตใส สถานที่ถ่ายทำภาพยนตร์ The Beach"
-    },
-    "media_urls": {
-      "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Maya_Bay_Koh_Phi_Phi_Krabi.jpg/800px-Maya_Bay_Koh_Phi_Phi_Krabi.jpg"
-    },
-    "tags": [
-      "thai-landmark",
-      "landmark",
-      "tourism",
-      "ภาคใต้",
-      "mode-radar",
-      "mode-landmark"
-    ]
-  },
-  {
-    "type": "thai_landmark",
-    "code": "TLM_054_RAILAYBEAC",
-    "name_th": "หาดไร่เลย์",
-    "name_en": "Railay Beach",
-    "region": "กระบี่",
-    "latitude": 8.0119,
-    "longitude": 98.8375,
-    "adjacent_to": [
-      "กระบี่"
-    ],
-    "hints": {
-      "clue": "คาบสมุทรที่เข้าถึงได้เฉพาะทางเรือ หน้าผาหินปูนสูงชันระดับโลก สวรรค์ของนักปีนผา"
-    },
-    "media_urls": {
-      "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/Railay_Beach_Krabi.jpg/800px-Railay_Beach_Krabi.jpg"
-    },
-    "tags": [
-      "thai-landmark",
-      "landmark",
-      "tourism",
-      "ภาคใต้",
-      "mode-radar",
-      "mode-landmark"
-    ]
-  },
-  {
-    "type": "thai_landmark",
-    "code": "TLM_055_EMERALDPOO",
-    "name_th": "สระมรกต",
-    "name_en": "Emerald Pool (Sa Morakot)",
-    "region": "กระบี่",
-    "latitude": 7.9239,
-    "longitude": 99.2603,
-    "adjacent_to": [
-      "กระบี่"
-    ],
-    "hints": {
-      "clue": "สระน้ำธรรมชาติใจกลางป่าที่ราบต่ำ น้ำใสบริสุทธิ์สีเขียวมรกตจากสารละลายแคลเซียมคาร์บอเนต"
-    },
-    "media_urls": {
-      "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Emerald_Pool_Krabi.jpg/800px-Emerald_Pool_Krabi.jpg"
+      "photo": "/img/fix/landmark/TLM_051_PROMTHEPCA.jpg"
     },
     "tags": [
       "thai-landmark",
@@ -4033,59 +3305,7 @@
       "clue": "เกาะหินปูนทรงตะปูปักโดดเด่นกลางทะเล สถานที่ถ่ายทำภาพยนตร์เจมส์ บอนด์ ตอน The Man with the Golden Gun"
     },
     "media_urls": {
-      "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/James_Bond_Island_Phang_Nga.jpg/800px-James_Bond_Island_Phang_Nga.jpg"
-    },
-    "tags": [
-      "thai-landmark",
-      "landmark",
-      "tourism",
-      "ภาคใต้",
-      "mode-radar",
-      "mode-landmark"
-    ]
-  },
-  {
-    "type": "thai_landmark",
-    "code": "TLM_057_SIMILANISL",
-    "name_th": "หมู่เกาะสิมิลัน (หินเรือใบ)",
-    "name_en": "Similan Islands (Sail Rock)",
-    "region": "พังงา",
-    "latitude": 8.6639,
-    "longitude": 97.6456,
-    "adjacent_to": [
-      "พังงา"
-    ],
-    "hints": {
-      "clue": "สวรรค์แห่งการดำน้ำลึกระดับโลก จุดเด่นคือหินรูปเรือใบยักษ์บนเกาะแปด"
-    },
-    "media_urls": {
-      "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d1/Similan_Islands_Sail_Rock.jpg/800px-Similan_Islands_Sail_Rock.jpg"
-    },
-    "tags": [
-      "thai-landmark",
-      "landmark",
-      "tourism",
-      "ภาคใต้",
-      "mode-radar",
-      "mode-landmark"
-    ]
-  },
-  {
-    "type": "thai_landmark",
-    "code": "TLM_058_CHEOWLANLA",
-    "name_th": "เขื่อนเชี่ยวหลาน (กุ้ยหลินเมืองไทย)",
-    "name_en": "Cheow Lan Lake (Khao Sok)",
-    "region": "สุราษฎร์ธานี",
-    "latitude": 8.9714,
-    "longitude": 98.8167,
-    "adjacent_to": [
-      "สุราษฎร์ธานี"
-    ],
-    "hints": {
-      "clue": "ทะเลสาบน้ำจืดเหนือเขื่อนรัชชประภา โอบล้อมด้วยเขาสามเกลอและยอดผาหินปูนสูงเสียดฟ้า มีแพพักเหนือน้ำ"
-    },
-    "media_urls": {
-      "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Cheow_Lan_Lake_Khao_Sok_Surat_Thani.jpg/800px-Cheow_Lan_Lake_Khao_Sok_Surat_Thani.jpg"
+      "photo": "/img/fix/landmark/TLM_056_KHAOPHINGK.jpg"
     },
     "tags": [
       "thai-landmark",
@@ -4111,33 +3331,7 @@
       "clue": "ปรากฏการณ์หินแกรนิตธรรมชาติริมหาดละไมที่มีรูปร่างคล้ายอวัยวะเพศชายและหญิงตามตำนานตายาย"
     },
     "media_urls": {
-      "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/Hin_Ta_Hin_Yai_Samui.jpg/800px-Hin_Ta_Hin_Yai_Samui.jpg"
-    },
-    "tags": [
-      "thai-landmark",
-      "landmark",
-      "tourism",
-      "ภาคใต้",
-      "mode-radar",
-      "mode-landmark"
-    ]
-  },
-  {
-    "type": "thai_landmark",
-    "code": "TLM_060_KOHNANGYUA",
-    "name_th": "เกาะนางยวน (ทะเลแหวกสามเกาะ)",
-    "name_en": "Koh Nang Yuan",
-    "region": "สุราษฎร์ธานี",
-    "latitude": 10.1194,
-    "longitude": 99.8156,
-    "adjacent_to": [
-      "สุราษฎร์ธานี"
-    ],
-    "hints": {
-      "clue": "เกาะเล็กๆ 3 เกาะที่เชื่อมหากันด้วยสันทรายสีขาวบริสุทธิ์ หนึ่งในจุดดำน้ำตื้นที่สวยที่สุดในอ่าวไทย"
-    },
-    "media_urls": {
-      "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/Koh_Nang_Yuan_Sandbar.jpg/800px-Koh_Nang_Yuan_Sandbar.jpg"
+      "photo": "/img/fix/landmark/TLM_059_HINTAANDHI.jpg"
     },
     "tags": [
       "thai-landmark",
@@ -4163,111 +3357,7 @@
       "clue": "พระบรมธาตุเจดีย์ทรงระฆังคว่ำศิลปะศรีวิชัย ยอดหุ้มทองคำแท้ ได้รับฉายา พระธาตุไร้เงา"
     },
     "media_urls": {
-      "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Wat_Phra_Mahathat_Nakhon_Si_Thammarat.jpg/800px-Wat_Phra_Mahathat_Nakhon_Si_Thammarat.jpg"
-    },
-    "tags": [
-      "thai-landmark",
-      "landmark",
-      "tourism",
-      "ภาคใต้",
-      "mode-radar",
-      "mode-landmark"
-    ]
-  },
-  {
-    "type": "thai_landmark",
-    "code": "TLM_062_MORAKOTCAV",
-    "name_th": "ถ้ำมรกต (เกาะมุก)",
-    "name_en": "Morakot Cave (Emerald Cave)",
-    "region": "ตรัง",
-    "latitude": 7.3697,
-    "longitude": 99.2975,
-    "adjacent_to": [
-      "ตรัง"
-    ],
-    "hints": {
-      "clue": "ถ้ำกลางทะเลอันดามันที่ต้องว่ายน้ำลอยคอลอดปากถ้ำมืด 80 เมตรเข้าไปพบหาดทรายขาวและลากูนมรกตซ่อนตัวอยู่"
-    },
-    "media_urls": {
-      "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/Emerald_Cave_Koh_Muk_Trang.jpg/800px-Emerald_Cave_Koh_Muk_Trang.jpg"
-    },
-    "tags": [
-      "thai-landmark",
-      "landmark",
-      "tourism",
-      "ภาคใต้",
-      "mode-radar",
-      "mode-landmark"
-    ]
-  },
-  {
-    "type": "thai_landmark",
-    "code": "TLM_063_KOHLIPE",
-    "name_th": "เกาะหลีเป๊ะ",
-    "name_en": "Koh Lipe",
-    "region": "สตูล",
-    "latitude": 6.4883,
-    "longitude": 99.3031,
-    "adjacent_to": [
-      "สตูล"
-    ],
-    "hints": {
-      "clue": "มัลดีฟส์เมืองไทยในอุทยานแห่งชาติตะรุเตา น้ำทะเลใสปิ๊ง ชายหาดขาวละเอียดและปะการังเจ็ดสี"
-    },
-    "media_urls": {
-      "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/Koh_Lipe_Sunrise_Beach.jpg/800px-Koh_Lipe_Sunrise_Beach.jpg"
-    },
-    "tags": [
-      "thai-landmark",
-      "landmark",
-      "tourism",
-      "ภาคใต้",
-      "mode-radar",
-      "mode-landmark"
-    ]
-  },
-  {
-    "type": "thai_landmark",
-    "code": "TLM_064_AYERWENGSK",
-    "name_th": "สกายวอล์คทะเลหมอกอัยเยอร์เวง",
-    "name_en": "Ayerweng Skywalk",
-    "region": "ยะลา",
-    "latitude": 5.9772,
-    "longitude": 101.1822,
-    "adjacent_to": [
-      "ยะลา"
-    ],
-    "hints": {
-      "clue": "สกายวอล์คกระจกใสยื่นออกไปเหนือหุบเขาเบตง ชมทะเลหมอก 360 องศาได้ตลอดทั้งปีใต้สุดแดนสยาม"
-    },
-    "media_urls": {
-      "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/Ayerweng_Skywalk_Sea_of_Mist_Betong_Yala.jpg/800px-Ayerweng_Skywalk_Sea_of_Mist_Betong_Yala.jpg"
-    },
-    "tags": [
-      "thai-landmark",
-      "landmark",
-      "tourism",
-      "ภาคใต้",
-      "mode-radar",
-      "mode-landmark"
-    ]
-  },
-  {
-    "type": "thai_landmark",
-    "code": "TLM_065_PATTANICEN",
-    "name_th": "มัสยิดกลางปัตตานี",
-    "name_en": "Pattani Central Mosque",
-    "region": "ปัตตานี",
-    "latitude": 6.8656,
-    "longitude": 101.2583,
-    "adjacent_to": [
-      "ปัตตานี"
-    ],
-    "hints": {
-      "clue": "ทัชมาฮาลเมืองไทย มัสยิดที่สวยงามและใหญ่ที่สุดในภาคใต้ โดมสีเขียวและหอคอยสุเหร่าสูงเด่น"
-    },
-    "media_urls": {
-      "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Pattani_Central_Mosque.jpg/800px-Pattani_Central_Mosque.jpg"
+      "photo": "/img/fix/landmark/TLM_061_WATPHRAMAH.jpg"
     },
     "tags": [
       "thai-landmark",
@@ -4322,33 +3412,6 @@
     },
     "media_urls": {
       "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Cour_Napol%C3%A9on_at_night_-_Louvre.jpg/960px-Cour_Napol%C3%A9on_at_night_-_Louvre.jpg"
-    },
-    "tags": [
-      "world-landmark",
-      "landmark",
-      "Europe",
-      "easy-diff",
-      "mode-landmark",
-      "mode-radar"
-    ]
-  },
-  {
-    "type": "world_landmark",
-    "code": "WLM_003_NOTREDAMED",
-    "name_th": "มหาวิหารน็อทร์-ดามแห่งปารีส",
-    "name_en": "Notre-Dame de Paris",
-    "region": "Europe",
-    "latitude": 48.853,
-    "longitude": 2.3499,
-    "adjacent_to": [
-      "France"
-    ],
-    "hints": {
-      "country": "France",
-      "continent": "Europe"
-    },
-    "media_urls": {
-      "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Paris%2C_Notre_Dame_--_2014_--_1458-65.jpg/960px-Paris%2C_Notre_Dame_--_2014_--_1458-65.jpg"
     },
     "tags": [
       "world-landmark",
@@ -4496,114 +3559,6 @@
   },
   {
     "type": "world_landmark",
-    "code": "WLM_009_TREVIFOUNT",
-    "name_th": "น้ำพุเทรวี",
-    "name_en": "Trevi Fountain",
-    "region": "Europe",
-    "latitude": 41.9009,
-    "longitude": 12.4833,
-    "adjacent_to": [
-      "Italy"
-    ],
-    "hints": {
-      "country": "Italy",
-      "continent": "Europe"
-    },
-    "media_urls": {
-      "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Fontaine_Trevi_-_Rome.jpg/960px-Fontaine_Trevi_-_Rome.jpg"
-    },
-    "tags": [
-      "world-landmark",
-      "landmark",
-      "Europe",
-      "easy-diff",
-      "mode-landmark",
-      "mode-radar"
-    ]
-  },
-  {
-    "type": "world_landmark",
-    "code": "WLM_010_MILANCATHE",
-    "name_th": "มหาวิหารมิลาน (ดูโอโม)",
-    "name_en": "Milan Cathedral (Duomo di Milano)",
-    "region": "Europe",
-    "latitude": 45.4642,
-    "longitude": 9.1919,
-    "adjacent_to": [
-      "Italy"
-    ],
-    "hints": {
-      "country": "Italy",
-      "continent": "Europe"
-    },
-    "media_urls": {
-      "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/View_west_along_Duomo_roof%2C_Milan.jpg/960px-View_west_along_Duomo_roof%2C_Milan.jpg"
-    },
-    "tags": [
-      "world-landmark",
-      "landmark",
-      "Europe",
-      "easy-diff",
-      "mode-landmark",
-      "mode-radar"
-    ]
-  },
-  {
-    "type": "world_landmark",
-    "code": "WLM_011_GRANDCANAL",
-    "name_th": "คลองแกรนด์คาแนล เวนิส",
-    "name_en": "Grand Canal Venice",
-    "region": "Europe",
-    "latitude": 45.4371,
-    "longitude": 12.3326,
-    "adjacent_to": [
-      "Italy"
-    ],
-    "hints": {
-      "country": "Italy",
-      "continent": "Europe"
-    },
-    "media_urls": {
-      "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Panorama_of_Canal_Grande_and_Ponte_di_Rialto%2C_Venice_-_September_2017.jpg/960px-Panorama_of_Canal_Grande_and_Ponte_di_Rialto%2C_Venice_-_September_2017.jpg"
-    },
-    "tags": [
-      "world-landmark",
-      "landmark",
-      "Europe",
-      "easy-diff",
-      "mode-landmark",
-      "mode-radar"
-    ]
-  },
-  {
-    "type": "world_landmark",
-    "code": "WLM_012_STPETERSBA",
-    "name_th": "มหาวิหารนักบุญเปโตร (วาติกัน)",
-    "name_en": "St. Peter's Basilica",
-    "region": "Europe",
-    "latitude": 41.9022,
-    "longitude": 12.4539,
-    "adjacent_to": [
-      "Vatican City"
-    ],
-    "hints": {
-      "country": "Vatican City",
-      "continent": "Europe"
-    },
-    "media_urls": {
-      "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Basilica_Sancti_Petri_blue_hour.jpg/960px-Basilica_Sancti_Petri_blue_hour.jpg"
-    },
-    "tags": [
-      "world-landmark",
-      "landmark",
-      "Europe",
-      "easy-diff",
-      "mode-landmark",
-      "mode-radar"
-    ]
-  },
-  {
-    "type": "world_landmark",
     "code": "WLM_013_BIGBEN",
     "name_th": "หอนาฬิกาบิ๊กเบน",
     "name_en": "Big Ben",
@@ -4699,7 +3654,7 @@
       "continent": "Europe"
     },
     "media_urls": {
-      "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Stonehenge_Heel_Stone.jpg/960px-Stonehenge_Heel_Stone.jpg"
+      "photo": "/img/fix/landmark/WLM_016_STONEHENGE.jpg"
     },
     "tags": [
       "world-landmark",
@@ -4739,60 +3694,6 @@
   },
   {
     "type": "world_landmark",
-    "code": "WLM_018_SAGRADAFAM",
-    "name_th": "มหาวิหารซากราดาฟามิเลีย",
-    "name_en": "Sagrada Familia",
-    "region": "Europe",
-    "latitude": 41.4036,
-    "longitude": 2.1744,
-    "adjacent_to": [
-      "Spain"
-    ],
-    "hints": {
-      "country": "Spain",
-      "continent": "Europe"
-    },
-    "media_urls": {
-      "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Sagrada_Familia_March_2015-19bw.jpg/960px-Sagrada_Familia_March_2015-19bw.jpg"
-    },
-    "tags": [
-      "world-landmark",
-      "landmark",
-      "Europe",
-      "easy-diff",
-      "mode-landmark",
-      "mode-radar"
-    ]
-  },
-  {
-    "type": "world_landmark",
-    "code": "WLM_019_ALHAMBRA",
-    "name_th": "พระราชวังอัลฮัมบรา",
-    "name_en": "Alhambra",
-    "region": "Europe",
-    "latitude": 37.1773,
-    "longitude": -3.5986,
-    "adjacent_to": [
-      "Spain"
-    ],
-    "hints": {
-      "country": "Spain",
-      "continent": "Europe"
-    },
-    "media_urls": {
-      "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Pavillon_Cour_des_Lions_Alhambra_Granada_Spain.jpg/960px-Pavillon_Cour_des_Lions_Alhambra_Granada_Spain.jpg"
-    },
-    "tags": [
-      "world-landmark",
-      "landmark",
-      "Europe",
-      "easy-diff",
-      "mode-landmark",
-      "mode-radar"
-    ]
-  },
-  {
-    "type": "world_landmark",
     "code": "WLM_020_NEUSCHWANS",
     "name_th": "ปราสาทนอยชวานชไตน์",
     "name_en": "Neuschwanstein Castle",
@@ -4808,33 +3709,6 @@
     },
     "media_urls": {
       "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Neuschwanstein_Castle_2024-02.jpg/960px-Neuschwanstein_Castle_2024-02.jpg"
-    },
-    "tags": [
-      "world-landmark",
-      "landmark",
-      "Europe",
-      "easy-diff",
-      "mode-landmark",
-      "mode-radar"
-    ]
-  },
-  {
-    "type": "world_landmark",
-    "code": "WLM_021_BRANDENBUR",
-    "name_th": "ประตูบรันเดินบวร์ค",
-    "name_en": "Brandenburg Gate",
-    "region": "Europe",
-    "latitude": 52.5163,
-    "longitude": 13.3777,
-    "adjacent_to": [
-      "Germany"
-    ],
-    "hints": {
-      "country": "Germany",
-      "continent": "Europe"
-    },
-    "media_urls": {
-      "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Brandenburg_Gate_Quadriga_at_Night.jpg/960px-Brandenburg_Gate_Quadriga_at_Night.jpg"
     },
     "tags": [
       "world-landmark",
@@ -4889,168 +3763,6 @@
     },
     "media_urls": {
       "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Parthenon_from_south.jpg/960px-Parthenon_from_south.jpg"
-    },
-    "tags": [
-      "world-landmark",
-      "landmark",
-      "Europe",
-      "easy-diff",
-      "mode-landmark",
-      "mode-radar"
-    ]
-  },
-  {
-    "type": "world_landmark",
-    "code": "WLM_024_SAINTBASIL",
-    "name_th": "มหาวิหารเซนต์บาซิล",
-    "name_en": "Saint Basil's Cathedral",
-    "region": "Europe",
-    "latitude": 55.7525,
-    "longitude": 37.6231,
-    "adjacent_to": [
-      "Russia"
-    ],
-    "hints": {
-      "country": "Russia",
-      "continent": "Europe"
-    },
-    "media_urls": {
-      "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Sant_Vasily_cathedral_in_Moscow.JPG/960px-Sant_Vasily_cathedral_in_Moscow.JPG"
-    },
-    "tags": [
-      "world-landmark",
-      "landmark",
-      "Europe",
-      "easy-diff",
-      "mode-landmark",
-      "mode-radar"
-    ]
-  },
-  {
-    "type": "world_landmark",
-    "code": "WLM_025_HAGIASOPHI",
-    "name_th": "มหาวิหารฮาเกียโซเฟีย",
-    "name_en": "Hagia Sophia",
-    "region": "Europe",
-    "latitude": 41.0086,
-    "longitude": 28.9802,
-    "adjacent_to": [
-      "Turkey"
-    ],
-    "hints": {
-      "country": "Turkey",
-      "continent": "Europe"
-    },
-    "media_urls": {
-      "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Hagia_Sophia_Mars_2013.jpg/960px-Hagia_Sophia_Mars_2013.jpg"
-    },
-    "tags": [
-      "world-landmark",
-      "landmark",
-      "Europe",
-      "easy-diff",
-      "mode-landmark",
-      "mode-radar"
-    ]
-  },
-  {
-    "type": "world_landmark",
-    "code": "WLM_026_BLUEMOSQUE",
-    "name_th": "มัสยิดสีน้ำเงิน (สุลต่านอาห์เหม็ด)",
-    "name_en": "Blue Mosque",
-    "region": "Europe",
-    "latitude": 41.0054,
-    "longitude": 28.9768,
-    "adjacent_to": [
-      "Turkey"
-    ],
-    "hints": {
-      "country": "Turkey",
-      "continent": "Europe"
-    },
-    "media_urls": {
-      "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Blue_Mosque_Courtyard_Dusk_Wikimedia_Commons.jpg/960px-Blue_Mosque_Courtyard_Dusk_Wikimedia_Commons.jpg"
-    },
-    "tags": [
-      "world-landmark",
-      "landmark",
-      "Europe",
-      "easy-diff",
-      "mode-landmark",
-      "mode-radar"
-    ]
-  },
-  {
-    "type": "world_landmark",
-    "code": "WLM_027_CAPPADOCIA",
-    "name_th": "หุบเขาบอลลูน คัปปาโดเกีย",
-    "name_en": "Cappadocia Hot Air Balloons",
-    "region": "Europe",
-    "latitude": 38.6431,
-    "longitude": 34.8289,
-    "adjacent_to": [
-      "Turkey"
-    ],
-    "hints": {
-      "country": "Turkey",
-      "continent": "Europe"
-    },
-    "media_urls": {
-      "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Cappadocia_Balloon_Inflating_Wikimedia_Commons.JPG/960px-Cappadocia_Balloon_Inflating_Wikimedia_Commons.JPG"
-    },
-    "tags": [
-      "world-landmark",
-      "landmark",
-      "Europe",
-      "easy-diff",
-      "mode-landmark",
-      "mode-radar"
-    ]
-  },
-  {
-    "type": "world_landmark",
-    "code": "WLM_028_CHARLESBRI",
-    "name_th": "สะพานชาร์ลส์",
-    "name_en": "Charles Bridge",
-    "region": "Europe",
-    "latitude": 50.0865,
-    "longitude": 14.4114,
-    "adjacent_to": [
-      "Czech Republic"
-    ],
-    "hints": {
-      "country": "Czech Republic",
-      "continent": "Europe"
-    },
-    "media_urls": {
-      "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Prague_07-2016_View_from_Petrinska_Tower_img2.jpg/960px-Prague_07-2016_View_from_Petrinska_Tower_img2.jpg"
-    },
-    "tags": [
-      "world-landmark",
-      "landmark",
-      "Europe",
-      "easy-diff",
-      "mode-landmark",
-      "mode-radar"
-    ]
-  },
-  {
-    "type": "world_landmark",
-    "code": "WLM_029_SCHÖNBRUNN",
-    "name_th": "พระราชวังเชินบรุนน์",
-    "name_en": "Schönbrunn Palace",
-    "region": "Europe",
-    "latitude": 48.1845,
-    "longitude": 16.3122,
-    "adjacent_to": [
-      "Austria"
-    ],
-    "hints": {
-      "country": "Austria",
-      "continent": "Europe"
-    },
-    "media_urls": {
-      "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Palacio_de_Sch%C3%B6nbrunn%2C_Viena%2C_Austria%2C_2020-02-02%2C_DD_10.jpg/960px-Palacio_de_Sch%C3%B6nbrunn%2C_Viena%2C_Austria%2C_2020-02-02%2C_DD_10.jpg"
     },
     "tags": [
       "world-landmark",
@@ -5131,7 +3843,7 @@
       "continent": "Asia"
     },
     "media_urls": {
-      "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Grumman_E-2C_Hawkeyes_of_VAW-115_fly_past_Mount_Fuji_on_15_February_2007_%28070215-N-2604L-024%29.jpg/960px-Grumman_E-2C_Hawkeyes_of_VAW-115_fly_past_Mount_Fuji_on_15_February_2007_%28070215-N-2604L-024%29.jpg"
+      "photo": "/img/fix/landmark/WLM_032_MOUNTFUJI.jpg"
     },
     "tags": [
       "world-landmark",
@@ -5360,33 +4072,6 @@
   },
   {
     "type": "world_landmark",
-    "code": "WLM_041_GYEONGBOKG",
-    "name_th": "พระราชวังคย็องบก",
-    "name_en": "Gyeongbokgung Palace",
-    "region": "Asia",
-    "latitude": 37.5796,
-    "longitude": 126.977,
-    "adjacent_to": [
-      "South Korea"
-    ],
-    "hints": {
-      "country": "South Korea",
-      "continent": "Asia"
-    },
-    "media_urls": {
-      "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Gyeonghoeru_%28Royal_Banquet_Hall%29_at_Gyeongbokgung_Palace%2C_Seoul.jpg/960px-Gyeonghoeru_%28Royal_Banquet_Hall%29_at_Gyeongbokgung_Palace%2C_Seoul.jpg"
-    },
-    "tags": [
-      "world-landmark",
-      "landmark",
-      "Asia",
-      "easy-diff",
-      "mode-landmark",
-      "mode-radar"
-    ]
-  },
-  {
-    "type": "world_landmark",
     "code": "WLM_042_ANGKORWAT",
     "name_th": "นครวัด",
     "name_en": "Angkor Wat",
@@ -5482,7 +4167,7 @@
       "continent": "Asia"
     },
     "media_urls": {
-      "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Petronas_Towers_at_Night_-_from_the_base_upwards.jpg/960px-Petronas_Towers_at_Night_-_from_the_base_upwards.jpg"
+      "photo": "/img/fix/landmark/WLM_045_PETRONASTW.jpg"
     },
     "tags": [
       "world-landmark",
@@ -5537,60 +4222,6 @@
     },
     "media_urls": {
       "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Burj_dubai_3.11.08.jpg/960px-Burj_dubai_3.11.08.jpg"
-    },
-    "tags": [
-      "world-landmark",
-      "landmark",
-      "Asia",
-      "easy-diff",
-      "mode-landmark",
-      "mode-radar"
-    ]
-  },
-  {
-    "type": "world_landmark",
-    "code": "WLM_048_BURJALARAB",
-    "name_th": "โรงแรมเรือใบ เบิร์จอัลอาหรับ",
-    "name_en": "Burj Al Arab",
-    "region": "Asia",
-    "latitude": 25.1412,
-    "longitude": 55.1853,
-    "adjacent_to": [
-      "United Arab Emirates"
-    ],
-    "hints": {
-      "country": "United Arab Emirates",
-      "continent": "Asia"
-    },
-    "media_urls": {
-      "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Madinat_Jumeirah-Dubai3303.JPG/960px-Madinat_Jumeirah-Dubai3303.JPG"
-    },
-    "tags": [
-      "world-landmark",
-      "landmark",
-      "Asia",
-      "easy-diff",
-      "mode-landmark",
-      "mode-radar"
-    ]
-  },
-  {
-    "type": "world_landmark",
-    "code": "WLM_049_SHEIKHZAYE",
-    "name_th": "มัสยิดหลวงเชคซายิด",
-    "name_en": "Sheikh Zayed Grand Mosque",
-    "region": "Asia",
-    "latitude": 24.4128,
-    "longitude": 54.475,
-    "adjacent_to": [
-      "United Arab Emirates"
-    ],
-    "hints": {
-      "country": "United Arab Emirates",
-      "continent": "Asia"
-    },
-    "media_urls": {
-      "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Sheikh_Zayed_Grand_Mosque_in_Abu_Dhabi_-_panoramio.jpg/960px-Sheikh_Zayed_Grand_Mosque_in_Abu_Dhabi_-_panoramio.jpg"
     },
     "tags": [
       "world-landmark",
@@ -5711,33 +4342,6 @@
   },
   {
     "type": "world_landmark",
-    "code": "WLM_054_HALONGBAY",
-    "name_th": "อ่าวฮาลองเบย์",
-    "name_en": "Ha Long Bay",
-    "region": "Asia",
-    "latitude": 20.9101,
-    "longitude": 107.1839,
-    "adjacent_to": [
-      "Vietnam"
-    ],
-    "hints": {
-      "country": "Vietnam",
-      "continent": "Asia"
-    },
-    "media_urls": {
-      "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Halong_Bay_in_Vietnam.jpg/960px-Halong_Bay_in_Vietnam.jpg"
-    },
-    "tags": [
-      "world-landmark",
-      "landmark",
-      "Asia",
-      "easy-diff",
-      "mode-landmark",
-      "mode-radar"
-    ]
-  },
-  {
-    "type": "world_landmark",
     "code": "WLM_055_SHWEDAGONP",
     "name_th": "มหาเจดีย์ชเวดากอง",
     "name_en": "Shwedagon Pagoda",
@@ -5779,7 +4383,7 @@
       "continent": "North America"
     },
     "media_urls": {
-      "photo": "https://upload.wikimedia.org/wikipedia/commons/f/fd/National_Park_Service_9-11_Statue_of_Liberty_and_WTC_fire.jpg"
+      "photo": "/img/fix/landmark/WLM_056_STATUEOFLI.jpg"
     },
     "tags": [
       "world-landmark",
@@ -5806,7 +4410,7 @@
       "continent": "North America"
     },
     "media_urls": {
-      "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/San_Francisco_%28CA%2C_USA%29%2C_Golden_Gate_Bridge_--_2022_--_3023_%28bw%29.jpg/960px-San_Francisco_%28CA%2C_USA%29%2C_Golden_Gate_Bridge_--_2022_--_3023_%28bw%29.jpg"
+      "photo": "/img/fix/landmark/WLM_057_GOLDENGATE.jpg"
     },
     "tags": [
       "world-landmark",
@@ -5833,7 +4437,7 @@
       "continent": "North America"
     },
     "media_urls": {
-      "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Manhattan_from_Weehawken%2C_NJ.jpg/960px-Manhattan_from_Weehawken%2C_NJ.jpg"
+      "photo": "/img/fix/landmark/WLM_058_EMPIRESTAT.jpg"
     },
     "tags": [
       "world-landmark",
@@ -5860,34 +4464,7 @@
       "continent": "North America"
     },
     "media_urls": {
-      "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Times_Square_Ball_from_above.jpg/960px-Times_Square_Ball_from_above.jpg"
-    },
-    "tags": [
-      "world-landmark",
-      "landmark",
-      "North America",
-      "easy-diff",
-      "mode-landmark",
-      "mode-radar"
-    ]
-  },
-  {
-    "type": "world_landmark",
-    "code": "WLM_060_CENTRALPAR",
-    "name_th": "เซ็นทรัลพาร์ก",
-    "name_en": "Central Park",
-    "region": "North America",
-    "latitude": 40.7829,
-    "longitude": -73.9654,
-    "adjacent_to": [
-      "United States"
-    ],
-    "hints": {
-      "country": "United States",
-      "continent": "North America"
-    },
-    "media_urls": {
-      "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Central_Park_New_York_City_New_York_23_cropped.jpg/960px-Central_Park_New_York_City_New_York_23_cropped.jpg"
+      "photo": "/img/fix/landmark/WLM_059_TIMESSQUAR.jpg"
     },
     "tags": [
       "world-landmark",
@@ -5968,7 +4545,7 @@
       "continent": "North America"
     },
     "media_urls": {
-      "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Maid_of_the_Mist_VII_approaching_the_Horseshoe_Falls%2C_West_view_20170418_1.jpg/960px-Maid_of_the_Mist_VII_approaching_the_Horseshoe_Falls%2C_West_view_20170418_1.jpg"
+      "photo": "/img/fix/landmark/WLM_063_NIAGARAFAL.jpg"
     },
     "tags": [
       "world-landmark",
@@ -6022,7 +4599,7 @@
       "continent": "North America"
     },
     "media_urls": {
-      "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Latrobe_White_House_cropa2.jpg/960px-Latrobe_White_House_cropa2.jpg"
+      "photo": "/img/fix/landmark/WLM_065_THEWHITEHO.jpg"
     },
     "tags": [
       "world-landmark",
@@ -6170,60 +4747,6 @@
   },
   {
     "type": "world_landmark",
-    "code": "WLM_071_IGUAZUFALL",
-    "name_th": "น้ำตกอีกวาซู",
-    "name_en": "Iguazu Falls",
-    "region": "South America",
-    "latitude": -25.6953,
-    "longitude": -54.4367,
-    "adjacent_to": [
-      "Argentina"
-    ],
-    "hints": {
-      "country": "Argentina",
-      "continent": "South America"
-    },
-    "media_urls": {
-      "photo": "https://upload.wikimedia.org/wikipedia/commons/f/f0/Cataratas027.jpg"
-    },
-    "tags": [
-      "world-landmark",
-      "landmark",
-      "South America",
-      "easy-diff",
-      "mode-landmark",
-      "mode-radar"
-    ]
-  },
-  {
-    "type": "world_landmark",
-    "code": "WLM_072_SALARDEUYU",
-    "name_th": "ทะเลเกลือซาลาร์เดออูยูนี",
-    "name_en": "Salar de Uyuni",
-    "region": "South America",
-    "latitude": -20.1338,
-    "longitude": -67.4891,
-    "adjacent_to": [
-      "Bolivia"
-    ],
-    "hints": {
-      "country": "Bolivia",
-      "continent": "South America"
-    },
-    "media_urls": {
-      "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Piles_of_Salt_Salar_de_Uyuni_Bolivia_Luca_Galuzzi_2006_a.jpg/960px-Piles_of_Salt_Salar_de_Uyuni_Bolivia_Luca_Galuzzi_2006_a.jpg"
-    },
-    "tags": [
-      "world-landmark",
-      "landmark",
-      "South America",
-      "easy-diff",
-      "mode-landmark",
-      "mode-radar"
-    ]
-  },
-  {
-    "type": "world_landmark",
     "code": "WLM_073_RAINBOWMOU",
     "name_th": "ภูเขาเจ็ดสี วีนีกุนกา",
     "name_en": "Rainbow Mountain (Vinicunca)",
@@ -6292,7 +4815,7 @@
       "continent": "South America"
     },
     "media_urls": {
-      "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Miraflores_Locks_Panama_1914.JPG/960px-Miraflores_Locks_Panama_1914.JPG"
+      "photo": "/img/fix/landmark/WLM_075_PANAMACANA.jpg"
     },
     "tags": [
       "world-landmark",
@@ -6359,33 +4882,6 @@
   },
   {
     "type": "world_landmark",
-    "code": "WLM_078_KARNAKTEMP",
-    "name_th": "วิหารคาร์นักแห่งลักซอร์",
-    "name_en": "Karnak Temple",
-    "region": "Africa",
-    "latitude": 25.7188,
-    "longitude": 32.6573,
-    "adjacent_to": [
-      "Egypt"
-    ],
-    "hints": {
-      "country": "Egypt",
-      "continent": "Africa"
-    },
-    "media_urls": {
-      "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Templo_de_Karnak%2C_Luxor%2C_Egipto%2C_2022-04-03%2C_DD_144.jpg/960px-Templo_de_Karnak%2C_Luxor%2C_Egipto%2C_2022-04-03%2C_DD_144.jpg"
-    },
-    "tags": [
-      "world-landmark",
-      "landmark",
-      "Africa",
-      "easy-diff",
-      "mode-landmark",
-      "mode-radar"
-    ]
-  },
-  {
-    "type": "world_landmark",
     "code": "WLM_079_SAHARADESE",
     "name_th": "ทะเลทรายสะฮารา",
     "name_en": "Sahara Desert Dunes",
@@ -6413,33 +4909,6 @@
   },
   {
     "type": "world_landmark",
-    "code": "WLM_080_TABLEMOUNT",
-    "name_th": "ภูเขาโต๊ะ (เทเบิลเมาน์เทน)",
-    "name_en": "Table Mountain",
-    "region": "Africa",
-    "latitude": -33.9628,
-    "longitude": 18.4098,
-    "adjacent_to": [
-      "South Africa"
-    ],
-    "hints": {
-      "country": "South Africa",
-      "continent": "Africa"
-    },
-    "media_urls": {
-      "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Cape_Town_%28ZA%29%2C_Table_Mountain_--_2024_--_2825.jpg/960px-Cape_Town_%28ZA%29%2C_Table_Mountain_--_2024_--_2825.jpg"
-    },
-    "tags": [
-      "world-landmark",
-      "landmark",
-      "Africa",
-      "easy-diff",
-      "mode-landmark",
-      "mode-radar"
-    ]
-  },
-  {
-    "type": "world_landmark",
     "code": "WLM_081_VICTORIAFA",
     "name_th": "น้ำตกวิกตอเรีย",
     "name_en": "Victoria Falls",
@@ -6454,34 +4923,7 @@
       "continent": "Africa"
     },
     "media_urls": {
-      "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Mosi-oa-Tunya%2C_Livingstone_%2820260519-P1075700%29.jpg/960px-Mosi-oa-Tunya%2C_Livingstone_%2820260519-P1075700%29.jpg"
-    },
-    "tags": [
-      "world-landmark",
-      "landmark",
-      "Africa",
-      "easy-diff",
-      "mode-landmark",
-      "mode-radar"
-    ]
-  },
-  {
-    "type": "world_landmark",
-    "code": "WLM_082_MOUNTKILIM",
-    "name_th": "ยอดเขาคิลิมันจาโร",
-    "name_en": "Mount Kilimanjaro",
-    "region": "Africa",
-    "latitude": -3.0674,
-    "longitude": 37.3556,
-    "adjacent_to": [
-      "Tanzania"
-    ],
-    "hints": {
-      "country": "Tanzania",
-      "continent": "Africa"
-    },
-    "media_urls": {
-      "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Uhuru_Peak_Mount_Kilimanjaro_Tanzania.jpg/960px-Uhuru_Peak_Mount_Kilimanjaro_Tanzania.jpg"
+      "photo": "/img/fix/landmark/WLM_081_VICTORIAFA.jpg"
     },
     "tags": [
       "world-landmark",
@@ -6521,33 +4963,6 @@
   },
   {
     "type": "world_landmark",
-    "code": "WLM_084_ULURUAYERS",
-    "name_th": "โขดหินศักดิ์สิทธิ์ อุลูรู",
-    "name_en": "Uluru (Ayers Rock)",
-    "region": "Oceania",
-    "latitude": -25.3444,
-    "longitude": 131.0369,
-    "adjacent_to": [
-      "Australia"
-    ],
-    "hints": {
-      "country": "Australia",
-      "continent": "Oceania"
-    },
-    "media_urls": {
-      "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Petermann_Ranges_%28AU%29%2C_Uluru-Kata_Tjuta_National_Park%2C_Uluru%2C_Kuniya_Walk_--_2019_--_3651.jpg/960px-Petermann_Ranges_%28AU%29%2C_Uluru-Kata_Tjuta_National_Park%2C_Uluru%2C_Kuniya_Walk_--_2019_--_3651.jpg"
-    },
-    "tags": [
-      "world-landmark",
-      "landmark",
-      "Oceania",
-      "easy-diff",
-      "mode-landmark",
-      "mode-radar"
-    ]
-  },
-  {
-    "type": "world_landmark",
     "code": "WLM_085_GREATBARRI",
     "name_th": "แนวปะการังเกรตแบร์ริเออร์รีฟ",
     "name_en": "Great Barrier Reef",
@@ -6562,7 +4977,7 @@
       "continent": "Oceania"
     },
     "media_urls": {
-      "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Aerial_View_of_Great_Barrier_Reef_%28Ank_Kumar%29_08.jpg/960px-Aerial_View_of_Great_Barrier_Reef_%28Ank_Kumar%29_08.jpg"
+      "photo": "/img/fix/landmark/WLM_085_GREATBARRI.jpg"
     },
     "tags": [
       "world-landmark",
@@ -14868,5 +13283,2547 @@
       "mode-flag-master",
       "mode-radar"
     ]
+  },
+  {
+    "type": "thai_landmark",
+    "code": "TLM_067_WATRONGS",
+    "region": "เชียงราย",
+    "adjacent_to": [
+      "เชียงราย"
+    ],
+    "hints": {
+      "clue": "พระวิหารโดดเด่นด้วยโทนสีน้ำเงินเข้มตัดกับสีทองอร่ามและประติมากรรมร่วมสมัย"
+    },
+    "media_urls": {
+      "photo": "/img/new/landmark/TLM_067_WATRONGS.jpg"
+    },
+    "tags": [
+      "thai-landmark",
+      "landmark",
+      "tourism",
+      "ภาคเหนือ",
+      "mode-radar",
+      "mode-landmark",
+      "medium-diff"
+    ],
+    "name_th": "วัดร่องเสือเต้น",
+    "name_en": "Wat Rong Suea Ten",
+    "latitude": 19.9234,
+    "longitude": 99.8417,
+    "wikidata_qid": "Q81648240",
+    "commons_file": "Wat_Rong_Suea_Ten_(Blue_Temple,_Chiang_Rai)_วัดร่องเสือเต้น_(October_2021)_-_img_01.jpg",
+    "source_extract_en": "Wat Rong Suea Ten (Thai: วัดร่องเสือเต้น), better known as the Blue Temple, is a Buddhist temple in Chiang Rai, Thailand, known for its striking modern artistic design.",
+    "license": "CC BY-SA 4.0",
+    "attribution": "Chainwit.",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:Wat_Rong_Suea_Ten_(Blue_Temple,_Chiang_Rai)_%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%A3%E0%B9%88%E0%B8%AD%E0%B8%87%E0%B9%80%E0%B8%AA%E0%B8%B7%E0%B8%AD%E0%B9%80%E0%B8%95%E0%B9%89%E0%B8%99_(October_2021)_-_img_01.jpg",
+    "difficulty": "medium"
+  },
+  {
+    "type": "thai_landmark",
+    "code": "TLM_070_WATPHRAS",
+    "region": "เชียงใหม่",
+    "adjacent_to": [
+      "เชียงใหม่"
+    ],
+    "hints": {
+      "clue": "อารามหลวงสำคัญที่ประดิษฐานพระพุทธรูปโบราณคู่บ้านคู่เมืองในวิหารลายคำ"
+    },
+    "media_urls": {
+      "photo": "/img/new/landmark/TLM_070_WATPHRAS.jpg"
+    },
+    "tags": [
+      "thai-landmark",
+      "landmark",
+      "tourism",
+      "ภาคเหนือ",
+      "mode-radar",
+      "mode-landmark",
+      "medium-diff"
+    ],
+    "name_th": "วัดพระสิงห์วรมหาวิหาร",
+    "name_en": "Wat Phra Sing",
+    "latitude": 18.7888,
+    "longitude": 98.9812,
+    "wikidata_qid": "Q1657130",
+    "commons_file": "Chiang_Mai_-_Wat_Phra_Singh_-_0004.jpg",
+    "source_extract_en": "Wat Phra Singh (full name: Wat Phra Singh Woramahaviharn; Northern Thai: ᩅᩢ᩠ᨯᩕᨻᩈᩥᨦ᩠ᩉ᩺ᩅᩴᩬᩁᨾᩉᩣᩅᩥᩉᩣ᩠ᩁ; Thai: วัดพระสิงห์วรมหาวิหาร; RTGS: Wat Phra Sing Wora Maha Wihan; is a Buddhist temple (Thai language: Wat) in Chiang Mai, Northern Thailand. It is the place where the image of Phra Buddha Sihing is enshrined.",
+    "license": "CC BY-SA 3.0",
+    "attribution": "Stefan Fussan",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:Chiang_Mai_-_Wat_Phra_Singh_-_0004.jpg",
+    "difficulty": "medium"
+  },
+  {
+    "type": "thai_landmark",
+    "code": "TLM_073_WATSUAND",
+    "region": "เชียงใหม่",
+    "adjacent_to": [
+      "เชียงใหม่"
+    ],
+    "hints": {
+      "clue": "อารามโบราณที่เป็นที่ตั้งของกู่บรรจุอัฐิเจ้าผู้ครองนครฝ่ายเหนือและเจดีย์ทรงระฆังคว่ำ"
+    },
+    "media_urls": {
+      "photo": "/img/new/landmark/TLM_073_WATSUAND.jpg"
+    },
+    "tags": [
+      "thai-landmark",
+      "landmark",
+      "tourism",
+      "ภาคเหนือ",
+      "mode-radar",
+      "mode-landmark",
+      "hard-diff"
+    ],
+    "name_th": "วัดสวนดอก",
+    "name_en": "Wat Suan Dok",
+    "latitude": 18.7882,
+    "longitude": 98.9677,
+    "wikidata_qid": "Q2552404",
+    "commons_file": "Wat_Suan_Dok_2026_(325013).jpg",
+    "source_extract_en": "Wat Suan Dok (Northern Thai: ᩅᩢ᩠ᨯᩈ᩠ᩅᩁᨯᩬᨠ; Thai: วัดสวนดอก, pronounced [wát sǔan dɔ̀ːk], roughly \"flower garden temple\"), also known as Wat Buppharam (Northern Thai: ᩅᩢ᩠ᨯᨷᩩ᩠ᨷᨹᩣᩁᩣ᩠ᨾ; Thai: วัดบุปผาราม, [wát bùp.pʰǎː.rāːm]) is a Buddhist temple (Wat) in Chiang Mai, northern Thailand. It is a Royal Temple of the Third Class. The temple is on Suthep Road, approximately one kilometre west of Suan Dok gate at the west side of the moat. The Chiang Mai campus of the Buddhist Mahachulalongkornrajavidyalaya University is housed within the temple compound.",
+    "license": "CC BY-SA 4.0",
+    "attribution": "Setawut",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:Wat_Suan_Dok_2026_(325013).jpg",
+    "difficulty": "hard"
+  },
+  {
+    "type": "thai_landmark",
+    "code": "TLM_074_DOICHIAN",
+    "region": "เชียงใหม่",
+    "adjacent_to": [
+      "เชียงใหม่"
+    ],
+    "hints": {
+      "clue": "ยอดเขาหินปูนสูงตระหง่านอันดับสามของประเทศที่มีระบบนิเวศพืชพรรณกึ่งอัลไพน์"
+    },
+    "media_urls": {
+      "photo": "/img/new/landmark/TLM_074_DOICHIAN.jpg"
+    },
+    "tags": [
+      "thai-landmark",
+      "landmark",
+      "tourism",
+      "ภาคเหนือ",
+      "mode-radar",
+      "mode-landmark",
+      "hard-diff"
+    ],
+    "name_th": "ดอยเชียงดาว",
+    "name_en": "Doi Chiang Dao",
+    "latitude": 19.3997,
+    "longitude": 98.8767,
+    "wikidata_qid": "Q5288588",
+    "commons_file": "ChiangDao_Mountains.JPG",
+    "source_extract_en": "Doi Chiang Dao (Thai: ดอยเชียงดาว, pronounced [dɔ̄ːj tɕʰīaŋ dāːw]; Northern Thai: ดอยเจียงดาว, pronounced [dɔ̄ːj tɕīaŋ dāːw]), also known as Doi Luang Chiang Dao (Thai: ดอยหลวงเชียงดาว, pronounced [dɔ̄ːj lǔaŋ tɕʰīaŋ dāːw]; Northern Thai: ดอยหลวงเจียงดาว, pronounced [dɔ̄ːj lǔaŋ tɕīaŋ dāːw]), is a 2,175 metres (7,136 ft) high mountain in Chiang Dao District of Chiang Mai Province, Thailand. It is one of the highest peaks of the Daen Lao Range on the Thai side of the border. Doi Chiang Dao is part of a limestone massif located 6 kilometres (3.7 mi) west-northwest of Chiang Dao town and less than ",
+    "license": "CC BY-SA 3.0",
+    "attribution": "(WT-en) Jpatokal at English Wikivoyage",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:ChiangDao_Mountains.JPG",
+    "difficulty": "hard"
+  },
+  {
+    "type": "thai_landmark",
+    "code": "TLM_075_WATPHUMI",
+    "region": "น่าน",
+    "adjacent_to": [
+      "น่าน"
+    ],
+    "hints": {
+      "clue": "พระอุโบสถจตุรมุขที่มีจิตรกรรมฝาผนังภาพกระซิบรักบันลือโลกอันเลื่องชื่อ"
+    },
+    "media_urls": {
+      "photo": "/img/new/landmark/TLM_075_WATPHUMI.jpg"
+    },
+    "tags": [
+      "thai-landmark",
+      "landmark",
+      "tourism",
+      "ภาคเหนือ",
+      "mode-radar",
+      "mode-landmark",
+      "medium-diff"
+    ],
+    "name_th": "วัดภูมินทร์",
+    "name_en": "Wat Phumin",
+    "latitude": 18.7747,
+    "longitude": 100.7716,
+    "wikidata_qid": "Q588172",
+    "commons_file": "Wat_Phumin_devant,_Nan.jpg",
+    "source_extract_en": "The city of Nan's most famous wat is renowned for its cruciform ubosot which was constructed in 1596 and restored during the reign of Phra Chao Anantaworritthidet (Chao Nakhon Nan No.62nd) (1852–1892).",
+    "license": "CC BY-SA 1.0",
+    "attribution": "(WT-fr) Ellnik at French Wikivoyage",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:Wat_Phumin_devant,_Nan.jpg",
+    "difficulty": "medium"
+  },
+  {
+    "type": "thai_landmark",
+    "code": "TLM_076_PHAEMUEA",
+    "region": "แพร่",
+    "adjacent_to": [
+      "แพร่"
+    ],
+    "hints": {
+      "clue": "ประติมากรรมดินธรรมชาติที่ถูกกัดเซาะจนเกิดเป็นเสาดินและหน้าผารูปทรงแปลกตา"
+    },
+    "media_urls": {
+      "photo": "/img/new/landmark/TLM_076_PHAEMUEA.jpg"
+    },
+    "tags": [
+      "thai-landmark",
+      "landmark",
+      "tourism",
+      "ภาคเหนือ",
+      "mode-radar",
+      "mode-landmark",
+      "hard-diff"
+    ],
+    "name_th": "แพะเมืองผี",
+    "name_en": "Phae Mueang Phi",
+    "latitude": 18.1853,
+    "longitude": 100.2106,
+    "wikidata_qid": "Q7179971",
+    "commons_file": "Ghost_Canyon,_Phae_Muang_Phi,_Northern_Thailand.jpg",
+    "source_extract_en": "Phae Mueang Phi (Thai: แพะเมืองผี, pronounced [pʰɛ́ʔ mɯ̄a̯ŋ pʰǐː]) is a place with original rock formations in the Phi Pan Nam Range, Thailand. It is about eight kilometres northeast of Phrae town in Mueang Phrae District, Phrae Province. Named after the local ghosts (ผี), the zone of Phae Mueang Phi includes mushroom rocks and distinctive pillars shaped by natural erosive action. The term Phae Mueang Phi is northern expression meaning 'ghost town grove' because the terrain is otherworldly.",
+    "license": "CC BY-SA 2.0",
+    "attribution": "Steve",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:Ghost_Canyon,_Phae_Muang_Phi,_Northern_Thailand.jpg",
+    "difficulty": "hard"
+  },
+  {
+    "type": "thai_landmark",
+    "code": "TLM_077_WATPHRAT",
+    "region": "ลำปาง",
+    "adjacent_to": [
+      "ลำปาง"
+    ],
+    "hints": {
+      "clue": "ศาสนสถานไม้สักเก่าแก่ทรงคุณค่าและเป็นพระธาตุประจำปีเกิดของคนปีฉลู"
+    },
+    "media_urls": {
+      "photo": "/img/new/landmark/TLM_077_WATPHRAT.jpg"
+    },
+    "tags": [
+      "thai-landmark",
+      "landmark",
+      "tourism",
+      "ภาคเหนือ",
+      "mode-radar",
+      "mode-landmark",
+      "hard-diff"
+    ],
+    "name_th": "วัดพระธาตุลำปางหลวง",
+    "name_en": "Wat Phra That Lampang Luang",
+    "latitude": 18.2172,
+    "longitude": 99.3889,
+    "wikidata_qid": "Q571319",
+    "commons_file": "Lampangluang1.JPG",
+    "source_extract_en": "Wat Phra That Lampang Luang (Northern Thai: ᩅᩢ᩠ᨯᩕᨻᨵᩣᩩ᩠ᨲᩃᩴᩣᨻᩣ᩠ᨦᩉᩖᩅ᩠ᨦ; Thai: วัดพระธาตุลำปางหลวง) is a Lanna-style Buddhist temple in Lampang in Lampang Province, Thailand. It was built in the 15th century and located in the northern city of Lampang about 15 kilometers away. It is one of the best maintained temple that show the early Lanna architect and artifacts that show the culture within that age. The temple is said to enshrine a relic of the Buddha. Such relics are typically bones and ashes believed to be gathered after the Buddha's cremation. The relic is installed in the main chedi of the",
+    "license": "CC BY-SA 3.0",
+    "attribution": "Kesaputta",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:Lampangluang1.JPG",
+    "difficulty": "hard"
+  },
+  {
+    "type": "thai_landmark",
+    "code": "TLM_089_HELLFIRE",
+    "region": "กาญจนบุรี",
+    "adjacent_to": [
+      "กาญจนบุรี"
+    ],
+    "hints": {
+      "clue": "ร่องหินบนภูเขาที่ถูกเชลยศึกสงครามโลกขุดเจาะด้วยมือเปล่าท่ามกลางความทารุณ"
+    },
+    "media_urls": {
+      "photo": "/img/new/landmark/TLM_089_HELLFIRE.jpg"
+    },
+    "tags": [
+      "thai-landmark",
+      "landmark",
+      "tourism",
+      "ภาคตะวันตก",
+      "mode-radar",
+      "mode-landmark",
+      "hard-diff"
+    ],
+    "name_th": "ช่องเขาขาด",
+    "name_en": "Hellfire Pass",
+    "latitude": 14.3553,
+    "longitude": 98.9525,
+    "wikidata_qid": "Q4919774",
+    "commons_file": "Hellfire_Pass_-_June_2004.jpg",
+    "source_extract_en": "Hellfire Pass, known locally as Chong Khao Kard (Thai: ช่องเขาขาด, lit. \"Torn Valley Pass\") and in Japanese as Konyu Cutting, is the name of a railway cutting on the former Burma Railway (\"Death Railway\") in Thailand, which was built with forced labour during World War II. More than 250,000 Southeast Asian civilians and 12,000 Allied soldiers built the railway line, including Hellfire Pass. The pass is noted for the harsh conditions and heavy loss of life suffered by its labourers during construction. It was called Hellfire Pass because the sight of emaciated prisoners labouring by burning tor",
+    "license": "CC BY-SA 2.5",
+    "attribution": "Diliff",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:Hellfire_Pass_-_June_2004.jpg",
+    "difficulty": "hard"
+  },
+  {
+    "type": "thai_landmark",
+    "code": "TLM_094_WATPHRAS",
+    "region": "พระนครศรีอยุธยา",
+    "adjacent_to": [
+      "พระนครศรีอยุธยา"
+    ],
+    "hints": {
+      "clue": "อดีตพระอารามหลวงในพระราชวังโบราณที่โดดเด่นด้วยเจดีย์ทรงลังกาสามองค์เรียงราย"
+    },
+    "media_urls": {
+      "photo": "/img/new/landmark/TLM_094_WATPHRAS.jpg"
+    },
+    "tags": [
+      "thai-landmark",
+      "landmark",
+      "tourism",
+      "ภาคกลาง",
+      "mode-radar",
+      "mode-landmark",
+      "medium-diff"
+    ],
+    "name_th": "วัดพระศรีสรรเพชญ์",
+    "name_en": "Wat Phra Sri Sanphet",
+    "latitude": 14.3558,
+    "longitude": 100.5583,
+    "wikidata_qid": "Q781931",
+    "commons_file": "Ayutthaya_Wat_Phra_Si_Sanphet_(Site_of_Royal_Palace)_(31538948627).jpg",
+    "source_extract_en": "Wat Phra Si Sanphet (Thai: วัดพระศรีสรรเพชญ์; \"Temple of the Holy, Splendid Omniscient\") was the holiest temple on the site of the old Royal Palace in Thailand's ancient capital of Ayutthaya until the city was completely destroyed by the Burmese in 1767, during the Burmese–Siamese War.",
+    "license": "CC0",
+    "attribution": "Gary Todd from Xinzheng, China",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:Ayutthaya_Wat_Phra_Si_Sanphet_(Site_of_Royal_Palace)_(31538948627).jpg",
+    "difficulty": "medium"
+  },
+  {
+    "type": "thai_landmark",
+    "code": "TLM_095_PRANGSAM",
+    "region": "ลพบุรี",
+    "adjacent_to": [
+      "ลพบุรี"
+    ],
+    "hints": {
+      "clue": "ศาสนสถานศิลาแลงขอมโบราณที่มีฝูงลิงอาศัยอยู่โดยรอบเป็นสัญลักษณ์คู่เมือง"
+    },
+    "media_urls": {
+      "photo": "/img/new/landmark/TLM_095_PRANGSAM.jpg"
+    },
+    "tags": [
+      "thai-landmark",
+      "landmark",
+      "tourism",
+      "ภาคกลาง",
+      "mode-radar",
+      "mode-landmark",
+      "medium-diff"
+    ],
+    "name_th": "พระปรางค์สามยอด",
+    "name_en": "Prang Sam Yot",
+    "latitude": 14.8028,
+    "longitude": 100.6139,
+    "wikidata_qid": "Q660830",
+    "commons_file": "พระปรางค์สามยอด_อ.เมือง_จ.ลพบุรี_(2).JPG",
+    "source_extract_en": "Phra Prang Sam Yot, also known as Phra Prang Sam Yod, is a 13th-century Angkorian temple in Lopburi, Thailand. The temple is currently a popular tourist destination.",
+    "license": "CC BY-SA 4.0",
+    "attribution": "กสิณธร ราชโอรส",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B8%9B%E0%B8%A3%E0%B8%B2%E0%B8%87%E0%B8%84%E0%B9%8C%E0%B8%AA%E0%B8%B2%E0%B8%A1%E0%B8%A2%E0%B8%AD%E0%B8%94_%E0%B8%AD.%E0%B9%80%E0%B8%A1%E0%B8%B7%E0%B8%AD%E0%B8%87_%E0%B8%88.%E0%B8%A5%E0%B8%9E%E0%B8%9A%E0%B8%B8%E0%B8%A3%E0%B8%B5_(2).JPG",
+    "difficulty": "medium"
+  },
+  {
+    "type": "thai_landmark",
+    "code": "TLM_098_ANCIENTS",
+    "region": "สมุทรปราการ",
+    "adjacent_to": [
+      "สมุทรปราการ"
+    ],
+    "hints": {
+      "clue": "พิพิธภัณฑ์กลางแจ้งรูปทรงด้ามขวานทองที่จำลองสถาปัตยกรรมสำคัญจากทั่วประเทศ"
+    },
+    "media_urls": {
+      "photo": "/img/new/landmark/TLM_098_ANCIENTS.jpg"
+    },
+    "tags": [
+      "thai-landmark",
+      "landmark",
+      "tourism",
+      "ภาคกลาง",
+      "mode-radar",
+      "mode-landmark",
+      "medium-diff"
+    ],
+    "name_th": "เมืองโบราณ",
+    "name_en": "Ancient Siam",
+    "latitude": 13.5458,
+    "longitude": 100.6281,
+    "wikidata_qid": "Q257554",
+    "commons_file": "Ancient-City-1.jpg",
+    "source_extract_en": "Ancient Siam (also known as Ancient City; Thai: เมืองโบราณ, RTGS: Muang Boran) is a museum park featuring replicas of famous Siamese sites. It was constructed by Lek Viriyaphan and occupies over 200 acres (0.81 km2) in the shape of Thailand. Ancient Siam is often dubbed the world's largest outdoor museum, although it is smaller than Inhotim in Brazil. Located near the Samut Prakan Crocodile Farm in Samut Prakan province, the 320-hectare park features 116 structures representing Thailand's famous monuments and architectural landmarks. The layout of Ancient Siam roughly follows the geographic sh",
+    "license": "CC BY-SA 4.0",
+    "attribution": "taxifortour",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:Ancient-City-1.jpg",
+    "difficulty": "medium"
+  },
+  {
+    "type": "thai_landmark",
+    "code": "TLM_099_ERAWANMU",
+    "region": "สมุทรปราการ",
+    "adjacent_to": [
+      "สมุทรปราการ"
+    ],
+    "hints": {
+      "clue": "ประติมากรรมสัตว์เทพพาหนะทองแดงสามเศียรขนาดใหญ่ยักษ์ตั้งตระหง่านเหนืออาคารทรงกลม"
+    },
+    "media_urls": {
+      "photo": "/img/new/landmark/TLM_099_ERAWANMU.jpg"
+    },
+    "tags": [
+      "thai-landmark",
+      "landmark",
+      "tourism",
+      "ภาคกลาง",
+      "mode-radar",
+      "mode-landmark",
+      "medium-diff"
+    ],
+    "name_th": "พิพิธภัณฑ์ช้างเอราวัณ",
+    "name_en": "Erawan Museum",
+    "latitude": 13.6283,
+    "longitude": 100.5889,
+    "wikidata_qid": "Q660598",
+    "commons_file": "Erawan_museum-001.jpg",
+    "source_extract_en": "The Erawan Museum (Thai: พิพิธภัณฑ์ช้างเอราวัณ) is a museum in Samut Prakan province, Thailand. The museum was built in 2003. It is well known for its giant three-headed elephant art display. The three storeys inside the elephant contain antiquities and priceless collections of ancient religious objects belonging to Lek Viriyaphan who was the museum owner and also creator of the Ancient Siam and Sanctuary of Truth museums which stores artifacts and heritage items. The museum displays model sculptures which shows many facets of Thai culture. The museum is served by the Chang Erawan BTS station ",
+    "license": "CC BY-SA 3.0",
+    "attribution": "Ddalbiez",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:Erawan_museum-001.jpg",
+    "difficulty": "medium"
+  },
+  {
+    "type": "thai_landmark",
+    "code": "TLM_104_NAMTOKPH",
+    "region": "จันทบุรี",
+    "adjacent_to": [
+      "จันทบุรี"
+    ],
+    "hints": {
+      "clue": "สายน้ำตกใสที่มีฝูงปลาพลวงหินแหวกว่ายอาศัยอยู่เป็นจำนวนมากตามแอ่งน้ำ"
+    },
+    "media_urls": {
+      "photo": "/img/new/landmark/TLM_104_NAMTOKPH.jpg"
+    },
+    "tags": [
+      "thai-landmark",
+      "landmark",
+      "tourism",
+      "ภาคตะวันออก",
+      "mode-radar",
+      "mode-landmark",
+      "hard-diff"
+    ],
+    "name_th": "อุทยานแห่งชาติน้ำตกพลิ้ว",
+    "name_en": "Namtok Phlio National Park",
+    "latitude": 12.5253,
+    "longitude": 102.1769,
+    "wikidata_qid": "Q1968944",
+    "commons_file": "Waterfall_at_Namtokphlio_National_Park_(Chataburi_Province).jpg",
+    "source_extract_en": "Namtok Phlio National Park (Thai: อุทยานแห่งชาติน้ำตกพลิ้ว) is a national park in Chanthaburi Province, Thailand. The park is home to forested mountains, waterfalls, and many stupas and chedis from the reign of King Rama V. The mountains here are also known as Khao Sa Bap, a mountainous fragment of the western ends of the much larger Cardamom Mountains. The Sa Bap mountains are heavily eroded karst, rising to no more than 673 metres.",
+    "license": "CC BY-SA 3.0",
+    "attribution": "KAlexey",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:Waterfall_at_Namtokphlio_National_Park_(Chataburi_Province).jpg",
+    "difficulty": "hard"
+  },
+  {
+    "type": "thai_landmark",
+    "code": "TLM_107_KOSAMUIX",
+    "region": "สุราษฎร์ธานี",
+    "adjacent_to": [
+      "สุราษฎร์ธานี"
+    ],
+    "hints": {
+      "clue": "เกาะสวรรค์กลางอ่าวไทยที่เป็นแหล่งท่องเที่ยวนานาชาติชื่อดังและดงมะพร้าวริมทะเล"
+    },
+    "media_urls": {
+      "photo": "/img/new/landmark/TLM_107_KOSAMUIX.jpg"
+    },
+    "tags": [
+      "thai-landmark",
+      "landmark",
+      "tourism",
+      "ภาคใต้",
+      "mode-radar",
+      "mode-landmark",
+      "easy-diff"
+    ],
+    "name_th": "เกาะสมุย",
+    "name_en": "Ko Samui",
+    "latitude": 9.5,
+    "longitude": 100,
+    "wikidata_qid": "Q270375",
+    "commons_file": "Koh_Samui_Lipa_Noi2.jpg",
+    "source_extract_en": "Ko Samui or Koh Samui (Thai: เกาะสมุย, pronounced [kɔ̀ʔ sāmǔj]), often locally shortened to Samui, is an island off the east coast of Thailand. Geographically in the Chumphon Archipelago, it is part of Surat Thani Province, though as of 2012, Ko Samui was granted municipal status and thus is now locally self-governing. Ko Samui, with an area of 228.7 square kilometres (88.3 sq mi), is Thailand's second largest island after Phuket. In 2018, it was visited by 2.7 million tourists.",
+    "license": "CC BY-SA 3.0",
+    "attribution": "Manfred Werner",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:Koh_Samui_Lipa_Noi2.jpg",
+    "difficulty": "easy"
+  },
+  {
+    "type": "thai_landmark",
+    "code": "TLM_110_KHAOSOKX",
+    "region": "สุราษฎร์ธานี",
+    "adjacent_to": [
+      "สุราษฎร์ธานี"
+    ],
+    "hints": {
+      "clue": "ผืนป่าดงดิบชื้นที่เก่าแก่ที่สุดแห่งหนึ่งของโลกและเป็นถิ่นกำเนิดของดอกบัวผุดยักษ์"
+    },
+    "media_urls": {
+      "photo": "/img/new/landmark/TLM_110_KHAOSOKX.jpg"
+    },
+    "tags": [
+      "thai-landmark",
+      "landmark",
+      "tourism",
+      "ภาคใต้",
+      "mode-radar",
+      "mode-landmark",
+      "medium-diff"
+    ],
+    "name_th": "อุทยานแห่งชาติเขาสก",
+    "name_en": "Khao Sok",
+    "latitude": 8.9367,
+    "longitude": 98.5303,
+    "wikidata_qid": "Q1760520",
+    "commons_file": "Karst_formations_on_Cheow_Lan_Lake,_Thailand.jpg",
+    "source_extract_en": "Khao Sok National Park (Thai: เขาสก, pronounced [kʰǎw sòk]) is in Surat Thani Province, Thailand. Its area is 461,712 rai ~ 739 square kilometres (285 sq mi), and it includes the 165 km2 (64 sq mi) Cheow Lan Lake contained by the Ratchaprapha Dam. The park is the largest area of virgin forest in southern Thailand and is a remnant of rain forest which is older and more diverse than the Amazon rainforest.",
+    "license": "CC BY 4.0",
+    "attribution": "Vyacheslav Argenberg",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:Karst_formations_on_Cheow_Lan_Lake,_Thailand.jpg",
+    "difficulty": "medium"
+  },
+  {
+    "type": "thai_landmark",
+    "code": "TLM_112_WATPHRAB",
+    "region": "สุราษฎร์ธานี",
+    "adjacent_to": [
+      "สุราษฎร์ธานี"
+    ],
+    "hints": {
+      "clue": "เจดีย์โบราณทรงปราสาทแบบศรีวิชัยที่ยังคงสภาพสมบูรณ์ที่สุดในคาบสมุทรภาคใต้"
+    },
+    "media_urls": {
+      "photo": "/img/new/landmark/TLM_112_WATPHRAB.jpg"
+    },
+    "tags": [
+      "thai-landmark",
+      "landmark",
+      "tourism",
+      "ภาคใต้",
+      "mode-radar",
+      "mode-landmark",
+      "hard-diff"
+    ],
+    "name_th": "วัดพระบรมธาตุไชยาราชวรวิหาร",
+    "name_en": "Wat Phra Boromathat Chaiya Rat Worawihan",
+    "latitude": 9.3846,
+    "longitude": 99.1842,
+    "wikidata_qid": "Q6630403",
+    "commons_file": "Phra_Borom_That_Chaiya.jpg",
+    "source_extract_en": "Wat Phra Borommathat Chaiya Ratchaworawihan (Thai: วัดพระบรมธาตุไชยาราชวรวิหาร) is a first-class royal temple in Chaiya, Surat Thani, Thailand.",
+    "license": "CC BY-SA 3.0",
+    "attribution": "Xiengyod",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:Phra_Borom_That_Chaiya.jpg",
+    "difficulty": "hard"
+  },
+  {
+    "type": "thai_landmark",
+    "code": "TLM_122_WATTRAIM",
+    "region": "กรุงเทพมหานคร",
+    "adjacent_to": [
+      "กรุงเทพมหานคร"
+    ],
+    "hints": {
+      "clue": "พระพุทธรูปทองคำบริสุทธิ์ขนาดใหญ่ที่สุดในโลกที่มีน้ำหนักกว่าห้าตันครึ่ง"
+    },
+    "media_urls": {
+      "photo": "/img/new/landmark/TLM_122_WATTRAIM.jpg"
+    },
+    "tags": [
+      "thai-landmark",
+      "landmark",
+      "tourism",
+      "ภาคกลาง",
+      "mode-radar",
+      "mode-landmark",
+      "medium-diff"
+    ],
+    "name_th": "วัดไตรมิตรวิทยารามวรวิหาร",
+    "name_en": "Wat Traimit",
+    "latitude": 13.7381,
+    "longitude": 100.514,
+    "wikidata_qid": "Q2552433",
+    "commons_file": "0005387_-_Wat_Traimitr_Withayaram_003.jpg",
+    "source_extract_en": "Wat Traimit Witthayaram Worawihan (Thai: วัดไตรมิตรวิทยารามวรวิหาร) is a Theravada Buddhist temple (wat) in Samphanthawong district, the Chinatown area of the Thai capital Bangkok. Probably dating to the early Rattanakosin period, it was previously known as Wat Sam Chin (วัดสามจีน) and received its current name in 1940. Today, the temple is best known for the golden Buddha statue enshrined there. It also houses the Yaowarat Chinatown Heritage Center.",
+    "license": "CC BY-SA 4.0",
+    "attribution": "Preecha.MJ",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:0005387_-_Wat_Traimitr_Withayaram_003.jpg",
+    "difficulty": "medium"
+  },
+  {
+    "type": "thai_landmark",
+    "code": "TLM_123_WATSUTHA",
+    "region": "กรุงเทพมหานคร",
+    "adjacent_to": [
+      "กรุงเทพมหานคร"
+    ],
+    "hints": {
+      "clue": "พระวิหารหลวงสูงเด่นใจกลางพระนครที่มีจิตรกรรมฝาผนังอันทรงคุณค่าและพระศรีศากยมุนี"
+    },
+    "media_urls": {
+      "photo": "/img/new/landmark/TLM_123_WATSUTHA.jpg"
+    },
+    "tags": [
+      "thai-landmark",
+      "landmark",
+      "tourism",
+      "ภาคกลาง",
+      "mode-radar",
+      "mode-landmark",
+      "medium-diff"
+    ],
+    "name_th": "วัดสุทัศนเทพวรารามราชวรมหาวิหาร",
+    "name_en": "Wat Suthat",
+    "latitude": 13.751,
+    "longitude": 100.5011,
+    "wikidata_qid": "Q2166761",
+    "commons_file": "2016_Bangkok,_Dystrykt_Phra_Nakhon,_Wat_Suthat_(34).jpg",
+    "source_extract_en": "Wat Suthat Thepphawararam (Thai: วัดสุทัศนเทพวราราม; Thai pronunciation: [wát sù.tʰât tʰêːp.pʰá.wá.rāː.rāːm]) is a Buddhist temple in Bangkok, Thailand. It is classified as a first-class royal temple, one of ten such temples in Bangkok (and twenty-three in Thailand). It is a temple located within the Inner Rattanakosin area, distinguished by the Giant Swing that stands directly in front of it. Construction was begun by King Rama I in 1807. The temple was originally called \"Wat Maha Sutthawat\" (วัดมหาสุทธาวาส) and was built in a grove of Combretum trees. Further construction and decoration were",
+    "license": "CC BY-SA 4.0",
+    "attribution": "Marcin Konsek",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:2016_Bangkok,_Dystrykt_Phra_Nakhon,_Wat_Suthat_(34).jpg",
+    "difficulty": "medium"
+  },
+  {
+    "type": "thai_landmark",
+    "code": "TLM_128_DEMOCRAC",
+    "region": "กรุงเทพมหานคร",
+    "adjacent_to": [
+      "กรุงเทพมหานคร"
+    ],
+    "hints": {
+      "clue": "อนุสรณ์สถานทรงปีกสี่ปีกบนเกาะกลางถนนราชดำเนินที่รำลึกถึงการเปลี่ยนแปลงการปกครอง"
+    },
+    "media_urls": {
+      "photo": "/img/new/landmark/TLM_128_DEMOCRAC.jpg"
+    },
+    "tags": [
+      "thai-landmark",
+      "landmark",
+      "tourism",
+      "ภาคกลาง",
+      "mode-radar",
+      "mode-landmark",
+      "easy-diff"
+    ],
+    "name_th": "อนุสาวรีย์ประชาธิปไตย",
+    "name_en": "Democracy Monument",
+    "latitude": 13.7567,
+    "longitude": 100.5017,
+    "wikidata_qid": "Q1186076",
+    "commons_file": "010-Democracy_Monument.jpg",
+    "source_extract_en": "The Democracy Monument (Thai: อนุสาวรีย์ประชาธิปไตย, romanized: Anusawari Prachathipatai) is a public monument in the city centre of Bangkok, capital of Thailand. It occupies a traffic circle on the wide east–west Ratchadamnoen Avenue, at the intersection of Dinso Road. The monument is roughly halfway between Sanam Luang, the former royal cremation ground in front of Wat Phra Kaew, and the temple of the Golden Mount (Phu Kao Thong). Once completed, Democracy Monument MRT station on MRT Purple Line and MRT Orange Line will serve the area.",
+    "license": "CC BY-SA 4.0",
+    "attribution": "Nawit science",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:010-Democracy_Monument.jpg",
+    "difficulty": "easy"
+  },
+  {
+    "type": "thai_landmark",
+    "code": "TLM_129_VICTORYM",
+    "region": "กรุงเทพมหานคร",
+    "adjacent_to": [
+      "กรุงเทพมหานคร"
+    ],
+    "hints": {
+      "clue": "อนุสาวรีย์ทรงดาบปลายปืนห้าเล่มรวมกันกลางวงเวียนการจราจรสำคัญของเมืองหลวง"
+    },
+    "media_urls": {
+      "photo": "/img/new/landmark/TLM_129_VICTORYM.jpg"
+    },
+    "tags": [
+      "thai-landmark",
+      "landmark",
+      "tourism",
+      "ภาคกลาง",
+      "mode-radar",
+      "mode-landmark",
+      "easy-diff"
+    ],
+    "name_th": "อนุสาวรีย์ชัยสมรภูมิ",
+    "name_en": "Victory Monument",
+    "latitude": 13.7649,
+    "longitude": 100.5383,
+    "wikidata_qid": "Q2063737",
+    "commons_file": "VictoryMonumentBKK.JPG",
+    "source_extract_en": "Victory Monument (Thai: อนุสาวรีย์ชัยสมรภูมิ, RTGS: Anusawari Chai Samoraphum; lit. 'victorious battleground monument') is a military monument in Bangkok, Thailand. The monument was erected in June 1941 to commemorate the Thai victory in the Franco-Thai War. The monument is in Ratchathewi District, northeast of central Bangkok, at the center of a traffic circle at the intersection of Phahonyothin, Phaya Thai, and Ratchawithi roads. The area is served by Victory Monument BTS station (N3) on the Sukhumvit Line of the BTS Skytrain, which is located above Phaya Thai road. The station opened on 5 D",
+    "license": "CC BY-SA 3.0",
+    "attribution": "KungDekZa",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:VictoryMonumentBKK.JPG",
+    "difficulty": "easy"
+  },
+  {
+    "type": "thai_landmark",
+    "code": "TLM_131_ANANTASA",
+    "region": "กรุงเทพมหานคร",
+    "adjacent_to": [
+      "กรุงเทพมหานคร"
+    ],
+    "hints": {
+      "clue": "สถาปัตยกรรมหินอ่อนแบบเรเนซองส์และนีโอคลาสสิกของอิตาลีที่สร้างขึ้นในสมัยรัชกาลที่ห้า"
+    },
+    "media_urls": {
+      "photo": "/img/new/landmark/TLM_131_ANANTASA.jpg"
+    },
+    "tags": [
+      "thai-landmark",
+      "landmark",
+      "tourism",
+      "ภาคกลาง",
+      "mode-radar",
+      "mode-landmark",
+      "medium-diff"
+    ],
+    "name_th": "พระที่นั่งอนันตสมาคม",
+    "name_en": "Ananta Samakhom Throne Hall",
+    "latitude": 13.7716,
+    "longitude": 100.5131,
+    "wikidata_qid": "Q485954",
+    "commons_file": "Ananta_Samakhom_Throne_Hall_P1120854.JPG",
+    "source_extract_en": "The Ananta Samakhom Throne Hall (Thai: พระที่นั่งอนันตสมาคม : Phra Thinang Anantasamakhom: translated as 'The place of immense gathering') is a royal reception hall in Dusit Palace in Bangkok, Thailand. It was commissioned by King Chulalongkorn (Rama V) in 1908. The building was completed in 1915, five years after Rama V's death in 1910. It is now employed from time to time for state occasions. Until October 2017, when it indefinitely closed to the public, the hall was open to visitors as a museum and housed the Arts of the Kingdom exhibition, which showcased handicrafts produced under the spo",
+    "license": "CC BY-SA 3.0",
+    "attribution": "deror_avi",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:Ananta_Samakhom_Throne_Hall_P1120854.JPG",
+    "difficulty": "medium"
+  },
+  {
+    "type": "thai_landmark",
+    "code": "TLM_135_WATPHRAS",
+    "region": "สมุทรปราการ",
+    "adjacent_to": [
+      "สมุทรปราการ"
+    ],
+    "hints": {
+      "clue": "พระเจดีย์โบราณริมแม่น้ำเจ้าพระยาที่ในอดีตเคยตั้งอยู่บนเกาะกลางน้ำก่อนจะตื้นเขิน"
+    },
+    "media_urls": {
+      "photo": "/img/new/landmark/TLM_135_WATPHRAS.jpg"
+    },
+    "tags": [
+      "thai-landmark",
+      "landmark",
+      "tourism",
+      "ภาคกลาง",
+      "mode-radar",
+      "mode-landmark",
+      "hard-diff"
+    ],
+    "name_th": "วัดพระสมุทรเจดีย์",
+    "name_en": "Wat Phra Samut Chedi",
+    "latitude": 13.6003,
+    "longitude": 100.5868,
+    "wikidata_qid": "Q16004349",
+    "commons_file": "0000203pattharachai.JPG",
+    "source_extract_en": "Wat Phra Samut Chedi (Thai: วัดพระสมุทรเจดีย์, pronounced [wát pʰráʔ sā.mút t͡ɕēː.dīː]) is an ancient Buddhist temple in Phra Samut Chedi District, Samut Prakan Province, central Thailand. Lined on the Chao Phraya River's bank in the area of Pak Khlong Bang Pla Ko Sub-district, near Phisuea Samut Fortress and Chulachomklao Fort, which was built to protect the mouth of the Chao Phraya River and played an important role during the \"Paknam Incident\" (July 1893) in the King Rama V's reign. The most striking feature of the temple is \"Phra Samut Chedi\", the chedi (stūpa) of the same name and also th",
+    "license": "CC BY-SA 4.0",
+    "attribution": "Pattharachai",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:0000203pattharachai.JPG",
+    "difficulty": "hard"
+  },
+  {
+    "type": "thai_landmark",
+    "code": "TLM_137_WATYAICH",
+    "region": "พระนครศรีอยุธยา",
+    "adjacent_to": [
+      "พระนครศรีอยุธยา"
+    ],
+    "hints": {
+      "clue": "เจดีย์ทรงระฆังคว่ำสูงเด่นที่สุดในเมืองเก่าที่สร้างขึ้นเพื่อเฉลิมพระเกียรติศึกยุทธหัตถี"
+    },
+    "media_urls": {
+      "photo": "/img/new/landmark/TLM_137_WATYAICH.jpg"
+    },
+    "tags": [
+      "thai-landmark",
+      "landmark",
+      "tourism",
+      "ภาคกลาง",
+      "mode-radar",
+      "mode-landmark",
+      "medium-diff"
+    ],
+    "name_th": "วัดใหญ่ชัยมงคล",
+    "name_en": "Wat Yai Chai Mongkhon",
+    "latitude": 14.3453,
+    "longitude": 100.5925,
+    "wikidata_qid": "Q2552414",
+    "commons_file": "Ayutthaya_Wat_Yai_Chai_Mongkhon_2.jpg",
+    "source_extract_en": "Wat Yai Chai Mongkhon (Thai: วัดใหญ่ชัยมงคล) is a Buddhist temple located in Ayutthaya, Thailand. It is notable for having the tallest chedi (pagoda) in the city.",
+    "license": "CC BY-SA 4.0",
+    "attribution": "Mr.Peerapong Prasutr",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:Ayutthaya_Wat_Yai_Chai_Mongkhon_2.jpg",
+    "difficulty": "medium"
+  },
+  {
+    "type": "thai_landmark",
+    "code": "TLM_138_WATSOTHO",
+    "region": "ฉะเชิงเทรา",
+    "adjacent_to": [
+      "ฉะเชิงเทรา"
+    ],
+    "hints": {
+      "clue": "พระอุโบสถหินอ่อนหลังใหญ่ริมแม่น้ำบางปะกงที่ประดิษฐานพระพุทธรูปลอยน้ำศักดิ์สิทธิ์"
+    },
+    "media_urls": {
+      "photo": "/img/new/landmark/TLM_138_WATSOTHO.jpg"
+    },
+    "tags": [
+      "thai-landmark",
+      "landmark",
+      "tourism",
+      "ภาคตะวันออก",
+      "mode-radar",
+      "mode-landmark",
+      "medium-diff"
+    ],
+    "name_th": "วัดโสธรวรารามวรวิหาร",
+    "name_en": "Wat Sothonwararam",
+    "latitude": 13.6737,
+    "longitude": 101.0673,
+    "wikidata_qid": "Q6630551",
+    "commons_file": "View_of_Wat_Sothonwararam.jpg",
+    "source_extract_en": "Wat Sothonwararam is a temple in Chachoengsao Province, Thailand. Located in the Municipality of Mueang Chachoengsao alongside the Bang Pakong River, it was initially named ‘Wat Hong,’ and was built in the late Ayutthaya period. The temple has the ‘Luangpho Phuttha Sothon,’ the revered Buddha image of Chachoengsao province, which is 1.48 metres high, with a lap width of 1.65 metres.",
+    "license": "Public domain",
+    "attribution": "Heuristics",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:View_of_Wat_Sothonwararam.jpg",
+    "difficulty": "medium"
+  },
+  {
+    "type": "thai_landmark",
+    "code": "TLM_143_BURMARAI",
+    "region": "ราชบุรี",
+    "adjacent_to": [
+      "ราชบุรี"
+    ],
+    "hints": {
+      "clue": "เส้นทางรถไฟสายประวัติศาสตร์เลียบหน้าผาและแม่น้ำที่สร้างขึ้นในช่วงสงครามโลกครั้งที่สอง"
+    },
+    "media_urls": {
+      "photo": "/img/new/landmark/TLM_143_BURMARAI.jpg"
+    },
+    "tags": [
+      "thai-landmark",
+      "landmark",
+      "tourism",
+      "ภาคตะวันตก",
+      "mode-radar",
+      "mode-landmark",
+      "medium-diff"
+    ],
+    "name_th": "ทางรถไฟสายมรณะ",
+    "name_en": "Burma Railway",
+    "latitude": 14.0408,
+    "longitude": 99.5031,
+    "wikidata_qid": "Q11718",
+    "commons_file": "Thailand_Burma_Railway_Bridge.jpg",
+    "source_extract_en": "The Burma Railway, also known as the Siam–Burma Railway, Thai–Burma Railway and similar names, or locally as the Death Railway (Thai: ทางรถไฟสายมรณะ), is a 415 km (258 mi) railway between Ban Pong, Thailand, and Thanbyuzayat, Burma (now Myanmar). It was built from 1940 to 1943 by abducted Southeast Asian civilians and captured Allied soldiers forced to work by the Japanese, to supply troops and weapons in the Burma campaign of World War II. It completed the rail link between Bangkok, Thailand, and Rangoon, Burma. The name used by the Imperial Japanese Government was Tai–Men Rensetsu Tetsudō (泰",
+    "license": "CC BY 2.0",
+    "attribution": "makilica",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:Thailand_Burma_Railway_Bridge.jpg",
+    "difficulty": "medium"
+  },
+  {
+    "type": "world_landmark",
+    "code": "WLM_088_CASABATL",
+    "region": "Europe",
+    "adjacent_to": [
+      "Spain"
+    ],
+    "hints": {
+      "country": "Spain",
+      "continent": "Europe"
+    },
+    "media_urls": {
+      "photo": "/img/new/landmark/WLM_088_CASABATL.jpg"
+    },
+    "tags": [
+      "world-landmark",
+      "landmark",
+      "Europe",
+      "mode-landmark",
+      "mode-radar",
+      "medium-diff"
+    ],
+    "name_th": "กาซาบัตโย",
+    "name_en": "Casa Batlló",
+    "latitude": 41.3916,
+    "longitude": 2.1649,
+    "wikidata_qid": "Q461371",
+    "commons_file": "Casa Batllo Overview Barcelona Spain cut.jpg",
+    "source_extract_en": "Casa Batlló (Catalan pronunciation: [ˈkazə βəˈʎːo] ) is a building in the center of Barcelona, Spain. It was designed by Antoni Gaudí, and is considered one of his masterpieces. A remodel of a previously built house, it was redesigned in 1904 by Gaudí (although the actual construction had not begun at this point) and has been refurbished several times since. Gaudí's assistants Domènec Sugrañes i Gras, Josep Canaleta and Joan Rubió also contributed to the renovation project. Casa Batlló is located on the Passeig de Gràcia in the Eixample district and forms part of a row of houses known as the I",
+    "license": "CC BY-SA 3.0",
+    "attribution": "ChristianSchd",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:Casa_Batllo_Overview_Barcelona_Spain_cut.jpg",
+    "difficulty": "medium"
+  },
+  {
+    "type": "world_landmark",
+    "code": "WLM_089_PANTHEON",
+    "region": "Europe",
+    "adjacent_to": [
+      "Italy"
+    ],
+    "hints": {
+      "country": "Italy",
+      "continent": "Europe"
+    },
+    "media_urls": {
+      "photo": "/img/new/landmark/WLM_089_PANTHEON.jpg"
+    },
+    "tags": [
+      "world-landmark",
+      "landmark",
+      "Europe",
+      "mode-landmark",
+      "mode-radar",
+      "easy-diff"
+    ],
+    "name_th": "วิหารแพนธีอัน",
+    "name_en": "Pantheon",
+    "latitude": 41.8986,
+    "longitude": 12.4769,
+    "wikidata_qid": "Q99309",
+    "commons_file": "Pantheon (Rome) - Right side and front.jpg",
+    "source_extract_en": "The Pantheon (UK: , US: ; Latin: Pantheum, from Ancient Greek Πάνθειον (Pantheion) '[temple] of all the gods') is an ancient Polytheist temple in Rome, Italy, originally built under Roman emperor Augustus (27 BC–AD 14) and reconstructed under Hadrian (117–138). Since AD 609, it has served as the Roman Catholic Basilica of Saint Mary and the Holy Martyrs (Italian: Basilica di Santa Maria ad Martyres) with the special Pontifical privilege of immemorial status. The Pantheon was built on the site of an earlier temple, which had been commissioned by Marcus Vipsanius Agrippa during the reign of Augu",
+    "license": "CC BY-SA 4.0",
+    "attribution": "NikonZ7II",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:Pantheon_(Rome)_-_Right_side_and_front.jpg",
+    "difficulty": "easy"
+  },
+  {
+    "type": "world_landmark",
+    "code": "WLM_090_STMARKSB",
+    "region": "Europe",
+    "adjacent_to": [
+      "Italy"
+    ],
+    "hints": {
+      "country": "Italy",
+      "continent": "Europe"
+    },
+    "media_urls": {
+      "photo": "/img/new/landmark/WLM_090_STMARKSB.jpg"
+    },
+    "tags": [
+      "world-landmark",
+      "landmark",
+      "Europe",
+      "mode-landmark",
+      "mode-radar",
+      "medium-diff"
+    ],
+    "name_th": "มหาวิหารซันมาร์โก",
+    "name_en": "St Mark's Basilica",
+    "latitude": 45.4344,
+    "longitude": 12.3397,
+    "wikidata_qid": "Q172988",
+    "commons_file": "Venice - St. Marc's Basilica 01.jpg",
+    "source_extract_en": "The Patriarchal Cathedral Basilica of Saint Mark (Italian: Basilica Cattedrale Patriarcale di San Marco), commonly known as St Mark's Basilica (Italian: Basilica di San Marco; Venetian: Baxéłega de San Marco), is the cathedral church of the Patriarchate of Venice; it became the episcopal seat of the Patriarch of Venice in 1807, replacing the earlier cathedral of San Pietro di Castello. It is dedicated to and holds the relics of Saint Mark the Evangelist, the patron saint of the city. The church is located on the eastern end of Saint Mark's Square, the former political and religious centre of t",
+    "license": "CC BY-SA 2.5",
+    "attribution": "Nino Barbieri",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:Venice_-_St._Marc%27s_Basilica_01.jpg",
+    "difficulty": "medium"
+  },
+  {
+    "type": "world_landmark",
+    "code": "WLM_091_FLORENCE",
+    "region": "Europe",
+    "adjacent_to": [
+      "Italy"
+    ],
+    "hints": {
+      "country": "Italy",
+      "continent": "Europe"
+    },
+    "media_urls": {
+      "photo": "/img/new/landmark/WLM_091_FLORENCE.jpg"
+    },
+    "tags": [
+      "world-landmark",
+      "landmark",
+      "Europe",
+      "mode-landmark",
+      "mode-radar",
+      "medium-diff"
+    ],
+    "name_th": "มหาวิหารฟลอเรนซ์",
+    "name_en": "Florence Cathedral",
+    "latitude": 43.7731,
+    "longitude": 11.2569,
+    "wikidata_qid": "Q191739",
+    "commons_file": "Florence Duomo from Michelangelo hill.jpg",
+    "source_extract_en": "Florence Cathedral (Italian: Duomo di Firenze), formally the Cathedral of Saint Mary of the Flower (Italian: Cattedrale di Santa Maria del Fiore [katteˈdraːle di ˈsanta maˈriːa del ˈfjoːre]), is the cathedral of the Catholic Archdiocese of Florence in Florence, Italy. Commenced in 1296 in the Gothic style to a design of Arnolfo di Cambio and completed by 1436 with a dome engineered by Filippo Brunelleschi, the basilica's exterior is faced with polychrome marble panels in various shades of green and pink, alternated by white, and features an elaborate 19th-century Gothic Revival western façade ",
+    "license": "CC BY-SA 4.0",
+    "attribution": "Petar Milošević",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:Florence_Duomo_from_Michelangelo_hill.jpg",
+    "difficulty": "medium"
+  },
+  {
+    "type": "world_landmark",
+    "code": "WLM_092_WINDSORC",
+    "region": "Europe",
+    "adjacent_to": [
+      "United Kingdom"
+    ],
+    "hints": {
+      "country": "United Kingdom",
+      "continent": "Europe"
+    },
+    "media_urls": {
+      "photo": "/img/new/landmark/WLM_092_WINDSORC.jpg"
+    },
+    "tags": [
+      "world-landmark",
+      "landmark",
+      "Europe",
+      "mode-landmark",
+      "mode-radar",
+      "medium-diff"
+    ],
+    "name_th": "พระราชวังวินด์เซอร์",
+    "name_en": "Windsor Castle",
+    "latitude": 51.4839,
+    "longitude": -0.6044,
+    "wikidata_qid": "Q42646",
+    "commons_file": "Windsor Castle at Sunset - Nov 2006.jpg",
+    "source_extract_en": "Windsor Castle is a royal residence at Windsor in the English county of Berkshire, about 25 miles (40 km) west of central London. It is strongly associated with the English and succeeding British royal family, and embodies almost a millennium of architectural history. The original castle was built in the 11th century, after the Norman invasion of England by William the Conqueror. Since the time of Henry I (who reigned 1100–1135), it has been used by the monarch and is the longest-occupied palace in Europe. The castle's lavish early 19th-century state apartments were described by the art histor",
+    "license": "CC BY 2.5",
+    "attribution": "Diliff",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:Windsor_Castle_at_Sunset_-_Nov_2006.jpg",
+    "difficulty": "medium"
+  },
+  {
+    "type": "world_landmark",
+    "code": "WLM_093_EDINBURG",
+    "region": "Europe",
+    "adjacent_to": [
+      "United Kingdom"
+    ],
+    "hints": {
+      "country": "United Kingdom",
+      "continent": "Europe"
+    },
+    "media_urls": {
+      "photo": "/img/new/landmark/WLM_093_EDINBURG.jpg"
+    },
+    "tags": [
+      "world-landmark",
+      "landmark",
+      "Europe",
+      "mode-landmark",
+      "mode-radar",
+      "medium-diff"
+    ],
+    "name_th": "ปราสาทเอดินบะระ",
+    "name_en": "Edinburgh Castle",
+    "latitude": 55.9487,
+    "longitude": -3.2007,
+    "wikidata_qid": "Q212065",
+    "commons_file": "Edinburgh Castle from the Grassmarket.jpg",
+    "source_extract_en": "Edinburgh Castle (Scottish Gaelic: Caisteal Dhùn Èideann) is a historic castle in Edinburgh, Scotland. It stands on Castle Rock, which has been occupied by humans since at least the Iron Age. There has been a royal castle on the rock since the reign of Malcolm III in the 11th century, and the castle continued to be a royal residence until 1633. From the 15th century, the castle's residential role declined, and by the 17th century it was principally used as a military garrison. Its importance as a part of Scotland's national heritage was recognised increasingly from the early 19th century onwar",
+    "license": "CC BY-SA 4.0",
+    "attribution": "Stephencdickson",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:Edinburgh_Castle_from_the_Grassmarket.jpg",
+    "difficulty": "medium"
+  },
+  {
+    "type": "world_landmark",
+    "code": "WLM_094_COLOGNEC",
+    "region": "Europe",
+    "adjacent_to": [
+      "Germany"
+    ],
+    "hints": {
+      "country": "Germany",
+      "continent": "Europe"
+    },
+    "media_urls": {
+      "photo": "/img/new/landmark/WLM_094_COLOGNEC.jpg"
+    },
+    "tags": [
+      "world-landmark",
+      "landmark",
+      "Europe",
+      "mode-landmark",
+      "mode-radar",
+      "medium-diff"
+    ],
+    "name_th": "มหาวิหารโคโลญ",
+    "name_en": "Cologne Cathedral",
+    "latitude": 50.9414,
+    "longitude": 6.9583,
+    "wikidata_qid": "Q4176",
+    "commons_file": "Kölner Dom von Osten.jpg",
+    "source_extract_en": "Cologne Cathedral (German: Kölner Dom, pronounced [ˌkœlnɐ ˈdoːm] ) is a Catholic cathedral in Cologne, North Rhine-Westphalia, Germany. It is the seat of the Archbishop of Cologne and of the administration of the Archdiocese of Cologne. It is a renowned monument of German Catholicism and Gothic architecture and was declared a World Heritage Site in 1996. It is Germany's most visited landmark, attracting an average of 6 million people a year. At 157 m (515 ft), the cathedral is the tallest twin-spired church in the world, the third tallest church in Europe after Sagrada Família and Ulm Minster,",
+    "license": "CC BY-SA 3.0 de",
+    "attribution": "Thomas Wolf, www.foto-tw.de",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:K%C3%B6lner_Dom_von_Osten.jpg",
+    "difficulty": "medium"
+  },
+  {
+    "type": "world_landmark",
+    "code": "WLM_095_ATOMIUMX",
+    "region": "Europe",
+    "adjacent_to": [
+      "Belgium"
+    ],
+    "hints": {
+      "country": "Belgium",
+      "continent": "Europe"
+    },
+    "media_urls": {
+      "photo": "/img/new/landmark/WLM_095_ATOMIUMX.jpg"
+    },
+    "tags": [
+      "world-landmark",
+      "landmark",
+      "Europe",
+      "mode-landmark",
+      "mode-radar",
+      "medium-diff"
+    ],
+    "name_th": "อะโทเมียม",
+    "name_en": "Atomium",
+    "latitude": 50.895,
+    "longitude": 4.3414,
+    "wikidata_qid": "Q180901",
+    "commons_file": "Laeken Atomium 06.jpg",
+    "source_extract_en": "The Atomium ( ə-TOH-mee-əm, French: [atɔmjɔm], Dutch: [aːˈtoːmijəm]) is a landmark modernist building in Brussels, Belgium, originally constructed as the centrepiece of the 1958 Brussels World's Fair (Expo 58). Designed by the engineer André Waterkeyn and the architects André and Jean Polak as a tribute to scientific progress, as well as to symbolise Belgian engineering skills at the time, it is located on the Heysel/Heizel Plateau in Laeken (northern part of the City of Brussels), where the exhibition took place. It is the city's most popular tourist attraction, and serves as a museum, an art",
+    "license": "CC BY-SA 4.0",
+    "attribution": "Zairon",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:Laeken_Atomium_06.jpg",
+    "difficulty": "medium"
+  },
+  {
+    "type": "world_landmark",
+    "code": "WLM_096_RIJKSMUS",
+    "region": "Europe",
+    "adjacent_to": [
+      "Netherlands"
+    ],
+    "hints": {
+      "country": "Netherlands",
+      "continent": "Europe"
+    },
+    "media_urls": {
+      "photo": "/img/new/landmark/WLM_096_RIJKSMUS.jpg"
+    },
+    "tags": [
+      "world-landmark",
+      "landmark",
+      "Europe",
+      "mode-landmark",
+      "mode-radar",
+      "medium-diff"
+    ],
+    "name_th": "ไรกส์มือเซยึม อัมสเตอร์ดัม",
+    "name_en": "Rijksmuseum",
+    "latitude": 52.36,
+    "longitude": 4.8853,
+    "wikidata_qid": "Q190804",
+    "commons_file": "Rijksmuseum in Amsterdam.jpg",
+    "source_extract_en": "The Rijksmuseum (Dutch: [ˈrɛiksmyˌzeːjʏm] ) is the national museum of the Netherlands dedicated to Dutch arts and history, located at the Museum Square in the borough of Amsterdam South, close to the Van Gogh Museum, the Stedelijk Museum Amsterdam, and the Royal Concertgebouw. The Rijksmuseum was founded in The Hague on 19 November 1798 and moved to Amsterdam in 1808, where it was first located in the Royal Palace and later in the Trippenhuis. The current main building was designed by Pierre Cuypers and first opened in 1885. On 13 April 2013, after a ten-year renovation which cost €375 million",
+    "license": "CC BY-SA 3.0",
+    "attribution": "Marco Almbauer",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:Rijksmuseum_in_Amsterdam.jpg",
+    "difficulty": "medium"
+  },
+  {
+    "type": "world_landmark",
+    "code": "WLM_105_LINCOLNM",
+    "region": "North America",
+    "adjacent_to": [
+      "United States"
+    ],
+    "hints": {
+      "country": "United States",
+      "continent": "North America"
+    },
+    "media_urls": {
+      "photo": "/img/new/landmark/WLM_105_LINCOLNM.jpg"
+    },
+    "tags": [
+      "world-landmark",
+      "landmark",
+      "Americas",
+      "mode-landmark",
+      "mode-radar",
+      "easy-diff"
+    ],
+    "name_th": "อนุสรณ์สถานลินคอล์น",
+    "name_en": "Lincoln Memorial",
+    "latitude": 38.8893,
+    "longitude": -77.0501,
+    "wikidata_qid": "Q213559",
+    "commons_file": "Aerial view of Lincoln Memorial - east side EDIT.jpeg",
+    "source_extract_en": "The Lincoln Memorial is a U.S. national memorial honoring Abraham Lincoln, the 16th president of the United States, located on the western end of the National Mall of Washington, D.C. The memorial is built in a neoclassical style in the form of a classical temple. The memorial's architect was Henry Bacon. In 1920, Daniel Chester French designed the large interior Abraham Lincoln statue, which was carved in marble by the Piccirilli brothers. Jules Guérin painted the interior murals, and the epitaph above the statue was written by Royal Cortissoz. Dedicated on May 30, 1922, it is one of several ",
+    "license": "Public domain",
+    "attribution": "Aerial_view_of_Lincoln_Memorial_-_east_side.jpg: Carol M. Highsmith\nderivative work: upstateNYer",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Lincoln_Memorial_-_east_side_EDIT.jpeg",
+    "difficulty": "easy"
+  },
+  {
+    "type": "world_landmark",
+    "code": "WLM_106_SPACENEE",
+    "region": "North America",
+    "adjacent_to": [
+      "United States"
+    ],
+    "hints": {
+      "country": "United States",
+      "continent": "North America"
+    },
+    "media_urls": {
+      "photo": "/img/new/landmark/WLM_106_SPACENEE.jpg"
+    },
+    "tags": [
+      "world-landmark",
+      "landmark",
+      "Americas",
+      "mode-landmark",
+      "mode-radar",
+      "easy-diff"
+    ],
+    "name_th": "สเปซนิดเดิล",
+    "name_en": "Space Needle",
+    "latitude": 47.6204,
+    "longitude": -122.3491,
+    "wikidata_qid": "Q5317",
+    "commons_file": "Seattle, October 6, 2023 - 60.jpg",
+    "source_extract_en": "The Space Needle is an observation tower in Seattle, Washington, United States. Considered to be an icon of the city, it has been designated a Seattle landmark. Located at 400 Broad Street in the Lower Queen Anne neighborhood, it was built in the Seattle Center for the 1962 World's Fair, which drew more than 2.3 million visitors. At 605 ft (184 m) high, the Space Needle was once the tallest building west of the Mississippi River in the United States. The tower is 138 ft (42 m) wide, weighs 9,550 short tons (8,660 metric tons), and is built to withstand winds of up to 200 mph (320 km/h) and ear",
+    "license": "CC BY-SA 4.0",
+    "attribution": "Another Believer",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:Seattle,_October_6,_2023_-_60.jpg",
+    "difficulty": "easy"
+  },
+  {
+    "type": "world_landmark",
+    "code": "WLM_107_CNTOWERX",
+    "region": "North America",
+    "adjacent_to": [
+      "Canada"
+    ],
+    "hints": {
+      "country": "Canada",
+      "continent": "North America"
+    },
+    "media_urls": {
+      "photo": "/img/new/landmark/WLM_107_CNTOWERX.jpg"
+    },
+    "tags": [
+      "world-landmark",
+      "landmark",
+      "Americas",
+      "mode-landmark",
+      "mode-radar",
+      "easy-diff"
+    ],
+    "name_th": "ซีเอ็นทาวเวอร์",
+    "name_en": "CN Tower",
+    "latitude": 43.6428,
+    "longitude": -79.3871,
+    "wikidata_qid": "Q134883",
+    "commons_file": "CN Tower from Puente de Luz, Toronto, Ontario, 2025-08-25 01.jpg",
+    "source_extract_en": "The CN Tower (French: Tour CN) is a 553.3-metre-high (1,815.3 ft) communications and observation tower in Toronto, Ontario, Canada. Completed in 1976, it is located in downtown Toronto, built on the former Railway Lands. Its name \"CN\" refers to Canadian National, the railway company that built the tower. Following the railway's decision to divest non-core freight railway assets prior to the company's privatization in 1995, it transferred the tower to the Canada Lands Company, a federal Crown corporation responsible for the government's real estate portfolio. The CN Tower held the record for th",
+    "license": "CC BY-SA 4.0",
+    "attribution": "Chris Woodrich",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:CN_Tower_from_Puente_de_Luz,_Toronto,_Ontario,_2025-08-25_01.jpg",
+    "difficulty": "easy"
+  },
+  {
+    "type": "world_landmark",
+    "code": "WLM_108_TEOTIHUA",
+    "region": "North America",
+    "adjacent_to": [
+      "Mexico"
+    ],
+    "hints": {
+      "country": "Mexico",
+      "continent": "North America"
+    },
+    "media_urls": {
+      "photo": "/img/new/landmark/WLM_108_TEOTIHUA.jpg"
+    },
+    "tags": [
+      "world-landmark",
+      "landmark",
+      "Americas",
+      "mode-landmark",
+      "mode-radar",
+      "medium-diff"
+    ],
+    "name_th": "เตโอตีวากาน",
+    "name_en": "Teotihuacan",
+    "latitude": 19.6925,
+    "longitude": -98.8439,
+    "wikidata_qid": "Q172613",
+    "commons_file": "ZA77 Teotihuacán edo de mex Herberto de la rosa.jpg",
+    "source_extract_en": "Teotihuacan (; Spanish: Teotihuacán, Spanish pronunciation: [teotiwaˈkan] ; Classical Nahuatl: Teōtīhuacān, Classical Nahuatl pronunciation: [te.oːtiːˈwakaːn] ) is an ancient Mesoamerican city located in a sub-valley of the Valley of Mexico, which is located in the State of Mexico, 40 kilometers (25 mi) northeast of modern-day Mexico City. Teotihuacan is known today as the site of many of the most architecturally significant Mesoamerican pyramids built in the pre-Columbian Americas, namely the Pyramid of the Sun and the Pyramid of the Moon. Although close to Mexico City, Teotihuacan was not a ",
+    "license": "CC BY-SA 4.0",
+    "attribution": "Hdlrosa",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:ZA77_Teotihuac%C3%A1n_edo_de_mex_Herberto_de_la_rosa.jpg",
+    "difficulty": "medium"
+  },
+  {
+    "type": "world_landmark",
+    "code": "WLM_118_HAWAMAHA",
+    "region": "Asia",
+    "adjacent_to": [
+      "India"
+    ],
+    "hints": {
+      "country": "India",
+      "continent": "Asia"
+    },
+    "media_urls": {
+      "photo": "/img/new/landmark/WLM_118_HAWAMAHA.jpg"
+    },
+    "tags": [
+      "world-landmark",
+      "landmark",
+      "Asia",
+      "mode-landmark",
+      "mode-radar",
+      "medium-diff"
+    ],
+    "name_th": "ฮาวามาฮาล",
+    "name_en": "Hawa Mahal",
+    "latitude": 26.924,
+    "longitude": 75.8267,
+    "wikidata_qid": "Q836531",
+    "commons_file": "East facade Hawa Mahal Jaipur from ground level (July 2022) - img 01.jpg",
+    "source_extract_en": "The Hawa Mahal is a palace in the city of Jaipur, Rajasthan, India. Built from red and pink sandstone, it is on the edge of the City Palace, Jaipur, and extends to the Zenana, or women's chambers. Hawa Mahal, also known as the \"Palace of Winds\", was built in 1799 by Maharaja Sawai Pratap Singh. The palace is known for its honeycomb-like façade, featuring numerous small windows and balconies. Hawa Mahal derives its name from its 953 windows, known as jharokhas, which are arranged in a honeycomb-like pattern. These openings facilitate natural ventilation, helping to keep the interior of the pala",
+    "license": "CC BY-SA 4.0",
+    "attribution": "Chainwit.",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:East_facade_Hawa_Mahal_Jaipur_from_ground_level_(July_2022)_-_img_01.jpg",
+    "difficulty": "medium"
+  },
+  {
+    "type": "world_landmark",
+    "code": "WLM_124_GARDENSB",
+    "region": "Asia",
+    "adjacent_to": [
+      "Singapore"
+    ],
+    "hints": {
+      "country": "Singapore",
+      "continent": "Asia"
+    },
+    "media_urls": {
+      "photo": "/img/new/landmark/WLM_124_GARDENSB.jpg"
+    },
+    "tags": [
+      "world-landmark",
+      "landmark",
+      "Asia",
+      "mode-landmark",
+      "mode-radar",
+      "medium-diff"
+    ],
+    "name_th": "การ์เดนส์บายเดอะเบย์",
+    "name_en": "Gardens by the Bay",
+    "latitude": 1.2833,
+    "longitude": 103.8653,
+    "wikidata_qid": "Q630135",
+    "commons_file": "Supertree Grove, Gardens by the Bay, Singapore - 20120712-02.jpg",
+    "source_extract_en": "The Gardens by the Bay (GBTB) is an urban park spanning 105 hectares (260 acres) in the Central Region of Singapore, adjacent to the Marina Reservoir. The park consists of three waterfront gardens: Bay South Garden in Marina South, Bay East Garden with the Founders' Memorial in Marina East, and Bay Central Garden in the Downtown Core and Kallang. The largest of the gardens at 54 hectares (130 acres) is the Bay South Garden, designed by Grant Associates. Its Flower Dome is the largest glass greenhouse in the world. Gardens by the Bay was part of the nation's plans to transform its \"Garden City\"",
+    "license": "CC BY 2.0",
+    "attribution": "Shiny Things.",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:Supertree_Grove,_Gardens_by_the_Bay,_Singapore_-_20120712-02.jpg",
+    "difficulty": "medium"
+  },
+  {
+    "type": "world_landmark",
+    "code": "WLM_129_TOKYOSKY",
+    "region": "Asia",
+    "adjacent_to": [
+      "Japan"
+    ],
+    "hints": {
+      "country": "Japan",
+      "continent": "Asia"
+    },
+    "media_urls": {
+      "photo": "/img/new/landmark/WLM_129_TOKYOSKY.jpg"
+    },
+    "tags": [
+      "world-landmark",
+      "landmark",
+      "Asia",
+      "mode-landmark",
+      "mode-radar",
+      "medium-diff"
+    ],
+    "name_th": "โตเกียวสกายทรี",
+    "name_en": "Tokyo Skytree",
+    "latitude": 35.7101,
+    "longitude": 139.8107,
+    "wikidata_qid": "Q57965",
+    "commons_file": "Tokyo Skytree 2023.jpg",
+    "source_extract_en": "Tokyo Skytree (東京スカイツリー, Tōkyō Sukaitsurī; [tò̞ó̞.kʲjó̞ó̞ (|) sɯ̥̈.kä́í.t͡sɯ̈́.ɾʲíì, tó̞ó̞.-] ), a.k.a Tokyo Sky Tree, is a broadcasting and observation tower, located in Sumida, Tokyo, Japan. It has been the tallest tower in Japan since opening in 2012, and reached its full height of 634 m (2,080 ft) in early 2011, making it the tallest tower in the world, displacing the Canton Tower, and the third tallest structure in the world behind Merdeka 118 (678.9 m (2,227 ft) and Burj Khalifa (829.8 m or 2,722 ft). The tower is the primary television and radio broadcast site for the Kantō region; the ",
+    "license": "CC0",
+    "attribution": "Akonnchiroll",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:Tokyo_Skytree_2023.jpg",
+    "difficulty": "medium"
+  },
+  {
+    "type": "world_landmark",
+    "code": "WLM_132_SENSJITE",
+    "region": "Asia",
+    "adjacent_to": [
+      "Japan"
+    ],
+    "hints": {
+      "country": "Japan",
+      "continent": "Asia"
+    },
+    "media_urls": {
+      "photo": "/img/new/landmark/WLM_132_SENSJITE.jpg"
+    },
+    "tags": [
+      "world-landmark",
+      "landmark",
+      "Asia",
+      "mode-landmark",
+      "mode-radar",
+      "medium-diff"
+    ],
+    "name_th": "เซ็นโซจิ",
+    "name_en": "Sensō-ji Temple",
+    "latitude": 35.7146,
+    "longitude": 139.7966,
+    "wikidata_qid": "Q615183",
+    "commons_file": "Sensoji 2023.jpg",
+    "source_extract_en": "Sensō-ji (浅草寺 [sẽ̞ꜜɰ̃so̞ːʑi] , Sensō-ji; officially Kinryū-zan Sensō-ji (金龍山浅草寺), also known as Asakusa Kannon (浅草観音)), is an ancient Buddhist temple in Asakusa, Tokyo, Japan. It is Tokyo's oldest established temple and one of its most significant. It is dedicated to Kannon, the bodhisattva of compassion. Structures in the temple complex include the main hall, a five-story pagoda and large gates. It is the most widely visited religious site in the world with over 30 million visitors annually. The temple is the 13th stop on the Bandō Sanjūsankasho pilgrimage route. The temple was destroyed duri",
+    "license": "CC0",
+    "attribution": "Akonnchiroll",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:Sensoji_2023.jpg",
+    "difficulty": "medium"
+  },
+  {
+    "type": "world_landmark",
+    "code": "WLM_134_MEIJIJIN",
+    "region": "Asia",
+    "adjacent_to": [
+      "Japan"
+    ],
+    "hints": {
+      "country": "Japan",
+      "continent": "Asia"
+    },
+    "media_urls": {
+      "photo": "/img/new/landmark/WLM_134_MEIJIJIN.jpg"
+    },
+    "tags": [
+      "world-landmark",
+      "landmark",
+      "Asia",
+      "mode-landmark",
+      "mode-radar",
+      "medium-diff"
+    ],
+    "name_th": "ศาลเจ้าเมจิ",
+    "name_en": "Meiji Jingū",
+    "latitude": 35.6761,
+    "longitude": 139.6992,
+    "wikidata_qid": "Q287165",
+    "commons_file": "Courtyard of Meiji Shrine 20190717.jpg",
+    "source_extract_en": "Meiji Shrine (明治神宮, Meiji Jingū) is a Shinto shrine in Shibuya, Tokyo, that is dedicated to the deified spirits of Emperor Meiji and his wife, Empress Shōken. The shrine does not contain the emperor's grave, which is located at Fushimi-momoyama, south of Kyoto.",
+    "license": "CC BY-SA 4.0",
+    "attribution": "Tokuzo in Edomura",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:Courtyard_of_Meiji_Shrine_20190717.jpg",
+    "difficulty": "medium"
+  },
+  {
+    "type": "world_landmark",
+    "code": "WLM_135_OSAKACAS",
+    "region": "Asia",
+    "adjacent_to": [
+      "Japan"
+    ],
+    "hints": {
+      "country": "Japan",
+      "continent": "Asia"
+    },
+    "media_urls": {
+      "photo": "/img/new/landmark/WLM_135_OSAKACAS.jpg"
+    },
+    "tags": [
+      "world-landmark",
+      "landmark",
+      "Asia",
+      "mode-landmark",
+      "mode-radar",
+      "medium-diff"
+    ],
+    "name_th": "ปราสาทโอซากะ",
+    "name_en": "Osaka Castle",
+    "latitude": 34.6872,
+    "longitude": 135.5258,
+    "wikidata_qid": "Q321242",
+    "commons_file": "Osaka Castle 02bs3200.jpg",
+    "source_extract_en": "Osaka Castle (Japanese: 大坂城 or 大阪城, Hepburn: Ōsaka-jō) is a Japanese castle in Chūō-ku, Osaka, Japan. The castle is one of Japan's most famous landmarks and played a major role in the unification of Japan during the sixteenth century of the Azuchi–Momoyama period.",
+    "license": "CC BY 2.5",
+    "attribution": "663highland",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:Osaka_Castle_02bs3200.jpg",
+    "difficulty": "medium"
+  },
+  {
+    "type": "world_landmark",
+    "code": "WLM_137_KIYOMIZU",
+    "region": "Asia",
+    "adjacent_to": [
+      "Japan"
+    ],
+    "hints": {
+      "country": "Japan",
+      "continent": "Asia"
+    },
+    "media_urls": {
+      "photo": "/img/new/landmark/WLM_137_KIYOMIZU.jpg"
+    },
+    "tags": [
+      "world-landmark",
+      "landmark",
+      "Asia",
+      "mode-landmark",
+      "mode-radar",
+      "medium-diff"
+    ],
+    "name_th": "คิโยมิซูเดระ",
+    "name_en": "Kiyomizu-dera",
+    "latitude": 34.9948,
+    "longitude": 135.785,
+    "wikidata_qid": "Q221716",
+    "commons_file": "Kiyomizu-dera, Kyoto, November 2016 -02.jpg",
+    "source_extract_en": "Kiyomizu-dera (Japanese: 清水寺; lit. 'Pure Water Monastery') is a Buddhist temple located in eastern Kyoto, Japan. It belongs to the Kita-Hosso sect of Japanese Buddhism and its honzon is a hibutsu statue of Jūichimen Kannon. The temple's full name is Otowa-san Kiyomizu-dera (音羽山 清水寺). The temple is the 16th stop on the Saigoku Kannon Pilgrimage route. Along with Kōryū-ji and Kurama-dera, it is one of the few temples in Kyoto that predates the foundation of the capital to Heian-kyō. It is also one of Japan's leading temples dedicated to the worship of Kannon, along with Ishiyama-dera (Ōtsu, Shig",
+    "license": "CC BY-SA 4.0",
+    "attribution": "Martin Falbisoner",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:Kiyomizu-dera,_Kyoto,_November_2016_-02.jpg",
+    "difficulty": "medium"
+  },
+  {
+    "type": "world_landmark",
+    "code": "WLM_140_DIAMONDT",
+    "region": "Asia",
+    "adjacent_to": [
+      "South Korea"
+    ],
+    "hints": {
+      "country": "South Korea",
+      "continent": "Asia"
+    },
+    "media_urls": {
+      "photo": "/img/new/landmark/WLM_140_DIAMONDT.jpg"
+    },
+    "tags": [
+      "world-landmark",
+      "landmark",
+      "Asia",
+      "mode-landmark",
+      "mode-radar",
+      "hard-diff"
+    ],
+    "name_th": "ปูซานทาวเวอร์",
+    "name_en": "Diamond Tower",
+    "latitude": 35.1012,
+    "longitude": 129.0323,
+    "wikidata_qid": "Q490777",
+    "commons_file": "In late summer (29385325145).jpg",
+    "source_extract_en": "Busan Tower (Korean: 부산타워) is a 120-metre-high tower at Yongdusan Park, located in Jung District, Busan, South Korea. It was built in 1973. It is only used for entertainment purposes and doesn't have any transmitting equipment. The deck features panoramic view and a small cafe, only accessible during working hours via two high-speed elevators. The base of the tower is interconnected with a few galleries and souvenir shops. The tower is usually mentioned in tourist guides as a good place to get a view of the city's port.",
+    "license": "CC BY-SA 2.0",
+    "attribution": "Yeong-Nam from Incheon, South Korea",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:In_late_summer_(29385325145).jpg",
+    "difficulty": "hard"
+  },
+  {
+    "type": "world_landmark",
+    "code": "WLM_144_ORIENTAL",
+    "region": "Asia",
+    "adjacent_to": [
+      "China"
+    ],
+    "hints": {
+      "country": "China",
+      "continent": "Asia"
+    },
+    "media_urls": {
+      "photo": "/img/new/landmark/WLM_144_ORIENTAL.jpg"
+    },
+    "tags": [
+      "world-landmark",
+      "landmark",
+      "Asia",
+      "mode-landmark",
+      "mode-radar",
+      "medium-diff"
+    ],
+    "name_th": "หอไข่มุกตะวันออก",
+    "name_en": "Oriental Pearl Tower",
+    "latitude": 31.2417,
+    "longitude": 121.4947,
+    "wikidata_qid": "Q223207",
+    "commons_file": "Oriental Pearl Tower 2012.jpg",
+    "source_extract_en": "The Oriental Pearl Tower is a futurist TV tower in Lujiazui, Shanghai. Built from 1991 to 1994, the tower was the tallest structure in China until the completion of nearby World Financial Center in 2007. Its status as Shanghai's first AAAAA tourist attraction, the tower's unique architecture, height, and fifteen observation decks have made it a cultural icon of the city.",
+    "license": "CC BY 2.0",
+    "attribution": "Dottie Day",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:Oriental_Pearl_Tower_2012.jpg",
+    "difficulty": "medium"
+  },
+  {
+    "type": "world_landmark",
+    "code": "WLM_159_PALMJUME",
+    "region": "Asia",
+    "adjacent_to": [
+      "United Arab Emirates"
+    ],
+    "hints": {
+      "country": "United Arab Emirates",
+      "continent": "Asia"
+    },
+    "media_urls": {
+      "photo": "/img/new/landmark/WLM_159_PALMJUME.jpg"
+    },
+    "tags": [
+      "world-landmark",
+      "landmark",
+      "Asia",
+      "mode-landmark",
+      "mode-radar",
+      "medium-diff"
+    ],
+    "name_th": "ปาล์มอัลญุมัยเราะฮ์",
+    "name_en": "Palm Jumeirah",
+    "latitude": 25.1172,
+    "longitude": 55.1344,
+    "wikidata_qid": "Q277294",
+    "commons_file": "Artificial Archipelagos, Dubai, United Arab Emirates ISS022-E-024940 lrg (cropped).jpg",
+    "source_extract_en": "The Palm Jumeirah, also known as the Palm Islands, (Arabic: نخلة جميرا) is an archipelago of artificial islands on the Persian Gulf in Jumeirah, Dubai, United Arab Emirates. It is part of a larger series of developments called the Palm Islands, including Palm Jebel Ali and the Dubai Islands, which, when completed, will together increase Dubai's shoreline by a total of 520 kilometres (320 mi). It has a population of over 25,000 as of 2022. The islands were created using land reclamation. They were created to resemble a palm tree when seen from the air, and are roughly divided into three areas: ",
+    "license": "Public domain",
+    "attribution": "Member of the Expedition 22 crew.",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:Artificial_Archipelagos,_Dubai,_United_Arab_Emirates_ISS022-E-024940_lrg_(cropped).jpg",
+    "difficulty": "medium"
+  },
+  {
+    "type": "world_landmark",
+    "code": "WLM_192_HOOVERDA",
+    "region": "North America",
+    "adjacent_to": [
+      "United States"
+    ],
+    "hints": {
+      "country": "United States",
+      "continent": "North America"
+    },
+    "media_urls": {
+      "photo": "/img/new/landmark/WLM_192_HOOVERDA.jpg"
+    },
+    "tags": [
+      "world-landmark",
+      "landmark",
+      "Americas",
+      "mode-landmark",
+      "mode-radar",
+      "medium-diff"
+    ],
+    "name_th": "เขื่อนฮูเวอร์",
+    "name_en": "Hoover Dam",
+    "latitude": 36.0158,
+    "longitude": -114.7378,
+    "wikidata_qid": "Q172822",
+    "commons_file": "Hoover Dam and Black Canyon seen from the Mike O'Callaghan–Pat Tillman Memorial Bridge, panorama, Arizona–Nevada.jpg",
+    "source_extract_en": "The Hoover Dam is a concrete arch–gravity dam in the Black Canyon of the Colorado River, on the boundary between the U.S. states of Nevada and Arizona. Constructed between 1931 and 1936, during the Great Depression, it was dedicated on September 30, 1935, by President Franklin D. Roosevelt. Its construction was the result of a massive effort involving thousands of workers, and cost over 96 lives. Bills passed by Congress during its construction referred to it as Hoover Dam (after President Herbert Hoover), but the Roosevelt administration named it Boulder Dam. In 1947, Congress reinstated the ",
+    "license": "CC BY-SA 4.0",
+    "attribution": "Christian David",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:Hoover_Dam_and_Black_Canyon_seen_from_the_Mike_O%27Callaghan%E2%80%93Pat_Tillman_Memorial_Bridge,_panorama,_Arizona%E2%80%93Nevada.jpg",
+    "difficulty": "medium"
+  },
+  {
+    "type": "world_landmark",
+    "code": "WLM_206_BASILICA",
+    "region": "Asia",
+    "adjacent_to": [
+      "Türkiye"
+    ],
+    "hints": {
+      "country": "Türkiye",
+      "continent": "Asia"
+    },
+    "media_urls": {
+      "photo": "/img/new/landmark/WLM_206_BASILICA.jpg"
+    },
+    "tags": [
+      "world-landmark",
+      "landmark",
+      "Asia",
+      "mode-landmark",
+      "mode-radar",
+      "medium-diff"
+    ],
+    "name_th": "บาซิลิกาซิสเทิร์น",
+    "name_en": "Basilica Cistern",
+    "latitude": 41.0084,
+    "longitude": 28.9779,
+    "wikidata_qid": "Q216511",
+    "commons_file": "Cisterna Basílica, Estambul, Turquía, 2024-09-28, DD 58-60 HDR.jpg",
+    "source_extract_en": "The Basilica Cistern, or Cisterna Basilica (Greek: Βασιλική Κινστέρνα, Turkish: Yerebatan Sarnıcı or Yerebatan Sarayı, \"Subterranean Cistern\" or \"Subterranean Palace\"), is the largest of several hundred ancient cisterns that lie beneath the city of Istanbul, Turkey. The cistern, located 150 metres (490 ft) southwest of the Hagia Sophia on the historical peninsula of Sarayburnu, was built in the 6th century during the reign of Byzantine emperor Justinian I. Today, it is kept with little water for public access inside the space.",
+    "license": "CC BY-SA 4.0",
+    "attribution": "Diego Delso",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:Cisterna_Bas%C3%ADlica,_Estambul,_Turqu%C3%ADa,_2024-09-28,_DD_58-60_HDR.jpg",
+    "batch": "famous",
+    "difficulty": "medium"
+  },
+  {
+    "type": "world_landmark",
+    "code": "WLM_215_DOLOMITE",
+    "region": "Europe",
+    "adjacent_to": [
+      "Italy"
+    ],
+    "hints": {
+      "country": "Italy",
+      "continent": "Europe"
+    },
+    "media_urls": {
+      "photo": "/img/new/landmark/WLM_215_DOLOMITE.jpg"
+    },
+    "tags": [
+      "world-landmark",
+      "landmark",
+      "Europe",
+      "mode-landmark",
+      "mode-radar",
+      "medium-diff"
+    ],
+    "name_th": "ทิวเขาโดโลไมต์",
+    "name_en": "Dolomites",
+    "latitude": 46.6131,
+    "longitude": 12.1631,
+    "wikidata_qid": "Q1283",
+    "commons_file": "1 dolomites santa magdalena 2024 val di funes.jpg",
+    "source_extract_en": "The Dolomites (Italian: Dolomiti, pronounced [doloˈmiːti]) or Pale Mountains (Italian: Monti Pallidi) are a mountain range in northeastern Italy. They form part of the Southern Limestone Alps and extend from the river Adige in the west to the Piave Valley (Pieve di Cadore) in the east. The northern and southern borders are defined by the Puster Valley and the Sugana Valley (Italian: Valsugana). The Dolomites are in the regions of Veneto, Trentino-Alto Adige/Südtirol and Friuli-Venezia Giulia, covering an area shared between the provinces of Belluno, Vicenza, Verona, Trentino, South Tyrol, Udin",
+    "license": "CC BY-SA 4.0",
+    "attribution": "Chensiyuan",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:1_dolomites_santa_magdalena_2024_val_di_funes.jpg",
+    "batch": "famous",
+    "difficulty": "medium"
+  },
+  {
+    "type": "world_landmark",
+    "code": "WLM_222_CANTERBU",
+    "region": "Europe",
+    "adjacent_to": [
+      "United Kingdom"
+    ],
+    "hints": {
+      "country": "United Kingdom",
+      "continent": "Europe"
+    },
+    "media_urls": {
+      "photo": "/img/new/landmark/WLM_222_CANTERBU.jpg"
+    },
+    "tags": [
+      "world-landmark",
+      "landmark",
+      "Europe",
+      "mode-landmark",
+      "mode-radar",
+      "medium-diff"
+    ],
+    "name_th": "อาสนวิหารแคนเทอร์เบอรี",
+    "name_en": "Canterbury Cathedral",
+    "latitude": 51.2798,
+    "longitude": 1.083,
+    "wikidata_qid": "Q29265",
+    "commons_file": "Canterbury Cathedral - Portal Nave Cross-spire.jpeg",
+    "source_extract_en": "Canterbury Cathedral is the cathedral of the archbishop of Canterbury, the spiritual leader of the Church of England and symbolic leader of the worldwide Anglican Communion. Located in Canterbury, Kent, it is on the site of one of the oldest Christian structures in England and forms part of a World Heritage Site. Its formal title is the Cathedral and Metropolitical Church of Christ, Canterbury. The cathedral was founded in 597 but was completely rebuilt between 1070 and 1077. The east end was greatly enlarged at the beginning of the 12th century, and largely rebuilt in the Gothic style followi",
+    "license": "CC BY-SA 4.0",
+    "attribution": "Hans Musil",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:Canterbury_Cathedral_-_Portal_Nave_Cross-spire.jpeg",
+    "batch": "famous",
+    "difficulty": "medium"
+  },
+  {
+    "type": "world_landmark",
+    "code": "WLM_223_PALACEOF",
+    "region": "Europe",
+    "adjacent_to": [
+      "United Kingdom"
+    ],
+    "hints": {
+      "country": "United Kingdom",
+      "continent": "Europe"
+    },
+    "media_urls": {
+      "photo": "/img/new/landmark/WLM_223_PALACEOF.jpg"
+    },
+    "tags": [
+      "world-landmark",
+      "landmark",
+      "Europe",
+      "mode-landmark",
+      "mode-radar",
+      "easy-diff"
+    ],
+    "name_th": "พระราชวังเวสต์มินสเตอร์",
+    "name_en": "Palace of Westminster",
+    "latitude": 51.4994,
+    "longitude": -0.1242,
+    "wikidata_qid": "Q62408",
+    "commons_file": "Houses of Parliament in 2022 (cropped).jpg",
+    "source_extract_en": "The Palace of Westminster is the meeting place of the Parliament of the United Kingdom and is located in London, England. It is colloquially known as the Houses of Parliament after the House of Commons and the House of Lords, the two legislative chambers which occupy the building. The palace is one of the centres of political life in the United Kingdom; \"Westminster\" has become a metonym for the UK Parliament and government, and the Westminster system of government commemorates the name of the palace. The Elizabeth Tower of the palace houses the bell nicknamed Big Ben and is a landmark of Lond",
+    "license": "CC BY 2.0",
+    "attribution": "Terry Ott from Washington, DC Metro Area, United States of America",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:Houses_of_Parliament_in_2022_(cropped).jpg",
+    "batch": "famous",
+    "difficulty": "easy"
+  },
+  {
+    "type": "world_landmark",
+    "code": "WLM_227_THESHARD",
+    "region": "Europe",
+    "adjacent_to": [
+      "United Kingdom"
+    ],
+    "hints": {
+      "country": "United Kingdom",
+      "continent": "Europe"
+    },
+    "media_urls": {
+      "photo": "/img/new/landmark/WLM_227_THESHARD.jpg"
+    },
+    "tags": [
+      "world-landmark",
+      "landmark",
+      "Europe",
+      "mode-landmark",
+      "mode-radar",
+      "medium-diff"
+    ],
+    "name_th": "เดอะชาร์ด",
+    "name_en": "The Shard",
+    "latitude": 51.5044,
+    "longitude": -0.0867,
+    "wikidata_qid": "Q18536",
+    "commons_file": "The Shard from the Sky Garden 2015.jpg",
+    "source_extract_en": "The Shard, also referred to as the Shard London Bridge and formerly London Bridge Tower, is a 95-storey mixed-use development supertall pyramid-shaped skyscraper, designed by the Italian architect Renzo Piano, in Southwark, London, that forms part of The Shard Quarter development. Standing 309.6 metres (1,016 feet) high, The Shard is the tallest building in the United Kingdom and Western Europe; and the seventh-tallest building in Europe. The Shard replaced Southwark Towers, a 24-storey office block built on the site in 1975. The Shard's construction began in March 2009; it was topped out on 3",
+    "license": "CC BY-SA 4.0",
+    "attribution": "Colin",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:The_Shard_from_the_Sky_Garden_2015.jpg",
+    "batch": "famous",
+    "difficulty": "medium"
+  },
+  {
+    "type": "world_landmark",
+    "code": "WLM_228_NOTREDAM",
+    "region": "Europe",
+    "adjacent_to": [
+      "France"
+    ],
+    "hints": {
+      "country": "France",
+      "continent": "Europe"
+    },
+    "media_urls": {
+      "photo": "/img/new/landmark/WLM_228_NOTREDAM.jpg"
+    },
+    "tags": [
+      "world-landmark",
+      "landmark",
+      "Europe",
+      "mode-landmark",
+      "mode-radar",
+      "hard-diff"
+    ],
+    "name_th": "อาสนวิหารชาทร์",
+    "name_en": "Notre-Dame de Chartres",
+    "latitude": 48.4478,
+    "longitude": 1.4878,
+    "wikidata_qid": "Q180274",
+    "commons_file": "Westfassade Chartres.jpg",
+    "source_extract_en": "Chartres Cathedral (French: Cathédrale Notre-Dame de Chartres, lit. 'Cathedral of Our Lady of Chartres') is a Catholic cathedral in Chartres, France, about 80 km (50 miles) southwest of Paris, and is the seat of the Bishop of Chartres. Dedicated in honour of the Virgin Mary ('Our Lady'), it was mostly constructed between 1194 and 1220. It stands on the site of at least five cathedrals that have occupied the site since the Diocese of Chartres was formed as an episcopal see in the 4th century. It is one of the best-known and most influential examples of High Gothic and Classic Gothic architectur",
+    "license": "Public domain",
+    "attribution": "BT",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:Westfassade_Chartres.jpg",
+    "batch": "famous",
+    "difficulty": "hard"
+  },
+  {
+    "type": "world_landmark",
+    "code": "WLM_229_PALAISGA",
+    "region": "Europe",
+    "adjacent_to": [
+      "France"
+    ],
+    "hints": {
+      "country": "France",
+      "continent": "Europe"
+    },
+    "media_urls": {
+      "photo": "/img/new/landmark/WLM_229_PALAISGA.jpg"
+    },
+    "tags": [
+      "world-landmark",
+      "landmark",
+      "Europe",
+      "mode-landmark",
+      "mode-radar",
+      "medium-diff"
+    ],
+    "name_th": "โรงอุปรากรปาแลการ์นีเย",
+    "name_en": "Palais Garnier",
+    "latitude": 48.8719,
+    "longitude": 2.3317,
+    "wikidata_qid": "Q187840",
+    "commons_file": "Paris Palais Garnier 2010-04-06 16.55.07.jpg",
+    "source_extract_en": "The Palais Garnier (French: [palɛ ɡaʁnje] , \"Garnier Palace\"), also known as Opéra Garnier (French: [ɔpeʁa ɡaʁnje] , \"Garnier Opera\"), is a historic 1,979-seat opera house at the Place de l'Opéra in the 9th arrondissement of Paris, France. It was built for the Paris Opera from 1861 to 1875 at the behest of Emperor Napoleon III. Initially referred to as le nouvel Opéra de Paris (the new Paris Opera), it soon became known as the Palais Garnier, \"in acknowledgment of its extraordinary opulence\" and the architect Charles Garnier's plans and designs, which are representative of the Napoleon III sty",
+    "license": "CC BY 3.0",
+    "attribution": "Alexander Hoernigk",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:Paris_Palais_Garnier_2010-04-06_16.55.07.jpg",
+    "batch": "famous",
+    "difficulty": "medium"
+  },
+  {
+    "type": "world_landmark",
+    "code": "WLM_231_CHTEAUDE",
+    "region": "Europe",
+    "adjacent_to": [
+      "France"
+    ],
+    "hints": {
+      "country": "France",
+      "continent": "Europe"
+    },
+    "media_urls": {
+      "photo": "/img/new/landmark/WLM_231_CHTEAUDE.jpg"
+    },
+    "tags": [
+      "world-landmark",
+      "landmark",
+      "Europe",
+      "mode-landmark",
+      "mode-radar",
+      "medium-diff"
+    ],
+    "name_th": "พระราชวังช็องบอร์",
+    "name_en": "Château de Chambord",
+    "latitude": 47.6161,
+    "longitude": 1.5172,
+    "wikidata_qid": "Q205367",
+    "commons_file": "France Loir-et-Cher Chambord Chateau 03.jpg",
+    "source_extract_en": "The Château de Chambord (French pronunciation: [ʃɑto d(ə) ʃɑ̃bɔʁ]) in Chambord, Centre-Val de Loire, France, is one of the most recognisable châteaux in the world because of its very distinctive French Renaissance architecture, which blends traditional French medieval forms with classical Renaissance structures. The building was commissioned by Francis I of France and built between 1519 and 1547. Chambord is the largest château in the Loire Valley; it was built to serve as a hunting lodge for Francis I, who maintained his royal residences at the Château de Blois and Amboise. The original desig",
+    "license": "CC BY-SA 3.0",
+    "attribution": "No machine-readable author provided. Calips assumed (based on copyright claims).",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:France_Loir-et-Cher_Chambord_Chateau_03.jpg",
+    "batch": "famous",
+    "difficulty": "medium"
+  },
+  {
+    "type": "world_landmark",
+    "code": "WLM_233_MONTBLAN",
+    "region": "Europe",
+    "adjacent_to": [
+      "France"
+    ],
+    "hints": {
+      "country": "France",
+      "continent": "Europe"
+    },
+    "media_urls": {
+      "photo": "/img/new/landmark/WLM_233_MONTBLAN.jpg"
+    },
+    "tags": [
+      "world-landmark",
+      "landmark",
+      "Europe",
+      "mode-landmark",
+      "mode-radar",
+      "medium-diff"
+    ],
+    "name_th": "มงบล็อง",
+    "name_en": "Mont Blanc",
+    "latitude": 45.8328,
+    "longitude": 6.865,
+    "wikidata_qid": "Q583",
+    "commons_file": "Panorama of Mont Blanc du Tacul, Mont Maudit and Mont Blanc from Aiguille du Midi, Chamonix, Haute-Savoie.jpg",
+    "source_extract_en": "Mont Blanc (UK: ; US: ) is a mountain in the Alps, rising 4,807.3 m (15,771.9 ft) above sea level, located right at the Franco-Italian border. It is the highest mountain in Europe outside the Caucasus Mountains, the second-most prominent mountain in Europe (after Mount Elbrus in Russia), and the 11th most prominent mountain in the world. The mountain gives its name to its range, the Mont Blanc massif, which straddles parts of France, Italy, and Switzerland. Mont Blanc's summit lies on the watershed line between the valleys of Ferret and Veny in Italy, and the valleys of Montjoie, and Arve in F",
+    "license": "CC BY-SA 4.0",
+    "attribution": "Christian David",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:Panorama_of_Mont_Blanc_du_Tacul,_Mont_Maudit_and_Mont_Blanc_from_Aiguille_du_Midi,_Chamonix,_Haute-Savoie.jpg",
+    "batch": "famous",
+    "difficulty": "medium"
+  },
+  {
+    "type": "world_landmark",
+    "code": "WLM_234_HEIDELBE",
+    "region": "Europe",
+    "adjacent_to": [
+      "Germany"
+    ],
+    "hints": {
+      "country": "Germany",
+      "continent": "Europe"
+    },
+    "media_urls": {
+      "photo": "/img/new/landmark/WLM_234_HEIDELBE.jpg"
+    },
+    "tags": [
+      "world-landmark",
+      "landmark",
+      "Europe",
+      "mode-landmark",
+      "mode-radar",
+      "medium-diff"
+    ],
+    "name_th": "ปราสาทไฮเดิลแบร์ค",
+    "name_en": "Heidelberg Castle",
+    "latitude": 49.4106,
+    "longitude": 8.7158,
+    "wikidata_qid": "Q327265",
+    "commons_file": "Heidelberg-Schloß.JPG",
+    "source_extract_en": "Heidelberg Castle (German: Heidelberger Schloss) is a ruin in Germany and landmark of Heidelberg. The castle ruins are among the most important Renaissance structures north of the Alps. The castle has only been partially rebuilt since its demolition in the 17th and 18th centuries. It is located 80 metres (260 ft) up the northern part of the Königstuhl hillside, and thereby dominates the view of the old downtown. It is served by an intermediate station on the Heidelberger Bergbahn funicular railway that runs from Heidelberg's Kornmarkt to the summit of the Königstuhl. The earliest castle struct",
+    "license": "CC BY-SA 3.0",
+    "attribution": "Pumuckel42 (Reinhard Wolf) at de:Wikipedia",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:Heidelberg-Schlo%C3%9F.JPG",
+    "batch": "famous",
+    "difficulty": "medium"
+  },
+  {
+    "type": "world_landmark",
+    "code": "WLM_237_HOHENZOL",
+    "region": "Europe",
+    "adjacent_to": [
+      "Germany"
+    ],
+    "hints": {
+      "country": "Germany",
+      "continent": "Europe"
+    },
+    "media_urls": {
+      "photo": "/img/new/landmark/WLM_237_HOHENZOL.jpg"
+    },
+    "tags": [
+      "world-landmark",
+      "landmark",
+      "Europe",
+      "mode-landmark",
+      "mode-radar",
+      "hard-diff"
+    ],
+    "name_th": "ปราสาทโฮเอินท์ซ็อลเลิร์น",
+    "name_en": "Hohenzollern Castle",
+    "latitude": 48.3236,
+    "longitude": 8.9674,
+    "wikidata_qid": "Q156457",
+    "commons_file": "Burg Hohenzollern ak.jpg",
+    "source_extract_en": "Hohenzollern Castle (German: Burg Hohenzollern [bʊʁk hoːənˈtsɔlɐn] ) is the ancestral seat of the formerly imperial House of Hohenzollern. The third of three hilltop castles built on the site, it is located atop Mount Hohenzollern, above and south of Hechingen, on the edge of the Swabian Jura in central Baden-Württemberg, Germany. The name derives from Söller (terrace), from the Latin solarium. The first castle on the mountain was constructed in the early 11th century. Over the years, the House of Hohenzollern split several times, but the castle remained in the Swabian branch, the dynastic sen",
+    "license": "CC BY-SA 3.0",
+    "attribution": "A. Kniesel (= User:-donald-), Lauffen",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:Burg_Hohenzollern_ak.jpg",
+    "batch": "famous",
+    "difficulty": "hard"
+  },
+  {
+    "type": "world_landmark",
+    "code": "WLM_238_BERLINCA",
+    "region": "Europe",
+    "adjacent_to": [
+      "Germany"
+    ],
+    "hints": {
+      "country": "Germany",
+      "continent": "Europe"
+    },
+    "media_urls": {
+      "photo": "/img/new/landmark/WLM_238_BERLINCA.jpg"
+    },
+    "tags": [
+      "world-landmark",
+      "landmark",
+      "Europe",
+      "mode-landmark",
+      "mode-radar",
+      "hard-diff"
+    ],
+    "name_th": "อาสนวิหารเบอร์ลิน",
+    "name_en": "Berlin Cathedral",
+    "latitude": 52.5192,
+    "longitude": 13.4011,
+    "wikidata_qid": "Q154563",
+    "commons_file": "Berliner Dom von Humboldt-Box.jpg",
+    "source_extract_en": "Berlin Cathedral (German: Berliner Dom), also known as the Evangelical Supreme Parish and Collegiate Church, is a monumental German Protestant church and dynastic tomb (House of Hohenzollern) at the Lustgarten on the Museum Island in central Berlin. Having its origins as a castle chapel for the Berlin Palace, several structures have served to house the church since the 15th century. The present collegiate church was built from 1894 to 1905 by order of Emperor William II according to plans by Julius Raschdorff in Renaissance and Baroque Revival styles. The listed building is the largest Protest",
+    "license": "CC BY-SA 3.0 de",
+    "attribution": "Thomas Wolf, www.foto-tw.de",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:Berliner_Dom_von_Humboldt-Box.jpg",
+    "batch": "famous",
+    "difficulty": "hard"
+  },
+  {
+    "type": "world_landmark",
+    "code": "WLM_256_WINTERPA",
+    "region": "Europe",
+    "adjacent_to": [
+      "Russia"
+    ],
+    "hints": {
+      "country": "Russia",
+      "continent": "Europe"
+    },
+    "media_urls": {
+      "photo": "/img/new/landmark/WLM_256_WINTERPA.jpg"
+    },
+    "tags": [
+      "world-landmark",
+      "landmark",
+      "Europe",
+      "mode-landmark",
+      "mode-radar",
+      "medium-diff"
+    ],
+    "name_th": "พระราชวังฤดูหนาว",
+    "name_en": "Winter Palace",
+    "latitude": 59.9403,
+    "longitude": 30.3139,
+    "wikidata_qid": "Q182147",
+    "commons_file": "Winter Palace Panorama 3.jpg",
+    "source_extract_en": "The Winter Palace is a palace in Saint Petersburg that served as the official residence of the House of Romanov, the emperors of Russia, from 1732 to 1917. The palace and its precincts now house the Hermitage Museum. The floor area is 233,345 square metres (it has been calculated that the palace contains 1,886 doors, 1,945 windows, 1,500 rooms and 117 staircases). The total area of the Winter Palace is 14.2 hectares (approximately 1.52 million square feet). Situated between Palace Embankment and Palace Square, adjacent to the site of Peter the Great's original Winter Palace, the present and fo",
+    "license": "CC BY-SA 4.0",
+    "attribution": "Florstein (Telegram:WikiPhoto.Space)",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:Winter_Palace_Panorama_3.jpg",
+    "batch": "famous",
+    "difficulty": "medium"
+  },
+  {
+    "type": "world_landmark",
+    "code": "WLM_259_HOCHIMIN",
+    "region": "Asia",
+    "adjacent_to": [
+      "Vietnam"
+    ],
+    "hints": {
+      "country": "Vietnam",
+      "continent": "Asia"
+    },
+    "media_urls": {
+      "photo": "/img/new/landmark/WLM_259_HOCHIMIN.jpg"
+    },
+    "tags": [
+      "world-landmark",
+      "landmark",
+      "Asia",
+      "mode-landmark",
+      "mode-radar",
+      "medium-diff"
+    ],
+    "name_th": "สุสานโฮจิมินห์",
+    "name_en": "Ho Chi Minh Mausoleum",
+    "latitude": 21.0367,
+    "longitude": 105.8347,
+    "wikidata_qid": "Q874234",
+    "commons_file": "Lăng Bác - NKS.jpg",
+    "source_extract_en": "The President Ho Chi Minh Mausoleum (Vietnamese: Lăng Chủ tịch Hồ Chí Minh, Lăng Bác) is a mausoleum which serves as the resting place of Vietnamese revolutionary leader and President Ho Chi Minh in Hanoi, Vietnam. It is a large building located in the center of Ba Đình Square, where Ho, Chairman of the Workers' Party of Vietnam from 1951 until his death in 1969, read the Declaration of Independence on September 2, 1945, establishing the Democratic Republic of Vietnam. It is open to the public every morning except Monday and Friday.",
+    "license": "CC BY-SA 4.0",
+    "attribution": "NKSTTSSHNVN",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:L%C4%83ng_B%C3%A1c_-_NKS.jpg",
+    "batch": "famous",
+    "difficulty": "medium"
+  },
+  {
+    "type": "world_landmark",
+    "code": "WLM_260_PHATHATL",
+    "region": "Asia",
+    "adjacent_to": [
+      "Laos"
+    ],
+    "hints": {
+      "country": "Laos",
+      "continent": "Asia"
+    },
+    "media_urls": {
+      "photo": "/img/new/landmark/WLM_260_PHATHATL.jpg"
+    },
+    "tags": [
+      "world-landmark",
+      "landmark",
+      "Asia",
+      "mode-landmark",
+      "mode-radar",
+      "hard-diff"
+    ],
+    "name_th": "พระธาตุหลวง",
+    "name_en": "Pha That Luang",
+    "latitude": 17.9762,
+    "longitude": 102.6342,
+    "wikidata_qid": "Q1059720",
+    "commons_file": "Pha That Luang Vientiane Laos.jpg",
+    "source_extract_en": "Pha That Luang (Lao: ທາດຫຼວງ or ພຣະທາດຫລວງ; pronounced [pʰā.tʰâːt lǔa̯ŋ] \"Great Stupa\") is a gold-covered Buddhist stupa in Vientiane, the capital city of Laos. Since its initial establishment, suggested to be in the 3rd century AD, the stupa has undergone reconstructions, including in the 1930s, due to invasions of the area.",
+    "license": "CC BY-SA 3.0",
+    "attribution": "Jialiang Gao www.peace-on-earth.org",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:Pha_That_Luang_Vientiane_Laos.jpg",
+    "batch": "famous",
+    "difficulty": "hard"
+  },
+  {
+    "type": "world_landmark",
+    "code": "WLM_290_TIANANME",
+    "region": "Asia",
+    "adjacent_to": [
+      "China"
+    ],
+    "hints": {
+      "country": "China",
+      "continent": "Asia"
+    },
+    "media_urls": {
+      "photo": "/img/new/landmark/WLM_290_TIANANME.jpg"
+    },
+    "tags": [
+      "world-landmark",
+      "landmark",
+      "Asia",
+      "mode-landmark",
+      "mode-radar",
+      "easy-diff"
+    ],
+    "name_th": "เทียนอันเหมิน",
+    "name_en": "Tiananmen",
+    "latitude": 39.9074,
+    "longitude": 116.3912,
+    "wikidata_qid": "Q83973",
+    "commons_file": "天安门夜景.jpg",
+    "source_extract_en": "The Tiananmen , also Tian'anmen, is the entrance gate of the Forbidden City imperial palace complex and Imperial City in the center of Beijing, China. It is widely used as a national symbol. First built in 1420 during the Ming dynasty, Tiananmen was the entrance to the Emperor's residence, through which all visitors to the palace walked. In 1949, Mao Zedong proclaimed the People's Republic of China from the balcony, which now features a large portrait of him. Tiananmen is located to the north of Tiananmen Square, and is separated from the plaza by Chang'an Avenue.",
+    "license": "Public domain",
+    "attribution": "Charlie fong冯成",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:%E5%A4%A9%E5%AE%89%E9%97%A8%E5%A4%9C%E6%99%AF.jpg",
+    "batch": "famous",
+    "difficulty": "easy"
+  },
+  {
+    "type": "world_landmark",
+    "code": "WLM_291_TDAIJITE",
+    "region": "Asia",
+    "adjacent_to": [
+      "Japan"
+    ],
+    "hints": {
+      "country": "Japan",
+      "continent": "Asia"
+    },
+    "media_urls": {
+      "photo": "/img/new/landmark/WLM_291_TDAIJITE.jpg"
+    },
+    "tags": [
+      "world-landmark",
+      "landmark",
+      "Asia",
+      "mode-landmark",
+      "mode-radar",
+      "medium-diff"
+    ],
+    "name_th": "โทไดจิ",
+    "name_en": "Tōdai-ji Temple",
+    "latitude": 34.6892,
+    "longitude": 135.8397,
+    "wikidata_qid": "Q460367",
+    "commons_file": "Daibutsu-den in Todaiji Nara02bs3200.jpg",
+    "source_extract_en": "Tōdai-ji (東大寺, 'Eastern Great Temple') is a Buddhist temple complex that was once one of the powerful Seven Great Temples, located in the city of Nara, Japan. The construction of the temple was an attempt to imitate Chinese temples from the much-admired Tang dynasty. Though it was originally founded in the year 738 CE, Tōdai-ji was not opened until the year 752 CE. The temple has undergone several reconstructions, including one initiated by Minamoto Yoritomo in 1181 (entrusted to Chogen, a monk of the Jodo sect) which included the standardization of existing buildings and the strengthening of ",
+    "license": "CC BY 2.5",
+    "attribution": "663highland",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:Daibutsu-den_in_Todaiji_Nara02bs3200.jpg",
+    "batch": "famous",
+    "difficulty": "medium"
+  },
+  {
+    "type": "world_landmark",
+    "code": "WLM_295_KTOKUINT",
+    "region": "Asia",
+    "adjacent_to": [
+      "Japan"
+    ],
+    "hints": {
+      "country": "Japan",
+      "continent": "Asia"
+    },
+    "media_urls": {
+      "photo": "/img/new/landmark/WLM_295_KTOKUINT.jpg"
+    },
+    "tags": [
+      "world-landmark",
+      "landmark",
+      "Asia",
+      "mode-landmark",
+      "mode-radar",
+      "medium-diff"
+    ],
+    "name_th": "โคโตกูอิง",
+    "name_en": "Kōtoku-in Temple",
+    "latitude": 35.3169,
+    "longitude": 139.5357,
+    "wikidata_qid": "Q672056",
+    "commons_file": "230128 Kamakura Daibutsu Japan01s3.jpg",
+    "source_extract_en": "Kōtoku-in (高徳院) is a Buddhist temple of the Jōdo-shū sect in the city of Kamakura in Kanagawa Prefecture, Japan. Its mountain name is Daii-zan (大異山), and its common temple name is Shōjōsen-ji (清浄泉寺). The temple is renowned for The Great Buddha of Kamakura (鎌倉大仏, Kamakura Daibutsu), a monumental outdoor bronze statue of Amitābha, which is one of the most famous icons of Japan. It is also a designated National Treasure, and one of the twenty-two historic sites included in Kamakura's proposal for inclusion in UNESCO's World Heritage Sites.",
+    "license": "CC BY-SA 4.0",
+    "attribution": "663highland",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:230128_Kamakura_Daibutsu_Japan01s3.jpg",
+    "batch": "famous",
+    "difficulty": "medium"
+  },
+  {
+    "type": "world_landmark",
+    "code": "WLM_296_MATSUMOT",
+    "region": "Asia",
+    "adjacent_to": [
+      "Japan"
+    ],
+    "hints": {
+      "country": "Japan",
+      "continent": "Asia"
+    },
+    "media_urls": {
+      "photo": "/img/new/landmark/WLM_296_MATSUMOT.jpg"
+    },
+    "tags": [
+      "world-landmark",
+      "landmark",
+      "Asia",
+      "mode-landmark",
+      "mode-radar",
+      "medium-diff"
+    ],
+    "name_th": "ปราสาทมะสึโมะโตะ",
+    "name_en": "Matsumoto Castle",
+    "latitude": 36.2389,
+    "longitude": 137.9692,
+    "wikidata_qid": "Q739612",
+    "commons_file": "Matsumoto Castle05s5s4592.jpg",
+    "source_extract_en": "Matsumoto Castle (松本城, Matsumoto-jō), originally known as Fukashi Castle, is a castle in city of Matsumoto, Nagano Prefecture. It is one of Japan's premier historic castles, along with Himeji and Kumamoto. It was the seat of Matsumoto Domain under the Edo Period Tokugawa shogunate. The keep (天守閣, tenshukaku), which was completed in the late sixteenth century, maintains its original wooden interiors and external stonework. It is listed as a National Treasure of Japan, and is one of the twelve surviving tenshu in Japan. It is surrounded by four other buildings also designated as National Treasur",
+    "license": "CC BY 2.5",
+    "attribution": "663highland",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:Matsumoto_Castle05s5s4592.jpg",
+    "batch": "famous",
+    "difficulty": "medium"
+  },
+  {
+    "type": "world_landmark",
+    "code": "WLM_298_HISTORIC",
+    "region": "Asia",
+    "adjacent_to": [
+      "Japan"
+    ],
+    "hints": {
+      "country": "Japan",
+      "continent": "Asia"
+    },
+    "media_urls": {
+      "photo": "/img/new/landmark/WLM_298_HISTORIC.jpg"
+    },
+    "tags": [
+      "world-landmark",
+      "landmark",
+      "Asia",
+      "mode-landmark",
+      "mode-radar",
+      "hard-diff"
+    ],
+    "name_th": "หมู่บ้านประวัติศาสตร์ชิรากาวาโงและโกกายามะ",
+    "name_en": "Historic Villages of Shirakawa-gō and Gokayama",
+    "latitude": 36.2569,
+    "longitude": 136.9064,
+    "wikidata_qid": "Q877626",
+    "commons_file": "Ogi Shirakawa-gō, Gifu, Japan.jpg",
+    "source_extract_en": "The Historic Villages of Shirakawa-gō and Gokayama are one of Japan's UNESCO World Heritage Sites. The cultural property consists of three historic mountain villages over an area of 68 hectares (170 acres) in the remote Shogawa river valley, stretching across the border of Gifu and Toyama Prefectures in central Japan. Shirakawa-gō (白川郷, \"White River Old-District\") is located in the village of Shirakawa in Gifu Prefecture. The Gokayama (五箇山, \"Five Mountains\") area is divided between the former villages of Kamitaira and Taira in Nanto, Toyama Prefecture. The valley is in a mountain region with c",
+    "license": "CC BY 2.5",
+    "attribution": "663highland",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:Ogi_Shirakawa-g%C5%8D,_Gifu,_Japan.jpg",
+    "batch": "famous",
+    "difficulty": "hard"
+  },
+  {
+    "type": "world_landmark",
+    "code": "WLM_299_CHANGDEO",
+    "region": "Asia",
+    "adjacent_to": [
+      "South Korea"
+    ],
+    "hints": {
+      "country": "South Korea",
+      "continent": "Asia"
+    },
+    "media_urls": {
+      "photo": "/img/new/landmark/WLM_299_CHANGDEO.jpg"
+    },
+    "tags": [
+      "world-landmark",
+      "landmark",
+      "Asia",
+      "mode-landmark",
+      "mode-radar",
+      "hard-diff"
+    ],
+    "name_th": "พระราชวังชังด็อก",
+    "name_en": "Changdeokgung",
+    "latitude": 37.5794,
+    "longitude": 126.9917,
+    "wikidata_qid": "Q477157",
+    "commons_file": "창덕궁 전경 (2012).jpg",
+    "source_extract_en": "Changdeokgung (Korean: 창덕궁; Hanja: 昌德宮) is a former royal palace in Seoul, South Korea. A UNESCO World Heritage Site and a Historic Site of South Korea, it is among the best preserved of all Korean palaces. It and its neighboring palace Changgyeonggung have together been called the \"East Palace\". Changdeokgung was established in 1405. It was the second palace to be established in Seoul, after Joseon's official main palace Gyeongbokgung. Despite Gyeongbokgung's legally superior status, a majority of kings preferred to reside in Changdeokgung instead. In 1592, amidst the Imjin War, Changdeokgung",
+    "license": "KOGL Type 1",
+    "attribution": "문화재청",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:%EC%B0%BD%EB%8D%95%EA%B6%81_%EC%A0%84%EA%B2%BD_(2012).jpg",
+    "batch": "famous",
+    "difficulty": "hard"
+  },
+  {
+    "type": "world_landmark",
+    "code": "WLM_303_WASHINGT",
+    "region": "North America",
+    "adjacent_to": [
+      "United States"
+    ],
+    "hints": {
+      "country": "United States",
+      "continent": "North America"
+    },
+    "media_urls": {
+      "photo": "/img/new/landmark/WLM_303_WASHINGT.jpg"
+    },
+    "tags": [
+      "world-landmark",
+      "landmark",
+      "North America",
+      "mode-landmark",
+      "mode-radar",
+      "easy-diff"
+    ],
+    "name_th": "อนุสาวรีย์วอชิงตัน",
+    "name_en": "Washington Monument",
+    "latitude": 38.8895,
+    "longitude": -77.0352,
+    "wikidata_qid": "Q178114",
+    "commons_file": "Washington 250424 Washington Monument 01.jpg",
+    "source_extract_en": "The Washington Monument is a 555-foot (169 m) tall obelisk on the National Mall in Washington, D.C., built to commemorate George Washington, a Founding Father of the United States and the nation's first president. Standing east of the Reflecting Pool and the Lincoln Memorial, the monument is made of bluestone gneiss for the foundation and of granite for the construction. The outside facing consists of three different kinds of white marble, as the building process was repeatedly interrupted. The monument stands 554 feet 7+11⁄32 inches (169.046 m) tall, according to U.S. National Geodetic Survey",
+    "license": "CC BY-SA 4.0",
+    "attribution": "Oren Rozen",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:Washington_250424_Washington_Monument_01.jpg",
+    "batch": "famous",
+    "difficulty": "easy"
+  },
+  {
+    "type": "world_landmark",
+    "code": "WLM_304_UNITEDST",
+    "region": "North America",
+    "adjacent_to": [
+      "United States"
+    ],
+    "hints": {
+      "country": "United States",
+      "continent": "North America"
+    },
+    "media_urls": {
+      "photo": "/img/new/landmark/WLM_304_UNITEDST.jpg"
+    },
+    "tags": [
+      "world-landmark",
+      "landmark",
+      "North America",
+      "mode-landmark",
+      "mode-radar",
+      "easy-diff"
+    ],
+    "name_th": "อาคารรัฐสภาสหรัฐอเมริกา",
+    "name_en": "United States Capitol",
+    "latitude": 38.8897,
+    "longitude": -77.0092,
+    "wikidata_qid": "Q54109",
+    "commons_file": "United States Capitol west front edit2.jpg",
+    "source_extract_en": "The United States Capitol, often called the Capitol or the Capitol Building, is the seat of the United States Congress, the legislative branch of the federal government. It is located on Capitol Hill at the eastern end of the National Mall in Washington, D.C. Although no longer at the geographic center of the national capital, the U.S. Capitol forms the origin point for the street-numbering system of the district as well as its four quadrants. Like the principal buildings of the executive and judicial branches, the Capitol is built in a neoclassical style and has a white exterior. Central sect",
+    "license": "Public domain",
+    "attribution": "United_States_Capitol_-_west_front.jpg: Architect of the Capitol\nderivative work: O.J.",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:United_States_Capitol_west_front_edit2.jpg",
+    "batch": "famous",
+    "difficulty": "easy"
+  },
+  {
+    "type": "world_landmark",
+    "code": "WLM_325_KAABAXXX",
+    "region": "Asia",
+    "adjacent_to": [
+      "Saudi Arabia"
+    ],
+    "hints": {
+      "country": "Saudi Arabia",
+      "continent": "Asia"
+    },
+    "media_urls": {
+      "photo": "/img/new/landmark/WLM_325_KAABAXXX.jpg"
+    },
+    "tags": [
+      "world-landmark",
+      "landmark",
+      "Asia",
+      "mode-landmark",
+      "mode-radar",
+      "easy-diff"
+    ],
+    "name_th": "กะอ์บะฮ์",
+    "name_en": "Kaaba",
+    "latitude": 21.4225,
+    "longitude": 39.8262,
+    "wikidata_qid": "Q29466",
+    "commons_file": "Kaaba2.JPG",
+    "source_extract_en": "The Kaaba (Arabic: الكعبة, romanized: al-Kaʿba, lit. 'the Cube'), also spelled Kaʽba, Kaʽbah or Kabah, sometimes referred to as al-Kaʽba al-Musharrafa (Arabic: الكعبة المشرفة, lit. 'the Honored Ka'ba'), is a stone building at the center of Islam's most important mosque and holiest site, the Masjid al-Haram in Mecca, Saudi Arabia. It is considered by Muslims to be the Baytullah (Arabic: بيت اللَّٰه, lit. 'House of God') and determines the qibla (Arabic: قبلة, lit. 'direction of prayer') for Muslims around the world. According to Islamic tradition, the Kaaba was rebuilt several times throughout ",
+    "license": "CC BY-SA 3.0",
+    "attribution": "Aiman titi",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:Kaaba2.JPG",
+    "batch": "famous",
+    "difficulty": "easy"
+  },
+  {
+    "type": "world_landmark",
+    "code": "WLM_353_CHOCOLAT",
+    "region": "Asia",
+    "adjacent_to": [
+      "Philippines"
+    ],
+    "hints": {
+      "country": "Philippines",
+      "continent": "Asia"
+    },
+    "media_urls": {
+      "photo": "/img/new/landmark/WLM_353_CHOCOLAT.jpg"
+    },
+    "tags": [
+      "world-landmark",
+      "landmark",
+      "Asia",
+      "mode-landmark",
+      "mode-radar",
+      "medium-diff"
+    ],
+    "name_th": "เนินช็อกโกแลต",
+    "name_en": "Chocolate Hills",
+    "latitude": 9.9167,
+    "longitude": 124.1667,
+    "wikidata_qid": "Q977422",
+    "commons_file": "Chocolate Hills overview.JPG",
+    "source_extract_en": "The Chocolate Hills (Cebuano: Mga Bungtod sa Tsokolate, Filipino: Mga Tsokolateng Burol, or Mga Burol na Tsokolate) are a geological formation in the Philippine province of Bohol. A minimum of 1,260 hills, and possibly over 1,776, spread over an area of more than 50 square kilometers (20 sq mi). They are covered in green grass that turns a chocolate-brown during the dry season, hence the name. The Chocolate Hills are featured on the provincial flag and seal to symbolize the abundance of natural attractions in the province. The site is on the Philippine Tourism Authority's list of tourist desti",
+    "license": "CC BY-SA 3.0",
+    "attribution": "P199",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:Chocolate_Hills_overview.JPG",
+    "batch": "famous",
+    "name_th_source": "claude-transliteration",
+    "difficulty": "medium"
   }
 ]

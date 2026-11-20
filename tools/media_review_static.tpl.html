@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>Media Review</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--bg:#f5f6f8;--card:#fff;--fg:#1c1f26;--mut:#6b7280;--acc:#2563eb;--ok:#16a34a;--warn:#d97706;--bd:#e5e7eb}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1115;--card:#181b22;--fg:#e8eaee;--mut:#9aa1ad;--bd:#2a2f3a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,"Segoe UI",sans-serif}
+header{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 16px;background:var(--card);border-bottom:1px solid var(--bd);position:sticky;top:0;z-index:5}
+.tabs button,.btn{border:1px solid var(--bd);background:var(--card);color:var(--fg);padding:7px 14px;border-radius:8px;cursor:pointer;font:inherit}
+.tabs button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.btn.primary{background:var(--acc);color:#fff;border-color:var(--acc)}
+.btn.ok{background:var(--ok);color:#fff;border-color:var(--ok)}
+.btn:disabled{opacity:.4}
+select,input[type=text],input[type=search]{padding:7px 10px;border:1px solid var(--bd);border-radius:8px;background:var(--card);color:var(--fg);font:inherit}
+main{max-width:1000px;margin:16px auto;padding:0 16px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px}
+@media(max-width:760px){main{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px}
+.imgbox{display:flex;align-items:center;justify-content:center;min-height:380px;background:repeating-conic-gradient(#8881 0 25%,transparent 0 50%) 0 0/20px 20px;border-radius:8px;overflow:hidden}
+.imgbox img{max-width:100%;max-height:520px;object-fit:contain}
+.tag{display:inline-block;padding:2px 9px;margin:2px 3px 2px 0;border-radius:99px;background:#2563eb1a;color:var(--acc);font-size:12.5px}
+.tag.cat{background:#d977061f;color:var(--warn)}
+label{display:block;font-size:12.5px;color:var(--mut);margin:12px 0 4px}
+input[type=text]{width:100%}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.meta{font-size:12.5px;color:var(--mut);word-break:break-all}
+.meta b{color:var(--fg)}
+.prog{height:6px;background:var(--bd);border-radius:6px;overflow:hidden;flex:1;min-width:120px}
+.prog i{display:block;height:100%;background:var(--ok)}
+.st{font-size:12px;padding:2px 8px;border-radius:6px}
+.st.ok{background:#16a34a22;color:var(--ok)}.st.edited{background:#2563eb22;color:var(--acc)}.st.flag{background:#d9770622;color:var(--warn)}
+#msg{font-size:13px;margin-top:10px;min-height:20px}
+#prevw{max-height:110px;margin-top:8px;border-radius:6px;display:none}
+.kbd{font-size:11px;color:var(--mut)}
+</style>
+</head>
+<body>
+<header>
+  <div class="tabs" id="tabs">
+    <button data-s="landmark">Landmark</button><button data-s="logo">Logo</button><button data-s="picture">Picture</button>
+  </div>
+  <select id="cat"></select>
+  <select id="filt"></select>
+  <input type="search" id="q" placeholder="ค้นหาชื่อ / id">
+  <div class="prog"><i id="bar"></i></div>
+  <span id="count" class="meta"></span>
+  <button class="btn" id="import">Import .json</button><input type="file" id="impf" accept=".json" hidden>
+  <button class="btn ok" id="export">Export .json</button>
+</header>
+<main id="main" hidden>
+  <div class="card">
+    <div class="imgbox"><img id="img" alt=""></div>
+    <div class="meta" style="margin-top:8px" id="imgsrc"></div>
+  </div>
+  <div class="card">
+    <div><span class="meta" id="idl"></span> <span id="stat" class="st"></span></div>
+    <div id="tags" style="margin-top:8px"></div>
+    <label id="l1">ชื่อ</label><input type="text" id="name">
+    <div id="n2w" hidden><label>ชื่ออังกฤษ (name_en)</label><input type="text" id="name2"></div>
+    <label>ลิงก์รูปใหม่ (เว้นว่าง = ไม่เปลี่ยนรูป)</label>
+    <input type="text" id="url" placeholder="https://...">
+    <img id="prevw" alt="">
+    <label>คอมเมนต์ (รายละเอียดเพิ่มเติม / สิ่งที่ผิด / ให้ Claude ทำอะไร)</label>
+    <textarea id="cmt" rows="4" style="width:100%;padding:8px 10px;border:1px solid var(--bd);border-radius:8px;background:var(--card);color:var(--fg);font:inherit;resize:vertical"></textarea>
+    <div class="row">
+      <button class="btn" id="prev">← ก่อนหน้า</button>
+      <button class="btn primary" id="next">ต่อไป (ไม่แก้)</button>
+      <button class="btn ok" id="save">บันทึกและต่อไป</button>
+      <button class="btn" id="flag">⚑ ติดไว้ดูทีหลัง</button>
+    </div>
+    <div id="msg"></div>
+    <div class="meta" id="info" style="margin-top:12px"></div>
+    <div class="kbd" style="margin-top:10px">→ ต่อไป · ← ก่อนหน้า · Ctrl+Enter บันทึก · ต่อไป/บันทึก เก็บคอมเมนต์ทั้งคู่ · ข้อมูลเก็บในเบราว์เซอร์นี้ กด Export เพื่อส่งไฟล์ให้ Claude</div>
+  </div>
+</main>
+<div id="empty" class="meta" style="text-align:center;padding:60px" hidden>ไม่มีรายการในตัวกรองนี้</div>
+<script>
+const DATA=__DATA__;
+const $=id=>document.getElementById(id);
+const KEY='media_review_v1';
+let R={}; try{R=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+function persist(){ try{localStorage.setItem(KEY,JSON.stringify(R))}catch(e){} }
+let S=(function(){try{return localStorage.getItem('rv_set')}catch(e){}})()||'picture', list=[], i=0;
+const rec=(s,id)=>(R[s]||{})[id];
+function setRec(s,id,v){ (R[s]=R[s]||{})[id]=v; persist(); }
+function status(x){ const r=rec(S,x.id); return r?r.status:''; }
+function msg(t,c){ $('msg').textContent=t; $('msg').style.color=c||'inherit'; }
+
+const VIEWS=[['todo','📥 ยังไม่ตรวจ'],['done','✅ ตรวจแล้ว (ทั้งหมด)'],['edit','✎ มีการแก้'],['flag','⚑ ติดไว้'],['all','ทั้งหมด']];
+let V=(function(){try{return localStorage.getItem('rv_view')}catch(e){}})()||'todo';
+function viewOpts(){
+  const all=DATA[S], c=$('cat').value, base=all.filter(x=>!c||x.category===c);
+  const n={todo:0,done:0,edit:0,flag:0,all:base.length};
+  base.forEach(x=>{const st=status(x); if(!st) n.todo++; else n.done++; if(st==='edited') n.edit++; if(st==='flag') n.flag++;});
+  $('filt').innerHTML=VIEWS.map(([k,l])=>`<option value="${k}" ${k===V?'selected':''}>${l} (${n[k]})</option>`).join('');
+}
+function load(set){
+  S=set; try{localStorage.setItem('rv_set',S)}catch(e){}
+  document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.s===S));
+  const all=DATA[S], cats=[...new Set(all.map(x=>x.category))];
+  $('cat').innerHTML='<option value="">ทุกหมวดย่อย ('+all.length+')</option>'+cats.map(c=>`<option value="${c}">${c} (${all.filter(x=>x.category===c).length})</option>`).join('');
+  i=0; applyFilter();
+}
+function applyFilter(keep){
+  viewOpts(); try{localStorage.setItem('rv_view',V)}catch(e){}
+  const cur=keep&&list[i]?list[i].id:null;
+  const c=$('cat').value, f=V, q=$('q').value.trim().toLowerCase();
+  list=DATA[S].filter(x=>{
+    const st=status(x);
+    if(c&&x.category!==c) return false;
+    if(f==='todo'&&st) return false; if(f==='done'&&!st) return false;
+    if(f==='edit'&&st!=='edited') return false; if(f==='flag'&&st!=='flag') return false;
+    return !q||(x.name||'').toLowerCase().includes(q)||(x.name2||'').toLowerCase().includes(q)||x.id.toLowerCase().includes(q);
+  });
+  i=cur?Math.max(0,list.findIndex(x=>x.id===cur)):0;
+  show();
+}
+function show(){
+  viewOpts();
+  const all=DATA[S], done=all.filter(x=>status(x)).length;
+  $('bar').style.width=(all.length?done/all.length*100:0)+'%';
+  $('count').textContent=`${list.length?i+1:0}/${list.length} · ตรวจแล้ว ${done}/${all.length}`;
+  const has=list.length>0; $('main').hidden=!has; $('empty').hidden=has;
+  if(!has) return;
+  const x=list[i], r=rec(S,x.id)||{}, st=r.status||'';
+  $('img').src=x.src; $('imgsrc').innerHTML='<b>รูปปัจจุบัน:</b> '+x.image;
+  $('idl').innerHTML='<b>'+x.id+'</b>';
+  $('stat').className='st '+st; $('stat').textContent={ok:'✓ ตรวจแล้ว',edited:'✎ แก้แล้ว',flag:'⚑ ติดไว้'}[st]||'';
+  $('tags').innerHTML=x.tags.map((t,k)=>`<span class="tag ${k===0?'cat':''}">${t}</span>`).join('');
+  $('l1').textContent=S==='landmark'?'ชื่อไทย (name_th)':S==='logo'?'ชื่อแบรนด์ (brand_name)':'ชื่อคำตอบ (answer_name)';
+  $('name').value=r.name!=null?r.name:(x.name||'');
+  $('n2w').hidden=S!=='landmark'; $('name2').value=r.name2!=null?r.name2:(x.name2||'');
+  $('url').value=r.image_url||''; $('cmt').value=r.comment||''; updPrev(); msg('');
+  $('info').innerHTML=Object.entries(x.info||{}).filter(([,v])=>v).map(([k,v])=>`<div><b>${k}:</b> ${String(v).replace(/</g,'&lt;')}</div>`).join('');
+  $('prev').disabled=i===0;
+}
+function updPrev(){ const u=$('url').value.trim(),p=$('prevw'); if(/^https?:/.test(u)){p.src=u;p.style.display='block'}else p.style.display='none'; }
+function go(d){ if(!list.length) return; i=Math.min(list.length-1,Math.max(0,i+d)); show(); }
+function next(){
+  if(!list.length) return; const x=list[i];
+  const cm=$('cmt').value.trim(), old=rec(S,x.id)||{};
+  if(!status(x)||cm!==(old.comment||'')){ const v=Object.assign({},old); if(!v.status) v.status='ok'; if(cm) v.comment=cm; else delete v.comment; setRec(S,x.id,v); }
+  if(i<list.length-1) go(1); else { show(); msg('ถึงรายการสุดท้ายแล้ว','var(--warn)'); }
+}
+function save(){
+  if(!list.length) return; const x=list[i];
+  const name=$('name').value.trim(), name2=$('name2').value.trim(), url=$('url').value.trim();
+  const v={}; if(name&&name!==(x.name||'')) v.name=name;
+  if(S==='landmark'&&name2&&name2!==(x.name2||'')) v.name2=name2;
+  if(url) v.image_url=url;
+  const cm=$('cmt').value.trim(); if(cm) v.comment=cm;
+  const changed=Object.keys(v).length>0;
+  v.status=changed?'edited':'ok'; setRec(S,x.id,v);
+  if(i<list.length-1) go(1); else show();
+  msg(changed?'บันทึกแล้ว':'ไม่มีการเปลี่ยนแปลง','var(--ok)');
+}
+function flag(){
+  const x=list[i], r=rec(S,x.id)||{}; r.status=r.status==='flag'?'':'flag'; const cm=$('cmt').value.trim(); if(cm) r.comment=cm; setRec(S,x.id,r); show();
+}
+function exportJson(){
+  const out={exported_at:new Date().toISOString(),state:R,summary:{},edits:[],flagged:[],comments_only:[],reviewed_ok:{}};
+  for(const s of Object.keys(DATA)){
+    let ok=[],ed=0,fl=0;
+    for(const x of DATA[s]){
+      const r=rec(s,x.id); if(!r) continue;
+      if(r.status==='edited'){ ed++;
+        out.edits.push({set:s,id:x.id,category:x.category,old_name:x.name,new_name:r.name||null,old_name_en:x.name2||undefined,new_name_en:r.name2||null,old_image:x.image,new_image_url:r.image_url||null,comment:r.comment||null}); }
+      else if(r.status==='flag'){ fl++; out.flagged.push({set:s,id:x.id,name:x.name,category:x.category,image:x.image,comment:r.comment||null}); }
+      else if(r.status==='ok') ok.push(x.id);
+      if(r.comment&&r.status==='ok') out.comments_only.push({set:s,id:x.id,name:x.name,category:x.category,image:x.image,comment:r.comment});
+    }
+    out.reviewed_ok[s]=ok; out.summary[s]={total:DATA[s].length,ok:ok.length,edited:ed,flagged:fl};
+  }
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(out,null,1)],{type:'application/json'}));
+  a.download='review_export.json'; a.click();
+}
+$('url').addEventListener('input',updPrev);
+$('tabs').onclick=e=>{ if(e.target.dataset.s) load(e.target.dataset.s); };
+$('cat').onchange=()=>applyFilter(); $('filt').onchange=()=>{V=$('filt').value; applyFilter();}; $('q').oninput=()=>applyFilter();
+$('import').onclick=()=>$('impf').click();
+$('impf').onchange=async e=>{
+  const f=e.target.files[0]; if(!f) return;
+  try{ const j=JSON.parse(await f.text()); if(!j.state) throw new Error('ไฟล์นี้ไม่มี state (export จากเวอร์ชันเก่า)');
+    for(const s in j.state){ R[s]=Object.assign(R[s]||{},j.state[s]); } persist(); applyFilter(); msg('นำเข้าแล้ว','var(--ok)'); }
+  catch(err){ alert('นำเข้าไม่ได้: '+err.message); }
+  e.target.value='';
+};
+$('next').onclick=next; $('prev').onclick=()=>go(-1); $('save').onclick=save; $('flag').onclick=flag; $('export').onclick=exportJson;
+document.addEventListener('keydown',e=>{
+  if(e.ctrlKey&&e.key==='Enter'){ e.preventDefault(); save(); return; }
+  const t=e.target.tagName; if(t==='INPUT'||t==='SELECT') return;
+  if(e.key==='ArrowRight') next(); else if(e.key==='ArrowLeft') go(-1);
+});
+load(S);
+</script>
+</body>
+</html>

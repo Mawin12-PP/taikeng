@@ -15,10 +15,23 @@ import sys
 import json
 import webbrowser
 from http.server import HTTPServer, BaseHTTPRequestHandler
+import socket
+import subprocess
+
 try:
-    from http.server import ThreadingHTTPServer as ServerClass
+    from http.server import ThreadingHTTPServer as BaseServerClass
 except ImportError:
-    from http.server import HTTPServer as ServerClass
+    from http.server import HTTPServer as BaseServerClass
+
+class DualStackServer(BaseServerClass):
+    address_family = socket.AF_INET6
+
+    def server_bind(self):
+        try:
+            self.socket.setsockopt(socket.IPPROTO_IPV6, socket.IPV6_V6ONLY, 0)
+        except Exception:
+            pass
+        super().server_bind()
 import urllib.parse
 import shutil
 
@@ -188,12 +201,36 @@ class CuratorHandler(BaseHTTPRequestHandler):
 
 
 def run():
-    print(f"🎵 Music Curator Server starting...")
-    server = ServerClass(("localhost", PORT), CuratorHandler)
-    url = f"http://localhost:{PORT}"
-    print(f"🚀 Server is live at: {url}")
-    print(f"Opening browser automatically...")
-    webbrowser.open(url)
+    print(f"🎵 Music Curator Server starting (Dual Stack IPv4 + IPv6)...")
+    try:
+        server = DualStackServer(("::", PORT), CuratorHandler)
+    except Exception as e:
+        print(f"Dual-stack bind notice: {e}, falling back to IPv4 0.0.0.0")
+        server = BaseServerClass(("0.0.0.0", PORT), CuratorHandler)
+
+    url_local = f"http://127.0.0.1:{PORT}"
+    url_name = f"http://localhost:{PORT}"
+    print(f"🚀 Server is live at:")
+    print(f"   ➜ {url_local}")
+    print(f"   ➜ {url_name}")
+
+    chrome_paths = [
+        r"C:\Program Files\Google\Chrome\Application\chrome.exe",
+        r"C:\Program Files (x86)\Google\Chrome\Application\chrome.exe",
+        os.path.expandvars(r"%LOCALAPPDATA%\Google\Chrome\Application\chrome.exe")
+    ]
+    chrome_launched = False
+    for cp in chrome_paths:
+        if os.path.exists(cp):
+            try:
+                subprocess.Popen([cp, url_local])
+                print(f"🌐 Launched Google Chrome: {url_local}")
+                chrome_launched = True
+                break
+            except Exception:
+                pass
+    if not chrome_launched:
+        webbrowser.open(url_local)
     try:
         server.serve_forever()
     except KeyboardInterrupt:

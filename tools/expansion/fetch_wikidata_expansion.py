@@ -39,7 +39,7 @@ ROOT = os.path.dirname(os.path.dirname(HERE))
 DATA = os.path.join(ROOT, "data")
 OUT_DIR = os.path.join(DATA, "expansion")
 CACHE_PATH = os.path.join(HERE, "cache", "wikimedia.json")
-UA = {"User-Agent": "LenLearnTriviaDataBuilder/1.0 (educational trivia game; contact: repo owner) python-urllib"}
+UA = {"User-Agent": "LenLearnTriviaDataBuilder/1.0 (https://github.com/trivia-game; dev@trivia.org)"}
 PIC_CATS = ["Anime & Manga", "K-Pop & T-Pop Idols", "Thai Celebs & Artists", "Movies & Series",
             "Food & Snacks", "Animals & Viral Creatures", "Everyday Items"]
 IMG_MIME = {"image/jpeg", "image/png", "image/webp", "image/svg+xml"}
@@ -209,13 +209,21 @@ def extracts(titles, lang="en"):
     return out
 
 
-def url_ok(url):
-    try:
-        req = urllib.request.Request(url, headers={**UA, "Range": "bytes=0-256"})
-        with urllib.request.urlopen(req, timeout=20) as r:
-            return r.status in (200, 206) and (r.headers.get("Content-Type") or "").startswith("image/")
-    except Exception:
-        return False
+def url_ok(url, retries=4):
+    for a in range(retries):
+        try:
+            time.sleep(0.15)
+            req = urllib.request.Request(url, headers={**UA, "Range": "bytes=0-256"})
+            with urllib.request.urlopen(req, timeout=20) as r:
+                return r.status in (200, 206) and (r.headers.get("Content-Type") or "").startswith("image/")
+        except urllib.error.HTTPError as e:
+            if e.code == 429:
+                time.sleep(4 * (a + 1))
+                continue
+            return False
+        except Exception:
+            time.sleep(1)
+    return False
 
 
 def read_seed(path):
@@ -264,11 +272,22 @@ def pick_file(files, infos, prefer_svg=False, min_w=0):
 
 
 # ---------------- LOGOS ----------------
-def svg_palette(url):
-    try:
-        with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=20) as r:
-            txt = r.read(400000).decode("utf-8", "ignore")
-    except Exception:
+def svg_palette(url, retries=4):
+    txt = ""
+    for a in range(retries):
+        try:
+            time.sleep(0.15)
+            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=20) as r:
+                txt = r.read(400000).decode("utf-8", "ignore")
+                break
+        except urllib.error.HTTPError as e:
+            if e.code == 429:
+                time.sleep(4 * (a + 1))
+                continue
+            return []
+        except Exception:
+            return []
+    if not txt:
         return []
     cnt = Counter()
     for h in re.findall(r"#([0-9a-fA-F]{6}|[0-9a-fA-F]{3})\b", txt):
@@ -416,6 +435,8 @@ def do_places(a):
         if not url_ok(url):
             skipped.append({"title": i["title"], "reason": "image-url-unreachable"}); continue
         if not th:
+            th = (i["seed"].get("name_th") or "").strip()
+        if not th:
             skipped.append({"title": i["title"], "reason": "no-thai-name"}); continue
         lat, lon = round(co[0]["latitude"], 4), round(co[0]["longitude"], 4)
         base = {"name_th": th, "name_en": en, "latitude": lat, "longitude": lon,
@@ -428,6 +449,11 @@ def do_places(a):
                 if n in prov:
                     p = n; break
             if not p:
+                sp = (i["seed"].get("province") or "").strip()
+                sp = re.sub(r"^(จังหวัด)\s*", "", sp)
+                if sp in prov:
+                    p = sp
+            if not p:
                 skipped.append({"title": i["title"], "reason": "province-not-found"}); continue
             nxt["TLM"] += 1
             rec = {"type": "thai_landmark", "code": f"TLM_{nxt['TLM']:03d}_{short}", "region": p, "adjacent_to": [p],
@@ -436,6 +462,20 @@ def do_places(a):
         else:
             cen = cache_e.get(country_ids.get(i["qid"]) or "", {})
             c_en = label(cen, "en")
+            country_alias = {
+                "People's Republic of China": "China",
+                "Turkey": "Türkiye",
+                "Tibet": "China",
+                "United States of America": "United States",
+                "Russian Federation": "Russia",
+                "South Korea": "South Korea",
+                "Republic of Korea": "South Korea",
+                "United Arab Emirates": "United Arab Emirates",
+            }
+            c_en = country_alias.get(c_en, c_en)
+            sc = (i["seed"].get("country") or "").strip()
+            if sc and (not c_en or norm(c_en) not in cont):
+                c_en = country_alias.get(sc, sc)
             continent = cont.get(norm(c_en))
             if not c_en or not continent:
                 skipped.append({"title": i["title"], "reason": f"country-or-continent-unknown:{c_en}"}); continue

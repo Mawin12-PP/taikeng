@@ -190,7 +190,7 @@ export const pictureReveal: GameDef = {
   how: 'เลือกรูปแบบเปิดภาพได้ (จิ๊กซอว์ที่แตะเปิดเอง ภาพเบลอ หรือซูมถอยที่ค่อยๆ ชัดขึ้นตามเวลา) เลือกหลายแบบจะสุ่ม ยิ่งตอบเร็วยิ่งดี รูปทั้งหมดค้นจาก Wikimedia Commons และผ่านการตรวจว่าตรงกับคำตอบ',
   filters: [{
     key: 'cat', label: 'หมวดภาพ',
-    options: [['Anime & Manga', 'อนิเมะ/มังงะ'], ['K-Pop & T-Pop Idols', 'ไอดอล'], ['Thai Celebs & Artists', 'คนดังไทย'], ['Movies & Series', 'ภาพยนตร์/ซีรีส์'], ['Food & Snacks', 'อาหาร/ขนม'], ['Animals & Viral Creatures', 'สัตว์'], ['Everyday Items', 'ของใช้']].map(([value, label]) => ({ value, label })),
+    options: [['Anime & Manga', 'อนิเมะ/มังงะ'], ['K-Pop & T-Pop Idols', 'ไอดอล'], ['Thai Celebs & Artists', 'คนดังไทย'], ['Movies & Series', 'ภาพยนตร์/ซีรีส์'], ['Animals & Viral Creatures', 'สัตว์']].map(([value, label]) => ({ value, label })),
     test: (x, v) => x.cat === v,
   }, {
     key: 'mode', label: 'รูปแบบเปิดภาพ · เลือกหลายแบบจะสุ่มระหว่างที่เลือก',

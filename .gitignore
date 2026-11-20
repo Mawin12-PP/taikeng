@@ -40,3 +40,8 @@ scratch/
 *.backup*.json
 tools/expansion/cache/
 data/expansion/
+
+# archived / old backups
+_archive/
+data/backups/
+data/expansion/_old/

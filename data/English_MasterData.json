@@ -4043,7 +4043,7 @@
     "question_text": "Listen to the audio and fill in the blank:\n'The radar system detected a _____ surveillance vessel anchored five nautical miles off the coast.'",
     "media_hint": "เสียงรายงานทางยุทธการทหารเรือ: detected a stationary surveillance vessel",
     "correct_answer": "stationary",
-    "choices": "stationary | stationery | stationery | static",
+    "choices": "stationary | stationery | stationed | static",
     "explanation_th": "แปลโจทย์: ฟังและเติมคำที่ถูกต้อง\n• เฉลย: 'stationary' /ˈsteɪ.ʃən.ər.i/ (ลงท้ายด้วย -ary) หมายถึง 'อยู่นิ่งๆ / ไม่เคลื่อนที่'\n• วิเคราะห์ตัวเลือกหลอก:\n- 'stationery' (ลงท้ายด้วย -ery) ออกเสียงเหมือนกันเป๊ะ แต่หมายถึง 'เครื่องเขียน/กระดาษจดหมาย' (เทคนิคจำ: e ใน stationery = Envelope ซองจดหมาย)",
     "image_url": null
   },
@@ -4120,7 +4120,7 @@
     "question_text": "Listen to the audio and fill in the blank:\n'In diplomatic protocol, formal introductory greetings must always _____ bilateral negotiations.'",
     "media_hint": "เสียงพิธีการทูต: greetings must always precede bilateral negotiations",
     "correct_answer": "precede",
-    "choices": "precede | proceed | precede | persist",
+    "choices": "precede | proceed | recede | persist",
     "explanation_th": "แปลโจทย์: ฟังและเติมคำที่ถูกต้อง\n• เฉลย: 'precede' /prɪˈsiːd/ แปลว่า 'เกิดขึ้นก่อน / นำหน้า'\n• วิเคราะห์ตัวเลือกหลอก:\n- 'proceed' /prəˈsiːd/ แปลว่า 'ดำเนินต่อไป / ก้าวไปข้างหน้า'\n- 'persist' /pəˈsɪst/ แปลว่า ยืนกราน/คงอยู่อย่างต่อเนื่อง",
     "image_url": null
   },
