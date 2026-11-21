@@ -3,7 +3,8 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { Icon } from './Icon'
 import { CATS } from '@/lib/games'
-import type { GameDef, MatchConfig } from '@/lib/types'
+import type { FilterDef, GameDef, MatchConfig } from '@/lib/types'
+import { norm } from '@/lib/util'
 import { readSetup, saveSetup } from '@/lib/store'
 
 export function configToQuery(c: MatchConfig) {
@@ -12,6 +13,67 @@ export function configToQuery(c: MatchConfig) {
   p.set('mode', c.mode)
   for (const [k, v] of Object.entries(c.filters)) if (v.length) p.set('f.' + k, v.join('~'))
   return p.toString()
+}
+
+/* A filter with many values (music artists): type to find one, picked values show as removable chips. */
+function SearchFilter({ f, pool, picked, onToggle }: { f: FilterDef; pool: any[] | null; picked: string[]; onToggle: (v: string) => void }) {
+  const [q, setQ] = useState('')
+  const [cur, setCur] = useState(0)
+  const counts = useMemo(() => {
+    const m = new Map<string, number>()
+    for (const it of pool ?? []) { const v = f.search!.of(it); if (v) m.set(v, (m.get(v) ?? 0) + 1) }
+    return m
+  }, [pool, f])
+  const list = useMemo(() => {
+    const n = norm(q)
+    if (!n) return []
+    return [...counts.keys()]
+      .filter(v => !picked.includes(v) && norm(v).includes(n))
+      .sort((a, b) => Number(!norm(a).startsWith(n)) - Number(!norm(b).startsWith(n)) || (counts.get(b) ?? 0) - (counts.get(a) ?? 0))
+      .slice(0, 6)
+  }, [q, counts, picked])
+  useEffect(() => setCur(0), [q])
+  const add = (v: string) => { onToggle(v); setQ('') }
+  return (
+    <div className="sfilter">
+      {picked.length > 0 && (
+        <div className="chips">
+          {picked.map(v => (
+            <button key={v} type="button" className="chip" aria-pressed onClick={() => onToggle(v)} aria-label={'เอา ' + v + ' ออก'}>
+              {v}{counts.has(v) && <em>{counts.get(v)}</em>}<Icon name="x" size={14} />
+            </button>
+          ))}
+        </div>
+      )}
+      <label className="field sfilter-field">
+        <Icon name="search" size={16} />
+        <input
+          value={q}
+          onChange={e => setQ(e.target.value)}
+          placeholder={f.search!.placeholder}
+          autoComplete="off"
+          spellCheck={false}
+          onKeyDown={e => {
+            if (e.key === 'ArrowDown') { e.preventDefault(); setCur(c => Math.min(c + 1, list.length - 1)) }
+            else if (e.key === 'ArrowUp') { e.preventDefault(); setCur(c => Math.max(c - 1, 0)) }
+            else if (e.key === 'Enter' && list[cur]) { e.preventDefault(); e.stopPropagation(); add(list[cur]) }
+            else if (e.key === 'Escape' && q) { e.stopPropagation(); setQ('') }
+          }}
+        />
+      </label>
+      {list.length > 0 && (
+        <ul className="dd" role="listbox" aria-label={f.label}>
+          {list.map((v, i) => (
+            <li key={v} role="option" aria-selected={i === cur}>
+              <button type="button" className={'dd-row' + (i === cur ? ' on' : '')} onMouseEnter={() => setCur(i)} onClick={() => add(v)}>
+                <span className="dd-main">{v}</span><span className="dd-sub">{counts.get(v)} เพลง</span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  )
 }
 
 export function SetupSheet({ game, onClose }: { game: GameDef; onClose: () => void }) {
@@ -81,7 +143,12 @@ export function SetupSheet({ game, onClose }: { game: GameDef; onClose: () => vo
         </div>
         <p className="how">{game.how}</p>
 
-        {(game.filters ?? []).map(f => (
+        {(game.filters ?? []).map(f => f.search ? (
+          <div key={f.key}>
+            <span className="lbl">{f.label} · เลือกได้หลายคน ไม่เลือกคือสุ่มทั้งหมด</span>
+            <SearchFilter f={f} pool={pool} picked={filters[f.key] ?? []} onToggle={v => toggle(f.key, v)} />
+          </div>
+        ) : (
           <div key={f.key}>
             <span className="lbl">{f.label} · เลือกได้หลายอัน ไม่เลือกคือสุ่มทั้งหมด</span>
             <div className="chips">

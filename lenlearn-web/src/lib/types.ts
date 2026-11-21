@@ -68,6 +68,7 @@ export type FilterDef = {
   label: string
   options: { value: string; label: string }[]
   test: (item: any, value: string) => boolean
+  search?: { of: (item: any) => string; placeholder: string } // many values (music artists): a search box instead of chips, values come from the pool
 }
 
 export type Category = 'geo' | 'transit' | 'music' | 'logo' | 'word' | 'skill' | 'other'

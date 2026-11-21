@@ -8,7 +8,7 @@ import { ChainBoard, MetroBoard, PinBoard, RevealStage, Search2Input, WordleGrid
 import { gameById } from '@/lib/games'
 import type { MatchConfig, Question, WordleRow } from '@/lib/types'
 import { norm, shuffle } from '@/lib/util'
-import { playBuffer, playClip, playMix, playMixPan, sfx, speak, stopAll } from '@/lib/audio'
+import { getVolume, playBuffer, playClip, playMix, playMixPan, setVolume, sfx, speak, stopAll } from '@/lib/audio'
 import { setQuestionCtx } from '@/lib/feedback-context'
 import { pushRecent, recordMatch, saveBest, useSettings, walletChanged } from '@/lib/store'
 
@@ -42,22 +42,38 @@ function useVisualViewport() {
   }, [])
 }
 
+/* ---------- volume ---------- */
+function VolumeControl() {
+  const [v, setV] = useState(1)
+  useEffect(() => setV(getVolume()), [])
+  const change = (x: number) => { setV(x); setVolume(x) }
+  return (
+    <label className="vol" title="ระดับเสียง">
+      <button type="button" className="vol-ic" onClick={() => change(v > 0 ? 0 : 1)} aria-label={v > 0 ? 'ปิดเสียง' : 'เปิดเสียง'}>
+        <Icon name={v === 0 ? 'volume-x' : v < 0.5 ? 'volume1' : 'volume'} size={18} />
+      </button>
+      <input type="range" min={0} max={100} step={5} value={Math.round(v * 100)} onChange={e => change(Number(e.target.value) / 100)} aria-label="ระดับเสียง" />
+    </label>
+  )
+}
+
 /* ---------- stage ---------- */
-function StageView({ q, hint, progress, onPlay, onClip, onSolo }: { q: Question; hint: number; progress: number; onPlay: () => void; onClip: () => void; onSolo: (i: number) => void }) {
+function StageView({ q, hint, progress, done, onPlay, onClip, onSolo }: { q: Question; hint: number; progress: number; done: boolean; onPlay: () => void; onClip: () => void; onSolo: (i: number) => void }) {
   const s = q.stage
   const [bad, setBad] = useState(false)
   useEffect(() => setBad(false), [q.id])
   const used = q.hints.slice(0, hint)
   const zoomOut = used.some(h => h.zoomOut)
-  const showImage = s.image && !(s.imageAtHint && hint < s.imageAtHint)
-  const zoom = s.zoom ? { ...s.zoom, level: zoomOut ? Math.max(1, s.zoom.level * 0.5) : s.zoom.level } : null
+  // once answered, the picture is shown whole: no zoom, mask or silhouette
+  const showImage = s.image && (done || !(s.imageAtHint && hint < s.imageAtHint))
+  const zoom = s.zoom && !done ? { ...s.zoom, level: zoomOut ? Math.max(1, s.zoom.level * 0.5) : s.zoom.level } : null
   const hasSound = !!(s.audio || s.tts || s.mix)
   const soloOn = used.some(h => h.solo)
   return (
     <div className="stage">
       <p className="stage-prompt">{s.prompt}</p>
-      {showImage && !bad && s.reveal && <RevealStage key={s.image as string} src={s.image as string} mode={s.reveal.mode} seed={s.reveal.seed} boost={used.some(h => h.boost)} progress={progress} onBad={() => setBad(true)} />}
-      {showImage && !bad && !s.reveal && (
+      {showImage && !bad && s.reveal && !done && <RevealStage key={s.image as string} src={s.image as string} mode={s.reveal.mode} seed={s.reveal.seed} boost={used.some(h => h.boost)} progress={progress} onBad={() => setBad(true)} />}
+      {showImage && !bad && (!s.reveal || done) && (
         <div
           className={'stage-img ' + (s.imageClass ?? 'photo') + (zoom ? ' zoomed' : '')}
         >
@@ -68,7 +84,7 @@ function StageView({ q, hint, progress, onPlay, onClip, onSolo }: { q: Question;
             referrerPolicy="no-referrer"
             style={{
               ...(zoom ? { transform: 'scale(' + zoom.level + ')', transformOrigin: zoom.x + '% ' + zoom.y + '%' } : {}),
-              ...(s.silhouette ? { filter: s.swatches && s.imageAtHint ? 'grayscale(1) blur(5px)' : 'grayscale(1)' } : {}),
+              ...(s.silhouette && !done ? { filter: s.swatches && s.imageAtHint ? 'grayscale(1) blur(5px)' : 'grayscale(1)' } : {}),
             }}
           />
         </div>
@@ -78,9 +94,12 @@ function StageView({ q, hint, progress, onPlay, onClip, onSolo }: { q: Question;
         <div className="stage-sw" aria-label="ชุดสี">{s.swatches.map(c => <span key={c} style={{ background: c }} />)}</div>
       )}
       {hasSound && (
-        <button type="button" className="sound" onClick={onPlay}>
-          <Icon name="volume" size={22} /><span>{s.mix ? 'ฟังสองเพลงซ้อนกัน' : 'ฟัง'}</span>
-        </button>
+        <div className="sound-row">
+          <button type="button" className="sound" onClick={onPlay}>
+            <Icon name="volume" size={22} /><span>{s.mix ? 'ฟังสองเพลงซ้อนกัน' : 'ฟัง'}</span>
+          </button>
+          <VolumeControl />
+        </div>
       )}
       {s.mix && soloOn && (
         <div className="solo-row">
@@ -333,7 +352,7 @@ export function GameRunner({ config }: { config: MatchConfig }) {
       if (e.key === 'Escape') { e.preventDefault(); resolveRef.current(false, 'skip', ''); return }
       if (e.key.length !== 1 && e.key !== 'Backspace') return
       const a = document.activeElement as HTMLElement | null
-      if (a && (a.tagName === 'INPUT' || a.tagName === 'TEXTAREA' || a.tagName === 'SELECT' || a.isContentEditable)) return
+      if (a && ((a.tagName === 'INPUT' && (a as HTMLInputElement).type !== 'range') || a.tagName === 'TEXTAREA' || a.tagName === 'SELECT' || a.isContentEditable)) return
       const field = document.querySelector<HTMLInputElement>('.play-answer input:not([disabled]):not([type="hidden"])')
       field?.focus({ preventScroll: true }) // focusing during keydown lets this same key land in the field
     }
@@ -489,7 +508,7 @@ export function GameRunner({ config }: { config: MatchConfig }) {
       {duel && <p className="turn">ตาของผู้เล่น {player + 1} · ข้อ {Math.floor(idx / 2) + 1} / {config.n}</p>}
 
       <div className={'play-stage' + (boardInput ? ' has-board' : '')}>
-        <StageView q={q} hint={hint} progress={progress} onPlay={playStage} onClip={playClipHint} onSolo={playSolo} />
+        <StageView q={q} hint={hint} progress={progress} done={phase === 'reveal'} onPlay={playStage} onClip={playClipHint} onSolo={playSolo} />
         {q.input.type === 'chain' && <ChainBoard key={q.id} start={q.input.start} end={q.input.end} mode={q.input.mode} names={q.input.names} hint={hint} onFinish={finishBoard} done={phase !== 'question'} />}
         {q.input.type === 'pin' && <PinBoard key={q.id} lat={q.input.lat} lon={q.input.lon} thai={q.input.thai} hint={hint} onFinish={finishBoard} done={phase !== 'question'} />}
         {q.input.type === 'metro' && <MetroBoard key={q.id} stations={q.input.stations} color={q.input.color} hint={hint} onFinish={finishBoard} done={phase !== 'question'} />}
@@ -500,7 +519,7 @@ export function GameRunner({ config }: { config: MatchConfig }) {
           <div className={'reveal ' + (lastRes.correct ? 'ok' : 'no')} role="status">
             <div className="reveal-h"><Icon name={lastRes.correct ? 'check' : 'x'} size={18} />{lastRes.correct ? 'ถูกต้อง +' + lastRes.points : lastRes.reason === 'time' ? 'หมดเวลา' : lastRes.reason === 'skip' ? 'ข้ามข้อนี้' : 'ยังไม่ถูก'}</div>
             <p className="reveal-a">{q.reveal.answer}</p>
-            {q.reveal.image && <img className="reveal-logo" src={q.reveal.image} alt="" referrerPolicy="no-referrer" onError={e => { e.currentTarget.style.display = 'none' }} />}
+            {q.reveal.image && q.reveal.image !== q.stage.image && <img className="reveal-logo" src={q.reveal.image} alt="" referrerPolicy="no-referrer" onError={e => { e.currentTarget.style.display = 'none' }} />}
             {(lastRes.note || q.reveal.note) && <p className="reveal-n">{[lastRes.note, q.reveal.note].filter(Boolean).join(' · ')}</p>}
             <div className="reveal-bar"><i style={{ animationDuration: REVEAL_MS + 'ms' }} /></div>
             <button className="btn btn-pri" onClick={next}>{idx + 1 >= total ? 'ดูสรุปผล' : 'ข้อถัดไป (Enter)'}<Icon name="arrow-right" size={16} /></button>

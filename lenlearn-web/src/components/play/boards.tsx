@@ -136,6 +136,7 @@ export function ChainBoard({ start, end, mode = 'province', names, hint, onFinis
   }, [nodes, map])
   const shortest = useMemo(() => (adj.size ? bfs(adj, start, end).length - 1 : 0), [adj, start, end])
   const last = chain[chain.length - 1]
+  const unit = world ? 'ประเทศ' : 'จังหวัด'
   const centroid = useMemo(() => new Map((map?.shapes ?? []).map(p => [p.id, p])), [map])
   // the chain is a growing group: a new place only has to touch ANY place already in it. From the group, the
   // member that is closest to the end (fewest steps) drives the hints.
@@ -146,11 +147,12 @@ export function ChainBoard({ start, end, mode = 'province', names, hint, onFinis
     return best
   }, [adj, chain, end, last])
   const nextOnPath = useMemo(() => (adj.size ? bfs(adj, anchor, end)[1] ?? null : null), [adj, anchor, end])
-  const options = useMemo<Option[]>(() => nodes.filter(n => adj.has(n.id) && !chain.includes(n.id)).map(n => ({ value: n.id, label: n.label, sub: n.sub, aliases: [n.sub] })), [nodes, adj, chain])
+  const options = useMemo<Option[]>(() => nodes.filter(n => adj.has(n.id) && !chain.includes(n.id) && n.id !== end).map(n => ({ value: n.id, label: n.label, sub: n.sub, aliases: [n.sub] })), [nodes, adj, chain, end])
 
   const attempt = useCallback((id: string) => {
     if (done || finished.current || !adj.size || !adj.has(id)) return
     if (chain.includes(id)) { setMsg(label(id) + ' อยู่ในเส้นทางแล้ว'); return }
+    if (id === end) { setMsg('ไม่ต้องใส่ปลายทาง ใส่แค่พื้นที่ระหว่างทางจนต่อถึงปลายทาง'); return }
     const touching = chain.filter(c => (adj.get(c) ?? []).includes(id))
     if (!touching.length) {
       const w = wrong + 1
@@ -162,14 +164,18 @@ export function ChainBoard({ start, end, mode = 'province', names, hint, onFinis
     setChain(next)
     setLinks(l => [...l, [touching[touching.length - 1], id]])
     setMsg(null)
-    if (id === end) {
+    // the player only names the places in between: the chain is complete once a placed one borders the end
+    const placed = next.length - 1, need = Math.max(0, shortest - 1)
+    if ((adj.get(id) ?? []).includes(end)) {
       finished.current = true
-      // any route is accepted; every step beyond the shortest costs 20% of the points (floor 40%)
-      const extra = Math.max(0, next.length - 1 - shortest)
-      onFinish(true, { scale: Math.max(0.4, 1 - 0.2 * extra), note: 'ใช้ ' + (next.length - 1) + ' ก้าว (สั้นที่สุด ' + shortest + ')' + (extra ? ' · อ้อม ' + extra + ' ก้าว คะแนนลด' : '') })
+      setChain([...next, end])
+      setLinks(l => [...l, [id, end]])
+      // any route is accepted; every place beyond the fewest costs 20% of the points (floor 40%)
+      const extra = Math.max(0, placed - need)
+      onFinish(true, { scale: Math.max(0.4, 1 - 0.2 * extra), note: 'ใช้ ' + placed + ' ' + unit + ' (น้อยที่สุด ' + need + ')' + (extra ? ' · อ้อม ' + extra + ' ' + unit + ' คะแนนลด' : '') })
       return
     }
-    if (next.length - 1 >= shortest + 4) { finished.current = true; onFinish(false, { note: 'ก้าวเยอะเกินไป' }) }
+    if (placed >= need + 4) { finished.current = true; onFinish(false, { note: 'อ้อมเยอะเกินไป' }) }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [done, adj, chain, wrong, end, shortest, onFinish, nm])
 
@@ -220,7 +226,7 @@ export function ChainBoard({ start, end, mode = 'province', names, hint, onFinis
         {hint >= 2 && !done && nextOnPath && <p className="hint-out"><Icon name="bulb" size={14} />ก้าวถัดไปที่สั้นที่สุดคือ {label(nextOnPath)}</p>}
         {msg && <p className="fb"><Icon name="alert" size={14} />{msg}</p>}
       </div>
-      {!done && <SearchInput key={chain.length + '-' + wrong} options={options} placeholder={'พิมพ์' + (world ? 'ประเทศ' : 'จังหวัด') + 'ที่ติดกับพื้นที่ที่ต่อไว้แล้ว'} onSubmit={attempt} />}
+      {!done && <SearchInput key={chain.length + '-' + wrong} options={options} placeholder={'พิมพ์' + unit + 'ระหว่างทางที่ติดกับพื้นที่ที่ต่อไว้แล้ว'} onSubmit={attempt} />}
     </div>
   )
 }

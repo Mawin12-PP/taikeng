@@ -26,7 +26,12 @@ export const levelFilter = (): FilterDef => ({
   test: (x, v) => (v === 'easy' ? x.fame === 'mega-hit' || x.fame === 'popular' : v === 'hard' ? x.fame !== 'mega-hit' : true),
 })
 export type Level = 'easy' | 'medium' | 'hard'
+// Music plays on easy only for now: no level choice, easy-level songs (mega-hit and popular), easy clip lengths. false reopens all levels.
+export const EASY_ONLY = true
+const isEasySong = (t: any) => t.fame === 'mega-hit' || t.fame === 'popular'
+export const openMusic = (songs: any[]) => (EASY_ONLY ? songs.filter(isEasySong) : songs)
 export function levelOf(t: any, sel?: Record<string, string[]>): Level {
+  if (EASY_ONLY) return 'easy'
   const l = sel?.level
   if (l && l.length === 1) return l[0] as Level
   return t.fame === 'mega-hit' ? 'easy' : t.fame === 'popular' ? 'medium' : 'hard'
@@ -48,7 +53,8 @@ export function linesFor(text: string, lv: Level, rnd: () => number) {
   return [lines[Math.floor(rnd() * lines.length)]]
 }
 const musicFilters = (): FilterDef[] => [
-  levelFilter(),
+  ...(EASY_ONLY ? [] : [levelFilter()]),
+  { key: 'artist', label: 'ศิลปิน', options: [], test: (x, v) => x.artist === v, search: { of: x => x.artist, placeholder: 'พิมพ์ชื่อศิลปินเพื่อเพิ่ม' } },
   { key: 'genre', label: 'แนวเพลง', options: GENRES.map(v => ({ value: v, label: GENRE_TH[v] })), test: (x, v) => sameGenre(x.genre, v) },
   { key: 'era', label: 'ยุคที่ปล่อย', options: ERAS.map(v => ({ value: v, label: v })), test: (x, v) => x.era === v },
 ]
@@ -79,9 +85,9 @@ export { musicFilters }
 export const musicWordle: GameDef = {
   id: 'music-wordle', category: 'music', title: 'Music Wordle', tagline: 'ทายเพลงด้วยช่องสีหกมิติ', icon: 'grid',
   status: 'live', timer: 120, input: 'search',
-  how: 'พิมพ์ทายชื่อเพลงได้ 5 ครั้ง ทุกครั้งที่ผิดจะบอกว่าศิลปิน แนว ยุค ภาษา ประเภท และเสียงร้องตรง (เขียว) ใกล้เคียง (เหลือง) หรือไม่ตรง (เทา)',
+  how: 'พิมพ์ทายชื่อเพลงได้ 6 ครั้ง ทุกครั้งที่ผิดจะบอกว่าศิลปิน แนว ยุค ภาษา ประเภท และเสียงร้องตรง (เขียว) ใกล้เคียง (เหลือง) หรือไม่ตรง (เทา)',
   filters: musicFilters(),
-  load: async () => { const all = await pack('music'); return { pool: all, ctx: { all, options: trackOptions(all) } } },
+  load: async () => { const all = await pack('music'); return { pool: openMusic(all), ctx: { all, options: trackOptions(all) } } },
   build: (pool, ctx, n, rnd, sel) => take(pool, n, rnd).map(t => {
     const byId = new Map<string, any>(ctx.all.map((x: any) => [x.id, x]))
     const free = pick(['genre', 'era', 'lang', 'kind'], rnd)
@@ -95,7 +101,7 @@ export const musicWordle: GameDef = {
       input: { type: 'search', options: ctx.options, placeholder: 'พิมพ์ชื่อเพลงที่คิดว่าใช่' },
       answers: [t.id], attempts: ({ easy: 6, medium: 5, hard: 4 } as Record<Level, number>)[levelOf(t, sel)],
       wordle: { cols: COLS, grade: (v: string) => { const g = byId.get(v); return g ? gradeSong(g, t) : null } },
-      reveal: { answer: song(t), note: 'ปี ' + t.year },
+      reveal: { answer: song(t), image: t.cover, note: 'ปี ' + t.year },
       hints: [H(freeText[free]), { text: 'เปิดเสียงเพลง 2 วินาที', clip: true }],
     } as Question
   }),
@@ -118,7 +124,7 @@ export const karaoke: GameDef = {
     id: t.id,
     stage: { prompt: 'ดนตรีนี้คือเพลงอะไร', audio: { src: '/audio/karaoke/' + t.id + '.mp3', start: c.start, dur: c.dur }, note: c.note },
     input: { type: 'search', options: ctx.options, placeholder: 'พิมพ์ชื่อเพลง' },
-    answers: [t.id], reveal: { answer: song(t), note: 'ปี ' + t.year },
+    answers: [t.id], reveal: { answer: song(t), image: t.cover, note: 'ปี ' + t.year },
     hints: [H('ปีที่ปล่อย ' + t.year + ' · แนว ' + (GENRE_TH[t.genre] ?? t.genre)), H('ศิลปิน: ' + t.artist)],
   }}),
 }
@@ -131,7 +137,7 @@ export const mashup: GameDef = {
   filters: musicFilters(),
   load: async () => {
     const [all, pv] = await Promise.all([pack('music'), pack('previews').catch(() => [])])
-    return { pool: all, ctx: { options: trackOptions(all), previews: new Set<string>(pv as any[]) } }
+    return { pool: openMusic(all), ctx: { options: trackOptions(all), previews: new Set<string>(pv as any[]) } }
   },
   build: (pool, ctx, n, rnd, sel) => {
     const out: Question[] = []
@@ -157,12 +163,12 @@ export const mashup: GameDef = {
 export const deadpan: GameDef = {
   id: 'deadpan', category: 'music', title: 'Deadpan TTS', tagline: 'บอทอ่านเนื้อเพลงเสียงเรียบ', icon: 'bot',
   status: 'live', timer: 45, input: 'search',
-  how: 'ฟังบอทอ่านเนื้อเพลงด้วยน้ำเสียงเรียบ ไม่มีทำนอง แล้วทายชื่อเพลง ง่ายอ่านท่อนฮุกเต็ม กลางอ่าน 2 บรรทัด ยากอ่านบรรทัดเดียว (ใช้เสียงอ่านจาก Google ถ้าใช้ไม่ได้จะใช้เสียงของเครื่อง)',
+  how: 'ฟังบอทอ่านเนื้อเพลงด้วยน้ำเสียงเรียบ ไม่มีทำนอง แล้วทายชื่อเพลง อ่านท่อนฮุกเต็ม (ใช้เสียงอ่านจาก Google ถ้าใช้ไม่ได้จะใช้เสียงของเครื่อง)',
   filters: musicFilters(),
   load: async () => {
     await waitVoices()
     const all = await pack('music')
-    const pool = all.filter((t: any) => t.hook && (t.lang === 'th' || t.lang === 'en'))
+    const pool = openMusic(all).filter((t: any) => t.hook && (t.lang === 'th' || t.lang === 'en'))
     return { pool, ctx: { options: trackOptions(all), thVoice: hasVoice('th') } }
   },
   build: (pool, ctx, n, rnd, sel) => take(pool, n, rnd).map(t => {
@@ -177,7 +183,7 @@ export const deadpan: GameDef = {
         note: 'ระดับ' + LEVEL_TH[levelOf(t, sel)] + (levelOf(t, sel) === 'easy' ? ' · อ่านท่อนฮุกเต็ม' : levelOf(t, sel) === 'medium' ? ' · อ่าน 2 บรรทัดแรก' : ' · อ่านแค่ 1 บรรทัด'),
       },
       input: { type: 'search', options: ctx.options, placeholder: 'พิมพ์ชื่อเพลง' },
-      answers: [t.id], reveal: { answer: song(t), note: 'ปี ' + t.year },
+      answers: [t.id], reveal: { answer: song(t), image: t.cover, note: 'ปี ' + t.year },
       hints: [H('บรรทัดแรกของเนื้อร้อง: ' + lines[0]), H('ศิลปิน: ' + t.artist)],
     } as Question
   }),
@@ -250,7 +256,7 @@ const CONTINENT_TH: Record<string, string> = { Asia: 'เอเชีย', Europ
 export const borderChain: GameDef = {
   id: 'border-chain', category: 'geo', title: 'Border Chain', tagline: 'ต่อจังหวัดหรือประเทศที่ติดกันให้ถึงปลายทาง', icon: 'link',
   status: 'live', timer: 100, input: 'map',
-  how: 'ระบบสุ่มต้นทางและปลายทาง คุณพิมพ์ชื่อพื้นที่ที่มีเขตแดนติดกับพื้นที่ใดก็ได้ที่ต่อไว้แล้ว (ไม่ต้องติดกับต้นทางอย่างเดียว) ไปทีละก้าวจนถึงปลายทาง ก้าวผิดได้ 5 ครั้ง เลือกหมวดได้ 2 แบบ คือ จังหวัดไทย หรือ ประเทศทั่วโลก (ไม่รวมประเทศเกาะ) ไม่เลือกคือสุ่มทั้งสองหมวด',
+  how: 'ระบบสุ่มต้นทางและปลายทาง คุณพิมพ์ชื่อพื้นที่ระหว่างทางที่มีเขตแดนติดกับพื้นที่ใดก็ได้ที่ต่อไว้แล้ว (ไม่ต้องติดกับต้นทางอย่างเดียว) ไปทีละพื้นที่จนต่อถึงปลายทาง ไม่ต้องพิมพ์ปลายทาง ก้าวผิดได้ 5 ครั้ง เลือกหมวดได้ 2 แบบ คือ จังหวัดไทย หรือ ประเทศทั่วโลก (ไม่รวมประเทศเกาะ) ไม่เลือกคือสุ่มทั้งสองหมวด',
   filters: [
     {
       key: 'kind', label: 'หมวด',
@@ -294,9 +300,9 @@ export const borderChain: GameDef = {
       const nm = (k: string): string => (world ? ctx.names[k] : k)
       out.push({
         id,
-        stage: { prompt: 'ต่อ' + (world ? 'ประเทศ' : 'จังหวัด') + 'ที่ติดกัน จาก ' + nm(a.key) + ' ไป ' + nm(b.key), note: 'ใช้ ' + (path.length - 1) + ' ก้าวสั้นที่สุด' },
+        stage: { prompt: 'ต่อ' + (world ? 'ประเทศ' : 'จังหวัด') + 'ที่ติดกัน จาก ' + nm(a.key) + ' ไป ' + nm(b.key), note: 'ต้องผ่านอย่างน้อย ' + (path.length - 2) + ' ' + (world ? 'ประเทศ' : 'จังหวัด') + ' ไม่ต้องพิมพ์ปลายทาง' },
         input: world ? { type: 'chain', start: a.key, end: b.key, mode: 'country', names: ctx.names } : { type: 'chain', start: a.key, end: b.key },
-        answers: [], reveal: { answer: path.map(nm).join(' → '), note: 'เส้นทางที่สั้นที่สุด ' + (path.length - 1) + ' ก้าว' },
+        answers: [], reveal: { answer: path.map(nm).join(' → '), note: 'เส้นทางที่สั้นที่สุด ผ่าน ' + (path.length - 2) + ' ' + (world ? 'ประเทศ' : 'จังหวัด') },
         hints: [{}, {}],
       })
     }

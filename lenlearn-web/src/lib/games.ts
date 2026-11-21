@@ -1,5 +1,5 @@
 import { pack } from './data'
-import { clipFor, levelOf, linesFor, LEVEL_TH, musicFilters, borderChain, deadpan, landmarkStation, mashup, metroConnect, musicWordle, pictureReveal, targetRadar } from './games-extra'
+import { clipFor, levelOf, openMusic, linesFor, LEVEL_TH, musicFilters, borderChain, deadpan, landmarkStation, mashup, metroConnect, musicWordle, pictureReveal, targetRadar } from './games-extra'
 import type { Category, FilterDef, GameDef, Hint, Option, Question } from './types'
 import { bearingDeg, dirName, haversineKm, hexToHsl, hslToHex, norm, pick, shuffle } from './util'
 
@@ -184,7 +184,7 @@ const trackOptions = (all: any[]): Option[] => all.map(t => ({ value: t.id, labe
 const loadPreviews = async () => new Set<string>(((await pack('previews').catch(() => [])) as any[]) ?? [])
 const loadMusic = (base?: (t: any) => boolean) => async () => {
   const [all, previews] = await Promise.all([pack('music'), loadPreviews()])
-  return { pool: base ? all.filter(base) : all, ctx: { options: trackOptions(all), previews } }
+  return { pool: openMusic(base ? all.filter(base) : all), ctx: { options: trackOptions(all), previews } }
 }
 const songAnswer = (t: any) => t.title + ' — ' + t.artist
 
@@ -198,14 +198,14 @@ const musicNormal: GameDef = {
     id: t.id,
     stage: { prompt: 'เพลงนี้ชื่ออะไร', audio: { src: t.audio, start: c.start, dur: c.dur }, note: c.note },
     input: { type: 'search', options: ctx.options, placeholder: 'พิมพ์ชื่อเพลง' },
-    answers: [t.id], reveal: { answer: songAnswer(t), note: 'ปี ' + t.year + ' · ' + (GENRE_TH[t.genre] ?? t.genre) },
+    answers: [t.id], reveal: { answer: songAnswer(t), image: t.cover, note: 'ปี ' + t.year + ' · ' + (GENRE_TH[t.genre] ?? t.genre) },
     hints: [H('ยุค ' + t.era + ' · แนว ' + (GENRE_TH[t.genre] ?? t.genre)), H('ศิลปิน: ' + t.artist)],
   }}),
 }
 
 const distorted: GameDef = {
   id: 'music-distorted', category: 'music', title: 'Distorted Playback', tagline: 'เพลงเร่งหรือหน่วงความเร็ว', icon: 'audio-lines',
-  status: 'live', timer: 35, input: 'search', how: 'ฟังเพลงที่ถูกเร่ง หน่วง หรือเล่นย้อนกลับ ง่ายบิดน้อย (1.25 / 0.8 เท่า) กลาง 1.5 / 0.65 ยาก 1.8 / 0.5 ระดับกลางและยากบางข้อเล่นย้อนหลัง แล้วทายชื่อเพลง',
+  status: 'live', timer: 35, input: 'search', how: 'ฟังเพลงที่ถูกเร่งหรือหน่วงความเร็ว (1.25 หรือ 0.8 เท่า) แล้วทายชื่อเพลง',
   filters: musicFilters(), load: loadMusic(),
   build: (pool, ctx, n, rnd, sel) => take(pool, n, rnd).map(t => {
     const lv = levelOf(t, sel)
@@ -216,7 +216,7 @@ const distorted: GameDef = {
     id: t.id,
     stage: { prompt: canReverse ? 'เพลงนี้ถูกเล่นย้อนหลัง ชื่ออะไร' : 'เพลงนี้ถูกบิดความเร็ว ชื่ออะไร', audio: { src: t.audio, local: '/audio/previews/' + t.id + '.mp3', reverse: canReverse, rate: rnd() < 0.5 ? pair[0] : pair[1], start: c.start, dur: Math.min(c.dur, lv === 'easy' ? 20 : c.dur) }, note: 'ระดับ' + LEVEL_TH[lv] + (canReverse ? ' · เล่นย้อนกลับ' : '') },
     input: { type: 'search', options: ctx.options, placeholder: 'พิมพ์ชื่อเพลง' },
-    answers: [t.id], reveal: { answer: songAnswer(t), note: 'ปี ' + t.year },
+    answers: [t.id], reveal: { answer: songAnswer(t), image: t.cover, note: 'ปี ' + t.year },
     hints: [H('ศิลปิน: ' + t.artist), { text: 'ลดความเพี้ยนของเสียงลงครึ่งหนึ่ง', easier: true }],
   }}),
 }
@@ -225,7 +225,7 @@ const distorted: GameDef = {
 const REVERSE_WIN = { easy: 12, medium: 7, hard: 4 } as const
 const reverseSong: GameDef = {
   id: 'music-reverse', category: 'music', title: 'ทายเพลงย้อนหลัง', tagline: 'เพลงถูกเล่นถอยหลัง', icon: 'rewind',
-  status: 'live', timer: 40, input: 'search', how: 'ฟังคลิปเพลงที่ถูกเล่นถอยหลังจากท้ายไปต้น แล้วทายชื่อเพลง ง่ายฟัง 12 วินาที กลาง 7 วินาที ยาก 4 วินาที ฟังซ้ำได้ไม่จำกัด',
+  status: 'live', timer: 40, input: 'search', how: 'ฟังคลิปเพลงที่ถูกเล่นถอยหลังจากท้ายไปต้น แล้วทายชื่อเพลง ฟังช่วงสุ่ม 12 วินาที ฟังซ้ำได้ไม่จำกัด',
   filters: musicFilters().map(f => (f.key === 'level' ? { ...f, options: f.options.map(o => ({ ...o, label: LEVEL_TH[o.value as keyof typeof REVERSE_WIN] + ' · ฟังย้อนหลัง ' + REVERSE_WIN[o.value as keyof typeof REVERSE_WIN] + ' วิ' })) } : f)),
   load: loadMusic(),
   build: (pool, ctx, n, rnd, sel) => take(pool, n, rnd).map(t => {
@@ -236,7 +236,7 @@ const reverseSong: GameDef = {
     id: t.id,
     stage: { prompt: 'เพลงนี้ถูกเล่นย้อนหลัง ชื่ออะไร', audio: { src: t.audio, local: ctx.previews.has(t.id) ? '/audio/previews/' + t.id + '.mp3' : undefined, reverse: true, start, dur }, note: 'ระดับ' + LEVEL_TH[lv] + ' · ฟังย้อนหลัง ' + dur + ' วินาที' },
     input: { type: 'search', options: ctx.options, placeholder: 'พิมพ์ชื่อเพลง' },
-    answers: [t.id], reveal: { answer: songAnswer(t), note: 'ปี ' + t.year + ' · ' + (GENRE_TH[t.genre] ?? t.genre) },
+    answers: [t.id], reveal: { answer: songAnswer(t), image: t.cover, note: 'ปี ' + t.year + ' · ' + (GENRE_TH[t.genre] ?? t.genre) },
     hints: [H('ยุค ' + t.era + ' · ศิลปิน: ' + t.artist), { text: 'เล่นช้าลงเล็กน้อยให้จับทำนองง่ายขึ้น', easier: true }],
   }}),
 }
@@ -251,7 +251,7 @@ const crossTranslate: GameDef = {
     id: t.id,
     stage: { prompt: 'เนื้อเพลงนี้ถูกแปลภาษา เพลงอะไร', text: linesFor(t.tr, lv, rnd).join('\n'), note: 'ระดับ' + LEVEL_TH[lv] + (lv === 'easy' ? ' · ท่อนฮุกเต็ม' : lv === 'medium' ? ' · เห็นแค่ 2 บรรทัดแรก' : ' · เห็นแค่ 1 บรรทัด') },
     input: { type: 'search', options: ctx.options, placeholder: 'พิมพ์ชื่อเพลง' },
-    answers: [t.id], reveal: { answer: songAnswer(t), note: 'ปี ' + t.year },
+    answers: [t.id], reveal: { answer: songAnswer(t), image: t.cover, note: 'ปี ' + t.year },
     hints: [H('ภาษาต้นฉบับ: ' + (t.lang === 'th' ? 'ไทย' : 'อังกฤษ') + ' · ยุค ' + t.era), H('ศิลปิน: ' + t.artist)],
   }}),
 }
@@ -285,7 +285,7 @@ const oddOne: GameDef = {
         stage: { prompt: 'เพลงไหนไม่เข้าพวก', note: 'ดูจากปกและชื่อเพลง แล้วคิดว่าอะไรที่เหมือนกัน' },
         input: { type: 'choice', choices, covers: all.map((t: any) => t.cover ?? '') },
         answers: [odd.title],
-        reveal: { answer: songAnswer(odd), note: 'อีกสามเพลงเหมือนกันที่' + label[c] + ': ' + (c === 'genre' ? GENRE_TH[key] ?? key : key) },
+        reveal: { answer: songAnswer(odd), image: odd.cover, note: 'อีกสามเพลงเหมือนกันที่' + label[c] + ': ' + (c === 'genre' ? GENRE_TH[key] ?? key : key) },
         hints: [H('สังเกตที่' + label[c]), { eliminate: true, text: 'ตัดตัวเลือกที่เข้าพวกออก 1 ข้อ' }],
       })
     }
@@ -364,7 +364,7 @@ const colorMaster: GameDef = {
 
 const colorPalette: GameDef = {
   id: 'color-palette', category: 'logo', title: 'Color Palette', tagline: 'ชุดสีปริศนา', icon: 'swatch',
-  status: 'live', timer: 25, input: 'search', how: 'ดูชุดสีประจำแบรนด์ 2–4 สี แล้วทายว่าเป็นแบรนด์อะไร',
+  status: 'soon', soonReason: 'ปิดปรับปรุงชั่วคราว', timer: 25, input: 'search', how: 'ดูชุดสีประจำแบรนด์ 2–4 สี แล้วทายว่าเป็นแบรนด์อะไร',
   load: loadLogo((l: any) => l.colorOk),
   build: (pool, ctx, n, rnd) => take(pool, n, rnd).map(l => ({
     id: l.id,

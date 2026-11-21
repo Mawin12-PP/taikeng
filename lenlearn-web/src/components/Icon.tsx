@@ -3,7 +3,7 @@ import {
   Grid3x3, Mic, Bot, Layers, BadgeCheck, ZoomIn, Palette, PaintBucket, Type, Volume2, Shuffle, Headphones, Blocks,
   MessagesSquare, Equal, Braces, Search, Shapes, AudioLines, House, Gamepad2, CalendarDays, Trophy, User, Coins, X,
   Check, Lightbulb, SkipForward, Play, ArrowRight, ChevronLeft, ChevronRight, Timer, Swords, Settings, RotateCcw, Lock,
-  Undo2, Delete, Hourglass, Flame, Volume1, CircleAlert, Sparkles, Clock, Medal, Target, Rewind,
+  Undo2, Delete, Hourglass, Flame, Volume1, CircleAlert, Sparkles, Clock, Medal, Target, Rewind, VolumeX,
 } from 'lucide-react'
 import type { SVGProps } from 'react'
 
@@ -17,7 +17,7 @@ const MAP: Record<string, React.ComponentType<any>> = {
   bulb: Lightbulb, skip: SkipForward, play: Play, 'arrow-right': ArrowRight, back: ChevronLeft, next: ChevronRight,
   timer: Timer, swords: Swords, settings: Settings, replay: RotateCcw, lock: Lock, undo: Undo2, delete: Delete,
   hourglass: Hourglass, flame: Flame, volume1: Volume1, alert: CircleAlert, sparkles: Sparkles, clock: Clock,
-  medal: Medal, target: Target, rewind: Rewind,
+  medal: Medal, target: Target, rewind: Rewind, 'volume-x': VolumeX,
 }
 
 export function Icon({ name, size = 18, ...rest }: { name: string; size?: number } & SVGProps<SVGSVGElement>) {

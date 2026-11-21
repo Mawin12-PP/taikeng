@@ -6,6 +6,21 @@ let ctx: AudioContext | null = null
 let clipTimer: ReturnType<typeof setTimeout> | null = null
 let metaHandler: (() => void) | null = null
 
+// Player volume 0..1 for every song, clip and spoken line; kept on this device.
+let vol: number | null = null
+export function getVolume() {
+  if (vol == null) { try { const v = Number(localStorage.getItem('ll.vol')); vol = Number.isFinite(v) && localStorage.getItem('ll.vol') != null ? Math.min(1, Math.max(0, v)) : 1 } catch { vol = 1 } }
+  return vol
+}
+export function setVolume(v: number) {
+  vol = Math.min(1, Math.max(0, v))
+  try { localStorage.setItem('ll.vol', String(vol)) } catch {}
+  if (el) el.volume = vol
+  for (const a of extra) a.volume = MIX_GAIN * vol
+  if (wgain) wgain.gain.value = vol
+}
+const MIX_GAIN = 0.85
+
 export function stopAll() {
   try {
     if (clipTimer) { clearTimeout(clipTimer); clipTimer = null }
@@ -47,6 +62,7 @@ export function speak(text: string, lang: string, rate = 0.9, pitch = 1) {
   u.lang = lang
   u.rate = rate
   u.pitch = pitch
+  u.volume = getVolume()
   const voices = speechSynthesis.getVoices()
   const v = voices.find(x => x.lang.toLowerCase() === lang.toLowerCase()) ?? voices.find(x => x.lang.toLowerCase().startsWith(lang.slice(0, 2).toLowerCase()))
   if (v) u.voice = v
@@ -61,6 +77,7 @@ export function playClip(src: string, rate = 1, fallback?: () => void, maxMs?: n
     el.preload = 'auto'
   }
   el.src = src
+  el.volume = getVolume()
   el.defaultPlaybackRate = rate
   el.playbackRate = rate
   ;(el as any).preservesPitch = false
@@ -75,12 +92,12 @@ export function playClip(src: string, rate = 1, fallback?: () => void, maxMs?: n
 }
 
 // Plays several clips at once (mashup). Cross-origin audio cannot be routed through WebAudio, so plain elements are used.
-export function playMix(srcs: string[], volume = 0.85, startSec = 0, durSec = 0) {
+export function playMix(srcs: string[], volume = MIX_GAIN, startSec = 0, durSec = 0) {
   stopAll()
   extra = srcs.map(s => {
     const a = new Audio()
     a.src = s
-    a.volume = volume
+    a.volume = volume * getVolume()
     return a
   })
   extra.forEach(a => {
@@ -115,6 +132,7 @@ export function sfx(kind: 'ok' | 'bad' | 'tick') {
 // ---------- WebAudio helpers (same-origin files only: reverse playback and left/right panning) ----------
 let wctx: AudioContext | null = null
 let wsrc: AudioBufferSourceNode[] = []
+let wgain: GainNode | null = null
 const bufCache = new Map<string, Promise<AudioBuffer>>()
 
 function audioCtx() {
@@ -122,6 +140,11 @@ function audioCtx() {
   wctx = wctx ?? new AC()
   if (wctx.state === 'suspended') wctx.resume()
   return wctx as AudioContext
+}
+function out(c: AudioContext) {
+  if (!wgain) { wgain = c.createGain(); wgain.connect(c.destination) }
+  wgain.gain.value = getVolume()
+  return wgain
 }
 function loadBuffer(src: string) {
   if (!bufCache.has(src)) {
@@ -152,7 +175,7 @@ export async function playBuffer(src: string, o: { rate?: number; reverse?: bool
   const s = c.createBufferSource()
   s.buffer = slice
   s.playbackRate.value = o.rate ?? 1
-  s.connect(c.destination)
+  s.connect(out(c))
   s.start()
   wsrc = [s]
 }
@@ -169,7 +192,7 @@ export async function playMixPan(srcs: [string, string], o: { pan: boolean; star
     p.pan.value = o.pan ? (i === 0 ? -1 : 1) : 0
     const g = c.createGain()
     g.gain.value = 0.85
-    s.connect(g).connect(p).connect(c.destination)
+    s.connect(g).connect(p).connect(out(c))
     const off = Math.min(o.start ?? 0, Math.max(0, b.duration - 0.5))
     s.start(0, off, o.dur || undefined)
     return s
