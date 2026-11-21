@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { Icon } from '../Icon'
 import { ChoiceGrid, HangmanPad, LettersInput, OrderInput, SearchInput, SlotTyping } from './inputs'
-import { ChainBoard, MetroBoard, PinBoard, RevealStage, Search2Input, WordleGrid } from './boards'
+import { ChainBoard, MetroBoard, PinBoard, RevealStage, Search2Input, VideoStage, WordleGrid } from './boards'
 import { gameById } from '@/lib/games'
 import type { MatchConfig, Question, WordleRow } from '@/lib/types'
 import { norm, shuffle } from '@/lib/util'
@@ -63,10 +63,11 @@ function VolumeControl() {
 }
 
 /* ---------- stage ---------- */
-function StageView({ q, hint, progress, done, onPlay, onClip, onSolo }: { q: Question; hint: number; progress: number; done: boolean; onPlay: () => void; onClip: () => void; onSolo: (i: number) => void }) {
+function StageView({ q, hint, progress, done, videoTick, onPlay, onVideoReplay, onClip, onSolo }: { q: Question; hint: number; progress: number; done: boolean; videoTick: number; onPlay: () => void; onVideoReplay: () => void; onClip: () => void; onSolo: (i: number) => void }) {
   const s = q.stage
   const [bad, setBad] = useState(false)
-  useEffect(() => setBad(false), [q.id])
+  const [videoBad, setVideoBad] = useState(false)
+  useEffect(() => { setBad(false); setVideoBad(false) }, [q.id])
   const used = q.hints.slice(0, hint)
   const zoomOut = used.some(h => h.zoomOut)
   // once answered, the picture is shown whole: no zoom, mask or silhouette
@@ -74,9 +75,36 @@ function StageView({ q, hint, progress, done, onPlay, onClip, onSolo }: { q: Que
   const zoom = s.zoom && !done ? { ...s.zoom, level: zoomOut ? Math.max(1, s.zoom.level * 0.5) : s.zoom.level } : null
   const hasSound = !!(s.audio || s.tts || s.mix)
   const soloOn = used.some(h => h.solo)
+  const videoUnmuted = !!s.video && (done || used.some(h => h.unmute) || s.video.muted === false)
+  const videoFilter = s.video && !done
+    ? (used.some(h => h.unblur) && s.video.filter ? s.video.filter.replace(/blur\([^)]*\)/g, '').trim() || undefined : s.video.filter)
+    : undefined
+  const videoMirror = !!s.video && !done && !!s.video.mirror
   return (
     <div className="stage">
       <p className="stage-prompt">{s.prompt}</p>
+      {s.video && (
+        <>
+          <VideoStage
+            key={q.id + '-' + s.video.yt}
+            video={s.video}
+            unmuted={videoUnmuted}
+            filter={videoFilter}
+            mirror={videoMirror}
+            done={done}
+            replayTick={videoTick}
+            onReadyStatus={setVideoBad}
+          />
+          {!videoBad && !done && (
+            <div className="sound-row">
+              <button type="button" className="sound" onClick={onVideoReplay}>
+                <Icon name="replay" size={20} /><span>ดูอีกครั้ง</span><em className="kbd kbd-on-dark">Alt+S</em>
+              </button>
+              {videoUnmuted && <VolumeControl />}
+            </div>
+          )}
+        </>
+      )}
       {showImage && !bad && s.reveal && !done && <RevealStage key={s.image as string} src={s.image as string} mode={s.reveal.mode} seed={s.reveal.seed} boost={used.some(h => h.boost)} progress={progress} onBad={() => setBad(true)} />}
       {showImage && !bad && (!s.reveal || done) && (
         <div
@@ -160,6 +188,7 @@ export function GameRunner({ config }: { config: MatchConfig }) {
   const knownRef = useRef<number[]>([])
   const [remain, setRemain] = useState(game.timer)
   const [confirmExit, setConfirmExit] = useState(false)
+  const [videoTick, setVideoTick] = useState(0)
   const t0 = useRef(0)
   const credited = useRef(false)
   const locked = useRef(false) // set once a question is resolved so a double tap cannot score it twice
@@ -217,7 +246,7 @@ export function GameRunner({ config }: { config: MatchConfig }) {
     const s = q.stage
     setQuestionCtx({
       gameId: game.id, gameTitle: game.title, qid: q.id, index: idx + 1, total, phase,
-      prompt: s.prompt, text: s.text, sub: s.sub, media: s.image ?? s.audio?.src ?? s.mix?.join(' + ') ?? s.clip,
+      prompt: s.prompt, text: s.text, sub: s.sub, media: s.image ?? (s.video ? 'https://youtu.be/' + s.video.yt : undefined) ?? s.audio?.src ?? s.mix?.join(' + ') ?? s.clip,
       inputType: q.input.type, answer: q.reveal.answer, hintsUsed: hint,
     })
   }, [q, phase, idx, total, hint, game.id, game.title])
@@ -236,9 +265,11 @@ export function GameRunner({ config }: { config: MatchConfig }) {
   }, [phase, idx, game.timer])
 
   // sound on question start
+  const replayVideo = useCallback(() => setVideoTick(t => t + 1), [])
   const playStage = useCallback(() => {
     const s = qs[idx]?.stage
     if (!s) return
+    if (s.video) { replayVideo(); return }
     const easier = qs[idx].hints.slice(0, hint).some(h => h.easier)
     const speakIt = () => s.tts && speak(s.tts.text, s.tts.lang, s.tts.rate, s.tts.pitch)
     const pan = qs[idx].hints.slice(0, hint).some(h => h.pan)
@@ -254,11 +285,11 @@ export function GameRunner({ config }: { config: MatchConfig }) {
       const base = s.audio.rate ?? 1
       playClip(s.audio.src, easier ? 1 + (base - 1) / 2 : base, speakIt, s.audio.dur ? (s.audio.dur / Math.abs(easier ? 1 + (base - 1) / 2 : base)) * 1000 : undefined, s.audio.start ?? 0)
     } else speakIt()
-  }, [qs, idx, hint])
+  }, [qs, idx, hint, replayVideo])
   const playClipHint = useCallback(() => { const c = qs[idx]?.stage.clip; if (c) playClip(c, 1, undefined, 2000) }, [qs, idx])
   const playSolo = useCallback((i: number) => { const m = qs[idx]?.stage.mix; if (m) playClip(m[i]) }, [qs, idx])
   useEffect(() => {
-    if (phase === 'question') { const id = setTimeout(playStage, 250); return () => { clearTimeout(id); } }
+    if (phase === 'question' && !qs[idx]?.stage.video) { const id = setTimeout(playStage, 250); return () => { clearTimeout(id); } }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [phase, idx])
   useEffect(() => { if (phase !== 'question') stopAll() }, [phase])
@@ -577,7 +608,7 @@ export function GameRunner({ config }: { config: MatchConfig }) {
       {duel && <p className="turn">ตาของผู้เล่น {player + 1} · ข้อ {Math.floor(idx / 2) + 1} / {config.n}</p>}
 
       <div className={'play-stage' + (boardInput ? ' has-board' : '')}>
-        <StageView q={q} hint={hint} progress={progress} done={phase === 'reveal'} onPlay={playStage} onClip={playClipHint} onSolo={playSolo} />
+        <StageView q={q} hint={hint} progress={progress} done={phase === 'reveal'} videoTick={videoTick} onPlay={playStage} onVideoReplay={replayVideo} onClip={playClipHint} onSolo={playSolo} />
         {q.input.type === 'chain' && <ChainBoard key={q.id} start={q.input.start} end={q.input.end} mode={q.input.mode} names={q.input.names} hint={hint} onFinish={finishBoard} done={phase !== 'question'} />}
         {q.input.type === 'pin' && <PinBoard key={q.id} lat={q.input.lat} lon={q.input.lon} thai={q.input.thai} hint={hint} onFinish={finishBoard} done={phase !== 'question'} />}
         {q.input.type === 'metro' && <MetroBoard key={q.id} stations={q.input.stations} color={q.input.color} hint={hint} onFinish={finishBoard} done={phase !== 'question'} />}
@@ -615,7 +646,7 @@ export function GameRunner({ config }: { config: MatchConfig }) {
             <button className="btn btn-sec" disabled={hint !== 1} onClick={useHint}><Icon name="bulb" size={16} />ใบ้ 2 <em>−{hintCost[1]}</em>{hint === 1 && <em className="kbd">Alt+H</em>}</button>
             <button className="btn btn-sec" onClick={() => resolve(false, 'skip', '')}><Icon name="skip" size={16} />ข้าม <em className="kbd">Esc</em></button>
           </div>
-          <p className="kbd-hint kbd">คีย์ลัด: {q.stage.audio || q.stage.tts || q.stage.mix ? 'Alt+S ฟังซ้ำ · Alt+↑/↓ ปรับเสียง · ' : ''}Alt+H ใบ้ · Esc ข้าม · Alt+Q ออก{q.input.type === 'search' || q.input.type === 'search2' ? ' · ↑/↓ เลือกคำตอบ' : ''}</p>
+          <p className="kbd-hint kbd">คีย์ลัด: {q.stage.video ? 'Alt+S ดูอีกครั้ง · Alt+↑/↓ ปรับเสียง · ' : q.stage.audio || q.stage.tts || q.stage.mix ? 'Alt+S ฟังซ้ำ · Alt+↑/↓ ปรับเสียง · ' : ''}Alt+H ใบ้ · Esc ข้าม · Alt+Q ออก{q.input.type === 'search' || q.input.type === 'search2' ? ' · ↑/↓ เลือกคำตอบ' : ''}</p>
           {boardInput ? null : (
           <>
           {swapToChoices ? (

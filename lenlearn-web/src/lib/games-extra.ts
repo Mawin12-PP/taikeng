@@ -21,20 +21,23 @@ export const LEVELS = [
   { value: 'medium', label: 'กลาง · ฟังช่วงสุ่ม 10 วิ' },
   { value: 'hard', label: 'ยาก · ฟังช่วงสุ่ม 3.5 วิ' },
 ]
+// fame tiers: the older data says mega-hit / popular, the curated K-pop and later lists say S / A (S ~ mega-hit, A ~ popular)
+const TOP_FAME = ['mega-hit', 'S']
+const EASY_FAME = ['mega-hit', 'popular', 'S', 'A']
 export const levelFilter = (): FilterDef => ({
   key: 'level', label: 'ระดับความยาก', options: LEVELS,
-  test: (x, v) => (v === 'easy' ? x.fame === 'mega-hit' || x.fame === 'popular' : v === 'hard' ? x.fame !== 'mega-hit' : true),
+  test: (x, v) => (v === 'easy' ? isEasySong(x) : v === 'hard' ? !TOP_FAME.includes(x.fame) : true),
 })
 export type Level = 'easy' | 'medium' | 'hard'
 // Music plays on easy only for now: no level choice, easy-level songs (mega-hit and popular), easy clip lengths. false reopens all levels.
 export const EASY_ONLY = true
-const isEasySong = (t: any) => t.fame === 'mega-hit' || t.fame === 'popular'
+const isEasySong = (t: any) => EASY_FAME.includes(t.fame)
 export const openMusic = (songs: any[]) => (EASY_ONLY ? songs.filter(isEasySong) : songs)
 export function levelOf(t: any, sel?: Record<string, string[]>): Level {
   if (EASY_ONLY) return 'easy'
   const l = sel?.level
   if (l && l.length === 1) return l[0] as Level
-  return t.fame === 'mega-hit' ? 'easy' : t.fame === 'popular' ? 'medium' : 'hard'
+  return TOP_FAME.includes(t.fame) ? 'easy' : EASY_FAME.includes(t.fame) ? 'medium' : 'hard'
 }
 export const LEVEL_TH: Record<Level, string> = { easy: 'ง่าย', medium: 'กลาง', hard: 'ยาก' }
 // Every level plays a random part of the 30 second preview; the level sets how long that part is.
@@ -44,7 +47,7 @@ export function clipFor(t: any, sel: Record<string, string[]> | undefined, rnd: 
   const lv = levelOf(t, sel)
   const dur = WINDOW[lv]
   const start = Math.round(rnd() * (30 - dur) * 2) / 2
-  return { lv, start, dur, note: 'ระดับ' + LEVEL_TH[lv] + ' · ฟังช่วงสุ่ม ' + dur + ' วินาที (เริ่มวินาทีที่ ' + start + ')' }
+  return { lv, start, dur, note: 'ฟังช่วงสุ่ม ' + dur + ' วินาที (เริ่มวินาทีที่ ' + start + ')' }
 }
 export function linesFor(text: string, lv: Level, rnd: () => number) {
   const lines = String(text).split('\n').filter(Boolean)
@@ -97,7 +100,7 @@ export const musicWordle: GameDef = {
     }
     return {
       id: t.id,
-      stage: { prompt: 'เพลงปริศนาคือเพลงอะไร', note: 'ระดับ' + LEVEL_TH[levelOf(t, sel)] + ' · ทายได้ ' + ({ easy: 6, medium: 5, hard: 4 } as Record<Level, number>)[levelOf(t, sel)] + ' ครั้ง ดูช่องสีเพื่อบีบวง', clip: t.audio },
+      stage: { prompt: 'เพลงปริศนาคือเพลงอะไร', note: 'ทายได้ ' + ({ easy: 6, medium: 5, hard: 4 } as Record<Level, number>)[levelOf(t, sel)] + ' ครั้ง ดูช่องสีเพื่อบีบวง', clip: t.audio },
       input: { type: 'search', options: ctx.options, placeholder: 'พิมพ์ชื่อเพลงที่คิดว่าใช่' },
       answers: [t.id], attempts: ({ easy: 6, medium: 5, hard: 4 } as Record<Level, number>)[levelOf(t, sel)],
       wordle: { cols: COLS, grade: (v: string) => { const g = byId.get(v); return g ? gradeSong(g, t) : null } },
@@ -180,7 +183,7 @@ export const deadpan: GameDef = {
         // Google's text-to-speech reads Thai on every device; the browser voice is the fallback when it is blocked
         audio: { src: 'https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=' + (t.lang === 'th' ? 'th' : 'en') + '&q=' + encodeURIComponent(lines.join(' ').slice(0, 190)) },
         tts: { text: lines.join(' '), lang: t.lang === 'th' ? 'th-TH' : 'en-US', rate: 0.95, pitch: 0.4 },
-        note: 'ระดับ' + LEVEL_TH[levelOf(t, sel)] + (levelOf(t, sel) === 'easy' ? ' · อ่านท่อนฮุกเต็ม' : levelOf(t, sel) === 'medium' ? ' · อ่าน 2 บรรทัดแรก' : ' · อ่านแค่ 1 บรรทัด'),
+        note: levelOf(t, sel) === 'easy' ? 'อ่านท่อนฮุกเต็ม' : levelOf(t, sel) === 'medium' ? 'อ่าน 2 บรรทัดแรก' : 'อ่านแค่ 1 บรรทัด',
       },
       input: { type: 'search', options: ctx.options, placeholder: 'พิมพ์ชื่อเพลง' },
       answers: [t.id], reveal: { answer: song(t), image: t.cover, note: 'ปี ' + t.year },

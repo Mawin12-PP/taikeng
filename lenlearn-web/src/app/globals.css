@@ -362,6 +362,14 @@ main.page { padding-top: 28px; padding-bottom: 64px; }
 .jig i:not(.on) { pointer-events: none; }
 .jig.cool i.on { cursor: wait; }
 .reveal-tag { position: absolute; left: 8px; top: 8px; font-size: 11px; font-weight: 600; background: rgba(255, 255, 255, 0.9); border-radius: 99px; padding: 2px 10px; }
+.video-box { position: relative; width: min(100%, 520px, calc(42dvh * 16 / 9)); aspect-ratio: 16 / 9; overflow: hidden; border-radius: 14px; background: #121310; border: 1px solid var(--line); }
+.video-frame { position: relative; width: 100%; height: 100%; transition: filter 0.35s ease; }
+.video-frame iframe { width: 100%; height: 100%; border: 0; display: block; }
+.video-shield { position: absolute; inset: 0; z-index: 2; }
+.video-mask-top { position: absolute; top: 0; left: 0; right: 0; height: clamp(50px, 21%, 64px); background: #121310; z-index: 3; }
+.video-curtain { position: absolute; inset: 0; z-index: 4; background: rgba(18, 19, 16, 0.92); color: #F1F2EC; display: grid; align-content: center; justify-items: center; gap: 12px; padding: 16px; }
+.video-curtain .spinner { border-color: rgba(255, 255, 255, 0.2); border-top-color: var(--accent); }
+.video-curtain-msg { font-size: 14px; color: #C9CDBF; }
 .board { display: grid; gap: 10px; }
 .board-load { display: grid; place-items: center; min-height: 160px; }
 .board-info { display: grid; gap: 8px; }

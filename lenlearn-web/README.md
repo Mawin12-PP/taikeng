@@ -10,6 +10,8 @@ npm install
 npm run data       # สร้าง public/data/*.json จาก ../data
 npm run previews   # ดาวน์โหลดเพลงมาเป็น mp3 ใน public/audio/previews (ประมาณ 10 นาที)
 npm run karaoke    # สร้างไฟล์ดนตรีลดเสียงร้อง ใน public/audio/karaoke
+npm run mv         # ตรวจลิงก์ MV จาก ../data/mv_ids.csv ด้วย YouTube oEmbed สร้าง public/data/mv.json
+npm run dance      # ตรวจลิงก์คลิปท่าเต้น K-Pop ด้วย YouTube oEmbed สร้าง public/data/dance.json
 npm run build
 npm start          # http://localhost:3100
 ```
@@ -23,7 +25,7 @@ npm start          # http://localhost:3100
 
 - ภูมิศาสตร์: Flag Master, Hint & Distance, World Landmark, Border Chain (2 หมวด: จังหวัดไทย / ประเทศทั่วโลก), Target Radar (2 หมวด: สถานที่ในไทยบนแผนที่จังหวัด / สถานที่ทั่วโลกบนแผนที่โลก ซูมและเลื่อนได้)
 - รถไฟฟ้า: Next Station, Landmark to Station, Metro Connect (ลากต่อราง)
-- เพลง: ทายเพลงธรรมดา, Distorted, Karaoke Mode, Music Wordle, Mashup Chaos, Deadpan TTS, Cross-Translate, Odd One Out
+- เพลง: ทายเพลงธรรมดา, Distorted, ทายเพลงย้อนหลัง, Karaoke Mode, Music Wordle, Mashup Chaos, Deadpan TTS, Cross-Translate, Odd One Out, ทาย MV (กำลังรวบรวม MV), ทายท่าเต้น K-Pop (กำลังรวบรวมคลิปท่าเต้น)
 - โลโก้: Full Logo (เฉพาะแบรนด์ที่คัดไว้), Logo Snippet, Color Master, Color Palette
 - เปิดภาพทายคำ: Picture Reveal (จิ๊กซอว์ ภาพเบลอ ซูมถอย)
 - อังกฤษ: Hangman, Spelling Bee, Anagram, Visual Vocab, Translate Rush, Synonym Strike, Grammar Matrix, Error Hunter, Echo Dictation, Audio Scramble, Fill in the Sound

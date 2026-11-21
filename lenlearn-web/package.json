@@ -9,7 +9,9 @@
     "data": "node scripts/build-data.mjs",
     "start:preview": "next start -p 3102",
     "karaoke": "node scripts/build-karaoke.mjs",
-    "previews": "node scripts/build-previews.mjs"
+    "previews": "node scripts/build-previews.mjs",
+    "mv": "node scripts/build-mv.mjs",
+    "dance": "node scripts/build-mv.mjs --dance"
   },
   "dependencies": {
     "lucide-react": "^1.70.0",

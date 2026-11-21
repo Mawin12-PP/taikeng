@@ -11,6 +11,8 @@ export type Hint = {
   pan?: boolean // mashup: song 1 left speaker, song 2 right speaker
   boost?: boolean // picture reveal: reveal more
   easier?: boolean
+  unmute?: boolean // video: unmute clip
+  unblur?: boolean // video: remove blur filter
 }
 
 export type Stage = {
@@ -24,6 +26,7 @@ export type Stage = {
   imageAtHint?: number
   swatches?: string[]
   audio?: { src: string; rate?: number; start?: number; dur?: number; reverse?: boolean; local?: string }
+  video?: { yt: string; start: number; dur: number; startPct?: number; muted?: boolean; filter?: string; mirror?: boolean }
   mix?: [string, string]
   mixWin?: { start: number; dur: number }
   mixLocal?: [string, string]

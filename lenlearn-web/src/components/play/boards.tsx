@@ -3,8 +3,9 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Icon } from '../Icon'
 import { SearchInput } from './inputs'
 import { pack, packObj } from '@/lib/data'
+import { getVolume } from '@/lib/audio'
 import { bfs } from '@/lib/games-extra'
-import type { MetroStation, Option, WordleRow } from '@/lib/types'
+import type { MetroStation, Option, Stage, WordleRow } from '@/lib/types'
 import { haversineKm, mulberry, shuffle } from '@/lib/util'
 
 export type Finish = (ok: boolean, opts?: { points?: number; scale?: number; note?: string }) => void
@@ -458,6 +459,340 @@ export function MetroBoard({ stations, color, hint, onFinish, done }: { stations
         <p className="muted small">ลากชื่อไปวางบนวงกลม หรือแตะชื่อแล้วแตะวงกลม · วางแล้ว {filled.length - 1}/{stations.length - 1}{hint >= 1 ? ' · วงกลมแสดงตัวอักษรแรกของชื่อ' : ''}</p>
         {msg && <p className="fb"><Icon name="alert" size={14} />{msg}</p>}
       </div>
+    </div>
+  )
+}
+
+/* ---------- YouTube Video Stage (MV & Dance) ---------- */
+type YTPlayer = {
+  playVideo: () => void
+  pauseVideo: () => void
+  seekTo: (sec: number, allowSeekAhead?: boolean) => void
+  mute: () => void
+  unMute: () => void
+  setVolume: (vol: number) => void
+  getDuration: () => number
+  getCurrentTime: () => number
+  getPlayerState: () => number
+  destroy: () => void
+}
+type YTNamespace = {
+  Player: new (el: HTMLElement, opts: Record<string, unknown>) => YTPlayer
+  PlayerState?: { UNSTARTED: number; ENDED: number; PLAYING: number; PAUSED: number; BUFFERING: number; CUED: number }
+}
+declare global {
+  interface Window {
+    YT?: YTNamespace
+    onYouTubeIframeAPIReady?: () => void
+  }
+}
+
+let ytApiPromise: Promise<YTNamespace> | null = null
+function loadYouTubeApi(): Promise<YTNamespace> {
+  if (typeof window === 'undefined') return Promise.reject(new Error('no window'))
+  if (window.YT?.Player) return Promise.resolve(window.YT)
+  if (ytApiPromise) return ytApiPromise
+  ytApiPromise = new Promise<YTNamespace>((resolve, reject) => {
+    const prev = window.onYouTubeIframeAPIReady
+    const timeout = setTimeout(() => {
+      ytApiPromise = null
+      reject(new Error('YouTube API timeout'))
+    }, 10000)
+    window.onYouTubeIframeAPIReady = () => {
+      clearTimeout(timeout)
+      prev?.()
+      if (window.YT?.Player) resolve(window.YT)
+      else {
+        ytApiPromise = null
+        reject(new Error('YouTube API unavailable'))
+      }
+    }
+    if (!document.querySelector('script[src*="youtube.com/iframe_api"]')) {
+      const s = document.createElement('script')
+      s.src = 'https://www.youtube.com/iframe_api'
+      s.async = true
+      s.onerror = () => {
+        clearTimeout(timeout)
+        ytApiPromise = null
+        reject(new Error('YouTube API script failed'))
+      }
+      document.head.appendChild(s)
+    }
+  })
+  return ytApiPromise
+}
+
+export function VideoStage({
+  video,
+  unmuted,
+  filter,
+  mirror,
+  done,
+  replayTick,
+  onReadyStatus,
+}: {
+  video: NonNullable<Stage['video']>
+  unmuted: boolean
+  filter?: string
+  mirror?: boolean
+  done: boolean
+  replayTick: number
+  onReadyStatus?: (failed: boolean) => void
+}) {
+  const mountRef = useRef<HTMLDivElement>(null)
+  const playerRef = useRef<YTPlayer | null>(null)
+  const clipTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const blockTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const seekTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const startSecRef = useRef<number | null>(video.start > 0 ? video.start : null)
+  const unmutedRef = useRef(unmuted)
+  const doneRef = useRef(done)
+  const seekingRef = useRef(false)
+  const [status, setStatus] = useState<'loading' | 'playing' | 'paused' | 'blocked' | 'error'>('loading')
+
+  unmutedRef.current = unmuted
+  doneRef.current = done
+
+  const clearTimers = useCallback(() => {
+    if (clipTimerRef.current) { clearTimeout(clipTimerRef.current); clipTimerRef.current = null }
+    if (blockTimerRef.current) { clearTimeout(blockTimerRef.current); blockTimerRef.current = null }
+    if (seekTimerRef.current) { clearTimeout(seekTimerRef.current); seekTimerRef.current = null }
+  }, [])
+
+  const resolveStartSec = useCallback((p: YTPlayer) => {
+    if (startSecRef.current != null) return startSecRef.current
+    const total = p.getDuration?.() ?? 0
+    if (total > 0) {
+      const maxStart = Math.max(0, total - video.dur)
+      const pct = video.startPct ?? 0.25
+      startSecRef.current = Math.round(Math.min(maxStart, total * pct))
+      return startSecRef.current
+    }
+    return video.start
+  }, [video.dur, video.start, video.startPct])
+
+  const syncAudio = useCallback((p: YTPlayer, withSound: boolean) => {
+    try {
+      if (withSound) {
+        p.unMute()
+        p.setVolume(Math.round(getVolume() * 100))
+      } else {
+        p.mute()
+      }
+    } catch {}
+  }, [])
+
+  const playSnippet = useCallback((withSound: boolean) => {
+    const p = playerRef.current
+    if (!p) return
+    clearTimers()
+    const startSec = resolveStartSec(p)
+    syncAudio(p, withSound)
+    seekingRef.current = true
+    setStatus('loading')
+    try {
+      p.seekTo(startSec, true)
+      p.playVideo()
+    } catch {
+      setStatus('error')
+      onReadyStatus?.(true)
+    }
+    blockTimerRef.current = setTimeout(() => {
+      const st = p.getPlayerState?.()
+      if (st === -1 || st === 2 || st === 5) setStatus('blocked')
+    }, 1800)
+  }, [clearTimers, onReadyStatus, resolveStartSec, syncAudio])
+
+  useEffect(() => {
+    let alive = true
+    const mountEl = mountRef.current
+    startSecRef.current = video.start > 0 ? video.start : null
+    setStatus('loading')
+    onReadyStatus?.(false)
+
+    loadYouTubeApi()
+      .then(YT => {
+        if (!alive || !mountEl) return
+        mountEl.innerHTML = ''
+        const slot = document.createElement('div')
+        mountEl.appendChild(slot)
+
+        const player = new YT.Player(slot, {
+          host: 'https://www.youtube-nocookie.com',
+          videoId: video.yt,
+          width: '100%',
+          height: '100%',
+          playerVars: {
+            autoplay: 1,
+            controls: 0,
+            disablekb: 1,
+            modestbranding: 1,
+            rel: 0,
+            playsinline: 1,
+            mute: 1,
+            iv_load_policy: 3,
+            fs: 0,
+            origin: window.location.origin,
+          },
+          events: {
+            onReady: () => {
+              if (!alive) return
+              playerRef.current = player
+              playSnippet(unmutedRef.current || doneRef.current)
+            },
+            onStateChange: (ev: { data: number }) => {
+              if (!alive) return
+              const beginPlaying = () => {
+                seekingRef.current = false
+                clearTimers()
+                syncAudio(player, unmutedRef.current || doneRef.current)
+                setStatus('playing')
+                if (!doneRef.current) {
+                  clipTimerRef.current = setTimeout(() => {
+                    if (!alive || doneRef.current) return
+                    try { player.pauseVideo() } catch {}
+                    setStatus('paused')
+                  }, video.dur * 1000)
+                }
+              }
+              if (ev.data === 1) {
+                // Ensure we landed near startSec before unveiling and counting down the snippet duration
+                if (startSecRef.current == null) {
+                  const computed = resolveStartSec(player)
+                  if (computed > 2 && Math.abs((player.getCurrentTime?.() ?? 0) - computed) > 2) {
+                    seekingRef.current = true
+                    player.seekTo(computed, true)
+                    if (seekTimerRef.current) clearTimeout(seekTimerRef.current)
+                    seekTimerRef.current = setTimeout(() => {
+                      if (alive && seekingRef.current && player.getPlayerState?.() === 1) beginPlaying()
+                    }, 600)
+                    return
+                  }
+                } else if (seekingRef.current && startSecRef.current > 2 && Math.abs((player.getCurrentTime?.() ?? 0) - startSecRef.current) > 3) {
+                  player.seekTo(startSecRef.current, true)
+                  if (seekTimerRef.current) clearTimeout(seekTimerRef.current)
+                  seekTimerRef.current = setTimeout(() => {
+                    if (alive && seekingRef.current && player.getPlayerState?.() === 1) beginPlaying()
+                  }, 600)
+                  return
+                }
+                beginPlaying()
+              } else if (ev.data === 0 && !doneRef.current) {
+                clearTimers()
+                setStatus('paused')
+              }
+            },
+            onError: () => {
+              if (!alive) return
+              clearTimers()
+              setStatus('error')
+              onReadyStatus?.(true)
+            },
+          },
+        })
+        playerRef.current = player
+      })
+      .catch(() => {
+        if (!alive) return
+        setStatus('error')
+        onReadyStatus?.(true)
+      })
+
+    return () => {
+      alive = false
+      clearTimers()
+      try { playerRef.current?.destroy() } catch {}
+      playerRef.current = null
+      if (mountEl) mountEl.innerHTML = ''
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [video.yt])
+
+  // Sync volume with VolumeControl / Alt+Arrow keys
+  useEffect(() => {
+    const onVol = () => {
+      const p = playerRef.current
+      if (p && (unmutedRef.current || doneRef.current)) {
+        try { p.setVolume(Math.round(getVolume() * 100)) } catch {}
+      }
+    }
+    window.addEventListener('ll-vol', onVol)
+    return () => window.removeEventListener('ll-vol', onVol)
+  }, [])
+
+  // Unmute & replay when Hint 2 turns sound on during question phase
+  const prevUnmuted = useRef(unmuted)
+  useEffect(() => {
+    if (!prevUnmuted.current && unmuted && !done && playerRef.current && status !== 'error') {
+      playSnippet(true)
+    }
+    prevUnmuted.current = unmuted
+  }, [unmuted, done, status, playSnippet])
+
+  // On reveal (done = true): show full video without overlays/filters and play with sound
+  const prevDone = useRef(done)
+  useEffect(() => {
+    if (!prevDone.current && done && playerRef.current && status !== 'error') {
+      clearTimers()
+      syncAudio(playerRef.current, true)
+      try { playerRef.current.playVideo() } catch {}
+      setStatus('playing')
+    }
+    prevDone.current = done
+  }, [done, status, clearTimers, syncAudio])
+
+  // External replay signal (Alt+S or "ดูอีกครั้ง" button)
+  const prevTick = useRef(replayTick)
+  useEffect(() => {
+    if (replayTick !== prevTick.current) {
+      prevTick.current = replayTick
+      if (playerRef.current && status !== 'error') playSnippet(unmuted || done)
+    }
+  }, [replayTick, unmuted, done, status, playSnippet])
+
+  if (status === 'error') {
+    return <div className="stage-img-bad"><Icon name="alert" />โหลดวิดีโอไม่ได้ กดข้ามได้เลย</div>
+  }
+
+  const activeFilter = done ? undefined : filter
+  const activeMirror = done ? false : mirror
+
+  return (
+    <div className="video-box" aria-label="วิดีโอโจทย์">
+      <div
+        ref={mountRef}
+        className="video-frame"
+        style={{
+          ...(activeFilter ? { filter: activeFilter } : {}),
+          ...(activeMirror ? { transform: 'scaleX(-1)' } : {}),
+        }}
+      />
+      {!done && (
+        <>
+          <div className="video-shield" aria-hidden="true" />
+          <div className="video-mask-top" aria-hidden="true" />
+          {status === 'loading' && (
+            <div className="video-curtain">
+              <div className="spinner" aria-label="กำลังโหลดวิดีโอ" />
+            </div>
+          )}
+          {status === 'blocked' && (
+            <div className="video-curtain">
+              <button type="button" className="sound" onClick={() => playSnippet(unmuted)}>
+                <Icon name="play" size={20} /><span>แตะเพื่อเล่นวิดีโอ</span>
+              </button>
+            </div>
+          )}
+          {status === 'paused' && (
+            <div className="video-curtain">
+              <p className="video-curtain-msg">จบช่วงตัวอย่าง {video.dur} วินาทีแล้ว</p>
+              <button type="button" className="btn btn-pri" onClick={() => playSnippet(unmuted)}>
+                <Icon name="replay" size={16} />ดูอีกครั้ง<em className="kbd">Alt+S</em>
+              </button>
+            </div>
+          )}
+        </>
+      )}
     </div>
   )
 }

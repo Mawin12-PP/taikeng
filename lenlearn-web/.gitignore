@@ -3,6 +3,7 @@ node_modules
 public/audio
 scripts/*.log
 scripts/image-cache.json
+scripts/mv-cache.json
 .data
 *.tsbuildinfo
 next-env.d.ts

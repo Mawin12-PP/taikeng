@@ -1,5 +1,5 @@
 import { pack } from './data'
-import { clipFor, levelOf, openMusic, linesFor, LEVEL_TH, musicFilters, borderChain, deadpan, landmarkStation, mashup, metroConnect, musicWordle, pictureReveal, targetRadar } from './games-extra'
+import { clipFor, levelOf, openMusic, linesFor, musicFilters, borderChain, deadpan, landmarkStation, mashup, metroConnect, musicWordle, pictureReveal, targetRadar } from './games-extra'
 import type { Category, FilterDef, GameDef, Hint, Option, Question } from './types'
 import { bearingDeg, dirName, haversineKm, hexToHsl, hslToHex, norm, pick, shuffle } from './util'
 
@@ -214,7 +214,7 @@ const distorted: GameDef = {
     const canReverse = ctx.previews.has(t.id) && lv !== 'easy' && rnd() < (lv === 'hard' ? 0.5 : 0.25)
     return {
     id: t.id,
-    stage: { prompt: canReverse ? 'เพลงนี้ถูกเล่นย้อนหลัง ชื่ออะไร' : 'เพลงนี้ถูกบิดความเร็ว ชื่ออะไร', audio: { src: t.audio, local: '/audio/previews/' + t.id + '.mp3', reverse: canReverse, rate: rnd() < 0.5 ? pair[0] : pair[1], start: c.start, dur: Math.min(c.dur, lv === 'easy' ? 20 : c.dur) }, note: 'ระดับ' + LEVEL_TH[lv] + (canReverse ? ' · เล่นย้อนกลับ' : '') },
+    stage: { prompt: canReverse ? 'เพลงนี้ถูกเล่นย้อนหลัง ชื่ออะไร' : 'เพลงนี้ถูกบิดความเร็ว ชื่ออะไร', audio: { src: t.audio, local: '/audio/previews/' + t.id + '.mp3', reverse: canReverse, rate: rnd() < 0.5 ? pair[0] : pair[1], start: c.start, dur: Math.min(c.dur, lv === 'easy' ? 20 : c.dur) }, note: canReverse ? 'เล่นย้อนกลับ' : undefined },
     input: { type: 'search', options: ctx.options, placeholder: 'พิมพ์ชื่อเพลง' },
     answers: [t.id], reveal: { answer: songAnswer(t), image: t.cover, note: 'ปี ' + t.year },
     hints: [H('ศิลปิน: ' + t.artist), { text: 'ลดความเพี้ยนของเสียงลงครึ่งหนึ่ง', easier: true }],
@@ -226,7 +226,7 @@ const REVERSE_WIN = { easy: 12, medium: 7, hard: 4 } as const
 const reverseSong: GameDef = {
   id: 'music-reverse', category: 'music', title: 'ทายเพลงย้อนหลัง', tagline: 'เพลงถูกเล่นถอยหลัง', icon: 'rewind',
   status: 'live', timer: 40, input: 'search', how: 'ฟังคลิปเพลงที่ถูกเล่นถอยหลังจากท้ายไปต้น แล้วทายชื่อเพลง ฟังช่วงสุ่ม 12 วินาที ฟังซ้ำได้ไม่จำกัด',
-  filters: musicFilters().map(f => (f.key === 'level' ? { ...f, options: f.options.map(o => ({ ...o, label: LEVEL_TH[o.value as keyof typeof REVERSE_WIN] + ' · ฟังย้อนหลัง ' + REVERSE_WIN[o.value as keyof typeof REVERSE_WIN] + ' วิ' })) } : f)),
+  filters: musicFilters(),
   load: loadMusic(),
   build: (pool, ctx, n, rnd, sel) => take(pool, n, rnd).map(t => {
     const lv = levelOf(t, sel)
@@ -234,7 +234,7 @@ const reverseSong: GameDef = {
     const start = Math.round(rnd() * (30 - dur) * 2) / 2
     return {
     id: t.id,
-    stage: { prompt: 'เพลงนี้ถูกเล่นย้อนหลัง ชื่ออะไร', audio: { src: t.audio, local: ctx.previews.has(t.id) ? '/audio/previews/' + t.id + '.mp3' : undefined, reverse: true, start, dur }, note: 'ระดับ' + LEVEL_TH[lv] + ' · ฟังย้อนหลัง ' + dur + ' วินาที' },
+    stage: { prompt: 'เพลงนี้ถูกเล่นย้อนหลัง ชื่ออะไร', audio: { src: t.audio, local: ctx.previews.has(t.id) ? '/audio/previews/' + t.id + '.mp3' : undefined, reverse: true, start, dur }, note: 'ฟังย้อนหลัง ' + dur + ' วินาที' },
     input: { type: 'search', options: ctx.options, placeholder: 'พิมพ์ชื่อเพลง' },
     answers: [t.id], reveal: { answer: songAnswer(t), image: t.cover, note: 'ปี ' + t.year + ' · ' + (GENRE_TH[t.genre] ?? t.genre) },
     hints: [H('ยุค ' + t.era + ' · ศิลปิน: ' + t.artist), { text: 'เล่นช้าลงเล็กน้อยให้จับทำนองง่ายขึ้น', easier: true }],
@@ -249,7 +249,7 @@ const crossTranslate: GameDef = {
     const lv = levelOf(t, sel)
     return {
     id: t.id,
-    stage: { prompt: 'เนื้อเพลงนี้ถูกแปลภาษา เพลงอะไร', text: linesFor(t.tr, lv, rnd).join('\n'), note: 'ระดับ' + LEVEL_TH[lv] + (lv === 'easy' ? ' · ท่อนฮุกเต็ม' : lv === 'medium' ? ' · เห็นแค่ 2 บรรทัดแรก' : ' · เห็นแค่ 1 บรรทัด') },
+    stage: { prompt: 'เนื้อเพลงนี้ถูกแปลภาษา เพลงอะไร', text: linesFor(t.tr, lv, rnd).join('\n'), note: lv === 'easy' ? 'ท่อนฮุกเต็ม' : lv === 'medium' ? 'เห็นแค่ 2 บรรทัดแรก' : 'เห็นแค่ 1 บรรทัด' },
     input: { type: 'search', options: ctx.options, placeholder: 'พิมพ์ชื่อเพลง' },
     answers: [t.id], reveal: { answer: songAnswer(t), image: t.cover, note: 'ปี ' + t.year },
     hints: [H('ภาษาต้นฉบับ: ' + (t.lang === 'th' ? 'ไทย' : 'อังกฤษ') + ' · ยุค ' + t.era), H('ศิลปิน: ' + t.artist)],
@@ -291,6 +291,80 @@ const oddOne: GameDef = {
     }
     return out
   },
+}
+
+const musicMv: GameDef = {
+  id: 'music-mv', category: 'music', title: 'ทาย MV', tagline: 'ดูคลิป MV แบบปิดเสียง ทายชื่อเพลง', icon: 'clapperboard',
+  status: 'live', timer: 40, input: 'search',
+  how: 'ดูคลิปสั้น 12 วินาทีจาก MV ทางการแบบปิดเสียง แล้วพิมพ์ทายชื่อเพลง ดูซ้ำได้ไม่จำกัด',
+  filters: musicFilters(),
+  load: async () => {
+    const [all, mvs] = await Promise.all([pack('music'), pack('mv').catch(() => [])])
+    const byId = new Map<string, any>((mvs as any[]).map(m => [m.id, m]))
+    const pool = openMusic(all)
+      .filter((t: any) => byId.has(t.id))
+      .map((t: any) => ({ ...t, mv: byId.get(t.id) }))
+    return { pool, ctx: { options: trackOptions(all) } }
+  },
+  build: (pool, ctx, n, rnd) => take(pool, n, rnd).map(t => {
+    const pct = 0.15 + rnd() * 0.70
+    const dur = 12
+    const total = typeof t.mv.dur === 'number' && t.mv.dur > dur ? t.mv.dur : 0
+    const start = total ? Math.round(Math.min(total - dur, total * pct)) : 0
+    return {
+      id: t.id,
+      stage: {
+        prompt: 'MV นี้คือเพลงอะไร',
+        video: { yt: t.mv.yt, start, dur, ...(total ? {} : { startPct: pct }), muted: true },
+        note: 'คลิป MV 12 วินาที',
+      },
+      input: { type: 'search', options: ctx.options, placeholder: 'พิมพ์ชื่อเพลง' },
+      answers: [t.id],
+      reveal: { answer: songAnswer(t), image: t.cover, note: 'ปี ' + t.year + ' · ' + (GENRE_TH[t.genre] ?? t.genre) },
+      hints: [H('ยุค ' + t.era + ' · แนว ' + (GENRE_TH[t.genre] ?? t.genre)), { text: 'เปิดเสียงคลิป MV', unmute: true }],
+    }
+  }),
+}
+
+const kpopDance: GameDef = {
+  id: 'kpop-dance', category: 'music', title: 'ทายท่าเต้น K-Pop', tagline: 'ดูคลิปท่าเต้นแบบปิดเสียง ทายชื่อเพลง', icon: 'person-standing',
+  status: 'live', timer: 40, input: 'search',
+  how: 'ดูคลิปท่าเต้นแบบปิดเสียงและเบลอภาพ 12 วินาที แล้วทายว่าเป็นเพลง K-pop เพลงอะไร',
+  filters: musicFilters().filter(f => f.key !== 'genre'),
+  load: async () => {
+    const [all, dances] = await Promise.all([pack('music'), pack('dance').catch(() => [])])
+    const kpop = all.filter((t: any) => t.genre === 'k-pop')
+    const byId = new Map<string, any>((dances as any[]).map(d => [d.id, d]))
+    const pool = kpop
+      .filter((t: any) => byId.has(t.id))
+      .map((t: any) => ({ ...t, dance: byId.get(t.id) }))
+    return { pool, ctx: { options: trackOptions(kpop) } }
+  },
+  build: (pool, ctx, n, rnd) => take(pool, n, rnd).map(t => {
+    const pct = 0.25 + rnd() * 0.50
+    const dur = 12
+    const total = typeof t.dance.dur === 'number' && t.dance.dur > dur ? t.dance.dur : 0
+    const start = total ? Math.round(Math.min(total - dur, total * pct)) : 0
+    return {
+      id: t.id,
+      stage: {
+        prompt: 'ท่าเต้นนี้คือเพลงอะไร',
+        video: {
+          yt: t.dance.yt,
+          start,
+          dur,
+          ...(total ? {} : { startPct: pct }),
+          muted: true,
+          filter: 'grayscale(1) contrast(1.4) blur(2px)',
+        },
+        note: 'คลิปท่าเต้น 12 วินาที',
+      },
+      input: { type: 'search', options: ctx.options, placeholder: 'พิมพ์ชื่อเพลง K-Pop' },
+      answers: [t.id],
+      reveal: { answer: songAnswer(t), image: t.cover, note: 'ปี ' + t.year },
+      hints: [{ text: 'เอาเบลอออก', unblur: true }, H('ศิลปิน: ' + t.artist)],
+    }
+  }),
 }
 
 // ---------- logo ----------
@@ -545,6 +619,7 @@ const ALL_GAMES: GameDef[] = [
   deadpan,
   crossTranslate, oddOne,
   mashup,
+  musicMv, kpopDance,
   fullLogo, logoSnippet, colorMaster, colorPalette,
   pictureReveal,
   hangman, spellingBee, anagram,
