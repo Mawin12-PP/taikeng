@@ -61,6 +61,7 @@ export type Question = {
   feedback?: (value: string) => string | null
   wordle?: { cols: string[]; grade: (value: string) => WordleRow | null }
   split?: boolean // each correct answer is worth half
+  spell?: boolean // typing: each try shows the letters in the right place; the score follows how many letters were found
 }
 
 export type FilterDef = {

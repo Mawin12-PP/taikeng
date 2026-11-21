@@ -483,6 +483,12 @@ main.page { padding-top: 28px; padding-bottom: 64px; }
 .tslot { width: 30px; height: 40px; border-radius: 8px; border: 1.5px solid var(--line); border-bottom: 3px solid #A3A79C; background: #fff; display: grid; place-items: center; font-family: var(--f-mono); font-size: 20px; font-weight: 500; }
 .tslot.on { border-color: var(--ink); border-bottom-color: var(--ink); }
 .tslot.fx { background: var(--surface-2); color: var(--muted); }
+.tslot.fx.ok { background: var(--ok-soft); border-color: #B7E1CB; border-bottom-color: var(--ok); color: var(--ok); }
+.tries { display: grid; gap: 4px; justify-items: center; }
+.try-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 3px; margin: 0; }
+.try-c { width: 20px; height: 26px; display: grid; place-items: center; border-radius: 5px; background: var(--surface-2); color: var(--muted); font-family: var(--f-mono); font-size: 14px; }
+.try-c.ok { background: var(--ok-soft); color: var(--ok); font-weight: 600; }
+.try-gap { width: 10px; }
 .tslot.cur { border-color: var(--ink); border-bottom-color: #C8F169; box-shadow: 0 0 0 3px rgba(200, 241, 105, 0.7); }
 .tgap { width: 14px; }
 .tinput { position: absolute; left: 0; top: 0; width: 100%; height: 100%; opacity: 0; border: 0; padding: 0; font-size: 16px; }
@@ -529,3 +535,11 @@ main.page { padding-top: 28px; padding-bottom: 64px; }
 
 /* keyboard shortcut labels: hidden on touch screens */
 @media (hover: none) { .kbd { display: none; } }
+/* keyboard shortcut labels */
+.kbd { font-style: normal; }
+.btn .kbd, .sound .kbd { margin-left: 6px; font-family: var(--f-mono); font-size: 11px; font-weight: 500; opacity: 0.6; }
+.kbd-on-dark { color: #fff; }
+.lbl .kbd { opacity: 0.7; }
+.kbd-hint { margin: 0; text-align: center; font-size: 12px; color: var(--muted); }
+.block-k { display: inline-grid; place-items: center; width: 16px; height: 16px; margin-right: 6px; border-radius: 4px; background: var(--surface); font-family: var(--f-mono); font-size: 11px; color: var(--muted); }
+@media (hover: none) { .kbd, .block-k.kbd { display: none; } }

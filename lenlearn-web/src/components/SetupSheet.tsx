@@ -96,6 +96,12 @@ export function SetupSheet({ game, onClose }: { game: GameDef; onClose: () => vo
     const h = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose()
       else if (e.key === 'Enter' && !e.repeat && !startDisabled.current) { e.preventDefault(); startRef.current() } // Enter starts the game
+      else if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && !(e.target instanceof HTMLInputElement)) {
+        // arrows change the number of questions
+        e.preventDefault()
+        setN(c => { const all = [5, 10, 20], k = all.indexOf(c) + (e.key === 'ArrowRight' ? 1 : -1); return all[Math.min(all.length - 1, Math.max(0, k))] })
+      }
+      else if (e.altKey && e.code === 'KeyD') { e.preventDefault(); setMode(m => (m === 'solo' ? 'duel' : 'solo')) } // Alt+D: Solo / Duel
     }
     window.addEventListener('keydown', h)
     return () => window.removeEventListener('keydown', h)
@@ -139,7 +145,7 @@ export function SetupSheet({ game, onClose }: { game: GameDef; onClose: () => vo
         <div className="sheet-h">
           <span className="ic-tile" style={{ background: cat.tint, color: cat.color }}><Icon name={game.icon} size={22} /></span>
           <div className="grow"><h2 className="h3">{game.title}</h2><p className="muted small">{game.tagline}</p></div>
-          <button className="icon-btn" onClick={onClose} aria-label="ปิด"><Icon name="x" /></button>
+          <button className="icon-btn" onClick={onClose} aria-label="ปิด (Esc)" title="ปิด · Esc"><Icon name="x" /></button>
         </div>
         <p className="how">{game.how}</p>
 
@@ -165,7 +171,7 @@ export function SetupSheet({ game, onClose }: { game: GameDef; onClose: () => vo
         ))}
 
         <div>
-          <span className="lbl">จำนวนข้อ{mode === 'duel' ? ' ต่อคน' : ''}</span>
+          <span className="lbl">จำนวนข้อ{mode === 'duel' ? ' ต่อคน' : ''}<em className="kbd"> · ปุ่มลูกศร ← →</em></span>
           <div className="seg3">
             {[5, 10, 20].map(k => (
               <button key={k} type="button" aria-pressed={n === k} disabled={state(k) === 'no'} onClick={() => setN(k)}>{k}</button>
@@ -174,7 +180,7 @@ export function SetupSheet({ game, onClose }: { game: GameDef; onClose: () => vo
         </div>
 
         <div>
-          <span className="lbl">โหมด</span>
+          <span className="lbl">โหมด<em className="kbd"> · Alt+D สลับ</em></span>
           <div className="mode2">
             <button type="button" aria-pressed={mode === 'solo'} onClick={() => setMode('solo')}><b><Icon name="user" size={16} />Solo</b><small>เล่นคนเดียว</small></button>
             <button type="button" aria-pressed={mode === 'duel'} onClick={() => setMode('duel')}><b><Icon name="swords" size={16} />Duel</b><small>สลับกันบนเครื่องเดียว</small></button>

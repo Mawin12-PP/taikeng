@@ -36,25 +36,27 @@ export function WordleGrid({ cols, rows, max }: { cols: string[]; rows: WordleRo
 export function Search2Input({ options, placeholder, onSubmit }: { options: Option[]; placeholder?: string; onSubmit: (v: string) => void }) {
   const [sel, setSel] = useState<(Option | null)[]>([null, null])
   const [active, setActive] = useState(0)
+  // after a pick, jump to the other song if it is still empty
   const set = (v: string) => {
     const o = options.find(x => x.value === v) ?? null
     setSel(s => { const n = s.slice(); n[active] = o; return n })
-    setActive(a => (a === 0 && !sel[1] ? 1 : a))
+    setActive(a => (!sel[1 - a] ? 1 - a : a))
   }
   const ready = sel[0] && sel[1]
+  const check = () => { if (sel[0] && sel[1]) onSubmit(JSON.stringify([sel[0].value, sel[1].value])) }
   return (
     <div className="search2">
       <div className="pick2">
         {[0, 1].map(i => (
           <button key={i} type="button" className={'pick' + (active === i ? ' on' : '')} onClick={() => setActive(i)}>
-            <small>เพลงที่ {i + 1}</small>
+            <small>เพลงที่ {i + 1}{active !== i && <em className="kbd"> · Tab</em>}</small>
             <b>{sel[i]?.label ?? 'แตะแล้วพิมพ์ชื่อ'}</b>
             {sel[i]?.sub && <small>{sel[i]?.sub}</small>}
           </button>
         ))}
       </div>
-      <SearchInput key={active + '-' + (sel[active]?.value ?? '')} options={options} placeholder={placeholder} onSubmit={set} />
-      <button type="button" className="btn btn-pri" disabled={!ready} onClick={() => onSubmit(JSON.stringify([sel[0]!.value, sel[1]!.value]))}>ตรวจคำตอบ</button>
+      <SearchInput key={active + '-' + (sel[active]?.value ?? '')} options={options} placeholder={placeholder} onSubmit={set} onTab={() => setActive(a => 1 - a)} onEmptyEnter={check} />
+      <button type="button" className="btn btn-pri" disabled={!ready} onClick={check}>ตรวจคำตอบ<em className="kbd">{ready ? ' (Enter)' : ''}</em></button>
     </div>
   )
 }
@@ -77,6 +79,19 @@ export function RevealStage({ src, mode, seed, progress, boost, onBad }: { src: 
     setCool(true)
     timer.current = setTimeout(() => setCool(false), OPEN_GAP_MS)
   }
+  const openRef = useRef(open)
+  openRef.current = open
+  useEffect(() => {
+    if (mode !== 'jigsaw') return
+    const h = (e: KeyboardEvent) => {
+      if (!e.altKey || e.code !== 'KeyO' || e.repeat) return
+      e.preventDefault()
+      const next = order.find(i => hidden.has(i)) // same order as the hint's tiles
+      if (next != null) openRef.current(next)
+    }
+    window.addEventListener('keydown', h)
+    return () => window.removeEventListener('keydown', h)
+  })
   const p = Math.min(1, Math.max(0, progress))
   // zoom and blur finish early (about 60% of the time) and start gently, so the subject is readable long before the timer ends
   const e = 1 - Math.pow(1 - Math.min(1, p * 1.6), 2)
@@ -97,7 +112,7 @@ export function RevealStage({ src, mode, seed, progress, boost, onBad }: { src: 
           {Array.from({ length: cols * rowsN }, (_, i) => <i key={i} className={hidden.has(i) ? 'on' : ''} onClick={() => open(i)} />)}
         </div>
       )}
-      <span className="reveal-tag">{mode === 'jigsaw' ? (cool ? 'รอสักครู่ก่อนเปิดช่องถัดไป' : 'จิ๊กซอว์ แตะช่องเพื่อเปิด') : mode === 'unblur' ? 'ภาพเบลอ' : 'ซูมถอยจากกลางภาพ'}</span>
+      <span className="reveal-tag">{mode === 'jigsaw' ? (cool ? 'รอสักครู่ก่อนเปิดช่องถัดไป' : 'จิ๊กซอว์ แตะช่องเพื่อเปิด') : mode === 'unblur' ? 'ภาพเบลอ' : 'ซูมถอยจากกลางภาพ'}{mode === 'jigsaw' && !cool && <em className="kbd"> · Alt+O</em>}</span>
     </div>
   )
 }

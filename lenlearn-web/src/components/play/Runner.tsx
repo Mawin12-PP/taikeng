@@ -45,10 +45,15 @@ function useVisualViewport() {
 /* ---------- volume ---------- */
 function VolumeControl() {
   const [v, setV] = useState(1)
-  useEffect(() => setV(getVolume()), [])
+  useEffect(() => {
+    const sync = () => setV(getVolume())
+    sync()
+    window.addEventListener('ll-vol', sync)
+    return () => window.removeEventListener('ll-vol', sync)
+  }, [])
   const change = (x: number) => { setV(x); setVolume(x) }
   return (
-    <label className="vol" title="ระดับเสียง">
+    <label className="vol" title="ระดับเสียง · Alt+↑ / Alt+↓">
       <button type="button" className="vol-ic" onClick={() => change(v > 0 ? 0 : 1)} aria-label={v > 0 ? 'ปิดเสียง' : 'เปิดเสียง'}>
         <Icon name={v === 0 ? 'volume-x' : v < 0.5 ? 'volume1' : 'volume'} size={18} />
       </button>
@@ -96,19 +101,19 @@ function StageView({ q, hint, progress, done, onPlay, onClip, onSolo }: { q: Que
       {hasSound && (
         <div className="sound-row">
           <button type="button" className="sound" onClick={onPlay}>
-            <Icon name="volume" size={22} /><span>{s.mix ? 'ฟังสองเพลงซ้อนกัน' : 'ฟัง'}</span>
+            <Icon name="volume" size={22} /><span>{s.mix ? 'ฟังสองเพลงซ้อนกัน' : 'ฟัง'}</span><em className="kbd kbd-on-dark">Alt+S</em>
           </button>
           <VolumeControl />
         </div>
       )}
       {s.mix && soloOn && (
         <div className="solo-row">
-          <button type="button" className="btn btn-sec" onClick={() => onSolo(0)}><Icon name="play" size={14} />เพลงที่ 1</button>
-          <button type="button" className="btn btn-sec" onClick={() => onSolo(1)}><Icon name="play" size={14} />เพลงที่ 2</button>
+          <button type="button" className="btn btn-sec" onClick={() => onSolo(0)}><Icon name="play" size={14} />เพลงที่ 1<em className="kbd">Alt+1</em></button>
+          <button type="button" className="btn btn-sec" onClick={() => onSolo(1)}><Icon name="play" size={14} />เพลงที่ 2<em className="kbd">Alt+2</em></button>
         </div>
       )}
       {s.clip && hint >= 2 && (
-        <button type="button" className="btn btn-sec" onClick={onClip}><Icon name="volume" size={16} />ฟังเพลง 2 วินาที</button>
+        <button type="button" className="btn btn-sec" onClick={onClip}><Icon name="volume" size={16} />ฟังเพลง 2 วินาที<em className="kbd">Alt+C</em></button>
       )}
       {s.text && <p className={'stage-text' + (s.text.length > 40 ? ' long' : '')}>{s.text}</p>}
       {s.sub && (
@@ -150,6 +155,9 @@ export function GameRunner({ config }: { config: MatchConfig }) {
   const [wrongs, setWrongs] = useState(0) // wrong tries on this question; every one costs 25% of the points
   const [fbs, setFbs] = useState<string[]>([]) // feedback from earlier wrong tries (kept so distance clues pile up)
   const [rows, setRows] = useState<WordleRow[]>([])
+  const [known, setKnown] = useState<number[]>([]) // spell questions: answer positions found so far
+  const [tries, setTries] = useState<string[]>([])
+  const knownRef = useRef<number[]>([])
   const [remain, setRemain] = useState(game.timer)
   const [confirmExit, setConfirmExit] = useState(false)
   const t0 = useRef(0)
@@ -259,6 +267,12 @@ export function GameRunner({ config }: { config: MatchConfig }) {
     if (phase !== 'question' || !q || locked.current) return
     locked.current = true
     stopAll()
+    if (!ok && q.spell && reason !== 'skip' && opts?.points == null) {
+      // out of tries or time: points for the letters already found in the right place
+      const total = Array.from(q.answers[0]).filter(c => c !== ' ').length
+      const got = knownRef.current.length
+      opts = { ...opts, points: Math.round((POINTS[hint] * got) / total), note: 'ถูกตำแหน่ง ' + got + ' จาก ' + total + ' ตัว' }
+    }
     const points = opts?.points ?? (ok ? Math.max(1, Math.round(POINTS[hint] * (opts?.scale ?? 1))) : 0)
     setRes(r => [...r, { qi: idx, note: opts?.note, correct: ok, points, player, ms: Date.now() - t0.current, answer: q.reveal.answer, q: q.stage.text ?? q.stage.prompt, reason: ok ? 'ok' : reason }])
     if (ok) { if (settings.sound) sfx('ok') }
@@ -281,6 +295,22 @@ export function GameRunner({ config }: { config: MatchConfig }) {
     }
     const ok = q.answers.some(a => norm(a) === norm(value))
     if (ok) return resolve(true, 'ok', value, wrongs ? { scale: Math.max(0.25, 1 - 0.25 * wrongs), note: 'ตอบผิด ' + wrongs + ' ครั้งก่อนหน้า คะแนนลด' } : undefined)
+    if (q.spell) {
+      const ans = Array.from(q.answers[0].toLowerCase()), g = Array.from(value.toLowerCase())
+      const hit = ans.map((c, i) => (c !== ' ' && g[i] === c ? i : -1)).filter(i => i >= 0)
+      const k = [...new Set([...knownRef.current, ...hit])].sort((a, b) => a - b)
+      knownRef.current = k
+      setKnown(k)
+      setTries(t => [...t, value])
+      if (left > 1) {
+        setLeft(l => l - 1)
+        setFbs(['ถูกตำแหน่ง ' + hit.length + ' จาก ' + ans.filter(c => c !== ' ').length + ' ตัว · เหลืออีก ' + (left - 1) + ' ครั้ง'])
+        if (settings.sound) sfx('bad')
+        if (settings.haptics) navigator.vibrate?.(40)
+        return
+      }
+      return resolve(false, 'wrong', value)
+    }
     if (q.wordle) {
       const row = q.wordle.grade(value)
       if (row) setRows(r => [...r, row])
@@ -316,7 +346,7 @@ export function GameRunner({ config }: { config: MatchConfig }) {
   useEffect(() => {
     if (phase === 'question') {
       locked.current = false
-      setHint(0); setOff(new Set()); setFbs([]); setRows([]); setWrongs(0)
+      setHint(0); setOff(new Set()); setFbs([]); setRows([]); setWrongs(0); setKnown([]); setTries([]); knownRef.current = []
       setLeft(qs[idx]?.attempts ?? 1)
       setRemain(game.timer)
       t0.current = Date.now()
@@ -410,6 +440,45 @@ export function GameRunner({ config }: { config: MatchConfig }) {
   const again = () => { stopAll(); window.location.reload() }
 
   /* ----- screens ----- */
+  // keyboard: refs so the listeners always call the latest handlers
+  const soloOn = !!q?.stage.mix && !!q?.hints.slice(0, hint).some(h => h.solo)
+  const clipOn = !!q?.stage.clip && hint >= 2
+  const keys = useRef({ playStage, playClipHint, playSolo, useHint, leave, again, soloOn, clipOn })
+  keys.current = { playStage, playClipHint, playSolo, useHint, leave, again, soloOn, clipOn }
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.repeat) return
+      if (confirmExit) {
+        if (e.key === 'Escape') { e.preventDefault(); setConfirmExit(false) }
+        else if (e.key === 'Enter') { e.preventDefault(); keys.current.leave() }
+        return
+      }
+      if (phase === 'result') {
+        if (document.querySelector('[role="dialog"]')) return
+        if (e.key === 'Enter') { e.preventDefault(); keys.current.again() }
+        else if (e.key === 'Escape') { e.preventDefault(); keys.current.leave() }
+        return
+      }
+      if (!e.altKey || e.ctrlKey || e.metaKey) return
+      // e.code, not e.key: Alt+letter types other characters on some keyboards
+      const act: Record<string, () => void> = {
+        KeyQ: () => setConfirmExit(true),
+        ArrowUp: () => setVolume(getVolume() + 0.1),
+        ArrowDown: () => setVolume(getVolume() - 0.1),
+        ...(phase === 'question' ? {
+          KeyS: () => keys.current.playStage(),
+          KeyH: () => keys.current.useHint(),
+          ...(keys.current.clipOn ? { KeyC: () => keys.current.playClipHint() } : {}),
+          ...(keys.current.soloOn ? { Digit1: () => keys.current.playSolo(0), Digit2: () => keys.current.playSolo(1) } : {}),
+        } : {}),
+      }
+      const f = act[e.code]
+      if (f) { e.preventDefault(); f() }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [phase, confirmExit])
+
   if (phase === 'loading') return <div className="play-center"><div className="spinner" aria-label="กำลังโหลดโจทย์" /><p className="muted">กำลังเตรียมโจทย์</p></div>
   if (phase === 'error')
     return (
@@ -469,8 +538,8 @@ export function GameRunner({ config }: { config: MatchConfig }) {
           ))}
         </ul>
         <div className="result-actions">
-          <button className="btn btn-sec" onClick={leave}>กลับหน้าหมวด</button>
-          <button className="btn btn-pri" onClick={again}>เล่นอีกครั้ง</button>
+          <button className="btn btn-sec" onClick={leave}>กลับหน้าหมวด<em className="kbd">Esc</em></button>
+          <button className="btn btn-pri" onClick={again}>เล่นอีกครั้ง<em className="kbd">Enter</em></button>
         </div>
       </div>
     )
@@ -491,7 +560,7 @@ export function GameRunner({ config }: { config: MatchConfig }) {
   return (
     <div className={'play' + (phase === 'reveal' ? ' is-reveal' : '')}>
       <header className="play-top">
-        <button className="icon-btn" onClick={() => setConfirmExit(true)} aria-label="ออกจากเกม"><Icon name="x" /></button>
+        <button className="icon-btn" onClick={() => setConfirmExit(true)} aria-label="ออกจากเกม (Alt+Q)" title="ออกจากเกม · Alt+Q"><Icon name="x" /></button>
         <div className="prog" aria-label={'ข้อ ' + (idx + 1) + ' จาก ' + total}>
           {qs.map((_, i) => {
             const r = res[i]
@@ -514,10 +583,22 @@ export function GameRunner({ config }: { config: MatchConfig }) {
         {q.input.type === 'metro' && <MetroBoard key={q.id} stations={q.input.stations} color={q.input.color} hint={hint} onFinish={finishBoard} done={phase !== 'question'} />}
         {q.wordle && <WordleGrid cols={q.wordle.cols} rows={rows} max={q.attempts ?? 5} />}
         {phase === 'question' && usedHints.map((h, i) => h.text && <p key={i} className="hint-out"><Icon name="bulb" size={14} />{h.text}</p>)}
+        {phase === 'question' && q.spell && tries.length > 0 && (
+          <div className="tries" aria-label="คำที่ทายไปแล้ว">
+            {tries.map((t, ti) => (
+              <p key={ti} className="try-row">
+                {Array.from(answerRaw).map((c, i) => {
+                  const g = Array.from(t)[i] ?? ''
+                  return c === ' ' ? <span key={i} className="try-gap" /> : <span key={i} className={'try-c' + (g.toLowerCase() === c.toLowerCase() ? ' ok' : '')}>{g || '·'}</span>
+                })}
+              </p>
+            ))}
+          </div>
+        )}
         {phase === 'question' && fbs.map((m, i) => <p key={i} className={'fb' + (i < fbs.length - 1 ? ' old' : '')}><Icon name="alert" size={14} />{m}</p>)}
         {phase === 'reveal' && lastRes && (
           <div className={'reveal ' + (lastRes.correct ? 'ok' : 'no')} role="status">
-            <div className="reveal-h"><Icon name={lastRes.correct ? 'check' : 'x'} size={18} />{lastRes.correct ? 'ถูกต้อง +' + lastRes.points : lastRes.reason === 'time' ? 'หมดเวลา' : lastRes.reason === 'skip' ? 'ข้ามข้อนี้' : 'ยังไม่ถูก'}</div>
+            <div className="reveal-h"><Icon name={lastRes.correct ? 'check' : 'x'} size={18} />{lastRes.correct ? 'ถูกต้อง +' + lastRes.points : lastRes.points > 0 ? 'ได้บางส่วน +' + lastRes.points : lastRes.reason === 'time' ? 'หมดเวลา' : lastRes.reason === 'skip' ? 'ข้ามข้อนี้' : 'ยังไม่ถูก'}</div>
             <p className="reveal-a">{q.reveal.answer}</p>
             {q.reveal.image && q.reveal.image !== q.stage.image && <img className="reveal-logo" src={q.reveal.image} alt="" referrerPolicy="no-referrer" onError={e => { e.currentTarget.style.display = 'none' }} />}
             {(lastRes.note || q.reveal.note) && <p className="reveal-n">{[lastRes.note, q.reveal.note].filter(Boolean).join(' · ')}</p>}
@@ -530,10 +611,11 @@ export function GameRunner({ config }: { config: MatchConfig }) {
       {phase === 'question' && (
         <div className="play-answer">
           <div className="hintbar">
-            <button className="btn btn-sec" disabled={hint !== 0} onClick={useHint}><Icon name="bulb" size={16} />ใบ้ 1 <em>−{hintCost[0]}</em></button>
-            <button className="btn btn-sec" disabled={hint !== 1} onClick={useHint}><Icon name="bulb" size={16} />ใบ้ 2 <em>−{hintCost[1]}</em></button>
+            <button className="btn btn-sec" disabled={hint !== 0} onClick={useHint}><Icon name="bulb" size={16} />ใบ้ 1 <em>−{hintCost[0]}</em>{hint === 0 && <em className="kbd">Alt+H</em>}</button>
+            <button className="btn btn-sec" disabled={hint !== 1} onClick={useHint}><Icon name="bulb" size={16} />ใบ้ 2 <em>−{hintCost[1]}</em>{hint === 1 && <em className="kbd">Alt+H</em>}</button>
             <button className="btn btn-sec" onClick={() => resolve(false, 'skip', '')}><Icon name="skip" size={16} />ข้าม <em className="kbd">Esc</em></button>
           </div>
+          <p className="kbd-hint kbd">คีย์ลัด: {q.stage.audio || q.stage.tts || q.stage.mix ? 'Alt+S ฟังซ้ำ · Alt+↑/↓ ปรับเสียง · ' : ''}Alt+H ใบ้ · Esc ข้าม · Alt+Q ออก{q.input.type === 'search' || q.input.type === 'search2' ? ' · ↑/↓ เลือกคำตอบ' : ''}</p>
           {boardInput ? null : (
           <>
           {swapToChoices ? (
@@ -541,7 +623,7 @@ export function GameRunner({ config }: { config: MatchConfig }) {
           ) : q.input.type === 'search' ? (
             <SearchInput key={q.id + '-' + left + '-' + wrongs} options={q.input.options} placeholder={q.input.placeholder} onSubmit={submit} />
           ) : q.input.type === 'typing' ? (
-            <SlotTyping key={q.id + '-' + wrongs} answer={answerRaw} reveal={revealMode} onSubmit={submit} />
+            <SlotTyping key={q.id + '-' + wrongs + '-' + tries.length} answer={answerRaw} reveal={revealMode} known={q.spell ? known : undefined} onSubmit={submit} />
           ) : q.input.type === 'choice' ? (
             <ChoiceGrid choices={q.input.choices} swatch={q.input.swatch} covers={q.input.covers} off={off} onPick={submit} />
           ) : q.input.type === 'hangman' ? (
@@ -564,8 +646,8 @@ export function GameRunner({ config }: { config: MatchConfig }) {
             <h2 className="h3">ออกจากเกมนี้</h2>
             <p className="muted">คะแนนของแมตช์นี้จะไม่ถูกนับ</p>
             <div className="dialog-actions">
-              <button className="btn btn-sec" onClick={() => setConfirmExit(false)}>เล่นต่อ</button>
-              <button className="btn btn-pri" onClick={leave}>ออก</button>
+              <button className="btn btn-sec" onClick={() => setConfirmExit(false)}>เล่นต่อ<em className="kbd">Esc</em></button>
+              <button className="btn btn-pri" onClick={leave}>ออก<em className="kbd">Enter</em></button>
             </div>
           </div>
         </div>

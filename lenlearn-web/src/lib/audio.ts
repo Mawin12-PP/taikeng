@@ -13,11 +13,12 @@ export function getVolume() {
   return vol
 }
 export function setVolume(v: number) {
-  vol = Math.min(1, Math.max(0, v))
+  vol = Math.round(Math.min(1, Math.max(0, v)) * 20) / 20
   try { localStorage.setItem('ll.vol', String(vol)) } catch {}
   if (el) el.volume = vol
   for (const a of extra) a.volume = MIX_GAIN * vol
   if (wgain) wgain.gain.value = vol
+  try { window.dispatchEvent(new Event('ll-vol')) } catch {}
 }
 const MIX_GAIN = 0.85
 

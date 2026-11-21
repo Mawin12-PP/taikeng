@@ -25,7 +25,7 @@ function rank(opts: Option[], q: string, max = 5): Option[] {
 }
 const byLabel = (a: Option, b: Option) => a.label.localeCompare(b.label, 'th')
 
-export function SearchInput({ options, placeholder, onSubmit, disabled }: { options: Option[]; placeholder?: string; onSubmit: (v: string) => void; disabled?: boolean }) {
+export function SearchInput({ options, placeholder, onSubmit, disabled, onTab, onEmptyEnter }: { options: Option[]; placeholder?: string; onSubmit: (v: string) => void; disabled?: boolean; onTab?: () => void; onEmptyEnter?: () => void }) {
   const [q, setQ] = useState('')
   const [cur, setCur] = useState(0)
   const ref = useRef<HTMLInputElement>(null)
@@ -68,7 +68,9 @@ export function SearchInput({ options, placeholder, onSubmit, disabled }: { opti
           onKeyDown={e => {
             if (e.key === 'ArrowDown') { e.preventDefault(); setCur(c => Math.min(c + 1, list.length - 1)) }
             else if (e.key === 'ArrowUp') { e.preventDefault(); setCur(c => Math.max(c - 1, 0)) }
-            else if (e.key === 'Enter' && list[cur]) { e.preventDefault(); pick(list[cur]) }
+            else if (e.key === 'Enter' && list[cur] && !e.ctrlKey && !e.metaKey) { e.preventDefault(); pick(list[cur]) }
+            else if (e.key === 'Enter' && onEmptyEnter && (!q.trim() || e.ctrlKey || e.metaKey)) { e.preventDefault(); onEmptyEnter() }
+            else if (e.key === 'Tab' && onTab && !e.shiftKey) { e.preventDefault(); onTab() }
           }}
         />
         {groups.length > 1 && (
@@ -128,9 +130,9 @@ export function TypingInput({ placeholder, onSubmit, disabled }: { placeholder?:
 }
 
 /* ---------- Type straight into the blanks ---------- */
-export function SlotTyping({ answer, reveal, onSubmit, disabled }: { answer: string; reveal?: 'first' | 'edges'; onSubmit: (v: string) => void; disabled?: boolean }) {
+export function SlotTyping({ answer, reveal, known, onSubmit, disabled }: { answer: string; reveal?: 'first' | 'edges'; known?: number[]; onSubmit: (v: string) => void; disabled?: boolean }) {
   const chars = Array.from(answer)
-  const fixed = (i: number) => chars[i] === ' ' || (reveal === 'first' && i === 0) || (reveal === 'edges' && (i === 0 || i === chars.length - 1))
+  const fixed = (i: number) => chars[i] === ' ' || (reveal === 'first' && i === 0) || (reveal === 'edges' && (i === 0 || i === chars.length - 1)) || !!known?.includes(i)
   const free = chars.map((_, i) => i).filter(i => !fixed(i))
   const [typed, setTyped] = useState('')
   const ref = useRef<HTMLInputElement>(null)
@@ -146,7 +148,7 @@ export function SlotTyping({ answer, reveal, onSubmit, disabled }: { answer: str
           if (c === ' ') return <span key={i} className="tgap" />
           const isFixed = fixed(i)
           const ch = isFixed ? c : t[k++] ?? ''
-          return <span key={i} className={'tslot' + (isFixed ? ' fx' : ch ? ' on' : '') + (i === cursor ? ' cur' : '')}>{ch}</span>
+          return <span key={i} className={'tslot' + (isFixed ? (known?.includes(i) ? ' fx ok' : ' fx') : ch ? ' on' : '') + (i === cursor ? ' cur' : '')}>{ch}</span>
         })}
         <input
           ref={ref}
@@ -249,6 +251,20 @@ export function HangmanPad({ word, onDone, disabled }: { word: string; onDone: (
 export function LettersInput({ letters, length, onSubmit, disabled }: { letters: string[]; length: number; onSubmit: (v: string) => void; disabled?: boolean }) {
   const [used, setUsed] = useState<number[]>([])
   const word = used.map(i => letters[i]).join('')
+  // keyboard: type a letter to take a matching tile, Backspace puts the last one back, Enter checks
+  useEffect(() => {
+    const h = (e: KeyboardEvent) => {
+      if (disabled || e.ctrlKey || e.metaKey || e.altKey) return
+      if (e.key === 'Backspace') { e.preventDefault(); setUsed(u => u.slice(0, -1)); return }
+      if (e.key === 'Enter') { if (used.length === length) { e.preventDefault(); onSubmit(word) } return }
+      if (e.key.length !== 1) return
+      const k = e.key.toLowerCase()
+      const i = letters.findIndex((c, j) => c.toLowerCase() === k && !used.includes(j))
+      if (i >= 0 && used.length < length) { e.preventDefault(); setUsed(u => [...u, i]) }
+    }
+    window.addEventListener('keydown', h)
+    return () => window.removeEventListener('keydown', h)
+  }, [letters, length, used, word, onSubmit, disabled])
   return (
     <div className="tiles">
       <div className="slots" aria-live="polite">
@@ -263,8 +279,9 @@ export function LettersInput({ letters, length, onSubmit, disabled }: { letters:
       </div>
       <div className="tile-actions">
         <button type="button" className="btn btn-sec" onClick={() => setUsed([])} disabled={!used.length || disabled}><Icon name="undo" size={16} />ล้าง</button>
-        <button type="button" className="btn btn-pri" onClick={() => onSubmit(word)} disabled={used.length < length || disabled}>ตรวจคำตอบ</button>
+        <button type="button" className="btn btn-pri" onClick={() => onSubmit(word)} disabled={used.length < length || disabled}>ตรวจคำตอบ<em className="kbd">Enter</em></button>
       </div>
+      <p className="kbd-hint kbd">พิมพ์ตัวอักษรเพื่อเลือกแผ่น · Backspace ลบตัวท้าย · Enter ตรวจคำตอบ</p>
     </div>
   )
 }
@@ -272,6 +289,18 @@ export function LettersInput({ letters, length, onSubmit, disabled }: { letters:
 /* ---------- Order blocks ---------- */
 export function OrderInput({ blocks, onSubmit, disabled }: { blocks: string[]; onSubmit: (v: string) => void; disabled?: boolean }) {
   const [used, setUsed] = useState<number[]>([])
+  // keyboard: number keys take a block, Backspace puts the last one back, Enter checks
+  useEffect(() => {
+    const h = (e: KeyboardEvent) => {
+      if (disabled || e.ctrlKey || e.metaKey || e.altKey) return
+      if (e.key === 'Backspace') { e.preventDefault(); setUsed(u => u.slice(0, -1)); return }
+      if (e.key === 'Enter') { if (used.length === blocks.length) { e.preventDefault(); onSubmit(used.map(i => blocks[i]).join(' ')) } return }
+      const i = Number(e.key) - 1
+      if (Number.isInteger(i) && i >= 0 && i < blocks.length && !used.includes(i)) { e.preventDefault(); setUsed(u => [...u, i]) }
+    }
+    window.addEventListener('keydown', h)
+    return () => window.removeEventListener('keydown', h)
+  }, [blocks, used, onSubmit, disabled])
   return (
     <div className="order">
       <div className="order-line" aria-live="polite">
@@ -279,12 +308,13 @@ export function OrderInput({ blocks, onSubmit, disabled }: { blocks: string[]; o
         {used.map((bi, i) => <button key={i} type="button" className="block on" disabled={disabled} onClick={() => setUsed(u => u.filter((_, j) => j !== i))}>{blocks[bi]}</button>)}
       </div>
       <div className="order-pool">
-        {blocks.map((b, i) => <button key={i} type="button" className="block" disabled={used.includes(i) || disabled} onClick={() => setUsed(u => [...u, i])}>{b}</button>)}
+        {blocks.map((b, i) => <button key={i} type="button" className="block" disabled={used.includes(i) || disabled} onClick={() => setUsed(u => [...u, i])}>{i < 9 && <span className="block-k kbd">{i + 1}</span>}{b}</button>)}
       </div>
       <div className="tile-actions">
         <button type="button" className="btn btn-sec" onClick={() => setUsed([])} disabled={!used.length || disabled}><Icon name="undo" size={16} />ล้าง</button>
-        <button type="button" className="btn btn-pri" onClick={() => onSubmit(used.map(i => blocks[i]).join(' '))} disabled={used.length < blocks.length || disabled}>ตรวจคำตอบ</button>
+        <button type="button" className="btn btn-pri" onClick={() => onSubmit(used.map(i => blocks[i]).join(' '))} disabled={used.length < blocks.length || disabled}>ตรวจคำตอบ<em className="kbd">Enter</em></button>
       </div>
+      <p className="kbd-hint kbd">กดตัวเลขบนบล็อกเพื่อเรียง · Backspace ลบบล็อกท้าย · Enter ตรวจคำตอบ</p>
     </div>
   )
 }

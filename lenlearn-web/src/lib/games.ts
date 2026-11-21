@@ -509,7 +509,7 @@ const fillSound: GameDef = {
 // ---------- phonetic ----------
 const phonetic: GameDef = {
   id: 'phonetic-decoder', category: 'other', title: 'Phonetic Decoder', tagline: 'ฟังคำต่างชาติ ถอดเป็นตัวอักษร', icon: 'languages',
-  status: 'live', timer: 45, input: 'typing', how: 'ฟังเสียงคำศัพท์ภาษาต่างประเทศ แล้วพิมพ์คำอ่านเป็นตัวอักษรอังกฤษ (a–z)',
+  status: 'live', timer: 60, input: 'typing', how: 'ฟังเสียงคำศัพท์ภาษาต่างประเทศ แล้วพิมพ์คำอ่านเป็นตัวอักษรอังกฤษ (a–z) ทายได้ 5 ครั้ง ทุกครั้งตัวอักษรที่ถูกตำแหน่งจะเปิดค้างไว้ ทายไม่ครบคำก็ได้คะแนนตามจำนวนตัวอักษรที่ถูกตำแหน่ง',
   filters: [{
     key: 'region', label: 'ภูมิภาค',
     options: ['Asia East & Southeast', 'South Asia & Middle East', 'Europe West & North', 'Europe East & South', 'Americas, Africa & Oceania'].map(v => ({ value: v, label: v })),
@@ -520,7 +520,7 @@ const phonetic: GameDef = {
     id: p.id,
     stage: { prompt: 'ฟังแล้วพิมพ์คำอ่านเป็นอักษรอังกฤษ', audio: { src: p.audio }, tts: { text: p.text, lang: p.code }, sub: p.pattern },
     input: { type: 'typing', length: p.a.length, placeholder: 'พิมพ์คำอ่าน เช่น itadakimasu' },
-    answers: [p.a],
+    answers: [p.a], attempts: 5, spell: true,
     reveal: { answer: p.a + ' (' + p.text + ')', note: p.th + ' · อ่านว่า ' + p.say + ' · ' + p.fact },
     hints: [H(p.country + ' · ' + p.lang + ' · แปลว่า ' + p.th), { reveal: 'edges', text: 'ตัวอักษรแรกและตัวสุดท้าย' }],
   })),
