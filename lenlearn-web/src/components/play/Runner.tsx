@@ -95,12 +95,15 @@ function StageView({ q, hint, progress, done, videoTick, onPlay, onVideoReplay, 
             replayTick={videoTick}
             onReadyStatus={setVideoBad}
           />
-          {!videoBad && !done && (
+          {!videoBad && (
             <div className="sound-row">
-              <button type="button" className="sound" onClick={onVideoReplay}>
-                <Icon name="replay" size={20} /><span>ดูอีกครั้ง</span><em className="kbd kbd-on-dark">Alt+S</em>
-              </button>
-              {videoUnmuted && <VolumeControl />}
+              {!done && (
+                <button type="button" className="sound" onClick={onVideoReplay}>
+                  <Icon name="replay" size={20} /><span>ดูอีกครั้ง</span><em className="kbd kbd-on-dark">Alt+S</em>
+                </button>
+              )}
+              {/* always there, even while the clip is muted, so the level is set before the sound comes on */}
+              <VolumeControl />
             </div>
           )}
         </>
@@ -141,7 +144,10 @@ function StageView({ q, hint, progress, done, videoTick, onPlay, onVideoReplay, 
         </div>
       )}
       {s.clip && hint >= 2 && (
-        <button type="button" className="btn btn-sec" onClick={onClip}><Icon name="volume" size={16} />ฟังเพลง 2 วินาที<em className="kbd">Alt+C</em></button>
+        <div className="sound-row">
+          <button type="button" className="btn btn-sec" onClick={onClip}><Icon name="volume" size={16} />ฟังเพลง 2 วินาที<em className="kbd">Alt+C</em></button>
+          {!hasSound && <VolumeControl />}
+        </div>
       )}
       {s.text && <p className={'stage-text' + (s.text.length > 40 ? ' long' : '')}>{s.text}</p>}
       {s.sub && (
