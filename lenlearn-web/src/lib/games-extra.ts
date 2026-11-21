@@ -52,7 +52,7 @@ const musicFilters = (): FilterDef[] => [
   { key: 'genre', label: 'แนวเพลง', options: GENRES.map(v => ({ value: v, label: GENRE_TH[v] })), test: (x, v) => sameGenre(x.genre, v) },
   { key: 'era', label: 'ยุคที่ปล่อย', options: ERAS.map(v => ({ value: v, label: v })), test: (x, v) => x.era === v },
 ]
-const trackOptions = (all: any[]): Option[] => all.map(t => ({ value: t.id, label: t.title, sub: t.artist, aliases: [t.artist] }))
+const trackOptions = (all: any[]): Option[] => all.map(t => ({ value: t.id, label: t.title, sub: t.artist, aliases: [t.artist], group: t.artist }))
 const song = (t: any) => t.title + ' — ' + t.artist
 
 /* ---------------- Music Wordle ---------------- */

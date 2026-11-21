@@ -1,5 +1,5 @@
 'use client'
-import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { Icon } from '../Icon'
@@ -60,7 +60,6 @@ function StageView({ q, hint, progress, onPlay, onClip, onSolo }: { q: Question;
       {showImage && !bad && !s.reveal && (
         <div
           className={'stage-img ' + (s.imageClass ?? 'photo') + (zoom ? ' zoomed' : '')}
-          style={(s.imageClass ?? 'photo') === 'photo' && !zoom ? ({ '--bg': 'url("' + s.image + '")' } as CSSProperties) : undefined}
         >
           <img
             src={s.image}
@@ -219,8 +218,11 @@ export function GameRunner({ config }: { config: MatchConfig }) {
     if (s.mix) {
       if (pan && s.mixLocal) playMixPan(s.mixLocal, { pan: true, start: s.mixWin?.start, dur: s.mixWin?.dur }).catch(() => playMix(s.mix as string[], 0.85, s.mixWin?.start ?? 0, s.mixWin?.dur ?? 0))
       else playMix(s.mix, 0.85, s.mixWin?.start ?? 0, s.mixWin?.dur ?? 0)
-    } else if (s.audio?.reverse && s.audio.local) {
-      playBuffer(s.audio.local, { reverse: true, rate: easier ? 0.8 : 1, start: s.audio.start, dur: s.audio.dur }).catch(() => playClip(s.audio!.src, 1, speakIt, undefined, s.audio!.start ?? 0))
+    } else if (s.audio?.reverse) {
+      // our own copy first; the iTunes preview also allows cross-origin decoding, so it is the fallback; plain playback last
+      const a = s.audio
+      const o = { reverse: true, rate: easier ? 0.8 : 1, start: a.start, dur: a.dur }
+      ;(a.local ? playBuffer(a.local, o) : Promise.reject()).catch(() => playBuffer(a.src, o)).catch(() => playClip(a.src, 1, speakIt, undefined, a.start ?? 0))
     } else if (s.audio) {
       const base = s.audio.rate ?? 1
       playClip(s.audio.src, easier ? 1 + (base - 1) / 2 : base, speakIt, s.audio.dur ? (s.audio.dur / Math.abs(easier ? 1 + (base - 1) / 2 : base)) * 1000 : undefined, s.audio.start ?? 0)
@@ -322,6 +324,22 @@ export function GameRunner({ config }: { config: MatchConfig }) {
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
   }, [phase, next])
+
+  // While a question is open: Esc skips it, and typing anywhere (say after clicking the play button) goes into the answer field
+  useEffect(() => {
+    if (phase !== 'question') return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || document.querySelector('[role="dialog"]')) return
+      if (e.key === 'Escape') { e.preventDefault(); resolveRef.current(false, 'skip', ''); return }
+      if (e.key.length !== 1 && e.key !== 'Backspace') return
+      const a = document.activeElement as HTMLElement | null
+      if (a && (a.tagName === 'INPUT' || a.tagName === 'TEXTAREA' || a.tagName === 'SELECT' || a.isContentEditable)) return
+      const field = document.querySelector<HTMLInputElement>('.play-answer input:not([disabled]):not([type="hidden"])')
+      field?.focus({ preventScroll: true }) // focusing during keydown lets this same key land in the field
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [phase])
 
   const useHint = () => {
     if (!q || phase !== 'question' || hint >= 2) return
@@ -495,7 +513,7 @@ export function GameRunner({ config }: { config: MatchConfig }) {
           <div className="hintbar">
             <button className="btn btn-sec" disabled={hint !== 0} onClick={useHint}><Icon name="bulb" size={16} />ใบ้ 1 <em>−{hintCost[0]}</em></button>
             <button className="btn btn-sec" disabled={hint !== 1} onClick={useHint}><Icon name="bulb" size={16} />ใบ้ 2 <em>−{hintCost[1]}</em></button>
-            <button className="btn btn-sec" onClick={() => resolve(false, 'skip', '')}><Icon name="skip" size={16} />ข้าม</button>
+            <button className="btn btn-sec" onClick={() => resolve(false, 'skip', '')}><Icon name="skip" size={16} />ข้าม <em className="kbd">Esc</em></button>
           </div>
           {boardInput ? null : (
           <>

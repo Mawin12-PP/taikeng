@@ -180,7 +180,7 @@ const nextStation: GameDef = {
 }
 
 // ---------- music ----------
-const trackOptions = (all: any[]): Option[] => all.map(t => ({ value: t.id, label: t.title, sub: t.artist, aliases: [t.artist] }))
+const trackOptions = (all: any[]): Option[] => all.map(t => ({ value: t.id, label: t.title, sub: t.artist, aliases: [t.artist], group: t.artist }))
 const loadPreviews = async () => new Set<string>(((await pack('previews').catch(() => [])) as any[]) ?? [])
 const loadMusic = (base?: (t: any) => boolean) => async () => {
   const [all, previews] = await Promise.all([pack('music'), loadPreviews()])
@@ -218,6 +218,26 @@ const distorted: GameDef = {
     input: { type: 'search', options: ctx.options, placeholder: 'พิมพ์ชื่อเพลง' },
     answers: [t.id], reveal: { answer: songAnswer(t), note: 'ปี ' + t.year },
     hints: [H('ศิลปิน: ' + t.artist), { text: 'ลดความเพี้ยนของเสียงลงครึ่งหนึ่ง', easier: true }],
+  }}),
+}
+
+// Reversed clips are much harder to place than distorted ones, so every level hears a shorter window than the plain game.
+const REVERSE_WIN = { easy: 12, medium: 7, hard: 4 } as const
+const reverseSong: GameDef = {
+  id: 'music-reverse', category: 'music', title: 'ทายเพลงย้อนหลัง', tagline: 'เพลงถูกเล่นถอยหลัง', icon: 'rewind',
+  status: 'live', timer: 40, input: 'search', how: 'ฟังคลิปเพลงที่ถูกเล่นถอยหลังจากท้ายไปต้น แล้วทายชื่อเพลง ง่ายฟัง 12 วินาที กลาง 7 วินาที ยาก 4 วินาที ฟังซ้ำได้ไม่จำกัด',
+  filters: musicFilters().map(f => (f.key === 'level' ? { ...f, options: f.options.map(o => ({ ...o, label: LEVEL_TH[o.value as keyof typeof REVERSE_WIN] + ' · ฟังย้อนหลัง ' + REVERSE_WIN[o.value as keyof typeof REVERSE_WIN] + ' วิ' })) } : f)),
+  load: loadMusic(),
+  build: (pool, ctx, n, rnd, sel) => take(pool, n, rnd).map(t => {
+    const lv = levelOf(t, sel)
+    const dur = REVERSE_WIN[lv]
+    const start = Math.round(rnd() * (30 - dur) * 2) / 2
+    return {
+    id: t.id,
+    stage: { prompt: 'เพลงนี้ถูกเล่นย้อนหลัง ชื่ออะไร', audio: { src: t.audio, local: ctx.previews.has(t.id) ? '/audio/previews/' + t.id + '.mp3' : undefined, reverse: true, start, dur }, note: 'ระดับ' + LEVEL_TH[lv] + ' · ฟังย้อนหลัง ' + dur + ' วินาที' },
+    input: { type: 'search', options: ctx.options, placeholder: 'พิมพ์ชื่อเพลง' },
+    answers: [t.id], reveal: { answer: songAnswer(t), note: 'ปี ' + t.year + ' · ' + (GENRE_TH[t.genre] ?? t.genre) },
+    hints: [H('ยุค ' + t.era + ' · ศิลปิน: ' + t.artist), { text: 'เล่นช้าลงเล็กน้อยให้จับทำนองง่ายขึ้น', easier: true }],
   }}),
 }
 
@@ -520,7 +540,7 @@ const ALL_GAMES: GameDef[] = [
   borderChain, targetRadar,
   nextStation,
   landmarkStation, metroConnect,
-  musicNormal, distorted,
+  musicNormal, distorted, reverseSong,
   musicWordle,
   deadpan,
   crossTranslate, oddOne,

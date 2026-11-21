@@ -80,13 +80,16 @@ export function RevealStage({ src, mode, seed, progress, boost, onBad }: { src: 
   const p = Math.min(1, Math.max(0, progress))
   // zoom and blur finish early (about 60% of the time) and start gently, so the subject is readable long before the timer ends
   const e = 1 - Math.pow(1 - Math.min(1, p * 1.6), 2)
+  // the box takes the picture's own shape so nothing is cut off; until it loads it stays 4:3
+  const [ratio, setRatio] = useState<number | null>(null)
   return (
-    <div className="reveal-box" aria-label="ภาพปริศนา">
+    <div className="reveal-box" aria-label="ภาพปริศนา" style={ratio ? { aspectRatio: String(ratio), width: 'min(100%, 520px, calc(46dvh * ' + ratio.toFixed(4) + '))' } : undefined}>
       <img
         src={src}
         alt=""
         referrerPolicy="no-referrer"
         onError={onBad}
+        onLoad={e => { const i = e.currentTarget; if (i.naturalWidth && i.naturalHeight) setRatio(i.naturalWidth / i.naturalHeight) }}
         style={mode === 'unblur' ? { filter: 'blur(' + ((1 - e) * 18).toFixed(1) + 'px)', transform: 'scale(1.05)' } : mode === 'zoom' ? { transform: 'scale(' + (1 + (1 - e) * 1.6).toFixed(3) + ')', transformOrigin: '50% 50%' } : undefined}
       />
       {mode === 'jigsaw' && (

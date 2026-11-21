@@ -1,4 +1,4 @@
-export type Option = { value: string; label: string; sub?: string; aliases?: string[]; flag?: string }
+export type Option = { value: string; label: string; sub?: string; aliases?: string[]; flag?: string; group?: string } // group: search input offers a filter by it (music: artist)
 
 export type Hint = {
   text?: string

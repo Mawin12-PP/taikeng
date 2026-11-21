@@ -5,7 +5,7 @@ import type { Option } from '@/lib/types'
 import { norm } from '@/lib/util'
 
 /* ---------- Smart search ---------- */
-function rank(opts: Option[], q: string): Option[] {
+function rank(opts: Option[], q: string, max = 5): Option[] {
   const n = norm(q)
   if (!n) return []
   const scored: { o: Option; s: number }[] = []
@@ -21,21 +21,26 @@ function rank(opts: Option[], q: string): Option[] {
     if (s < 99) scored.push({ o, s })
   }
   scored.sort((a, b) => a.s - b.s || a.o.label.length - b.o.label.length)
-  return scored.slice(0, 5).map(x => x.o)
+  return scored.slice(0, max).map(x => x.o)
 }
+const byLabel = (a: Option, b: Option) => a.label.localeCompare(b.label, 'th')
 
 export function SearchInput({ options, placeholder, onSubmit, disabled }: { options: Option[]; placeholder?: string; onSubmit: (v: string) => void; disabled?: boolean }) {
   const [q, setQ] = useState('')
   const [cur, setCur] = useState(0)
   const ref = useRef<HTMLInputElement>(null)
-  const list = useMemo(() => rank(options, q), [options, q])
-  useEffect(() => setCur(0), [q])
+  const [group, setGroup] = useState('')
+  // Options that carry a group (music: the artist) get a small filter next to the field. Picking one lists that group's items.
+  const groups = useMemo(() => [...new Set(options.map(o => o.group).filter(Boolean) as string[])].sort((a, b) => a.localeCompare(b, 'th')), [options])
+  const pool = useMemo(() => (group ? options.filter(o => o.group === group) : options), [options, group])
+  const list = useMemo(() => (group && !norm(q) ? pool.slice().sort(byLabel) : rank(pool, q, group ? 50 : 5)), [pool, q, group])
+  useEffect(() => setCur(0), [q, group])
   useEffect(() => { ref.current?.focus({ preventScroll: true }) }, [])
   const pick = (o: Option) => { setQ(''); onSubmit(o.value) }
   return (
     <div className="search">
       {list.length > 0 && (
-        <ul className="dd" role="listbox" aria-label="ตัวเลือกคำตอบ">
+        <ul className={'dd' + (group ? ' dd-scroll' : '')} role="listbox" aria-label="ตัวเลือกคำตอบ">
           {list.map((o, i) => (
             <li key={o.value} role="option" aria-selected={i === cur}>
               <button type="button" className={'dd-row' + (i === cur ? ' on' : '')} onMouseEnter={() => setCur(i)} onClick={() => pick(o)} disabled={disabled}>
@@ -66,6 +71,19 @@ export function SearchInput({ options, placeholder, onSubmit, disabled }: { opti
             else if (e.key === 'Enter' && list[cur]) { e.preventDefault(); pick(list[cur]) }
           }}
         />
+        {groups.length > 1 && (
+          <select
+            className={'grp' + (group ? ' on' : '')}
+            value={group}
+            onChange={e => { setGroup(e.target.value); ref.current?.focus({ preventScroll: true }) }}
+            disabled={disabled}
+            aria-label="เลือกศิลปิน"
+            title="เลือกศิลปินเพื่อดูเพลงทั้งหมดของศิลปินนั้น"
+          >
+            <option value="">ศิลปิน</option>
+            {groups.map(g => <option key={g} value={g}>{g}</option>)}
+          </select>
+        )}
       </label>
     </div>
   )
