@@ -2,7 +2,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Icon } from '../Icon'
 import { KIND_TH, loadCards, markSeen, roundCards, type Deck, type LevelPick } from '@/lib/chayen'
-import { sfx } from '@/lib/audio'
+import { sfx, unlockSfx } from '@/lib/audio'
 import { useSettings } from '@/lib/store'
 
 type Phase = 'intro' | 'count' | 'play' | 'done'
@@ -67,6 +67,7 @@ export function ChayenPlay({ deck, time, pick, onExit }: { deck: Deck; time: num
   useEffect(() => { deal() }, [deal])
 
   const begin = async () => {
+    unlockSfx()
     const s = askSensor() // iOS asks for permission here, so it must start straight from the tap
     // fullscreen and keep-awake are extras: some browsers leave these requests pending, so the game never waits on them
     void goBig()
@@ -80,7 +81,10 @@ export function ChayenPlay({ deck, time, pick, onExit }: { deck: Deck; time: num
   // 3-2-1 countdown
   useEffect(() => {
     if (phase !== 'count') return
-    if (count <= 0) { setPhase('play'); shownAt.current = Date.now(); armed.current = false; return }
+    if (count <= 0) {
+      if (settings.sound) sfx('go')
+      setPhase('play'); shownAt.current = Date.now(); armed.current = false; return
+    }
     if (settings.sound) sfx('tick')
     const id = setTimeout(() => setCount(c => c - 1), 800)
     return () => clearTimeout(id)
@@ -98,8 +102,8 @@ export function ChayenPlay({ deck, time, pick, onExit }: { deck: Deck; time: num
       const remMs = Math.max(0, end - Date.now())
       setLeftMs(remMs)
       const r = Math.max(0, Math.ceil(remMs / 1000))
-      if (r !== last) { last = r; setLeft(r); if (r > 0 && r <= 5 && settings.sound) sfx('tick') }
-      if (remMs <= 0) { clearInterval(id); setPhase('done') }
+      if (r !== last) { last = r; setLeft(r); if (r > 0 && r <= 5 && settings.sound) sfx('warn') }
+      if (remMs <= 0) { clearInterval(id); if (settings.sound) sfx('done'); setPhase('done') }
     }, 80)
     return () => clearInterval(id)
   }, [phase, time, settings.sound])
@@ -109,13 +113,13 @@ export function ChayenPlay({ deck, time, pick, onExit }: { deck: Deck; time: num
     lock.current = true
     setMarks(m => [...m, { w: words[i], ok }])
     setFlash(ok ? 'ok' : 'pass')
-    if (settings.sound) sfx(ok ? 'ok' : 'bad')
+    if (settings.sound) sfx(ok ? 'ok' : 'pass')
     if (settings.haptics) navigator.vibrate?.(ok ? 60 : [30, 40, 30])
     setTimeout(() => {
       setFlash(null)
       lock.current = false
       shownAt.current = Date.now()
-      if (i + 1 >= words.length) setPhase('done')
+      if (i + 1 >= words.length) { if (settings.sound) sfx('done'); setPhase('done') }
       else setI(i + 1)
     }, FLASH_MS)
   }, [phase, words, i, settings.sound, settings.haptics])
@@ -140,7 +144,7 @@ export function ChayenPlay({ deck, time, pick, onExit }: { deck: Deck; time: num
   // results are remembered so the next rounds start with new words
   useEffect(() => { if (phase === 'done') markSeen(deck.id, marks.map(m => m.w)) }, [phase]) // eslint-disable-line react-hooks/exhaustive-deps
 
-  const again = useCallback(async () => { await deal(); setCount(3); setPhase('count') }, [deal])
+  const again = useCallback(async () => { unlockSfx(); await deal(); setCount(3); setPhase('count') }, [deal])
   const againRef = useRef(again)
   againRef.current = again
   const exit = useCallback(() => { leaveBig(); onExit() }, [onExit])

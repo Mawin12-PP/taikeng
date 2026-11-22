@@ -108,25 +108,62 @@ export function playMix(srcs: string[], volume = MIX_GAIN, startSec = 0, durSec 
   if (durSec) clipTimer = setTimeout(() => extra.forEach(a => a.pause()), durSec * 1000)
 }
 
-export function sfx(kind: 'ok' | 'bad' | 'tick') {
+export type SfxKind = 'ok' | 'bad' | 'pass' | 'tick' | 'go' | 'warn' | 'done'
+
+export function unlockSfx() {
   try {
     const AC = window.AudioContext || (window as any).webkitAudioContext
     if (!AC) return
     ctx = ctx ?? new AC()
-    if (ctx.state === 'suspended') ctx.resume()
-    const o = ctx.createOscillator()
-    const g = ctx.createGain()
+    if (ctx.state === 'suspended') void ctx.resume()
+  } catch {}
+}
+
+function tone(c: AudioContext, freq: number, start: number, dur: number, gain: number, type: OscillatorType = 'triangle', freqEnd?: number) {
+  const o = c.createOscillator()
+  const g = c.createGain()
+  o.type = type
+  o.frequency.setValueAtTime(freq, start)
+  if (freqEnd != null) o.frequency.exponentialRampToValueAtTime(Math.max(40, freqEnd), start + dur)
+  g.gain.setValueAtTime(0.0001, start)
+  g.gain.linearRampToValueAtTime(Math.max(0.0001, gain), start + 0.012)
+  g.gain.exponentialRampToValueAtTime(0.0001, start + dur)
+  o.connect(g).connect(c.destination)
+  o.start(start)
+  o.stop(start + dur + 0.02)
+}
+
+export function sfx(kind: SfxKind) {
+  try {
+    const AC = window.AudioContext || (window as any).webkitAudioContext
+    if (!AC) return
+    ctx = ctx ?? new AC()
+    if (ctx.state === 'suspended') void ctx.resume()
+    const v = Math.max(0.15, getVolume())
     const t = ctx.currentTime
-    const f = kind === 'ok' ? [660, 880] : kind === 'bad' ? [220, 160] : [520, 520]
-    o.type = 'sine'
-    o.frequency.setValueAtTime(f[0], t)
-    o.frequency.setValueAtTime(f[1], t + 0.09)
-    g.gain.setValueAtTime(0.0001, t)
-    g.gain.exponentialRampToValueAtTime(0.12, t + 0.02)
-    g.gain.exponentialRampToValueAtTime(0.0001, t + (kind === 'tick' ? 0.06 : 0.24))
-    o.connect(g).connect(ctx.destination)
-    o.start(t)
-    o.stop(t + 0.26)
+    if (kind === 'ok') {
+      // Bright rising chime (ding-ding!)
+      tone(ctx, 784, t, 0.14, 0.28 * v, 'triangle')
+      tone(ctx, 1046.5, t + 0.07, 0.24, 0.30 * v, 'triangle')
+      tone(ctx, 1568, t + 0.07, 0.22, 0.14 * v, 'sine')
+    } else if (kind === 'pass' || kind === 'bad') {
+      // Soft descending buzz/boop
+      tone(ctx, 310, t, 0.14, 0.24 * v, 'triangle', 220)
+      tone(ctx, 210, t + 0.10, 0.22, 0.24 * v, 'sawtooth', 145)
+    } else if (kind === 'tick') {
+      tone(ctx, 680, t, 0.08, 0.22 * v, 'triangle')
+    } else if (kind === 'go') {
+      tone(ctx, 880, t, 0.12, 0.24 * v, 'triangle')
+      tone(ctx, 1318.5, t + 0.08, 0.28, 0.30 * v, 'triangle')
+    } else if (kind === 'warn') {
+      tone(ctx, 980, t, 0.09, 0.24 * v, 'square')
+    } else if (kind === 'done') {
+      // Round-over chime (3-note fanfare)
+      tone(ctx, 523.25, t, 0.15, 0.24 * v, 'triangle')
+      tone(ctx, 659.25, t + 0.12, 0.15, 0.24 * v, 'triangle')
+      tone(ctx, 783.99, t + 0.24, 0.38, 0.28 * v, 'triangle')
+      tone(ctx, 1046.5, t + 0.24, 0.38, 0.16 * v, 'sine')
+    }
   } catch {}
 }
 
