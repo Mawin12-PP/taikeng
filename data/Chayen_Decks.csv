@@ -1,0 +1,201 @@
+﻿deck_id,title,group,group_title,kind,target,note
+animals,สัตว์,general,ทั่วไป,word,120,
+bugs-small-animals,แมลงและสัตว์เล็ก,general,ทั่วไป,word,60,"รวม ""ชื่อสัตว์ แมลง และอื่นๆ"""
+dinosaurs,ไดโนเสาร์,general,ทั่วไป,word,40,
+jobs,อาชีพ,general,ทั่วไป,word,100,
+body,ร่างกาย,general,ทั่วไป,word,80,
+things,สิ่งของ,general,ทั่วไป,word,120,
+household,เรื่องบ้านๆ,general,ทั่วไป,word,100,ของใช้และเรื่องในบ้าน
+supermarket,ซูเปอร์มาร์เก็ต,general,ทั่วไป,word,100,
+emotions,อารมณ์,general,ทั่วไป,word,60,
+clothes,แต่งตัว,general,ทั่วไป,word,80,
+toys,ของเล่น,general,ทั่วไป,word,60,
+retro-childhood,ของเก่าในวัยเด็ก,general,ทั่วไป,word,80,ของยุค 80–2000s
+art-toys,Art Toys,general,ทั่วไป,word,40,
+flowers,ดอกไม้,general,ทั่วไป,word,60,
+plants,ต้นไม้และพันธุ์ไม้นิยม,general,ทั่วไป,word,60,"รวม ""พันธุ์ไม้นิยม"""
+backyard,สวนหลังบ้าน,general,ทั่วไป,word,60,
+ghosts,ผีทั่วโลก,general,ทั่วไป,word,60,ผีไทย + ผีต่างชาติ
+halloween,ฮาโลวีน,general,ทั่วไป,word,50,
+christmas,คริสต์มาส,general,ทั่วไป,word,50,
+special-days,วันสำคัญ/วันพิเศษ,general,ทั่วไป,word,50,ไม่รวมวันของพระบรมวงศานุวงศ์
+new-year,ขึ้นปีใหม่,general,ทั่วไป,word,50,
+songkran,สงกรานต์,general,ทั่วไป,word,50,
+school,ไปโรงเรียน,general,ทั่วไป,word,80,
+university,ไปมหาลัย,general,ทั่วไป,word,60,
+work,ไปทำงาน,general,ทั่วไป,word,80,
+trip,ไปท่องเที่ยว,general,ทั่วไป,word,60,
+beach,ไปทะเล,general,ทั่วไป,word,60,
+bathroom,ในห้องน้ำ,general,ทั่วไป,word,50,
+shopping-trip,ไปช็อปปิ้ง,general,ทั่วไป,word,60,ของ/สิ่งที่เจอตอนช็อป (ชื่อห้างอยู่หมวดธุรกิจ)
+thai-nicknames,ชื่อเล่นคนไทย,general,ทั่วไป,word,120,"รวม ""ชื่อคนยอดนิยม"""
+thai-universities,มหาลัยในไทย,general,ทั่วไป,word,60,ชื่อย่อที่คนรู้จัก เช่น จุฬาฯ
+thai-roads,ถนนในประเทศไทย,general,ทั่วไป,word,80,"รวม ""ถนนในกรุงเทพฯ"""
+dialect-north,ภาษาเหนือ,words,คำศัพท์,word,80,การ์ดเป็นคำภาษาถิ่น เพื่อนใบ้ความหมาย
+dialect-south,ภาษาใต้,words,คำศัพท์,word,80,
+dialect-isan,ภาษาอีสาน,words,คำศัพท์,word,80,
+prefix-kra,คำขึ้นต้นด้วย กะ/กระ,words,คำศัพท์,word,60,
+prefix-khong,คำขึ้นต้นด้วย ของ,words,คำศัพท์,word,60,
+prefix-tua,คำขึ้นต้นด้วย ตัว,words,คำศัพท์,word,60,
+prefix-bai,คำขึ้นต้นด้วย ใบ,words,คำศัพท์,word,50,
+prefix-pra,คำขึ้นต้นด้วย ปะ/ประ,words,คำศัพท์,word,60,
+prefix-la,คำขึ้นต้นด้วย ละ,words,คำศัพท์,word,40,
+prefix-luk,คำขึ้นต้นด้วย ลูก,words,คำศัพท์,word,60,
+prefix-ma,คำขึ้นต้นด้วย มะ,words,คำศัพท์,word,60,
+letter-ko,คำขึ้นต้นด้วย ก,words,คำศัพท์,word,60,ใช้คำนามง่ายๆ ที่ใบ้ได้
+letter-kho,คำขึ้นต้นด้วย ข,words,คำศัพท์,word,60,ใช้คำนามง่ายๆ ที่ใบ้ได้
+letter-kho-khwai,คำขึ้นต้นด้วย ค,words,คำศัพท์,word,60,ใช้คำนามง่ายๆ ที่ใบ้ได้
+letter-jo,คำขึ้นต้นด้วย จ,words,คำศัพท์,word,60,ใช้คำนามง่ายๆ ที่ใบ้ได้
+letter-cho,คำขึ้นต้นด้วย ช/ฉ,words,คำศัพท์,word,60,ใช้คำนามง่ายๆ ที่ใบ้ได้
+letter-so,คำขึ้นต้นด้วย ซ,words,คำศัพท์,word,60,ใช้คำนามง่ายๆ ที่ใบ้ได้
+letter-do,คำขึ้นต้นด้วย ด,words,คำศัพท์,word,60,ใช้คำนามง่ายๆ ที่ใบ้ได้
+letter-to,คำขึ้นต้นด้วย ต,words,คำศัพท์,word,60,ใช้คำนามง่ายๆ ที่ใบ้ได้
+letter-tho-thahan,คำขึ้นต้นด้วย ท/ธ,words,คำศัพท์,word,60,ใช้คำนามง่ายๆ ที่ใบ้ได้
+letter-no,คำขึ้นต้นด้วย น,words,คำศัพท์,word,60,ใช้คำนามง่ายๆ ที่ใบ้ได้
+letter-bo,คำขึ้นต้นด้วย บ,words,คำศัพท์,word,60,ใช้คำนามง่ายๆ ที่ใบ้ได้
+letter-po,คำขึ้นต้นด้วย ป,words,คำศัพท์,word,60,ใช้คำนามง่ายๆ ที่ใบ้ได้
+letter-pho,คำขึ้นต้นด้วย ผ,words,คำศัพท์,word,60,ใช้คำนามง่ายๆ ที่ใบ้ได้
+letter-pho-phan,คำขึ้นต้นด้วย พ/ภ,words,คำศัพท์,word,60,ใช้คำนามง่ายๆ ที่ใบ้ได้
+letter-fo,คำขึ้นต้นด้วย ฟ/ฝ,words,คำศัพท์,word,60,ใช้คำนามง่ายๆ ที่ใบ้ได้
+letter-mo,คำขึ้นต้นด้วย ม,words,คำศัพท์,word,60,ใช้คำนามง่ายๆ ที่ใบ้ได้
+letter-yo,คำขึ้นต้นด้วย ย,words,คำศัพท์,word,60,ใช้คำนามง่ายๆ ที่ใบ้ได้
+letter-ro,คำขึ้นต้นด้วย ร,words,คำศัพท์,word,60,ใช้คำนามง่ายๆ ที่ใบ้ได้
+letter-lo,คำขึ้นต้นด้วย ล,words,คำศัพท์,word,60,ใช้คำนามง่ายๆ ที่ใบ้ได้
+letter-wo,คำขึ้นต้นด้วย ว,words,คำศัพท์,word,60,ใช้คำนามง่ายๆ ที่ใบ้ได้
+letter-so-sua,คำขึ้นต้นด้วย ส/ศ,words,คำศัพท์,word,60,ใช้คำนามง่ายๆ ที่ใบ้ได้
+letter-ho,คำขึ้นต้นด้วย ห,words,คำศัพท์,word,60,ใช้คำนามง่ายๆ ที่ใบ้ได้
+letter-o,คำขึ้นต้นด้วย อ,words,คำศัพท์,word,60,ใช้คำนามง่ายๆ ที่ใบ้ได้
+fruits-en,ผลไม้ภาษาอังกฤษ (Fruits),words,คำศัพท์,word,50,การ์ดเป็นภาษาอังกฤษ ย้ายมาจากหมวดอาหาร
+animals-en,สัตว์ภาษาอังกฤษ,words,คำศัพท์,word,80,เพิ่มใหม่ ดึงจาก words.json
+food,อาหารทั่วไป,food,อาหาร / ของกิน,word,120,"รวม ""วันนี้ทำอะไรกินดี!"""
+thai-food,อาหารไทย,food,อาหาร / ของกิน,word,120,
+southern-food,อาหารใต้,food,อาหาร / ของกิน,word,50,
+chinese-food,อาหารจีน,food,อาหาร / ของกิน,word,60,
+japanese-food,อาหารญี่ปุ่น,food,อาหาร / ของกิน,word,60,
+sushi,ซูชิสายพาน,food,อาหาร / ของกิน,word,40,
+world-food,อาหารรอบโลก,food,อาหาร / ของกิน,word,80,
+vegetarian,อาหารเจ,food,อาหาร / ของกิน,word,40,
+snacks,ขนม,food,อาหาร / ของกิน,word,80,
+thai-desserts,ขนมไทย,food,อาหาร / ของกิน,word,80,
+drinks,เครื่องดื่ม,food,อาหาร / ของกิน,word,80,
+snack-brands,ยี่ห้อขนม/เครื่องดื่ม,food,อาหาร / ของกิน,word,100,
+fruits-veg,ผักและผลไม้,food,อาหาร / ของกิน,word,120,ย้ายมาจากหมวดทั่วไป
+ice-cream,รสไอศกรีม,food,อาหาร / ของกิน,word,40,
+trending-food,ของกินสุดฮิต,food,อาหาร / ของกิน,word,60,
+seasonings,เครื่องปรุง,food,อาหาร / ของกิน,word,50,
+mall-restaurants,ร้านอาหารในห้าง,food,อาหาร / ของกิน,word,80,ชื่อร้าน/แบรนด์ร้านอาหาร
+street-food,อาหารริมทาง,food,อาหาร / ของกิน,word,60,"เพิ่มใหม่ (แยกจาก ""ของกินสุดฮิต"")"
+countries,ประเทศ,travel,ท่องเที่ยว / รอบโลก,word,150,ดึงจาก countries.json คัดประเทศที่คนรู้จัก
+capitals,เมืองหลวงรอบโลก,travel,ท่องเที่ยว / รอบโลก,word,100,การ์ดเป็นชื่อเมืองหลวง
+world-cities,เมืองท่องเที่ยวโลก,travel,ท่องเที่ยว / รอบโลก,word,100,
+world-landmarks,สถานที่ท่องเที่ยวโลก,travel,ท่องเที่ยว / รอบโลก,word,100,"รวม ""เที่ยวรอบโลก"""
+asia,เที่ยวเอเชีย,travel,ท่องเที่ยว / รอบโลก,word,80,
+europe,เที่ยวยุโรป,travel,ท่องเที่ยว / รอบโลก,word,80,
+america,เที่ยวอเมริกา,travel,ท่องเที่ยว / รอบโลก,word,60,
+japan,เที่ยวญี่ปุ่น,travel,ท่องเที่ยว / รอบโลก,word,80,
+korea,เที่ยวเกาหลีใต้,travel,ท่องเที่ยว / รอบโลก,word,60,
+china,เที่ยวจีน,travel,ท่องเที่ยว / รอบโลก,word,60,
+thailand,เที่ยวไทย,travel,ท่องเที่ยว / รอบโลก,word,100,
+isan-trip,เที่ยวภาคอีสาน,travel,ท่องเที่ยว / รอบโลก,word,60,
+north-trip,เที่ยวภาคเหนือ,travel,ท่องเที่ยว / รอบโลก,word,60,
+south-trip,เที่ยวภาคใต้,travel,ท่องเที่ยว / รอบโลก,word,60,
+provinces,จังหวัดประเทศไทย,travel,ท่องเที่ยว / รอบโลก,word,77,ดึงจาก provinces.json ครบชุด
+districts-th,อำเภอดังในไทย,travel,ท่องเที่ยว / รอบโลก,word,100,คัดอำเภอที่คนรู้จัก ไม่ใช่ทั้ง 878 อำเภอ
+bangkok-districts,เขตในกรุงเทพ,travel,ท่องเที่ยว / รอบโลก,word,50,ครบ 50 เขต
+bangkok-places,สถานที่ในกรุงเทพ,travel,ท่องเที่ยว / รอบโลก,word,100,"รวม ""กรุงเทพ Native"""
+bts-mrt,สถานีรถไฟฟ้า,travel,ท่องเที่ยว / รอบโลก,word,100,"คัดจาก stations.json ตัดคำว่า ""สถานี"""
+airlines,สายการบิน,travel,ท่องเที่ยว / รอบโลก,word,60,
+flying,ขึ้นเครื่องบิน,travel,ท่องเที่ยว / รอบโลก,word,50,สิ่งที่เจอบนเครื่อง/สนามบิน
+world-history,ประวัติศาสตร์โลก,travel,ท่องเที่ยว / รอบโลก,word,80,"รวม ""สงครามโลกครั้งที่ 2"" (WW2 ใส่ราว 20 คำ)"
+thai-history,ประวัติศาสตร์ไทย,travel,ท่องเที่ยว / รอบโลก,word,80,ไม่รวมเรื่องสถาบันพระมหากษัตริย์ในปัจจุบัน
+movies,หนังดัง,screen,ภาพยนตร์ / ซีรีส์ / รายการทีวี,word,120,ชื่อหนังฮอลลีวูด/ทั่วโลก รวม Percy Jackson
+thai-movies,หนังไทย,screen,ภาพยนตร์ / ซีรีส์ / รายการทีวี,word,80,
+ch3-dramas,ละครช่อง 3,screen,ภาพยนตร์ / ซีรีส์ / รายการทีวี,word,80,
+ch7-dramas,ละครช่อง 7,screen,ภาพยนตร์ / ซีรีส์ / รายการทีวี,word,80,
+k-dramas,ซีรีส์เกาหลี,screen,ภาพยนตร์ / ซีรีส์ / รายการทีวี,word,100,รวม Descendants of the Sun
+thai-series,ซีรีส์ไทย/ซีรีส์วาย,screen,ภาพยนตร์ / ซีรีส์ / รายการทีวี,word,60,เพิ่มใหม่
+thai-tv-classic,รายการทีวีไทยคลาสสิก,screen,ภาพยนตร์ / ซีรีส์ / รายการทีวี,word,60,
+movie-characters,ตัวละครในหนังดัง,screen,ภาพยนตร์ / ซีรีส์ / รายการทีวี,word,80,"เพิ่มใหม่ เช่น ตัวละคร Harry Potter, Percy Jackson"
+marvel,Marvel,cartoon,การ์ตูน / อนิเมะ / มังงะ,word,60,ย้ายมาจากหมวดภาพยนตร์
+dc,DC,cartoon,การ์ตูน / อนิเมะ / มังงะ,word,40,
+disney,การ์ตูนดิสนีย์/พิกซาร์,cartoon,การ์ตูน / อนิเมะ / มังงะ,word,80,"รวม ""เจ้าหญิงดิสนีย์"""
+japanese-cartoons,การ์ตูนญี่ปุ่น,cartoon,การ์ตูน / อนิเมะ / มังงะ,word,80,ชื่อเรื่อง
+anime-characters,ตัวละครอนิเมะ,cartoon,การ์ตูน / อนิเมะ / มังงะ,word,100,
+manga,มังงะฮิต,cartoon,การ์ตูน / อนิเมะ / มังงะ,word,60,
+world-cartoons,การ์ตูนรอบโลก,cartoon,การ์ตูน / อนิเมะ / มังงะ,word,60,
+one-piece,One Piece,cartoon,การ์ตูน / อนิเมะ / มังงะ,word,50,ตัวละคร สถานที่ ผลปีศาจ
+conan,ยอดนักสืบจิ๋วโคนัน,cartoon,การ์ตูน / อนิเมะ / มังงะ,word,40,
+demon-slayer,ดาบพิฆาตอสูร,cartoon,การ์ตูน / อนิเมะ / มังงะ,word,40,
+doraemon,โดราเอมอน,cartoon,การ์ตูน / อนิเมะ / มังงะ,word,30,ตัวละครและสถานที่
+doraemon-gadgets,ของวิเศษโดราเอมอน,cartoon,การ์ตูน / อนิเมะ / มังงะ,word,50,
+ben-10,Ben 10,cartoon,การ์ตูน / อนิเมะ / มังงะ,word,30,ถ้าหาไม่ถึง 30 ให้รวมเข้า world-cartoons
+superheroes,ซูเปอร์ฮีโร่ทั่วไป,cartoon,การ์ตูน / อนิเมะ / มังงะ,word,60,เพิ่มใหม่ ใช้คู่กับเด็คทำท่า
+world-famous,คนดังระดับโลก,people,บุคคล / คนดัง,word,100,"รวม ""บุคคลมีชื่อเสียง"" กับ ""บุคคลสำคัญของโลก"""
+thai-famous,คนดังไทย,people,บุคคล / คนดัง,word,100,ไม่รวมนักการเมืองที่ยังมีบทบาท
+thai-actors,ดาราไทยยอดนิยม,people,บุคคล / คนดัง,word,100,"รวม ""นักร้อง/นักแสดงไทย"""
+thai-teen-actors,นักแสดงวัยรุ่นไทย,people,บุคคล / คนดัง,word,60,
+hollywood,นักแสดง Hollywood,people,บุคคล / คนดัง,word,100,"รวม ""ดาราดังสากล"""
+k-actors,นักแสดงเกาหลี,people,บุคคล / คนดัง,word,80,
+beauty-queens,นางงาม,people,บุคคล / คนดัง,word,40,
+scientists,นักวิทยาศาสตร์,people,บุคคล / คนดัง,word,50,ย้ายมาจากหมวดวิทย์
+thai-youtubers,ยูทูบเบอร์ไทยชื่อดัง,people,บุคคล / คนดัง,word,60,
+us-presidents,ประธานาธิบดีสหรัฐฯ,people,บุคคล / คนดัง,word,47,ครบชุด
+thai-pm,นายกรัฐมนตรีไทย,people,บุคคล / คนดัง,word,31,ครบชุดตามข้อเท็จจริง
+world-leaders,ผู้นำโลกในประวัติศาสตร์,people,บุคคล / คนดัง,word,50,เพิ่มใหม่
+thai-hits-all-time,เพลงไทยฮิตตลอดกาล,music,เพลง,word,120,"รวม ""เพลงฮิตไทยและสากล"" ส่วนไทย"
+thai-hits-now,เพลงไทยฮิตปัจจุบัน,music,เพลง,word,100,
+thai-90s,เพลงไทยยุค 90,music,เพลง,word,100,
+thai-2000s,เพลงไทยยุค 2000,music,เพลง,word,100,
+thai-2010s,เพลงไทยยุค 2010,music,เพลง,word,100,
+luk-thung,เพลงลูกทุ่งฮิตตลอดกาล,music,เพลง,word,100,
+kamikaze,Kamikaze,music,เพลง,word,60,
+rsiam,อาร์สยาม,music,เพลง,word,60,
+western-hits,เพลงสากลฮิตตลอดกาล,music,เพลง,word,120,
+disney-songs,เพลงการ์ตูนดิสนีย์,music,เพลง,word,50,
+thai-artists,ศิลปินไทยสุดฮิต,music,เพลง,word,120,"รวม ""ศิลปินสุดฮิต"""
+western-artists,ศิลปินสากลสุดฮิต,music,เพลง,word,100,
+kpop-artists,ศิลปิน K-Pop,music,เพลง,word,80,ย้ายมาจากหมวดบุคคล
+sports,กีฬา,sports,กีฬา,word,80,
+football-clubs,สโมสรฟุตบอล,sports,กีฬา,word,80,
+footballers,นักบอล,sports,กีฬา,word,100,
+football-legends,นักฟุตบอลในตำนาน,sports,กีฬา,word,60,
+epl-players,นักเตะแมนยูและลิเวอร์พูล,sports,กีฬา,word,60,"รวม ""เด็กผี"" กับ ""เด็กหงษ์"""
+thai-football,บอลไทย,sports,กีฬา,word,60,
+boxers,นักมวย,sports,กีฬา,word,50,
+f1,F1,sports,กีฬา,word,50,นักแข่ง ทีม สนาม
+badminton,แบดมินตัน,sports,กีฬา,word,40,
+thai-volleyball,วอลเลย์บอลหญิงทีมชาติไทย,sports,กีฬา,word,30,
+wrestlers,นักมวยปล้ำ,sports,กีฬา,word,40,
+act-anything,ทำท่า,act,แสดงท่าทาง / เลียนแบบ,act,100,
+act-household,ทำท่าของใช้ในบ้าน,act,แสดงท่าทาง / เลียนแบบ,act,60,
+act-fruits,ทำท่าผลไม้,act,แสดงท่าทาง / เลียนแบบ,act,40,
+act-animals,ทำท่าสัตว์,act,แสดงท่าทาง / เลียนแบบ,act,60,
+act-superheroes,ทำท่าซูเปอร์ฮีโร่,act,แสดงท่าทาง / เลียนแบบ,act,40,
+act-kitchen,ทำท่าอยู่ในครัว,act,แสดงท่าทาง / เลียนแบบ,act,50,
+act-exercise,ทำท่าออกกำลังกาย,act,แสดงท่าทาง / เลียนแบบ,act,50,
+act-disaster,แผ่นดินไหว! สถานการณ์ฉุกเฉิน,act,แสดงท่าทาง / เลียนแบบ,act,40,
+sounds,เลียนเสียง,act,แสดงท่าทาง / เลียนแบบ,sound,60,
+world-brands,แบรนด์ดังรอบโลก,business,ธุรกิจ / แบรนด์,word,120,"รวม ""แบรนด์ดัง"" ดึงจาก logos.json ได้"
+thai-brands,แบรนด์ฮิต ร้านดังในไทย,business,ธุรกิจ / แบรนด์,word,100,
+fashion-brands,แบรนด์เสื้อผ้า,business,ธุรกิจ / แบรนด์,word,80,
+luxury,แบรนด์หรู,business,ธุรกิจ / แบรนด์,word,60,
+beauty-brands,แบรนด์บิวตี้/เครื่องสำอาง,business,ธุรกิจ / แบรนด์,word,80,"รวม ""ยี่ห้อเครื่องสำอาง"""
+malls,ห้างและแหล่งช็อปปิ้ง,business,ธุรกิจ / แบรนด์,word,80,"รวม ""แหล่งช็อปทั่วไทย"" / ""ห้างในกรุงเทพ"" / ""หาที่ช็อปปิ้ง"""
+centralworld,ร้านใน centralwOrld,business,ธุรกิจ / แบรนด์,word,60,
+slogans,สโลแกนสินค้าดัง,business,ธุรกิจ / แบรนด์,word,50,การ์ดเป็นสโลแกน เพื่อนใบ้ชื่อสินค้า
+car-brands,ยี่ห้อรถยนต์,business,ธุรกิจ / แบรนด์,word,60,"รวม ""ยี่ห้อรถปัจจุบัน"""
+car-models,รุ่นรถยอดฮิต,business,ธุรกิจ / แบรนด์,word,80,
+supercars,Supercar / รถสปอร์ต,business,ธุรกิจ / แบรนด์,word,40,
+motorbikes,มอเตอร์ไซค์รุ่นยอดนิยม,business,ธุรกิจ / แบรนด์,word,50,
+phone-brands,ยี่ห้อมือถือ,business,ธุรกิจ / แบรนด์,word,40,
+tech-companies,บริษัทไอที,business,ธุรกิจ / แบรนด์,word,60,"รวม ""Google"""
+world-companies,บริษัทรอบโลก,business,ธุรกิจ / แบรนด์,word,80,
+thai-companies,บริษัทไทย,business,ธุรกิจ / แบรนด์,word,80,"รวม ""SET100"" กับ ""หุ้นฮิต"" ใช้ชื่อบริษัท ไม่ใช่ตัวย่อหุ้น"
+elements,ธาตุเคมี,science,วิทยาศาสตร์ / เทคโนโลยี,word,60,"รวม ""ตารางธาตุ"" ใช้ธาตุที่คนรู้จัก"
+school-science,วิทยาศาสตร์มัธยม,science,วิทยาศาสตร์ / เทคโนโลยี,word,80,
+math,คณิตศาสตร์,science,วิทยาศาสตร์ / เทคโนโลยี,word,60,
+medicines,ชื่อยาสามัญ,science,วิทยาศาสตร์ / เทคโนโลยี,word,50,ยาทั่วไป เช่น พาราเซตามอล ไม่ใช่ยาควบคุม
+space,โลกและดาราศาสตร์,science,วิทยาศาสตร์ / เทคโนโลยี,word,80,
+apps-web,แอปและเว็บดัง,science,วิทยาศาสตร์ / เทคโนโลยี,word,80,"รวม ""แอพฮิต"" / ""แอพเด่น แอพดัง"" / ""เว็บฮิต"""
+computer,คอมพิวเตอร์และศัพท์ไอที,science,วิทยาศาสตร์ / เทคโนโลยี,word,60,"รวม ""ประกอบคอม"" กับ ""มนุษย์ไอที"""
+inventions,สิ่งประดิษฐ์,science,วิทยาศาสตร์ / เทคโนโลยี,word,50,เพิ่มใหม่
