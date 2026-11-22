@@ -45,6 +45,7 @@ h1, h2, h3 { font-weight: 600; letter-spacing: 0; }
 .tabs-bottom a { color: var(--muted); }
 .tabs-bottom a[aria-current="page"] svg { background: var(--blue); color: #fff; box-shadow: 0 3px 0 var(--blue-edge); }
 main.page { position: relative; z-index: 1; }
+main.page:has(.overlay), main.page:has(.cy-play) { z-index: 90; }
 
 /* ---------- cards ---------- */
 .card { border: 2px solid var(--line); border-radius: 22px; box-shadow: 0 8px 0 var(--edge); }
