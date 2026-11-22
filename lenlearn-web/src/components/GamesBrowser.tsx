@@ -1,9 +1,9 @@
 'use client'
-import { useState, type CSSProperties } from 'react'
+import { useState } from 'react'
 import Link from 'next/link'
 import { Icon } from './Icon'
 import { SetupSheet } from './SetupSheet'
-import { CHEER, Drips, Sparkle, tileStyle } from './Deco'
+import { Drips, Sparkle, tileStyle } from './Deco'
 import { CATS, GAMES, OPEN_CATS, gameById } from '@/lib/games'
 import type { Category, GameDef } from '@/lib/types'
 import { useBest, useRecents, useStats } from '@/lib/store'
@@ -22,20 +22,6 @@ export function GameCard({ g, onOpen, best }: { g: GameDef; onOpen: (g: GameDef)
         <p>{soon ? g.soonReason : g.tagline}</p>
       </div>
     </button>
-  )
-}
-
-/** Fills the rest of a category's last row with a tile in that category's colors. */
-function Filler({ k }: { k: Category }) {
-  const c = CATS[k]
-  const vars = { '--c': c.color, '--t': c.tint, '--d': c.color + '33', '--s': c.shade } as CSSProperties
-  return (
-    <div className="ll-filler" aria-hidden style={vars}>
-      <span className="ic-tile" style={tileStyle(c)}><Icon name={c.icon} size={40} /></span>
-      <span className="txt">{CHEER[k]}</span>
-      <Sparkle size={24} color={c.color} style={{ right: 18, top: 14 }} />
-      <Sparkle size={16} color={c.color} delay={1} style={{ left: 22, bottom: 16 }} />
-    </div>
   )
 }
 
@@ -129,7 +115,6 @@ export function GamesBrowser({ category }: { category?: Category }) {
             )}
             <div className="grid-games">
               {games.map(g => <GameCard key={g.id} g={g} onOpen={setOpen} best={best[g.id]} />)}
-              <Filler k={k} />
             </div>
           </section>
         )
