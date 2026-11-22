@@ -50,6 +50,7 @@ export function ChayenPlay({ deck, time, pick, onExit }: { deck: Deck; time: num
   const [flash, setFlash] = useState<'ok' | 'pass' | null>(null)
   const [count, setCount] = useState(3)
   const [left, setLeft] = useState(time)
+  const [leftMs, setLeftMs] = useState(time * 1000)
   const lock = useRef(false) // set during the flash between cards
   const armed = useRef(true)
   const shownAt = useRef(0)
@@ -61,7 +62,7 @@ export function ChayenPlay({ deck, time, pick, onExit }: { deck: Deck; time: num
   const deal = useCallback(async () => {
     const all = await loadCards()
     setWords(roundCards(all, deck.id, pick))
-    setI(0); setMarks([]); setLeft(time)
+    setI(0); setMarks([]); setLeft(time); setLeftMs(time * 1000)
   }, [deck.id, pick, time])
   useEffect(() => { deal() }, [deal])
 
@@ -88,13 +89,18 @@ export function ChayenPlay({ deck, time, pick, onExit }: { deck: Deck; time: num
   // round timer
   useEffect(() => {
     if (phase !== 'play') return
-    const end = Date.now() + time * 1000
+    const totalMs = time * 1000
+    const end = Date.now() + totalMs
     let last = time
+    setLeft(time)
+    setLeftMs(totalMs)
     const id = setInterval(() => {
-      const r = Math.max(0, Math.ceil((end - Date.now()) / 1000))
+      const remMs = Math.max(0, end - Date.now())
+      setLeftMs(remMs)
+      const r = Math.max(0, Math.ceil(remMs / 1000))
       if (r !== last) { last = r; setLeft(r); if (r > 0 && r <= 5 && settings.sound) sfx('tick') }
-      if (r <= 0) { clearInterval(id); setPhase('done') }
-    }, 200)
+      if (remMs <= 0) { clearInterval(id); setPhase('done') }
+    }, 80)
     return () => clearInterval(id)
   }, [phase, time, settings.sound])
 
@@ -152,6 +158,8 @@ export function ChayenPlay({ deck, time, pick, onExit }: { deck: Deck; time: num
       } else if (phase === 'done') {
         if (e.key === 'Enter') { e.preventDefault(); againRef.current() }
         else if (e.key === 'Escape') { e.preventDefault(); exit() }
+      } else if (phase === 'count') {
+        if (e.key === 'Escape') { e.preventDefault(); exit() }
       } else if (phase === 'intro') {
         if (e.key === 'Enter') { e.preventDefault(); beginRef.current() }
         else if (e.key === 'Escape') { e.preventDefault(); exit() }
@@ -183,13 +191,29 @@ export function ChayenPlay({ deck, time, pick, onExit }: { deck: Deck; time: num
         </div>
       )}
 
-      {phase === 'count' && <div className="cy-center"><p className="cy-count" aria-live="assertive">{count || 'เริ่ม!'}</p></div>}
+      {phase === 'count' && (
+        <>
+          <div className="cy-head">
+            <div className="cy-top">
+              <button type="button" className="cy-exit" onClick={exit} aria-label="ออกจากเกม"><Icon name="x" size={18} />ออก</button>
+              <span />
+            </div>
+          </div>
+          <div className="cy-center"><p className="cy-count" aria-live="assertive">{count || 'เริ่ม!'}</p></div>
+        </>
+      )}
 
       {phase === 'play' && (
         <>
-          <div className="cy-top">
-            <span className="cy-score">{okCount}</span>
-            <span className={'cy-time' + (left <= 5 ? ' low' : '')}>{left}</span>
+          <div className="cy-head">
+            <div className="cy-top">
+              <button type="button" className="cy-exit" onClick={exit} aria-label="ออกจากเกม" title="ออกจากเกม"><Icon name="x" size={18} />ออก</button>
+              <span className="cy-score">ถูก {okCount}</span>
+              <span className={'cy-time' + (left <= 5 ? ' low' : '')} aria-label={'เหลือเวลา ' + left + ' วินาที'}>{left}s</span>
+            </div>
+            <div className="cy-bar" role="progressbar" aria-valuemin={0} aria-valuemax={time} aria-valuenow={left} aria-label="เวลานับถอยหลัง">
+              <i className={left <= 5 ? 'low' : left <= 15 ? 'warn' : ''} style={{ width: Math.max(0, Math.min(100, (leftMs / (time * 1000)) * 100)) + '%' }} />
+            </div>
           </div>
           <div className="cy-center">
             <p className={'cy-word ' + size} aria-live="polite">{flash === 'ok' ? 'ถูก!' : flash === 'pass' ? 'ข้าม' : word}</p>

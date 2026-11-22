@@ -193,10 +193,17 @@ main.page { position: relative; z-index: 1; }
 .cy-steps { color: var(--ink); }
 .cy-play .btn-sec { background: var(--surface); color: var(--ink); border-color: var(--surface); }
 .cy-play .btn-sec:hover:not(:disabled) { background: #FFF1C9; }
-.cy-top { font-family: var(--f-body); font-weight: 600; }
+.cy-head { display: grid; gap: 10px; }
+.cy-top { font-family: var(--f-body); font-weight: 600; gap: 10px; }
+.cy-exit { display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 99px; border: 2px solid var(--ink); background: var(--surface); color: var(--ink); font-family: var(--f-body); font-size: 15px; font-weight: 600; box-shadow: 0 3px 0 rgba(42, 37, 28, .25); cursor: pointer; transition: transform .1s; }
+.cy-exit:active { transform: translateY(2px); }
 .cy-score { background: var(--ink); color: var(--bg); }
-.cy-time { background: var(--surface); border-radius: 99px; padding: 2px 16px; }
+.cy-time { background: var(--surface); border-radius: 99px; padding: 2px 16px; min-width: 72px; text-align: center; }
 .cy-time.low { color: var(--bad); }
+.cy-bar { height: 14px; border-radius: 99px; background: rgba(42, 37, 28, .18); box-shadow: inset 0 2px 0 rgba(42, 37, 28, .18); overflow: hidden; }
+.cy-bar i { display: block; height: 100%; border-radius: 99px; background: var(--accent); box-shadow: inset 0 -3px 0 var(--accent-edge), inset 0 2px 0 rgba(255, 255, 255, .35); transition: width 80ms linear, background-color .2s; }
+.cy-bar i.warn { background: var(--tomato); box-shadow: inset 0 -3px 0 var(--tomato-edge), inset 0 2px 0 rgba(255, 255, 255, .35); }
+.cy-bar i.low { background: var(--bad); box-shadow: inset 0 -3px 0 #8E1B1B, inset 0 2px 0 rgba(255, 255, 255, .35); }
 .cy-word { background: var(--surface); color: var(--ink); padding: .15em .5em; border-radius: 28px; box-shadow: 0 8px 0 rgba(42, 37, 28, .25); }
 .cy-btns button { border-radius: 20px; transition: transform .1s; }
 .cy-btns button:active { transform: translateY(4px); }
