@@ -2,6 +2,7 @@
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { Icon } from '@/components/Icon'
+import { Drips, Sparkle, tileStyle } from '@/components/Deco'
 import { CATS, gameById } from '@/lib/games'
 import { useBest, useRecents, useStats, useWallet, readSetup, streakOf } from '@/lib/store'
 import { configToQuery } from '@/components/SetupSheet'
@@ -42,6 +43,9 @@ export default function Home() {
   return (
     <div className="home-one">
       <section className="card home-wallet" aria-label="กระเป๋าของฉัน">
+        <Drips color="#1F4ED8" shade="#12339A" />
+        <Sparkle size={24} style={{ right: 150, top: 14 }} />
+        <Sparkle size={16} color="#F5B700" delay={1} style={{ left: '46%', top: 22 }} />
         <div>
           <span className="eyebrow">กระเป๋าของฉัน</span>
           <span className="big-num"><Icon name="coins" size={22} />{wallet.balance}</span>
@@ -79,7 +83,7 @@ export default function Home() {
               const c = CATS[g.category]
               return (
                 <button key={r.game} className="recent-row" onClick={() => resume(r.game)}>
-                  <span className="ic-tile" style={{ background: c.tint, color: c.color }}><Icon name={g.icon} size={20} /></span>
+                  <span className="ic-tile" style={tileStyle(c)}><Icon name={g.icon} size={20} /></span>
                   <span className="rr-t"><b>{g.title}</b><small className="muted">{ago(r.at)}{r.score != null ? ' · ล่าสุด ' + r.score + (r.max ? '/' + r.max : '') : ''}</small></span>
                   <span className="rr-go"><Icon name="play" size={16} />เล่นอีก</span>
                 </button>

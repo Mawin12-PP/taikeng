@@ -1,6 +1,7 @@
 'use client'
 import { useState } from 'react'
 import { Icon } from '@/components/Icon'
+import { Drips, Sparkle } from '@/components/Deco'
 import { useSettings, useWallet } from '@/lib/store'
 
 function Switch({ on, set, label }: { on: boolean; set: (v: boolean) => void; label: string }) {
@@ -19,6 +20,8 @@ export default function MePage() {
     <div className="stack" style={{ maxWidth: 640, margin: '0 auto', gap: 16 }}>
       <div><h1 className="h2">ฉัน</h1><p className="muted">กระเป๋า Token เก็บบนเซิร์ฟเวอร์และแก้จากเบราว์เซอร์ไม่ได้ ส่วนการตั้งค่าเก็บในเครื่องนี้</p></div>
       <div className="card side-card">
+        <Drips color="#F5B700" shade="#C79500" />
+        <Sparkle size={24} style={{ right: 28, top: 18 }} />
         <span className="eyebrow">กระเป๋าของฉัน</span>
         <span className="big-num"><Icon name="coins" size={22} />{w.balance}</span>
         <p className="muted small">ได้รับทั้งหมด {w.total} Token · 10 คะแนน = 1 Token</p>

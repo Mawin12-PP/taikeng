@@ -3,6 +3,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { Icon } from '../Icon'
+import { Drips } from '../Deco'
 import { ChoiceGrid, HangmanPad, LettersInput, OrderInput, SearchInput, SlotTyping } from './inputs'
 import { ChainBoard, MetroBoard, PinBoard, RevealStage, Search2Input, VideoStage, WordleGrid } from './boards'
 import { gameById } from '@/lib/games'
@@ -540,6 +541,7 @@ export function GameRunner({ config }: { config: MatchConfig }) {
         </div>
         {!duel ? (
           <div className="res-card">
+            <Drips color="#1F4ED8" shade="#12339A" />
             <span className="muted">คะแนนรวม</span>
             <span className="res-score"><span className="res-big">{scores[0]}</span><span className="muted mono">/ {max}</span></span>
             <span className={'token-pill' + (reward.error ? ' err' : '')}><Icon name={reward.error ? 'alert' : 'coins'} size={16} />{reward.pending ? 'กำลังนับ Token' : reward.error ? TOKEN_ERR[reward.error] ?? 'ไม่ได้รับ Token' : '+' + (reward.tokens + reward.bonus) + ' Token' + (reward.bonus ? ' (รวมโบนัสชาเลนจ์ ' + reward.bonus + ')' : '') + (reward.capped ? ' · ถึงเพดานรายวันแล้ว' : '')}</span>
@@ -635,6 +637,7 @@ export function GameRunner({ config }: { config: MatchConfig }) {
         {phase === 'question' && fbs.map((m, i) => <p key={i} className={'fb' + (i < fbs.length - 1 ? ' old' : '')}><Icon name="alert" size={14} />{m}</p>)}
         {phase === 'reveal' && lastRes && (
           <div className={'reveal ' + (lastRes.correct ? 'ok' : 'no')} role="status">
+            {lastRes.correct ? <Drips color="#2E8540" shade="#1E6230" /> : <Drips color="#F25C2A" shade="#C2401A" />}
             <div className="reveal-h"><Icon name={lastRes.correct ? 'check' : 'x'} size={18} />{lastRes.correct ? 'ถูกต้อง +' + lastRes.points : lastRes.points > 0 ? 'ได้บางส่วน +' + lastRes.points : lastRes.reason === 'time' ? 'หมดเวลา' : lastRes.reason === 'skip' ? 'ข้ามข้อนี้' : 'ยังไม่ถูก'}</div>
             <p className="reveal-a">{q.reveal.answer}</p>
             {q.reveal.image && q.reveal.image !== q.stage.image && <img className="reveal-logo" src={q.reveal.image} alt="" referrerPolicy="no-referrer" onError={e => { e.currentTarget.style.display = 'none' }} />}

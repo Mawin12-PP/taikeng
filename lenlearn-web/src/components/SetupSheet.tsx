@@ -3,6 +3,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { Icon } from './Icon'
 import { CATS } from '@/lib/games'
+import { tileStyle } from './Deco'
 import type { FilterDef, GameDef, MatchConfig } from '@/lib/types'
 import { norm } from '@/lib/util'
 import { readSetup, saveSetup } from '@/lib/store'
@@ -143,7 +144,7 @@ export function SetupSheet({ game, onClose }: { game: GameDef; onClose: () => vo
       <div className="sheet">
         <span className="grab" />
         <div className="sheet-h">
-          <span className="ic-tile" style={{ background: cat.tint, color: cat.color }}><Icon name={game.icon} size={22} /></span>
+          <span className="ic-tile" style={tileStyle(cat)}><Icon name={game.icon} size={22} /></span>
           <div className="grow"><h2 className="h3">{game.title}</h2><p className="muted small">{game.tagline}</p></div>
           <button className="icon-btn" onClick={onClose} aria-label="ปิด (Esc)" title="ปิด · Esc"><Icon name="x" /></button>
         </div>

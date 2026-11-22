@@ -2,11 +2,13 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { Icon } from './Icon'
+import { DecoBackground } from './Deco'
 import { useWallet } from '@/lib/store'
 
 const TABS = [
   { href: '/', label: 'หน้าแรก', icon: 'home' },
   { href: '/games', label: 'เกม', icon: 'game' },
+  { href: '/chayen', label: 'ทายคำ', icon: 'phone' },
   { href: '/me', label: 'ฉัน', icon: 'user' },
 ]
 
@@ -28,6 +30,7 @@ export function Chrome({ children }: { children: React.ReactNode }) {
   return (
     <>
       <a className="skip-link" href="#main">ข้ามไปเนื้อหา</a>
+      <DecoBackground />
       <header className="topnav">
         <div className="wrap topnav-in">
           <Logo />

@@ -25,6 +25,15 @@ const csvPath = customCsv
 const MV_INCLUDE = /official\s*m\/?v|official\s*music\s*video|m\/v|\bmv\b|【mv】/i // SM titles say just 'Title' MV
 const MV_EXCLUDE = /\b(lyric|lyrics|cover|reaction|live|teaser|audio|karaoke)\b|dance\s*practice/i
 
+// Official channels often title a real MV "Official Video", "Music Video" or just the song name. Those pass only when the
+// channel looks official, the title names the song, and nothing says it is a lyric / audio / visualizer / live upload.
+const MV_NOT_VIDEO = /\b(lyric|lyrics|audio|visuali[sz]er|live|session|concert|teaser|trailer|shorts?|karaoke|cover|reaction|remix|instrumental|sped\s*up|slowed|topic|playlist|full\s*album)\b|dance\s*practice|เนื้อเพลง|คาราโอเกะ/i
+
+// Dance: a stage from a TV music show is one song with the real choreography, useful for B-sides without a practice video
+const STAGE_RE = /\bstage\b|comeback|music\s*bank|inkigayo|m\s*countdown|music\s*core|the\s*show|show\s*champion|special\s*stage|뮤직뱅크|인기가요|엠카운트다운|음악중심/i
+const MUSIC_SHOW_CHANNELS = ['kbs kpop', 'kbs world tv', 'mnet k pop', 'mnet kpop', 'm2', 'mbckpop', 'sbs kpop', 'the k pop', 'theshow', 'show champion', 'studio choom']
+const isMusicShowChannel = ch => { const c = normText(ch); return MUSIC_SHOW_CHANNELS.some(x => c === x || c.startsWith(x + ' ') || c.includes(x)) }
+
 const DANCE_INCLUDE = /dance\s*practice|choreography\s*video|dance\s*video|안무\s*영상|performance\s*video|dance\s*cover|cover\s*dance|kpop\s*in\s*public|mirrored|mirror|dance|안무|choreography|performance/i
 const DANCE_EXCLUDE = /\b(random|medley|mashup|compilation|megamix|mix|songs|vs\.?|tutorial|slow|breakdown|explanation|reaction|kids|lyrics)\b/i
 
@@ -95,6 +104,8 @@ function readCsv(file) {
   const idIdx = header.findIndex(h => h === 'song_id' || h === 'id' || h === 'track_id')
   const ytIdx = header.findIndex(h => h === 'yt' || h === 'youtube_id' || h === 'video_id' || h === 'url')
   const typeIdx = header.findIndex(h => h === 'type' || h === 'mode' || h === 'kind')
+  // optional: a person checked this clip by eye (e.g. the title is in Korean); the keyword and title checks are skipped
+  const okIdx = header.findIndex(h => h === 'ok' || h === 'approved')
   if (idIdx < 0 || ytIdx < 0) {
     throw new Error(`CSV header must include "song_id" and "yt" (found: ${header.join(', ')})`)
   }
@@ -105,7 +116,8 @@ function readCsv(file) {
     const ytRaw = cols[ytIdx] || ''
     const rowType = typeIdx >= 0 ? (cols[typeIdx] || '').toLowerCase() : ''
     if (!songId && !ytRaw) continue
-    rows.push({ line: i + 1, songId, ytRaw, yt: extractYtId(ytRaw), rowType })
+    const ok = okIdx >= 0 ? (cols[okIdx] || '').trim() : ''
+    rows.push({ line: i + 1, songId, ytRaw, yt: extractYtId(ytRaw), rowType, ok })
   }
   return rows
 }
@@ -150,6 +162,11 @@ function stripSongTitle(ytTitle, songTitle) {
   if (!cleanTitle) return ytTitle
   const esc = cleanTitle.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
   return ytTitle.replace(new RegExp(esc, 'ig'), ' ')
+}
+
+function titleNamesSong(ytTitle, songTitle) {
+  const t = normText(ytTitle)
+  return String(songTitle).split(/[()[\]/]/).map(normText).filter(x => x.length >= 2).some(x => t.includes(x))
 }
 
 function isChannelLikelyOfficial(channel, artist) {
@@ -223,6 +240,7 @@ const accepted = []
 const seenSong = new Set()
 const failed = []
 const uncertain = []
+const relaxed = []
 
 for (const row of rows) {
   const song = byId.get(row.songId)
@@ -246,11 +264,16 @@ for (const row of rows) {
   const titleWithoutSong = stripSongTitle(oe.title, song.title)
   const incRe = isDance ? DANCE_INCLUDE : MV_INCLUDE
   const excRe = isDance ? DANCE_EXCLUDE : MV_EXCLUDE
-  if (!incRe.test(oe.title)) {
+  let via = row.ok ? 'manual: ' + row.ok : 'keyword'
+  if (!row.ok && !incRe.test(oe.title)) {
+    if (!isDance && isChannelLikelyOfficial(oe.channel, song.artist) && !MV_NOT_VIDEO.test(titleWithoutSong) && titleNamesSong(oe.title, song.title)) via = 'official channel, no MV keyword'
+  }
+  if (isDance && via === 'keyword' && !incRe.test(oe.title) && STAGE_RE.test(oe.title) && isMusicShowChannel(oe.channel)) via = 'music show stage'
+  if (via === 'keyword' && !incRe.test(oe.title)) {
     failed.push(`line ${row.line} | ${row.songId} (${song.artist} - ${song.title}) | ${row.yt} | "${oe.title}" [${oe.channel}] -> missing ${isDance ? 'Dance Practice / Choreography / Performance' : 'Official MV / M/V'} keyword`)
     continue
   }
-  if (excRe.test(titleWithoutSong)) {
+  if (!row.ok && excRe.test(titleWithoutSong)) {
     const m = titleWithoutSong.match(excRe)
     failed.push(`line ${row.line} | ${row.songId} (${song.artist} - ${song.title}) | ${row.yt} | "${oe.title}" [${oe.channel}] -> excluded keyword "${m?.[0]}"`)
     continue
@@ -259,7 +282,7 @@ for (const row of rows) {
   if (isDance) {
     const normClip = normText(oe.title)
     const normSong = normText(song.title)
-    if (normSong && !normClip.includes(normSong)) {
+    if (!row.ok && normSong && !normClip.includes(normSong)) {
       failed.push(`line ${row.line} | ${row.songId} (${song.artist} - ${song.title}) | ${row.yt} | "${oe.title}" [${oe.channel}] -> clip title does not contain song title`)
       continue
     }
@@ -270,6 +293,7 @@ for (const row of rows) {
     }
   }
   seenSong.add(song.id)
+  if (via !== 'keyword') relaxed.push(`${song.id} (${song.artist} - ${song.title}) | ${row.yt} | "${oe.title}" | channel="${oe.channel}" -> ${via}`)
   if (!isChannelLikelyOfficial(oe.channel, song.artist)) {
     uncertain.push(`${song.id} (${song.artist} - ${song.title}) | ${row.yt} | "${oe.title}" | channel="${oe.channel}" -> ${isDance ? 'non-official channel' : 'channel name does not match artist/known label'}`)
   }
@@ -291,7 +315,7 @@ fs.writeFileSync(outPath, JSON.stringify(accepted, null, 2))
 const report = [
   `# ${isDance ? 'K-Pop Dance' : 'MV'} Report (${new Date().toISOString()})`,
   `CSV: ${csvPath} (${rows.length} rows)`,
-  `Accepted: ${accepted.length} | Failed checks: ${failed.length} | Uncertain channel: ${uncertain.length} | Missing from pool: ${missing.length}/${targetPool.length}`,
+  `Accepted: ${accepted.length} | Failed checks: ${failed.length} | Uncertain channel: ${uncertain.length} | No usual keyword: ${relaxed.length} | Missing from pool: ${missing.length}/${targetPool.length}`,
   '',
   `## 1. Failed checks (${failed.length})`,
   ...(failed.length ? failed : ['(none)']),
@@ -299,10 +323,13 @@ const report = [
   `## 2. Uncertain channel match — please verify by eye (${uncertain.length})`,
   ...(uncertain.length ? uncertain : ['(none)']),
   '',
+  `## 2b. Accepted without the usual keyword — please verify by eye (${relaxed.length})`,
+  ...(relaxed.length ? relaxed : ['(none)']),
+  '',
   `## 3. Songs without a valid clip yet (${missing.length})`,
   ...missing.map(t => `${t.id} | ${t.artist} - ${t.title} [${t.genre}, ${t.fame}]`),
 ].join('\n')
 
 fs.writeFileSync(reportPath, report)
-console.log(`[${isDance ? 'dance' : 'mv'}] accepted=${accepted.length}, failed=${failed.length}, uncertain=${uncertain.length}, missing=${missing.length}`)
+console.log(`[${isDance ? 'dance' : 'mv'}] accepted=${accepted.length}, failed=${failed.length}, uncertain=${uncertain.length}, no-keyword=${relaxed.length}, missing=${missing.length}`)
 console.log(`wrote ${outPath} and ${reportPath}`)

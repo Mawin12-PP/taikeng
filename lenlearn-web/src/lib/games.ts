@@ -3,14 +3,14 @@ import { clipFor, levelOf, openMusic, linesFor, musicFilters, borderChain, deadp
 import type { Category, FilterDef, GameDef, Hint, Option, Question } from './types'
 import { bearingDeg, dirName, haversineKm, hexToHsl, hslToHex, norm, pick, shuffle } from './util'
 
-export const CATS: Record<Category, { title: string; blurb: string; icon: string; color: string; tint: string }> = {
-  geo: { title: 'ภูมิศาสตร์', blurb: 'ธง จังหวัด แลนด์มาร์กทั่วโลก', icon: 'map', color: '#0F9D8F', tint: '#E0F3F1' },
-  transit: { title: 'รถไฟฟ้า', blurb: 'สถานีและสายรถไฟฟ้า กทม.', icon: 'train', color: '#2F5FD0', tint: '#E4EAF8' },
-  music: { title: 'ทายเพลง', blurb: 'ฟังเพลง ทายชื่อ ทายยุค', icon: 'music', color: '#E2573F', tint: '#FBE7E3' },
-  logo: { title: 'โลโก้แบรนด์', blurb: 'โลโก้ สี และสัญลักษณ์แบรนด์', icon: 'tag', color: '#D98B12', tint: '#FAEED9' },
-  word: { title: 'Word Games', blurb: 'เกมคำศัพท์อังกฤษ', icon: 'spell', color: '#3B9548', tint: '#E3F1E5' },
-  skill: { title: 'Skills & Grammar', blurb: 'ฟัง อ่าน แกรมม่า อังกฤษ', icon: 'book', color: '#1E7FBF', tint: '#E0EDF7' },
-  other: { title: 'อื่นๆ', blurb: 'เปิดภาพทายคำ และถอดเสียงคำต่างชาติ', icon: 'shapes', color: '#566A78', tint: '#E8ECEF' },
+export const CATS: Record<Category, { title: string; blurb: string; icon: string; color: string; tint: string; shade: string; on: string }> = {
+  geo: { title: 'ภูมิศาสตร์', blurb: 'ธง จังหวัด แลนด์มาร์กทั่วโลก', icon: 'map', color: '#3FA34D', tint: '#E1EFD9', shade: '#2B7A36', on: '#FFFFFF' },
+  transit: { title: 'รถไฟฟ้า', blurb: 'สถานีและสายรถไฟฟ้า กทม.', icon: 'train', color: '#1F4ED8', tint: '#E0E7FA', shade: '#12339A', on: '#FFFFFF' },
+  music: { title: 'ทายเพลง', blurb: 'ฟังเพลง ทายชื่อ ทายยุค', icon: 'music', color: '#F25C2A', tint: '#FBE0D4', shade: '#C2401A', on: '#2A251C' },
+  logo: { title: 'โลโก้แบรนด์', blurb: 'โลโก้ สี และสัญลักษณ์แบรนด์', icon: 'tag', color: '#F5B700', tint: '#FCE9B8', shade: '#9A7400', on: '#2A251C' },
+  word: { title: 'Word Games', blurb: 'เกมคำศัพท์อังกฤษ', icon: 'spell', color: '#8E5BB8', tint: '#ECE1F4', shade: '#673D8C', on: '#FFFFFF' },
+  skill: { title: 'Skills & Grammar', blurb: 'ฟัง อ่าน แกรมม่า อังกฤษ', icon: 'book', color: '#1E9C9C', tint: '#D9EFEE', shade: '#137070', on: '#FFFFFF' },
+  other: { title: 'อื่นๆ', blurb: 'เปิดภาพทายคำ และถอดเสียงคำต่างชาติ', icon: 'shapes', color: '#5E6B73', tint: '#E6E9EC', shade: '#414B51', on: '#FFFFFF' },
 }
 
 const REGION_TH: Record<string, string> = {
@@ -315,7 +315,7 @@ const musicMv: GameDef = {
       id: t.id,
       stage: {
         prompt: 'MV นี้คือเพลงอะไร',
-        video: { yt: t.mv.yt, start, dur, ...(total ? {} : { startPct: pct }), muted: true },
+        video: { yt: t.mv.yt, start, dur, ...(total ? {} : { startPct: pct }), muted: true, maskBottom: true },
         note: 'คลิป MV 12 วินาที',
       },
       input: { type: 'search', options: ctx.options, placeholder: 'พิมพ์ชื่อเพลง' },

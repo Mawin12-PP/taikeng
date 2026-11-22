@@ -11,7 +11,8 @@
     "karaoke": "node scripts/build-karaoke.mjs",
     "previews": "node scripts/build-previews.mjs",
     "mv": "node scripts/build-mv.mjs",
-    "dance": "node scripts/build-mv.mjs --dance"
+    "dance": "node scripts/build-mv.mjs --dance",
+    "chayen": "node scripts/build-chayen.mjs"
   },
   "dependencies": {
     "lucide-react": "^1.70.0",

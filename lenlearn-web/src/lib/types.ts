@@ -26,7 +26,7 @@ export type Stage = {
   imageAtHint?: number
   swatches?: string[]
   audio?: { src: string; rate?: number; start?: number; dur?: number; reverse?: boolean; local?: string }
-  video?: { yt: string; start: number; dur: number; startPct?: number; muted?: boolean; filter?: string; mirror?: boolean }
+  video?: { yt: string; start: number; dur: number; startPct?: number; muted?: boolean; filter?: string; mirror?: boolean; maskBottom?: boolean }
   mix?: [string, string]
   mixWin?: { start: number; dur: number }
   mixLocal?: [string, string]

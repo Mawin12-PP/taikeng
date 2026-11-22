@@ -475,6 +475,7 @@ type YTPlayer = {
   getCurrentTime: () => number
   getPlayerState: () => number
   destroy: () => void
+  unloadModule?: (name: string) => void
 }
 type YTNamespace = {
   Player: new (el: HTMLElement, opts: Record<string, unknown>) => YTPlayer
@@ -520,6 +521,12 @@ function loadYouTubeApi(): Promise<YTNamespace> {
     }
   })
   return ytApiPromise
+}
+
+// Uploaders can switch captions on by default, and cc_load_policy alone does not always win: unload the caption module too.
+function hideCaptions(p: YTPlayer) {
+  try { p.unloadModule?.('captions') } catch {}
+  try { p.unloadModule?.('cc') } catch {}
 }
 
 export function VideoStage({
@@ -586,6 +593,7 @@ export function VideoStage({
     const p = playerRef.current
     if (!p) return
     clearTimers()
+    hideCaptions(p)
     const startSec = resolveStartSec(p)
     syncAudio(p, withSound)
     seekingRef.current = true
@@ -631,6 +639,7 @@ export function VideoStage({
             playsinline: 1,
             mute: 1,
             iv_load_policy: 3,
+            cc_load_policy: 0, // no captions: lyric subtitles would give the song away
             fs: 0,
             origin: window.location.origin,
           },
@@ -643,6 +652,7 @@ export function VideoStage({
             onStateChange: (ev: { data: number }) => {
               if (!alive) return
               const beginPlaying = () => {
+                hideCaptions(player)
                 seekingRef.current = false
                 clearTimers()
                 syncAudio(player, unmutedRef.current || doneRef.current)
@@ -677,7 +687,9 @@ export function VideoStage({
                   return
                 }
                 beginPlaying()
-              } else if (ev.data === 0 && !doneRef.current) {
+              } else if ((ev.data === 0 || (ev.data === 2 && !seekingRef.current)) && !doneRef.current) {
+                // ended, or paused by anything (our timer, the browser in a background tab): cover YouTube's own
+                // pause screen, its "More videos" thumbnails can give the answer away
                 clearTimers()
                 setStatus('paused')
               }
@@ -771,6 +783,8 @@ export function VideoStage({
         <>
           <div className="video-shield" aria-hidden="true" />
           <div className="video-mask-top" aria-hidden="true" />
+          {/* many MVs have the lyrics burned into the picture near the bottom: blur that band until the answer */}
+          {video.maskBottom && <div className="video-mask-bottom" aria-hidden="true" />}
           {status === 'loading' && (
             <div className="video-curtain">
               <div className="spinner" aria-label="กำลังโหลดวิดีโอ" />
