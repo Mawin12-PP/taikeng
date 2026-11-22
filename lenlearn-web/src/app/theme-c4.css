@@ -89,7 +89,7 @@ main.page:has(.overlay), main.page:has(.cy-play) { z-index: 90; }
 .how { background: var(--surface); border: 2px dashed #D9C69A; border-radius: 16px; padding: 12px 14px; color: var(--ink); font-size: 15px; }
 
 /* ---------- play ---------- */
-.play-wrap { background: transparent; }
+.play-wrap { background: var(--bg); }
 .prog { gap: 5px; }
 .prog i { height: 12px; border-radius: 99px; background: var(--line); }
 .prog i.d { background: var(--accent); box-shadow: 0 3px 0 var(--accent-edge); }
