@@ -564,6 +564,7 @@ main.page { padding-top: 28px; padding-bottom: 64px; }
 .cy-play.flash-pass { background: #C77B12; }
 .cy-play .cy-center, .cy-play .cy-done { grid-row: 1 / -1; }
 .cy-play:has(.cy-top) .cy-center { grid-row: 2; }
+.cy-play:has(.cy-top) .cy-done { grid-row: 2 / -1; }
 .cy-center { display: grid; align-content: center; justify-items: center; gap: 14px; text-align: center; min-height: 0; }
 .cy-deck { font-family: var(--f-display); font-size: clamp(22px, 4vw, 32px); font-weight: 500; }
 .cy-help { color: #B9BCB0; font-size: 15px; }

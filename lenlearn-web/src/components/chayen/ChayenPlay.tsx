@@ -52,6 +52,7 @@ export function ChayenPlay({ deck, time, pick, onExit }: { deck: Deck; time: num
   const [left, setLeft] = useState(time)
   const [leftMs, setLeftMs] = useState(time * 1000)
   const lock = useRef(false) // set during the flash between cards
+  const flashTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
   const armed = useRef(true)
   const shownAt = useRef(0)
   const wake = useRef<any>(null)
@@ -115,7 +116,9 @@ export function ChayenPlay({ deck, time, pick, onExit }: { deck: Deck; time: num
     setFlash(ok ? 'ok' : 'pass')
     if (settings.sound) sfx(ok ? 'ok' : 'pass')
     if (settings.haptics) navigator.vibrate?.(ok ? 60 : [30, 40, 30])
-    setTimeout(() => {
+    if (flashTimer.current) clearTimeout(flashTimer.current)
+    flashTimer.current = setTimeout(() => {
+      flashTimer.current = null
       setFlash(null)
       lock.current = false
       shownAt.current = Date.now()
@@ -147,7 +150,12 @@ export function ChayenPlay({ deck, time, pick, onExit }: { deck: Deck; time: num
   const again = useCallback(async () => { unlockSfx(); await deal(); setCount(3); setPhase('count') }, [deal])
   const againRef = useRef(again)
   againRef.current = again
-  const exit = useCallback(() => { leaveBig(); onExit() }, [onExit])
+  const exit = useCallback(() => {
+    if (flashTimer.current) { clearTimeout(flashTimer.current); flashTimer.current = null }
+    try { wake.current?.release() } catch {}
+    leaveBig()
+    onExit()
+  }, [onExit])
   const beginRef = useRef(begin)
   beginRef.current = begin
 
@@ -180,26 +188,34 @@ export function ChayenPlay({ deck, time, pick, onExit }: { deck: Deck; time: num
   return (
     <div ref={root} tabIndex={-1} className={'cy-play' + (flash ? ' flash-' + flash : '')} role="dialog" aria-modal="true" aria-label={'ทายคำ ' + deck.title}>
       {phase === 'intro' && (
-        <div className="cy-center">
-          <p className="cy-deck">{deck.title}</p>
-          <p className="cy-help">{KIND_TH[deck.kind]} · {time} วินาที</p>
-          <ol className="cy-steps">
-            <li>กด &ldquo;เริ่ม&rdquo; แล้วยกเครื่องแนบหน้าผาก หันจอออกให้เพื่อนเห็น</li>
-            <li>ทายถูก <b>คว่ำจอลง</b> · ข้าม <b>หงายจอขึ้น</b></li>
-            <li>หรือแตะปุ่มบนจอ / คีย์บอร์ด ↓ ถูก ↑ ข้าม</li>
-          </ol>
-          <div className="cy-row">
-            <button className="btn btn-sec btn-lg" onClick={exit}>กลับ<em className="kbd">Esc</em></button>
-            <button className="btn btn-pri btn-lg" onClick={begin} disabled={!words.length}><Icon name="play" size={18} />เริ่ม<em className="kbd">Enter</em></button>
+        <>
+          <div className="cy-head">
+            <div className="cy-top">
+              <button type="button" className="cy-exit" onClick={exit} aria-label="ออกจากเกม"><Icon name="x" size={18} />ออกจากเกม</button>
+              <span />
+            </div>
           </div>
-        </div>
+          <div className="cy-center">
+            <p className="cy-deck">{deck.title}</p>
+            <p className="cy-help">{KIND_TH[deck.kind]} · {time} วินาที</p>
+            <ol className="cy-steps">
+              <li>กด &ldquo;เริ่ม&rdquo; แล้วยกเครื่องแนบหน้าผาก หันจอออกให้เพื่อนเห็น</li>
+              <li>ทายถูก <b>คว่ำจอลง</b> · ข้าม <b>หงายจอขึ้น</b></li>
+              <li>หรือแตะปุ่มบนจอ / คีย์บอร์ด ↓ ถูก ↑ ข้าม</li>
+            </ol>
+            <div className="cy-row">
+              <button className="btn btn-sec btn-lg" onClick={exit}>กลับ<em className="kbd">Esc</em></button>
+              <button className="btn btn-pri btn-lg" onClick={begin} disabled={!words.length}><Icon name="play" size={18} />เริ่ม<em className="kbd">Enter</em></button>
+            </div>
+          </div>
+        </>
       )}
 
       {phase === 'count' && (
         <>
           <div className="cy-head">
             <div className="cy-top">
-              <button type="button" className="cy-exit" onClick={exit} aria-label="ออกจากเกม"><Icon name="x" size={18} />ออก</button>
+              <button type="button" className="cy-exit" onClick={exit} aria-label="ออกจากเกม"><Icon name="x" size={18} />ออกจากเกม</button>
               <span />
             </div>
           </div>
@@ -211,7 +227,7 @@ export function ChayenPlay({ deck, time, pick, onExit }: { deck: Deck; time: num
         <>
           <div className="cy-head">
             <div className="cy-top">
-              <button type="button" className="cy-exit" onClick={exit} aria-label="ออกจากเกม" title="ออกจากเกม"><Icon name="x" size={18} />ออก</button>
+              <button type="button" className="cy-exit" onClick={exit} aria-label="ออกจากเกม" title="ออกจากเกม"><Icon name="x" size={18} />ออกจากเกม</button>
               <span className="cy-score">ถูก {okCount}</span>
               <span className={'cy-time' + (left <= 5 ? ' low' : '')} aria-label={'เหลือเวลา ' + left + ' วินาที'}>{left}s</span>
             </div>
@@ -231,18 +247,26 @@ export function ChayenPlay({ deck, time, pick, onExit }: { deck: Deck; time: num
       )}
 
       {phase === 'done' && (
-        <div className="cy-done">
-          <p className="cy-deck">{deck.title}</p>
-          <p className="cy-big">{okCount}<small> คำ</small></p>
-          <p className="cy-help">ทายถูก {okCount} · ข้าม {marks.length - okCount}</p>
-          <ul className="cy-list">
-            {marks.map((m, k) => <li key={k} className={m.ok ? 'is-ok' : 'is-skip'}><Icon name={m.ok ? 'check' : 'x'} size={16} />{m.w}</li>)}
-          </ul>
-          <div className="cy-row">
-            <button className="btn btn-sec btn-lg" onClick={exit}>เลือกหมวดอื่น<em className="kbd">Esc</em></button>
-            <button className="btn btn-pri btn-lg" onClick={again}><Icon name="replay" size={18} />เล่นอีกรอบ<em className="kbd">Enter</em></button>
+        <>
+          <div className="cy-head">
+            <div className="cy-top">
+              <button type="button" className="cy-exit" onClick={exit} aria-label="ออกจากเกม"><Icon name="x" size={18} />ออกจากเกม</button>
+              <span />
+            </div>
           </div>
-        </div>
+          <div className="cy-done">
+            <p className="cy-deck">{deck.title}</p>
+            <p className="cy-big">{okCount}<small> คำ</small></p>
+            <p className="cy-help">ทายถูก {okCount} · ข้าม {marks.length - okCount}</p>
+            <ul className="cy-list">
+              {marks.map((m, k) => <li key={k} className={m.ok ? 'is-ok' : 'is-skip'}><Icon name={m.ok ? 'check' : 'x'} size={16} />{m.w}</li>)}
+            </ul>
+            <div className="cy-row">
+              <button className="btn btn-sec btn-lg" onClick={exit}>เลือกหมวดอื่น<em className="kbd">Esc</em></button>
+              <button className="btn btn-pri btn-lg" onClick={again}><Icon name="replay" size={18} />เล่นอีกรอบ<em className="kbd">Enter</em></button>
+            </div>
+          </div>
+        </>
       )}
     </div>
   )
