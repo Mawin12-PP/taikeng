@@ -4,7 +4,7 @@ import { listFeedback, listReviews } from '@/lib/server/feedback-store'
 import { reviewFeedback } from './actions'
 
 export const dynamic = 'force-dynamic'
-export const metadata = { title: 'Feedback · LenLearn', robots: { index: false, follow: false } }
+export const metadata = { title: 'Feedback · ทายเก่ง', robots: { index: false, follow: false } }
 
 const KIND: Record<string, string> = { bug: 'บัค', question: 'คำถามผิด', idea: 'ข้อเสนอแนะ', other: 'อื่นๆ' }
 type Status = 'pending' | 'failed' | 'done'

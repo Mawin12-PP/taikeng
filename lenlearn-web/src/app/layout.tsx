@@ -4,7 +4,7 @@ import './theme-c4.css'
 import { FeedbackButton } from '@/components/FeedbackButton'
 
 export const metadata: Metadata = {
-  title: 'LenLearn · เกมความรู้',
+  title: 'ทายเก่ง · เกมความรู้',
   description: 'เกมความรู้ 8 หมวด ภูมิศาสตร์ รถไฟฟ้า เพลง โลโก้ อังกฤษ เล่นฟรีบนมือถือ ไอแพด และคอม',
   referrer: 'no-referrer',
 }

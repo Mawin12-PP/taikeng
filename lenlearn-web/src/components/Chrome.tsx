@@ -18,8 +18,8 @@ function active(path: string, href: string) {
 
 export function Logo() {
   return (
-    <Link href="/" className="logo" aria-label="LenLearn หน้าแรก">
-      <span className="logo-mark" />LenLearn
+    <Link href="/" className="logo" aria-label="ทายเก่ง หน้าแรก">
+      <span className="logo-mark" />ทายเก่ง
     </Link>
   )
 }
