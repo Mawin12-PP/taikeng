@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next'
 import './globals.css'
 import './theme-c4.css'
 import { FeedbackButton } from '@/components/FeedbackButton'
+import { UiSound } from '@/components/UiSound'
 
 export const metadata: Metadata = {
   title: 'ทายเก่ง · เกมความรู้',
@@ -22,6 +23,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body>
+        <UiSound />
         {children}
         <FeedbackButton />
       </body>

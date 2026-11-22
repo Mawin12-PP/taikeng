@@ -108,7 +108,7 @@ export function playMix(srcs: string[], volume = MIX_GAIN, startSec = 0, durSec 
   if (durSec) clipTimer = setTimeout(() => extra.forEach(a => a.pause()), durSec * 1000)
 }
 
-export type SfxKind = 'ok' | 'bad' | 'pass' | 'tick' | 'go' | 'warn' | 'done'
+export type SfxKind = 'ok' | 'bad' | 'pass' | 'tick' | 'go' | 'warn' | 'done' | 'tap'
 
 export function unlockSfx() {
   try {
@@ -119,16 +119,23 @@ export function unlockSfx() {
   } catch {}
 }
 
-function tone(c: AudioContext, freq: number, start: number, dur: number, gain: number, type: OscillatorType = 'triangle', freqEnd?: number) {
+function tone(c: AudioContext, freq: number, start: number, dur: number, gain: number, type: OscillatorType = 'triangle', freqEnd?: number, filterHz?: number) {
   const o = c.createOscillator()
   const g = c.createGain()
   o.type = type
   o.frequency.setValueAtTime(freq, start)
   if (freqEnd != null) o.frequency.exponentialRampToValueAtTime(Math.max(40, freqEnd), start + dur)
   g.gain.setValueAtTime(0.0001, start)
-  g.gain.linearRampToValueAtTime(Math.max(0.0001, gain), start + 0.012)
+  g.gain.linearRampToValueAtTime(Math.max(0.0001, gain), start + Math.min(0.012, dur * 0.25))
   g.gain.exponentialRampToValueAtTime(0.0001, start + dur)
-  o.connect(g).connect(c.destination)
+  if (filterHz) {
+    const f = c.createBiquadFilter()
+    f.type = 'lowpass'
+    f.frequency.setValueAtTime(filterHz, start)
+    o.connect(f).connect(g).connect(c.destination)
+  } else {
+    o.connect(g).connect(c.destination)
+  }
   o.start(start)
   o.stop(start + dur + 0.02)
 }
@@ -141,28 +148,32 @@ export function sfx(kind: SfxKind) {
     if (ctx.state === 'suspended') void ctx.resume()
     const v = Math.max(0.15, getVolume())
     const t = ctx.currentTime
-    if (kind === 'ok') {
+    if (kind === 'tap') {
+      // Smooth luxury tactile thock: warm low-mid sine drop + subtle soft body
+      tone(ctx, 270, t, 0.052, 0.14 * v, 'sine', 165, 900)
+      tone(ctx, 540, t, 0.026, 0.035 * v, 'sine', 380, 1100)
+    } else if (kind === 'ok') {
       // Bright rising chime (ding-ding!)
-      tone(ctx, 784, t, 0.14, 0.28 * v, 'triangle')
-      tone(ctx, 1046.5, t + 0.07, 0.24, 0.30 * v, 'triangle')
-      tone(ctx, 1568, t + 0.07, 0.22, 0.14 * v, 'sine')
+      tone(ctx, 659.25, t, 0.14, 0.24 * v, 'triangle', undefined, 2400)
+      tone(ctx, 880, t + 0.07, 0.24, 0.26 * v, 'triangle', undefined, 2600)
+      tone(ctx, 1318.5, t + 0.07, 0.22, 0.10 * v, 'sine')
     } else if (kind === 'pass' || kind === 'bad') {
       // Soft descending buzz/boop
-      tone(ctx, 310, t, 0.14, 0.24 * v, 'triangle', 220)
-      tone(ctx, 210, t + 0.10, 0.22, 0.24 * v, 'sawtooth', 145)
+      tone(ctx, 290, t, 0.14, 0.22 * v, 'triangle', 200, 1200)
+      tone(ctx, 195, t + 0.10, 0.22, 0.20 * v, 'triangle', 135, 900)
     } else if (kind === 'tick') {
-      tone(ctx, 680, t, 0.08, 0.22 * v, 'triangle')
+      tone(ctx, 520, t, 0.075, 0.18 * v, 'sine', 420, 1400)
     } else if (kind === 'go') {
-      tone(ctx, 880, t, 0.12, 0.24 * v, 'triangle')
-      tone(ctx, 1318.5, t + 0.08, 0.28, 0.30 * v, 'triangle')
+      tone(ctx, 660, t, 0.12, 0.22 * v, 'triangle', undefined, 2200)
+      tone(ctx, 988, t + 0.08, 0.28, 0.26 * v, 'triangle', undefined, 2400)
     } else if (kind === 'warn') {
-      tone(ctx, 980, t, 0.09, 0.24 * v, 'square')
+      tone(ctx, 640, t, 0.085, 0.20 * v, 'triangle', 560, 1600)
     } else if (kind === 'done') {
-      // Round-over chime (3-note fanfare)
-      tone(ctx, 523.25, t, 0.15, 0.24 * v, 'triangle')
-      tone(ctx, 659.25, t + 0.12, 0.15, 0.24 * v, 'triangle')
-      tone(ctx, 783.99, t + 0.24, 0.38, 0.28 * v, 'triangle')
-      tone(ctx, 1046.5, t + 0.24, 0.38, 0.16 * v, 'sine')
+      // Round-over chime (3-note warm fanfare)
+      tone(ctx, 440, t, 0.15, 0.22 * v, 'triangle', undefined, 2000)
+      tone(ctx, 554.37, t + 0.12, 0.15, 0.22 * v, 'triangle', undefined, 2200)
+      tone(ctx, 659.25, t + 0.24, 0.38, 0.26 * v, 'triangle', undefined, 2400)
+      tone(ctx, 880, t + 0.24, 0.38, 0.12 * v, 'sine')
     }
   } catch {}
 }
