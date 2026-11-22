@@ -59,6 +59,7 @@ export function ChayenPlay({ deck, time, pick, onExit }: { deck: Deck; time: num
   const root = useRef<HTMLDivElement>(null)
   // take focus from the deck card behind, or Enter would press that card instead of reaching the game
   useEffect(() => { root.current?.focus({ preventScroll: true }) }, [])
+  useEffect(() => { if (root.current) root.current.scrollTop = 0 }, [phase])
 
   const deal = useCallback(async () => {
     const all = await loadCards()
@@ -186,7 +187,7 @@ export function ChayenPlay({ deck, time, pick, onExit }: { deck: Deck; time: num
   const size = word.length > 22 ? 'xl' : word.length > 12 ? 'l' : ''
 
   return (
-    <div ref={root} tabIndex={-1} className={'cy-play' + (flash ? ' flash-' + flash : '')} role="dialog" aria-modal="true" aria-label={'ทายคำ ' + deck.title}>
+    <div ref={root} tabIndex={-1} className={'cy-play' + (phase === 'done' ? ' is-done' : '') + (flash ? ' flash-' + flash : '')} role="dialog" aria-modal="true" aria-label={'ทายคำ ' + deck.title}>
       {phase === 'intro' && (
         <>
           <div className="cy-head">

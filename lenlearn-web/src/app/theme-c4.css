@@ -214,7 +214,7 @@ main.page { position: relative; z-index: 1; }
 .cy-steps { color: var(--ink); }
 .cy-play .btn-sec { background: var(--surface); color: var(--ink); border-color: var(--surface); }
 .cy-play .btn-sec:hover:not(:disabled) { background: #FFF1C9; }
-.cy-head { display: grid; gap: 10px; }
+.cy-head { display: grid; gap: 10px; position: relative; z-index: 5; }
 .cy-top { font-family: var(--f-body); font-weight: 600; gap: 10px; }
 .cy-exit { display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; min-height: 40px; border-radius: 99px; border: 2px solid var(--ink); background: var(--surface); color: var(--ink); font-family: var(--f-body); font-size: 15px; font-weight: 700; box-shadow: 0 3px 0 rgba(42, 37, 28, .25); cursor: pointer; transition: transform .1s; white-space: nowrap; }
 .cy-exit:active { transform: translateY(2px); }

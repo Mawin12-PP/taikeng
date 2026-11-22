@@ -559,9 +559,11 @@ main.page { padding-top: 28px; padding-bottom: 64px; }
 .cy-note { margin-bottom: 16px; }
 .seg3-txt button { font-family: inherit; font-size: 14px; display: grid; gap: 2px; justify-items: center; }
 .seg3-txt small { font-family: var(--f-mono); font-size: 11px; opacity: 0.6; }
-.cy-play { position: fixed; inset: 0; z-index: 80; background: #1A1B17; color: #F6F6F1; display: grid; grid-template-rows: auto 1fr auto; padding: max(12px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)); transition: background 0.2s; user-select: none; -webkit-user-select: none; touch-action: manipulation; overflow-y: auto; }
+.cy-play { position: fixed; inset: 0; height: 100dvh; z-index: 80; background: #1A1B17; color: #F6F6F1; display: grid; grid-template-rows: auto 1fr auto; padding: max(12px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)); transition: background 0.2s; user-select: none; -webkit-user-select: none; touch-action: manipulation; overflow: hidden; }
+.cy-play.is-done { overflow-y: auto; }
 .cy-play.flash-ok { background: var(--ok); }
 .cy-play.flash-pass { background: #C77B12; }
+.cy-play .cy-head { grid-row: 1; }
 .cy-play .cy-center, .cy-play .cy-done { grid-row: 1 / -1; }
 .cy-play:has(.cy-top) .cy-center { grid-row: 2; }
 .cy-play:has(.cy-top) .cy-done { grid-row: 2 / -1; }
