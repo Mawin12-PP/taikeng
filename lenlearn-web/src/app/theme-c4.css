@@ -180,6 +180,7 @@ main.page { position: relative; z-index: 1; }
 .rr-t b { font-weight: 600; }
 .rr-go { background: var(--ink); color: var(--bg); padding: 8px 14px; border-radius: 12px; box-shadow: 0 4px 0 #000; font-size: 14px; }
 .set-row { border-bottom: 2px dashed var(--line); }
+.tap-row { flex-wrap: wrap; gap: 10px; }
 .switch { width: 58px; height: 34px; background: #D9C69A; box-shadow: inset 0 -3px 0 #BFA977; }
 .switch i { width: 28px; height: 28px; background: var(--surface); }
 .switch[aria-checked="true"] { background: var(--accent); box-shadow: inset 0 -3px 0 var(--accent-edge); }

@@ -108,6 +108,7 @@ export function playMix(srcs: string[], volume = MIX_GAIN, startSec = 0, durSec 
   if (durSec) clipTimer = setTimeout(() => extra.forEach(a => a.pause()), durSec * 1000)
 }
 
+export type TapStyle = 'click' | 'bubble' | 'wood' | 'glass' | 'off'
 export type SfxKind = 'ok' | 'bad' | 'pass' | 'tick' | 'go' | 'warn' | 'done' | 'tap'
 
 export function unlockSfx() {
@@ -126,7 +127,7 @@ function tone(c: AudioContext, freq: number, start: number, dur: number, gain: n
   o.frequency.setValueAtTime(freq, start)
   if (freqEnd != null) o.frequency.exponentialRampToValueAtTime(Math.max(40, freqEnd), start + dur)
   g.gain.setValueAtTime(0.0001, start)
-  g.gain.linearRampToValueAtTime(Math.max(0.0001, gain), start + Math.min(0.012, dur * 0.25))
+  g.gain.linearRampToValueAtTime(Math.max(0.0001, gain), start + Math.min(0.006, dur * 0.2))
   g.gain.exponentialRampToValueAtTime(0.0001, start + dur)
   if (filterHz) {
     const f = c.createBiquadFilter()
@@ -140,7 +141,8 @@ function tone(c: AudioContext, freq: number, start: number, dur: number, gain: n
   o.stop(start + dur + 0.02)
 }
 
-export function sfx(kind: SfxKind) {
+export function playTap(style: TapStyle = 'click') {
+  if (style === 'off') return
   try {
     const AC = window.AudioContext || (window as any).webkitAudioContext
     if (!AC) return
@@ -148,11 +150,34 @@ export function sfx(kind: SfxKind) {
     if (ctx.state === 'suspended') void ctx.resume()
     const v = Math.max(0.15, getVolume())
     const t = ctx.currentTime
-    if (kind === 'tap') {
-      // Smooth luxury tactile thock: warm low-mid sine drop + subtle soft body
-      tone(ctx, 270, t, 0.052, 0.14 * v, 'sine', 165, 900)
-      tone(ctx, 540, t, 0.026, 0.035 * v, 'sine', 380, 1100)
-    } else if (kind === 'ok') {
+    if (style === 'click') {
+      // Crisp, clean pop (light UI droplet, non-piercing)
+      tone(ctx, 680, t, 0.032, 0.11 * v, 'sine', 420, 1800)
+    } else if (style === 'bubble') {
+      // Upward playful soft bubble
+      tone(ctx, 350, t, 0.044, 0.12 * v, 'sine', 600, 1800)
+    } else if (style === 'wood') {
+      // Warm acoustic wood / marimba tap
+      tone(ctx, 480, t, 0.038, 0.12 * v, 'triangle', 310, 1400)
+      tone(ctx, 240, t, 0.028, 0.06 * v, 'sine', 160, 900)
+    } else if (style === 'glass') {
+      // Delicate soft glass pluck
+      tone(ctx, 880, t, 0.045, 0.075 * v, 'sine', 840, 2200)
+      tone(ctx, 1320, t, 0.03, 0.025 * v, 'sine', undefined, 2400)
+    }
+  } catch {}
+}
+
+export function sfx(kind: SfxKind) {
+  if (kind === 'tap') { playTap('click'); return }
+  try {
+    const AC = window.AudioContext || (window as any).webkitAudioContext
+    if (!AC) return
+    ctx = ctx ?? new AC()
+    if (ctx.state === 'suspended') void ctx.resume()
+    const v = Math.max(0.15, getVolume())
+    const t = ctx.currentTime
+    if (kind === 'ok') {
       // Bright rising chime (ding-ding!)
       tone(ctx, 659.25, t, 0.14, 0.24 * v, 'triangle', undefined, 2400)
       tone(ctx, 880, t + 0.07, 0.24, 0.26 * v, 'triangle', undefined, 2600)

@@ -3,8 +3,16 @@ import { useEffect, useState } from 'react'
 import { Icon } from '@/components/Icon'
 import { Drips, Sparkle } from '@/components/Deco'
 import { REWARDS, type Reward } from '@/lib/rewards'
-import { sfx } from '@/lib/audio'
+import { playTap, sfx, type TapStyle } from '@/lib/audio'
 import { useSettings, useStore, useWallet, walletChanged } from '@/lib/store'
+
+const TAP_STYLES: { id: TapStyle; label: string }[] = [
+  { id: 'click', label: 'คลิกใส' },
+  { id: 'bubble', label: 'เด้งนุ่ม' },
+  { id: 'wood', label: 'เคาะไม้' },
+  { id: 'glass', label: 'แก้วใส' },
+  { id: 'off', label: 'ปิด' },
+]
 
 type Voucher = { code: string; rewardId: string; title: string; emoji: string; cost: number; at: number }
 
@@ -122,6 +130,23 @@ export default function MePage() {
 
       <section className="card" style={{ padding: '4px 20px' }}>
         <div className="set-row"><div><b>เสียงเอฟเฟกต์</b><p className="muted small">เสียงตอบถูกและผิด</p></div><Switch on={s.sound} set={v => setS({ ...s, sound: v })} label="เสียงเอฟเฟกต์" /></div>
+        <div className="set-row tap-row">
+          <div><b>เสียงกดปุ่ม</b><p className="muted small">แตะเพื่อลองฟังและเลือกโทนที่ชอบ</p></div>
+          <div className="chips" role="radiogroup" aria-label="เสียงกดปุ่ม">
+            {TAP_STYLES.map(t => (
+              <button
+                key={t.id}
+                type="button"
+                className="chip"
+                data-no-tap
+                aria-pressed={(s.tapStyle ?? 'click') === t.id}
+                onClick={() => { setS({ ...s, tapStyle: t.id }); if (s.sound) playTap(t.id) }}
+              >
+                {t.label}
+              </button>
+            ))}
+          </div>
+        </div>
         <div className="set-row"><div><b>การสั่น</b><p className="muted small">สั่นเบาๆ เมื่อตอบผิด (ถ้าเครื่องรองรับ)</p></div><Switch on={s.haptics} set={v => setS({ ...s, haptics: v })} label="การสั่น" /></div>
       </section>
 

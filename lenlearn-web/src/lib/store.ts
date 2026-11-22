@@ -1,6 +1,8 @@
 'use client'
 import { useEffect, useState, useCallback } from 'react'
 
+import type { TapStyle } from './audio'
+
 type Wallet = { balance: number; total: number }
 type Recent = { game: string; at: number; score?: number; max?: number }
 type Best = Record<string, number>
@@ -56,7 +58,7 @@ export function useWallet(): [Wallet, () => void] {
 export const useRecents = () => useStore<Recent[]>('ll.recent', [])
 export const useBest = () => useStore<Best>('ll.best', {})
 export const useSettings = () =>
-  useStore<{ sound: boolean; haptics: boolean; reduce: boolean }>('ll.settings', { sound: true, haptics: true, reduce: false })
+  useStore<{ sound: boolean; haptics: boolean; reduce: boolean; tapStyle?: TapStyle }>('ll.settings', { sound: true, haptics: true, reduce: false, tapStyle: 'click' })
 
 export function pushRecent(game: string) {
   const r = read<Recent[]>('ll.recent', []).filter(x => x.game !== game)
