@@ -23,10 +23,10 @@ export const CHEER: Record<string, string> = {
 
 const SPARK = 'M12 0C13 7 17 11 24 12C17 13 13 17 12 24C11 17 7 13 0 12C7 11 11 7 12 0Z'
 
-export function Sparkle({ size = 22, color = '#FFFCF3', delay = 0, style }: { size?: number; color?: string; delay?: 0 | 1 | 2; style?: CSSProperties }) {
+export function Sparkle({ size = 22, color = 'var(--surface)', delay = 0, style }: { size?: number; color?: string; delay?: 0 | 1 | 2; style?: CSSProperties }) {
   return (
     <svg aria-hidden className={'ll-spark ll-tw' + (delay ? ' d' + delay : '')} width={size} height={size} viewBox="0 0 24 24" style={style}>
-      <path d={SPARK} fill={color} />
+      <path d={SPARK} style={{ fill: color }} />
     </svg>
   )
 }
@@ -38,8 +38,8 @@ function Drip({ left, w, h, color, shade, late }: { left: string; w: number; h: 
   return (
     <span className={'ll-drip' + (late ? ' late' : '')} style={{ left, width: w }}>
       <svg viewBox={`0 0 40 ${v}`} width={w} height={h}>
-        <path d={d} fill={shade} transform="translate(0 7)" />
-        <path d={d} fill={color} />
+        <path d={d} style={{ fill: shade }} transform="translate(0 7)" />
+        <path d={d} style={{ fill: color }} />
         <ellipse cx="17" cy={Math.max(14, v - 14)} rx="2.5" ry="5" fill="#FFFFFF" opacity=".35" />
       </svg>
     </span>
@@ -58,19 +58,19 @@ export function Drips({ color, shade }: { color: string; shade: string }) {
 }
 
 const BLOBS: [string, string, string][] = [
-  ['#FCE9B8', 'right', '6vh'], ['#E1EFD9', 'left', '30vh'], ['#E0E7FA', 'right', '58vh'], ['#FBE0D4', 'left', '84vh'],
+  ['var(--blob-1)', 'right', '6vh'], ['var(--blob-2)', 'left', '30vh'], ['var(--blob-3)', 'right', '58vh'], ['var(--blob-4)', 'left', '84vh'],
 ]
 // [icon, side, top, rotate, color]
 const ICONS: [string, 'left' | 'right', string, number, string][] = [
-  ['music', 'left', '16vh', -14, '#F25C2A'], ['flag', 'right', '24vh', 12, '#3FA34D'], ['train', 'left', '48vh', 10, '#1F4ED8'],
-  ['messages', 'right', '62vh', -10, '#8E5BB8'], ['headphones', 'left', '78vh', 8, '#1E9C9C'], ['game', 'right', '86vh', 14, '#5E6B73'],
+  ['music', 'left', '16vh', -14, 'var(--c-music)'], ['flag', 'right', '24vh', 12, 'var(--c-geo)'], ['train', 'left', '48vh', 10, 'var(--c-transit)'],
+  ['messages', 'right', '62vh', -10, 'var(--c-word)'], ['headphones', 'left', '78vh', 8, 'var(--c-skill)'], ['game', 'right', '86vh', 14, 'var(--c-other)'],
 ]
 const CONF: [string, 'left' | 'right', string, number, number, number][] = [
-  ['#F25C2A', 'left', '10vh', 14, 30, 30], ['#1F4ED8', 'right', '12vh', 26, 12, -25], ['#E8508A', 'right', '40vh', 14, 14, 40],
-  ['#3FA34D', 'left', '36vh', 13, 13, 0], ['#F5B700', 'right', '74vh', 12, 28, 15], ['#8E5BB8', 'left', '64vh', 24, 11, 60],
-  ['#1E9C9C', 'left', '92vh', 12, 28, -20], ['#F25C2A', 'right', '94vh', 13, 13, 0],
+  ['var(--c-music)', 'left', '10vh', 14, 30, 30], ['var(--c-transit)', 'right', '12vh', 26, 12, -25], ['var(--pink)', 'right', '40vh', 14, 14, 40],
+  ['var(--c-geo)', 'left', '36vh', 13, 13, 0], ['var(--mustard)', 'right', '74vh', 12, 28, 15], ['var(--c-word)', 'left', '64vh', 24, 11, 60],
+  ['var(--c-skill)', 'left', '92vh', 12, 28, -20], ['var(--c-music)', 'right', '94vh', 13, 13, 0],
 ]
-const LETTERS: [string, 'left' | 'right', string, string][] = [['?', 'right', '44vh', '#F2DFA8'], ['A', 'left', '56vh', '#F6D3C4'], ['!', 'right', '80vh', '#CDE7CF']]
+const LETTERS: [string, 'left' | 'right', string, string][] = [['?', 'right', '44vh', 'var(--letter-1)'], ['A', 'left', '56vh', 'var(--letter-2)'], ['!', 'right', '80vh', 'var(--letter-3)']]
 
 /** Fixed background layer: soft color blobs, faint category doodles and confetti, kept to the side margins. */
 export function DecoBackground() {
@@ -85,8 +85,8 @@ export function DecoBackground() {
         <i key={'c' + i} className="ll-conf ll-bob" style={{ background: c, [side]: 3 + (i % 3) + '%', top, width: w, height: h, ['--r' as any]: r + 'deg' } as CSSProperties} />
       ))}
       {LETTERS.map(([l, side, top, c], i) => <span key={'l' + i} className="ll-letter ll-bob" style={{ [side]: '2.5%', top, color: c } as CSSProperties}>{l}</span>)}
-      <span className="ll-doodle ll-bob" style={{ left: '3%', top: '70vh', color: '#C79500', ['--r' as any]: '-12deg' } as CSSProperties}><Icon name="star" size={40} fill="#F5B700" /></span>
-      <span className="ll-doodle ll-bob" style={{ right: '4%', top: '52vh', color: '#C2401A', ['--r' as any]: '10deg' } as CSSProperties}><Icon name="heart" size={32} fill="#F25C2A" /></span>
+      <span className="ll-doodle ll-bob" style={{ left: '3%', top: '70vh', color: 'var(--mustard-edge)', ['--r' as any]: '-12deg' } as CSSProperties}><Icon name="star" size={40} fill="var(--mustard)" /></span>
+      <span className="ll-doodle ll-bob" style={{ right: '4%', top: '52vh', color: 'var(--tomato-edge)', ['--r' as any]: '10deg' } as CSSProperties}><Icon name="heart" size={32} fill="var(--tomato)" /></span>
     </div>
   )
 }

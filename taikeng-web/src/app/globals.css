@@ -667,3 +667,6 @@ main.page { padding-top: 28px; padding-bottom: 64px; }
 .party-qr svg { display: block; width: 100%; height: 100%; }
 .party-back { display: inline-flex; gap: 4px; align-items: center; font-size: 14px; color: var(--muted); margin-bottom: 6px; }
 .party-back:hover { color: var(--ink); }
+.filter-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.filter-bar .lbl { margin-bottom: 0; }
+.filter-clear { padding: 6px 12px; font-size: 13px; min-height: 0; }

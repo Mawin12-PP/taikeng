@@ -43,9 +43,9 @@ export default function Home() {
   return (
     <div className="home-one">
       <section className="card home-wallet" aria-label="กระเป๋าของฉัน">
-        <Drips color="#1F4ED8" shade="#12339A" />
+        <Drips color="var(--blue)" shade="var(--blue-edge)" />
         <Sparkle size={24} style={{ right: 150, top: 14 }} />
-        <Sparkle size={16} color="#F5B700" delay={1} style={{ left: '46%', top: 22 }} />
+        <Sparkle size={16} color="var(--mustard)" delay={1} style={{ left: '46%', top: 22 }} />
         <div>
           <span className="eyebrow">กระเป๋าของฉัน</span>
           <span className="big-num"><Icon name="coins" size={22} />{wallet.balance}</span>

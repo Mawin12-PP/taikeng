@@ -10,13 +10,13 @@ const TIMES = [60, 90, 120]
 type GroupPalette = { color: string; shade: string; on: string }
 
 const PALETTE_CYCLE: GroupPalette[] = [
-  { color: '#3FA34D', shade: '#2B7A36', on: '#FFFFFF' }, // green
-  { color: '#1F4ED8', shade: '#12339A', on: '#FFFFFF' }, // blue
-  { color: '#F25C2A', shade: '#C2401A', on: '#FFFFFF' }, // orange
-  { color: '#F5B700', shade: '#9A7400', on: '#2A251C' }, // yellow
-  { color: '#EE6A9B', shade: '#C2477A', on: '#FFFFFF' }, // pink
-  { color: '#8E5BB8', shade: '#673D8C', on: '#FFFFFF' }, // purple
-  { color: '#1E9C9C', shade: '#137070', on: '#FFFFFF' }, // teal
+  { color: 'var(--c-geo)', shade: 'var(--c-geo-s)', on: 'var(--c-geo-on)' }, // green
+  { color: 'var(--c-transit)', shade: 'var(--c-transit-s)', on: 'var(--c-transit-on)' }, // blue
+  { color: 'var(--c-music)', shade: 'var(--c-music-s)', on: 'var(--c-music-on)' }, // orange
+  { color: 'var(--c-logo)', shade: 'var(--c-logo-s)', on: 'var(--c-logo-on)' }, // yellow
+  { color: 'var(--pink)', shade: 'var(--pink-edge)', on: 'var(--ink)' }, // pink
+  { color: 'var(--c-word)', shade: 'var(--c-word-s)', on: 'var(--c-word-on)' }, // purple
+  { color: 'var(--c-skill)', shade: 'var(--c-skill-s)', on: 'var(--c-skill-on)' }, // teal
 ]
 
 const GROUP_PALETTE: Record<string, GroupPalette> = {
@@ -119,15 +119,15 @@ export function ChayenBrowser() {
   return (
     <div>
       <div className="page-head cy-hero">
-        <Drips color="#EE6A9B" shade="#C2477A" />
+        <Drips color="var(--pink)" shade="var(--pink-edge)" />
         <Sparkle size={22} style={{ right: 170, top: 18 }} />
-        <Sparkle size={16} color="#F5B700" delay={1} style={{ right: 44, bottom: 20 }} />
+        <Sparkle size={16} color="var(--mustard)" delay={1} style={{ right: 44, bottom: 20 }} />
         <div className="cy-hero-body">
           <h1 className="h2">ทายคำ</h1>
           <p className="muted">เกมคำบนหัว เล่นกับเพื่อน ใช้มือถือหรือแท็บเล็ต{data ? ' · ' + data.decks.length + ' หมวด' : ''}</p>
           <div className="cy-hero-chips">
-            <span><b style={{ color: '#2B7A36' }}>ทายถูก</b> คว่ำจอลง</span>
-            <span><b style={{ color: '#C2401A' }}>ข้าม</b> หงายจอขึ้น</span>
+            <span><b style={{ color: 'var(--ok)' }}>ทายถูก</b> คว่ำจอลง</span>
+            <span><b style={{ color: 'var(--bad)' }}>ข้าม</b> หงายจอขึ้น</span>
           </div>
         </div>
         <div className="cy-hero-mascot" aria-hidden>
@@ -147,7 +147,7 @@ export function ChayenBrowser() {
       {groups.length > 1 && (
         <nav className="seg" aria-label="กลุ่มหมวด">
           <button type="button" aria-current={group === 'all' ? 'page' : undefined} onClick={() => setGroup('all')}>
-            <span className="ll-dot" style={{ background: '#D9C69A' }} />ทั้งหมด
+            <span className="ll-dot" style={{ background: 'var(--dash)' }} />ทั้งหมด
           </button>
           {groups.map((g, i) => (
             <button key={g.id} type="button" aria-current={group === g.id ? 'page' : undefined} onClick={() => setGroup(g.id)}>

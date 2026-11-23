@@ -9,7 +9,7 @@ export async function POST(req: Request) {
   try { body = await req.json() } catch { return NextResponse.json({ error: 'bad request' }, { status: 400 }) }
   const game = String(body?.game ?? '')
   const n = Number(body?.n)
-  if (!/^[a-z0-9-]{3,40}$/.test(game) || ![5, 10, 20].includes(n)) return NextResponse.json({ error: 'bad match' }, { status: 400 })
+  if (!/^[a-z0-9-]{3,40}$/.test(game) || !(Number.isInteger(n) && n >= 1 && n <= 20)) return NextResponse.json({ error: 'bad match' }, { status: 400 })
   const now = Date.now()
   const token = sign({
     g: game,

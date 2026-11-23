@@ -224,7 +224,7 @@ export function HangmanPad({ word, onDone, disabled }: { word: string; onDone: (
     else if (wrong >= 6) { doneRef.current = true; onDone(false) }
   }, [won, wrong, onDone])
   useEffect(() => {
-    const h = (e: KeyboardEvent) => { const k = e.key.toUpperCase(); if (ABC.includes(k)) press(k) }
+    const h = (e: KeyboardEvent) => { if (e.ctrlKey || e.metaKey || e.altKey) return; const k = e.key.toUpperCase(); if (ABC.includes(k)) press(k) }
     window.addEventListener('keydown', h)
     return () => window.removeEventListener('keydown', h)
   })

@@ -4,7 +4,7 @@ import { Icon } from '@/components/Icon'
 import { Drips, Sparkle } from '@/components/Deco'
 import { REWARDS, type Reward } from '@/lib/rewards'
 import { playTap, sfx, type TapStyle } from '@/lib/audio'
-import { useSettings, useStore, useWallet, walletChanged } from '@/lib/store'
+import { useSettings, useStore, useWallet, walletChanged, type ColorTheme } from '@/lib/store'
 
 const TAP_STYLES: { id: TapStyle; label: string }[] = [
   { id: 'click', label: 'คลิกใส' },
@@ -12,6 +12,12 @@ const TAP_STYLES: { id: TapStyle; label: string }[] = [
   { id: 'wood', label: 'เคาะไม้' },
   { id: 'glass', label: 'แก้วใส' },
   { id: 'off', label: 'ปิด' },
+]
+
+// swatches show each palette's own colors, whichever theme is active
+const THEMES: { id: ColorTheme; label: string; sub: string; dots: string[] }[] = [
+  { id: 'bright', label: 'สดใส', sub: 'สีจัด ตัดกันชัด', dots: ['#3FA34D', '#1F4ED8', '#F25C2A', '#F5B700'] },
+  { id: 'soft', label: 'นุ่มตา', sub: 'สีอ่อนลง สบายตา', dots: ['#6E9E73', '#56739A', '#E09A7C', '#E2C27A'] },
 ]
 
 type Voucher = { code: string; rewardId: string; title: string; emoji: string; cost: number; at: number }
@@ -93,7 +99,7 @@ export default function MePage() {
       <div><h1 className="h2">ฉัน</h1><p className="muted">กระเป๋า Token เก็บบนเซิร์ฟเวอร์และแก้จากเบราว์เซอร์ไม่ได้ ส่วนการตั้งค่าเก็บในเครื่องนี้</p></div>
 
       <div className="card side-card">
-        <Drips color="#F5B700" shade="#C79500" />
+        <Drips color="var(--mustard)" shade="var(--mustard-edge)" />
         <Sparkle size={24} style={{ right: 28, top: 18 }} />
         <span className="eyebrow">กระเป๋าของฉัน</span>
         <span className="big-num"><Icon name="coins" size={22} />{w.balance}</span>
@@ -129,6 +135,20 @@ export default function MePage() {
       )}
 
       <section className="card" style={{ padding: '4px 20px' }}>
+        <div className="set-row theme-row">
+          <div><b>ธีมสี</b><p className="muted small">ถ้าสีสดไปจนแสบตา ลองแบบนุ่มตา</p></div>
+          <div className="theme-opts" role="radiogroup" aria-label="ธีมสี">
+            {THEMES.map(t => {
+              const on = (s.theme ?? 'bright') === t.id
+              return (
+                <button key={t.id} type="button" role="radio" aria-checked={on} className={'theme-opt' + (on ? ' on' : '')} onClick={() => setS({ ...s, theme: t.id })}>
+                  <span className="theme-dots" aria-hidden>{t.dots.map(d => <i key={d} style={{ background: d }} />)}</span>
+                  <span><b>{t.label}</b><small>{t.sub}</small></span>
+                </button>
+              )
+            })}
+          </div>
+        </div>
         <div className="set-row"><div><b>เสียงเอฟเฟกต์</b><p className="muted small">เสียงตอบถูกและผิด</p></div><Switch on={s.sound} set={v => setS({ ...s, sound: v })} label="เสียงเอฟเฟกต์" /></div>
         <div className="set-row tap-row">
           <div><b>เสียงกดปุ่ม</b><p className="muted small">แตะเพื่อลองฟังและเลือกโทนที่ชอบ</p></div>

@@ -160,14 +160,14 @@ export function ChayenPlay({ deck, time, pick, onExit }: { deck: Deck; time: num
   const beginRef = useRef(begin)
   beginRef.current = begin
 
-  // keyboard: ↓ / Space / Enter correct, ↑ pass, Esc ends the round or closes
+  // keyboard: ↓ / Space / Enter correct, ↑ or N pass, Esc leaves the game (same as the X button)
   useEffect(() => {
     const h = (e: KeyboardEvent) => {
       if (e.repeat) return
       if (phase === 'play') {
         if (e.key === 'ArrowDown' || e.key === ' ' || e.key === 'Enter') { e.preventDefault(); answerRef.current(true) }
-        else if (e.key === 'ArrowUp') { e.preventDefault(); answerRef.current(false) }
-        else if (e.key === 'Escape') { e.preventDefault(); setPhase('done') }
+        else if (e.key === 'ArrowUp' || e.code === 'KeyN') { e.preventDefault(); answerRef.current(false) }
+        else if (e.key === 'Escape') { e.preventDefault(); exit() }
       } else if (phase === 'done') {
         if (e.key === 'Enter') { e.preventDefault(); againRef.current() }
         else if (e.key === 'Escape') { e.preventDefault(); exit() }
@@ -202,7 +202,7 @@ export function ChayenPlay({ deck, time, pick, onExit }: { deck: Deck; time: num
             <ol className="cy-steps">
               <li>กด &ldquo;เริ่ม&rdquo; แล้วยกเครื่องแนบหน้าผาก หันจอออกให้เพื่อนเห็น</li>
               <li>ทายถูก <b>คว่ำจอลง</b> · ข้าม <b>หงายจอขึ้น</b></li>
-              <li>หรือแตะปุ่มบนจอ / คีย์บอร์ด ↓ ถูก ↑ ข้าม</li>
+              <li>หรือแตะปุ่มบนจอ / คีย์บอร์ด ↓ ถูก ↑ หรือ N ข้าม · Esc ออก</li>
             </ol>
             <div className="cy-row">
               <button className="btn btn-sec btn-lg" onClick={exit}>กลับ<em className="kbd">Esc</em></button>
@@ -241,7 +241,7 @@ export function ChayenPlay({ deck, time, pick, onExit }: { deck: Deck; time: num
             {sensor === false && <p className="cy-help">ไม่พบเซ็นเซอร์เอียงเครื่อง ใช้ปุ่มด้านล่างแทน</p>}
           </div>
           <div className="cy-btns">
-            <button type="button" className="cy-pass" onClick={() => answer(false)}><Icon name="skip" size={22} />ข้าม<em className="kbd">↑</em></button>
+            <button type="button" className="cy-pass" onClick={() => answer(false)}><Icon name="skip" size={22} />ข้าม<em className="kbd">↑ / N</em></button>
             <button type="button" className="cy-ok" onClick={() => answer(true)}><Icon name="check" size={22} />ถูก<em className="kbd">↓</em></button>
           </div>
         </>

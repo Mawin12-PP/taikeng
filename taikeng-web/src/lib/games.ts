@@ -3,14 +3,15 @@ import { clipFor, levelOf, openMusic, linesFor, musicFilters, borderChain, deadp
 import type { Category, FilterDef, GameDef, Hint, Option, Question } from './types'
 import { bearingDeg, dirName, haversineKm, hexToHsl, hslToHex, norm, pick, shuffle } from './util'
 
+// colors are CSS variables from theme-c4.css, so they follow the chosen color theme
 export const CATS: Record<Category, { title: string; blurb: string; icon: string; color: string; tint: string; shade: string; on: string }> = {
-  geo: { title: 'ภูมิศาสตร์', blurb: 'ธง จังหวัด แลนด์มาร์กทั่วโลก', icon: 'map', color: '#3FA34D', tint: '#E1EFD9', shade: '#2B7A36', on: '#FFFFFF' },
-  transit: { title: 'รถไฟฟ้า', blurb: 'สถานีและสายรถไฟฟ้า กทม.', icon: 'train', color: '#1F4ED8', tint: '#E0E7FA', shade: '#12339A', on: '#FFFFFF' },
-  music: { title: 'ทายเพลง', blurb: 'ฟังเพลง ทายชื่อ ทายยุค', icon: 'music', color: '#F25C2A', tint: '#FBE0D4', shade: '#C2401A', on: '#2A251C' },
-  logo: { title: 'โลโก้แบรนด์', blurb: 'โลโก้ สี และสัญลักษณ์แบรนด์', icon: 'tag', color: '#F5B700', tint: '#FCE9B8', shade: '#9A7400', on: '#2A251C' },
-  word: { title: 'Word Games', blurb: 'เกมคำศัพท์อังกฤษ', icon: 'spell', color: '#8E5BB8', tint: '#ECE1F4', shade: '#673D8C', on: '#FFFFFF' },
-  skill: { title: 'Skills & Grammar', blurb: 'ฟัง อ่าน แกรมม่า อังกฤษ', icon: 'book', color: '#1E9C9C', tint: '#D9EFEE', shade: '#137070', on: '#FFFFFF' },
-  other: { title: 'อื่นๆ', blurb: 'เปิดภาพทายคำ และถอดเสียงคำต่างชาติ', icon: 'shapes', color: '#5E6B73', tint: '#E6E9EC', shade: '#414B51', on: '#FFFFFF' },
+  geo: { title: 'ภูมิศาสตร์', blurb: 'ธง จังหวัด แลนด์มาร์กทั่วโลก', icon: 'map', color: 'var(--c-geo)', tint: 'var(--c-geo-t)', shade: 'var(--c-geo-s)', on: 'var(--c-geo-on)' },
+  transit: { title: 'รถไฟฟ้า', blurb: 'สถานีและสายรถไฟฟ้า กทม.', icon: 'train', color: 'var(--c-transit)', tint: 'var(--c-transit-t)', shade: 'var(--c-transit-s)', on: 'var(--c-transit-on)' },
+  music: { title: 'ทายเพลง', blurb: 'ฟังเพลง ทายชื่อ ทายยุค', icon: 'music', color: 'var(--c-music)', tint: 'var(--c-music-t)', shade: 'var(--c-music-s)', on: 'var(--c-music-on)' },
+  logo: { title: 'โลโก้แบรนด์', blurb: 'โลโก้ สี และสัญลักษณ์แบรนด์', icon: 'tag', color: 'var(--c-logo)', tint: 'var(--c-logo-t)', shade: 'var(--c-logo-s)', on: 'var(--c-logo-on)' },
+  word: { title: 'Word Games', blurb: 'เกมคำศัพท์อังกฤษ', icon: 'spell', color: 'var(--c-word)', tint: 'var(--c-word-t)', shade: 'var(--c-word-s)', on: 'var(--c-word-on)' },
+  skill: { title: 'Skills & Grammar', blurb: 'ฟัง อ่าน แกรมม่า อังกฤษ', icon: 'book', color: 'var(--c-skill)', tint: 'var(--c-skill-t)', shade: 'var(--c-skill-s)', on: 'var(--c-skill-on)' },
+  other: { title: 'อื่นๆ', blurb: 'เปิดภาพทายคำ และถอดเสียงคำต่างชาติ', icon: 'shapes', color: 'var(--c-other)', tint: 'var(--c-other-t)', shade: 'var(--c-other-s)', on: 'var(--c-other-on)' },
 }
 
 const REGION_TH: Record<string, string> = {

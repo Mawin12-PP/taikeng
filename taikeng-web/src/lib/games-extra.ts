@@ -57,8 +57,8 @@ export function linesFor(text: string, lv: Level, rnd: () => number) {
 }
 const musicFilters = (): FilterDef[] => [
   ...(EASY_ONLY ? [] : [levelFilter()]),
-  { key: 'artist', label: 'ศิลปิน', options: [], test: (x, v) => x.artist === v, search: { of: x => x.artist, placeholder: 'พิมพ์ชื่อศิลปินเพื่อเพิ่ม' } },
-  { key: 'genre', label: 'แนวเพลง', options: GENRES.map(v => ({ value: v, label: GENRE_TH[v] })), test: (x, v) => sameGenre(x.genre, v) },
+  { key: 'artist', label: 'ศิลปิน', options: [], test: (x, v) => x.artist === v, search: { of: x => x.artist, placeholder: 'พิมพ์ชื่อศิลปินเพื่อเพิ่ม' }, only: 'who' },
+  { key: 'genre', label: 'แนวเพลง', options: GENRES.map(v => ({ value: v, label: GENRE_TH[v] })), test: (x, v) => sameGenre(x.genre, v), only: 'who' },
   { key: 'era', label: 'ยุคที่ปล่อย', options: ERAS.map(v => ({ value: v, label: v })), test: (x, v) => x.era === v },
 ]
 const trackOptions = (all: any[]): Option[] => all.map(t => ({ value: t.id, label: t.title, sub: t.artist, aliases: [t.artist], group: t.artist }))
@@ -123,9 +123,11 @@ export const mashup: GameDef = {
   build: (pool, ctx, n, rnd, sel) => {
     const out: Question[] = []
     const used = shuffle(pool, rnd)
+    // pairs mix two artists; a pool of one artist (artist filter) pairs that artist's songs
+    const oneArtist = new Set(pool.map((t: any) => t.artist)).size < 2
     for (let i = 0; i + 1 < used.length && out.length < n; i += 2) {
       const a = used[i], b = used[i + 1]
-      if (a.artist === b.artist) continue
+      if (a.artist === b.artist && !oneArtist) continue
       const c = clipFor(a, sel, rnd)
       out.push({
         id: a.id + '+' + b.id,

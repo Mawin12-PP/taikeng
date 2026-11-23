@@ -6,6 +6,8 @@ import type { TapStyle } from './audio'
 type Wallet = { balance: number; total: number }
 type Recent = { game: string; at: number; score?: number; max?: number }
 type Best = Record<string, number>
+/** 'bright' is the default C4 palette, 'soft' the calmer one (นุ่มตา) */
+export type ColorTheme = 'bright' | 'soft'
 
 function read<T>(key: string, fallback: T): T {
   try {
@@ -58,7 +60,7 @@ export function useWallet(): [Wallet, () => void] {
 export const useRecents = () => useStore<Recent[]>('tk.recent', [])
 export const useBest = () => useStore<Best>('tk.best', {})
 export const useSettings = () =>
-  useStore<{ sound: boolean; haptics: boolean; reduce: boolean; tapStyle?: TapStyle }>('tk.settings', { sound: true, haptics: true, reduce: false, tapStyle: 'click' })
+  useStore<{ sound: boolean; haptics: boolean; reduce: boolean; tapStyle?: TapStyle; theme?: ColorTheme }>('tk.settings', { sound: true, haptics: true, reduce: false, tapStyle: 'click', theme: 'bright' })
 
 export function pushRecent(game: string) {
   const r = read<Recent[]>('tk.recent', []).filter(x => x.game !== game)

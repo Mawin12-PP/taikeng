@@ -14,7 +14,7 @@ export function GameCard({ g, onOpen, best }: { g: GameDef; onOpen: (g: GameDef)
   return (
     <button type="button" className={'game-card' + (soon ? ' soon' : '')} disabled={soon} onClick={() => onOpen(g)} aria-label={g.title + (soon ? ' เร็วๆ นี้' : '')}>
       <div className="gc-top">
-        <span className="ic-tile" style={soon ? { background: 'transparent', color: '#9A8A66', border: '2px dashed #D9C69A' } : tileStyle(c)}><Icon name={g.icon} size={24} /></span>
+        <span className="ic-tile" style={soon ? { background: 'transparent', color: 'var(--muted)', border: '2px dashed var(--dash)' } : tileStyle(c)}><Icon name={g.icon} size={24} /></span>
         {soon ? <span className="tag">เร็วๆ นี้</span> : best != null ? <span className="tag best">สูงสุด {best}</span> : null}
       </div>
       <div>
@@ -70,12 +70,12 @@ export function GamesBrowser({ category }: { category?: Category }) {
           {last ? (
             <button type="button" className="ll-hero" onClick={() => setOpen(last)}>
               <span className="ll-hero-clip" />
-              <Drips color="#2E8540" shade="#1E6230" />
+              <Drips color="var(--accent)" shade="var(--accent-edge)" />
               <span className="ll-hero-art" aria-hidden>
                 <span style={{ color: CATS[last.category].shade }}><Icon name={last.icon} size={54} /></span>
                 <Sparkle size={26} style={{ left: -26, top: -6 }} />
                 <Sparkle size={18} delay={1} style={{ right: -22, top: 14 }} />
-                <Sparkle size={22} color="#F5B700" delay={2} style={{ left: -12, bottom: -18 }} />
+                <Sparkle size={22} color="var(--mustard)" delay={2} style={{ left: -12, bottom: -18 }} />
               </span>
               <span className="ll-hero-badge">เล่นต่อจากครั้งก่อน{best[last.id] != null ? ' · สูงสุด ' + best[last.id] : ''}</span>
               <span className="ll-hero-title">{last.title}</span>
@@ -84,17 +84,17 @@ export function GamesBrowser({ category }: { category?: Category }) {
             </button>
           ) : null}
           <button type="button" className="ll-rand" onClick={pickRandom}>
-            <Drips color="#F25C2A" shade="#C2401A" />
+            <Drips color="var(--tomato)" shade="var(--tomato-edge)" />
             <span className="ll-dice" aria-hidden><Icon name="dice" size={52} /></span>
             <Sparkle size={22} style={{ right: 26, top: 16 }} />
-            <Sparkle size={16} color="#F5B700" delay={2} style={{ right: 118, top: 26 }} />
+            <Sparkle size={16} color="var(--mustard)" delay={2} style={{ right: 118, top: 26 }} />
             <span><b>สุ่มเกมให้หน่อย</b><span>เลือกไม่ถูก ให้ลูกเต๋าเลือกแทน</span></span>
           </button>
         </section>
       )}
 
       <nav className="seg" aria-label="หมวดเกม">
-        <Link href="/games" aria-current={!category ? 'page' : undefined}><span className="ll-dot" style={{ background: '#D9C69A' }} />ทั้งหมด</Link>
+        <Link href="/games" aria-current={!category ? 'page' : undefined}><span className="ll-dot" style={{ background: 'var(--dash)' }} />ทั้งหมด</Link>
         {OPEN_CATS.map(k => (
           <Link key={k} href={'/games/' + k} aria-current={category === k ? 'page' : undefined}>
             <span className="ll-dot" style={{ background: CATS[k].color }} />{CATS[k].title}

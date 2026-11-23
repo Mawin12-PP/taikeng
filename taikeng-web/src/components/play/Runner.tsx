@@ -182,6 +182,7 @@ export function GameRunner({ config }: { config: MatchConfig }) {
 
   const [phase, setPhase] = useState<Phase>('loading')
   const [qs, setQs] = useState<Question[]>([])
+  const [perPlayer, setPerPlayer] = useState(config.n) // questions each player gets; fewer than asked when the filter runs short
   const [idx, setIdx] = useState(0)
   const [res, setRes] = useState<Res[]>([])
   const [hint, setHint] = useState(0)
@@ -217,20 +218,17 @@ export function GameRunner({ config }: { config: MatchConfig }) {
         }
         const need = config.n * (duel ? 2 : 1)
         const rnd = Math.random // question order is always random
+        // too few items for the filter: play fewer questions, never fill with items outside the filter
         let built = game.build(items, ctx, need, rnd, config.filters)
-        if (built.length < need && items.length < pool.length + 1) {
-          // pool guard: top up from the unfiltered pool
-          const extra = game.build(pool, ctx, need, rnd, config.filters).filter(q => !built.some(b => b.id === q.id))
-          built = [...built, ...extra].slice(0, need)
-        }
         if (duel && built.length % 2) built = built.slice(0, -1)
         if (!built.length) throw new Error('ไม่มีโจทย์ตรงกับตัวกรองที่เลือก')
         if (!alive) return
         bank.current = { items, pool, ctx, rnd }
         if (!duel) {
-          fetch('/api/match/start', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ game: game.id, n: config.n }) })
+          fetch('/api/match/start', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ game: game.id, n: built.length }) })
             .then(r => r.json()).then(j => { matchToken.current = j.token ?? null }).catch(() => { matchToken.current = null })
         }
+        setPerPlayer(duel ? built.length / 2 : built.length)
         setQs(built)
         pushRecent(game.id)
         setPhase('question')
@@ -412,21 +410,27 @@ export function GameRunner({ config }: { config: MatchConfig }) {
     return () => window.removeEventListener('keydown', onKey)
   }, [phase, next])
 
-  // While a question is open: Esc skips it, and typing anywhere (say after clicking the play button) goes into the answer field
+  // While a question is open: N skips it (Alt+N while typing an answer), and typing anywhere
+  // (say after clicking the play button) goes into the answer field
+  const lettersTaken = q?.input.type === 'hangman' || q?.input.type === 'letters' // these games read letter keys themselves
+  // games with a text field or letter keys: plain N would type, so the label says Alt+N (N still skips when no field has focus)
+  const altSkip = lettersTaken || ['search', 'search2', 'typing', 'chain'].includes(q?.input.type ?? '')
   useEffect(() => {
     if (phase !== 'question') return
     const onKey = (e: KeyboardEvent) => {
-      if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || document.querySelector('[role="dialog"]')) return
-      if (e.key === 'Escape') { e.preventDefault(); resolveRef.current(false, 'skip', ''); return }
-      if (e.key.length !== 1 && e.key !== 'Backspace') return
+      if (e.defaultPrevented || e.ctrlKey || e.metaKey || document.querySelector('[role="dialog"]')) return
       const a = document.activeElement as HTMLElement | null
-      if (a && ((a.tagName === 'INPUT' && (a as HTMLInputElement).type !== 'range') || a.tagName === 'TEXTAREA' || a.tagName === 'SELECT' || a.isContentEditable)) return
+      const typing = !!a && ((a.tagName === 'INPUT' && (a as HTMLInputElement).type !== 'range') || a.tagName === 'TEXTAREA' || a.tagName === 'SELECT' || a.isContentEditable)
+      if (e.code === 'KeyN' && !e.repeat && (e.altKey || (!typing && !lettersTaken))) { e.preventDefault(); resolveRef.current(false, 'skip', ''); return }
+      if (e.altKey) return
+      if (e.key.length !== 1 && e.key !== 'Backspace') return
+      if (typing) return
       const field = document.querySelector<HTMLInputElement>('.play-answer input:not([disabled]):not([type="hidden"])')
       field?.focus({ preventScroll: true }) // focusing during keydown lets this same key land in the field
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [phase])
+  }, [phase, lettersTaken])
 
   const useHint = () => {
     if (!q || phase !== 'question' || hint >= 2) return
@@ -497,6 +501,11 @@ export function GameRunner({ config }: { config: MatchConfig }) {
         else if (e.key === 'Escape') { e.preventDefault(); keys.current.leave() }
         return
       }
+      if (e.key === 'Escape') {
+        // Esc does what the X button does: ask before leaving the game
+        if (document.querySelector('[role="dialog"]')) return
+        e.preventDefault(); setConfirmExit(true); return
+      }
       if (!e.altKey || e.ctrlKey || e.metaKey) return
       // e.code, not e.key: Alt+letter types other characters on some keyboards
       const act: Record<string, () => void> = {
@@ -528,7 +537,7 @@ export function GameRunner({ config }: { config: MatchConfig }) {
     )
 
   if (phase === 'result') {
-    const max = (duel ? config.n : total) * 10
+    const max = (duel ? perPlayer : total) * 10
     const w = scores[0] === scores[1] ? (times[0] === times[1] ? -1 : times[0] < times[1] ? 0 : 1) : scores[0] > scores[1] ? 0 : 1
     const rows = qs.map((_, i) => ({ i, r: res.filter(x => x.qi === i).pop() }))
     const answered = rows.filter(x => x.r).length
@@ -541,7 +550,7 @@ export function GameRunner({ config }: { config: MatchConfig }) {
         </div>
         {!duel ? (
           <div className="res-card">
-            <Drips color="#1F4ED8" shade="#12339A" />
+            <Drips color="var(--blue)" shade="var(--blue-edge)" />
             <span className="muted">คะแนนรวม</span>
             <span className="res-score"><span className="res-big">{scores[0]}</span><span className="muted mono">/ {max}</span></span>
             <span className={'token-pill' + (reward.error ? ' err' : '')}><Icon name={reward.error ? 'alert' : 'coins'} size={16} />{reward.pending ? 'กำลังนับ Token' : reward.error ? TOKEN_ERR[reward.error] ?? 'ไม่ได้รับ Token' : '+' + (reward.tokens + reward.bonus) + ' Token' + (reward.bonus ? ' (รวมโบนัสชาเลนจ์ ' + reward.bonus + ')' : '') + (reward.capped ? ' · ถึงเพดานรายวันแล้ว' : '')}</span>
@@ -599,7 +608,7 @@ export function GameRunner({ config }: { config: MatchConfig }) {
   return (
     <div className={'play' + (phase === 'reveal' ? ' is-reveal' : '')}>
       <header className="play-top">
-        <button className="icon-btn" onClick={() => setConfirmExit(true)} aria-label="ออกจากเกม (Alt+Q)" title="ออกจากเกม · Alt+Q"><Icon name="x" /></button>
+        <button className="icon-btn" onClick={() => setConfirmExit(true)} aria-label="ออกจากเกม (Esc)" title="ออกจากเกม · Esc"><Icon name="x" /></button>
         <div className="prog" aria-label={'ข้อ ' + (idx + 1) + ' จาก ' + total}>
           {qs.map((_, i) => {
             const r = res[i]
@@ -613,7 +622,7 @@ export function GameRunner({ config }: { config: MatchConfig }) {
         <div className="timer-bar"><i key={idx} style={phase === 'question' ? { animation: 'timerbar ' + game.timer + 's linear forwards' } : { width: 0, transition: 'none' }} className={remain <= 5 ? 'low' : ''} /></div>
         <span className={'mono' + (remain <= 5 ? ' low' : '')}>{phase === 'question' ? remain : '–'}</span>
       </div>
-      {duel && <p className="turn">ตาของผู้เล่น {player + 1} · ข้อ {Math.floor(idx / 2) + 1} / {config.n}</p>}
+      {duel && <p className="turn">ตาของผู้เล่น {player + 1} · ข้อ {Math.floor(idx / 2) + 1} / {perPlayer}</p>}
 
       <div className={'play-stage' + (boardInput ? ' has-board' : '')}>
         <StageView q={q} hint={hint} progress={progress} done={phase === 'reveal'} videoTick={videoTick} onPlay={playStage} onVideoReplay={replayVideo} onClip={playClipHint} onSolo={playSolo} />
@@ -637,7 +646,7 @@ export function GameRunner({ config }: { config: MatchConfig }) {
         {phase === 'question' && fbs.map((m, i) => <p key={i} className={'fb' + (i < fbs.length - 1 ? ' old' : '')}><Icon name="alert" size={14} />{m}</p>)}
         {phase === 'reveal' && lastRes && (
           <div className={'reveal ' + (lastRes.correct ? 'ok' : 'no')} role="status">
-            {lastRes.correct ? <Drips color="#2E8540" shade="#1E6230" /> : <Drips color="#F25C2A" shade="#C2401A" />}
+            {lastRes.correct ? <Drips color="var(--accent)" shade="var(--accent-edge)" /> : <Drips color="var(--tomato)" shade="var(--tomato-edge)" />}
             <div className="reveal-h"><Icon name={lastRes.correct ? 'check' : 'x'} size={18} />{lastRes.correct ? 'ถูกต้อง +' + lastRes.points : lastRes.points > 0 ? 'ได้บางส่วน +' + lastRes.points : lastRes.reason === 'time' ? 'หมดเวลา' : lastRes.reason === 'skip' ? 'ข้ามข้อนี้' : 'ยังไม่ถูก'}</div>
             <p className="reveal-a">{q.reveal.answer}</p>
             {q.reveal.image && q.reveal.image !== q.stage.image && <img className="reveal-logo" src={q.reveal.image} alt="" referrerPolicy="no-referrer" onError={e => { e.currentTarget.style.display = 'none' }} />}
@@ -653,9 +662,9 @@ export function GameRunner({ config }: { config: MatchConfig }) {
           <div className="hintbar">
             <button className="btn btn-sec" disabled={hint !== 0} onClick={useHint}><Icon name="bulb" size={16} />ใบ้ 1 <em>−{hintCost[0]}</em>{hint === 0 && <em className="kbd">Alt+H</em>}</button>
             <button className="btn btn-sec" disabled={hint !== 1} onClick={useHint}><Icon name="bulb" size={16} />ใบ้ 2 <em>−{hintCost[1]}</em>{hint === 1 && <em className="kbd">Alt+H</em>}</button>
-            <button className="btn btn-sec" onClick={() => resolve(false, 'skip', '')}><Icon name="skip" size={16} />ข้าม <em className="kbd">Esc</em></button>
+            <button className="btn btn-sec" onClick={() => resolve(false, 'skip', '')}><Icon name="skip" size={16} />ข้าม <em className="kbd">{altSkip ? 'Alt+N' : 'N'}</em></button>
           </div>
-          <p className="kbd-hint kbd">คีย์ลัด: {q.stage.video ? 'Alt+S ดูอีกครั้ง · Alt+↑/↓ ปรับเสียง · ' : q.stage.audio || q.stage.tts || q.stage.mix ? 'Alt+S ฟังซ้ำ · Alt+↑/↓ ปรับเสียง · ' : ''}Alt+H ใบ้ · Esc ข้าม · Alt+Q ออก{q.input.type === 'search' || q.input.type === 'search2' ? ' · ↑/↓ เลือกคำตอบ' : ''}</p>
+          <p className="kbd-hint kbd">คีย์ลัด: {q.stage.video ? 'Alt+S ดูอีกครั้ง · Alt+↑/↓ ปรับเสียง · ' : q.stage.audio || q.stage.tts || q.stage.mix ? 'Alt+S ฟังซ้ำ · Alt+↑/↓ ปรับเสียง · ' : ''}Alt+H ใบ้ · {altSkip ? 'Alt+N' : 'N'} ข้าม · Esc ออก{q.input.type === 'search' || q.input.type === 'search2' ? ' · ↑/↓ เลือกคำตอบ' : ''}</p>
           {boardInput ? null : (
           <>
           {swapToChoices ? (
