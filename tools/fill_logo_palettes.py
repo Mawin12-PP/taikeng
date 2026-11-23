@@ -61,7 +61,7 @@ def main():
     for r in d:
         if r['color_palette'].strip():
             continue
-        p = os.path.join(ROOT, 'lenlearn-web', 'public', r['logo_url'].lstrip('/'))
+        p = os.path.join(ROOT, 'taikeng-web', 'public', r['logo_url'].lstrip('/'))
         if not os.path.exists(p):
             print('missing file', r['id']); continue
         raw = open(p, 'rb').read()

@@ -25,7 +25,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 EXP = os.path.join(ROOT, "data", "expansion")
 CACHE = os.path.join(ROOT, "tools", "expansion", "cache", "wikidata_verify.json")
-UA = {"User-Agent": "LenLearnTriviaDataBuilder/1.0 (educational trivia game verification)"}
+UA = {"User-Agent": "TaiKengTriviaDataBuilder/1.0 (educational trivia game verification)"}
 
 NOT_BRAND = re.compile(
     r"university|college|school|faculty|academy|railway station|metro station|elevated station|court|ministry|government agency|"

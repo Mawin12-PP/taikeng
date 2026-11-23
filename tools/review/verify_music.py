@@ -39,7 +39,7 @@ from lyric_sections import norm  # noqa: E402
 
 EXP = os.path.join(ROOT, "data", "expansion")
 CACHE = os.path.join(ROOT, "tools", "expansion", "cache")
-UA = {"User-Agent": "LenLearnTriviaDataBuilder/1.0 (personal trivia game verification)"}
+UA = {"User-Agent": "TaiKengTriviaDataBuilder/1.0 (personal trivia game verification)"}
 THAI = re.compile(r"[฀-๿]")
 LATIN = re.compile(r"[A-Za-z]")
 KOREAN = re.compile(r"[가-힣]")

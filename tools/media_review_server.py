@@ -10,7 +10,7 @@ Per item you see: the picture, the original tags/category, an editable name, and
 "ต่อไป" skips without changing anything; "บันทึกและต่อไป" writes the edits.
 
 Saved to: data/<X>_MasterData.json + .xlsx (backup taken once per run in data/backups/),
-          new images downloaded to lenlearn-web/public/img/fix/<kind>/<id>.<ext>,
+          new images downloaded to taikeng-web/public/img/fix/<kind>/<id>.<ext>,
           web overrides (image-final.json / thai-landmark-images.json / dead-links.json) kept in sync,
           review progress in data/review_progress.json, every edit logged in data/expansion/review_tool_log.jsonl.
 """
@@ -31,7 +31,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 sys.stdout.reconfigure(encoding="utf-8")
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data")
-WEB = os.path.join(ROOT, "lenlearn-web")
+WEB = os.path.join(ROOT, "taikeng-web")
 PUB = os.path.join(WEB, "public")
 HTML = os.path.join(ROOT, "tools", "media_review.html")
 PROGRESS = os.path.join(DATA, "review_progress.json")

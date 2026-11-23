@@ -6,7 +6,7 @@ Apply the export of fix_images.html:  python tools/review/apply_fix_images.py <f
             landmark media_urls.photo (+ thai-landmark-images.json for Thai places))
   keep   -> nothing
   remove -> row removed from master (appended to data/expansion/master_removed_<kind>.json, backup made once)
-Afterwards: cd lenlearn-web && npm.cmd run data
+Afterwards: cd taikeng-web && npm.cmd run data
 """
 import json
 import os
@@ -17,7 +17,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 DATA = os.path.join(ROOT, "data")
 EXP = os.path.join(DATA, "expansion")
-WEB = os.path.join(ROOT, "lenlearn-web", "scripts")
+WEB = os.path.join(ROOT, "taikeng-web", "scripts")
 CFG = {"picture": ("Picture_MasterData.json", "image_id"), "logo": ("Logo_MasterData.json", "id"), "landmark": ("Geography_MasterData.json", "code")}
 
 

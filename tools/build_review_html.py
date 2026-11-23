@@ -9,7 +9,7 @@ sys.path.insert(0, HERE)
 import media_review_server as S
 
 OUT = os.path.join(S.DATA, "expansion", "review")
-REL = "../../../lenlearn-web/public"
+REL = "../../../taikeng-web/public"
 
 data = {}
 for k in ("landmark", "logo", "picture"):

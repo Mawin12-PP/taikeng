@@ -37,7 +37,7 @@ from lyric_sections import segment, check_disjoint, clean_title, norm  # noqa: E
 MASTER = os.path.join(ROOT, "data", "Music_MasterData.json")
 OUT_DIR = os.path.join(ROOT, "data", "expansion")
 CACHE_DIR = os.path.join(HERE, "cache")
-UA = {"User-Agent": "LenLearnTriviaDataBuilder/1.0 (personal trivia game; contact: repo owner)"}
+UA = {"User-Agent": "TaiKengTriviaDataBuilder/1.0 (personal trivia game; contact: repo owner)"}
 GENRES = {"thai-rock", "indy", "t-pop", "isan", "luk-thung", "phua-cheewit", "hip-hop", "rock", "k-pop", "western"}
 SKIP_TITLE = re.compile(r"\b(instrumental|karaoke|remix|live|acoustic ver|demo|inst\.?|off vocal|cover|tribute|sped up|slowed)\b|คาราโอเกะ|ไลฟ์", re.I)
 

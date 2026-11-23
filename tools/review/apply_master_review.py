@@ -11,11 +11,11 @@ Apply a human review export of the EXISTING master data (pages from build_master
 verdict 'bad'  -> row removed from the master (a backup data/<name>.backup_pre_review.json is written once,
                   removed rows are appended to data/expansion/master_removed_<kind>.json)
 verdict 'ok'   -> kept. If the page showed a proposed replacement image (audit/master_replacements.json), it is applied:
-                  picture  -> lenlearn-web/scripts/image-final.json + master image_url/is_playable
+                  picture  -> taikeng-web/scripts/image-final.json + master image_url/is_playable
                   logo     -> master logo_url (+ drops the id from scripts/dead-links.json)
                   landmark -> master media_urls.photo (+ scripts/thai-landmark-images.json for Thai places)
 Notes are printed (they are free text: fix names etc. by hand or ask Claude).
-Afterwards: cd lenlearn-web && npm.cmd run data
+Afterwards: cd taikeng-web && npm.cmd run data
 """
 import json
 import os
@@ -26,7 +26,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 DATA = os.path.join(ROOT, "data")
 EXP = os.path.join(DATA, "expansion")
-WEB = os.path.join(ROOT, "lenlearn-web", "scripts")
+WEB = os.path.join(ROOT, "taikeng-web", "scripts")
 REPL = json.load(open(os.path.join(EXP, "audit", "master_replacements.json"), encoding="utf-8")) if os.path.exists(os.path.join(EXP, "audit", "master_replacements.json")) else {}
 
 CFG = {

@@ -39,7 +39,7 @@ ROOT = os.path.dirname(os.path.dirname(HERE))
 DATA = os.path.join(ROOT, "data")
 OUT_DIR = os.path.join(DATA, "expansion")
 CACHE_PATH = os.path.join(HERE, "cache", "wikimedia.json")
-UA = {"User-Agent": "LenLearnTriviaDataBuilder/1.0 (https://github.com/trivia-game; dev@trivia.org)"}
+UA = {"User-Agent": "TaiKengTriviaDataBuilder/1.0 (https://github.com/trivia-game; dev@trivia.org)"}
 PIC_CATS = ["Anime & Manga", "K-Pop & T-Pop Idols", "Thai Celebs & Artists", "Movies & Series",
             "Food & Snacks", "Animals & Viral Creatures", "Everyday Items"]
 IMG_MIME = {"image/jpeg", "image/png", "image/webp", "image/svg+xml"}

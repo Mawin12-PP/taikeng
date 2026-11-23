@@ -26,7 +26,7 @@ import urllib.request
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 EXP = os.path.join(ROOT, "data", "expansion")
-UA = {"User-Agent": "LenLearnTriviaDataBuilder/1.0 (educational trivia game)"}
+UA = {"User-Agent": "TaiKengTriviaDataBuilder/1.0 (educational trivia game)"}
 THAI = re.compile(r"^[฀-๿]+$")
 
 

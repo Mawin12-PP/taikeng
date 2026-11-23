@@ -29,7 +29,7 @@ MIN_FAME = 30  # Wikipedia language editions; everyday-famous brands are well ab
 # for a logo quiz only clearly non-logo entities are excluded (universities, cities, stations, parties ...)
 NB2 = re.compile(r"university|college|school|\bcity\b|railway station|metro station|political party|court|ministry|"
                  r"temple|church|human settlement|province|airport|government agency|stock exchange", re.I)
-UA = {"User-Agent": "LenLearnTriviaDataBuilder/1.0 (educational trivia game)"}
+UA = {"User-Agent": "TaiKengTriviaDataBuilder/1.0 (educational trivia game)"}
 
 # kept (human-approved) rows that are the SAME brand as a master logo
 DUP_OF_MASTER = {"Charoen Pokphand Foods": "CPF", "Charoen Pokphand": "CP", "Bank of Ayudhya": "Krungsri",

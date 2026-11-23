@@ -24,7 +24,7 @@ ROOT = os.path.dirname(os.path.dirname(HERE))
 DATA = os.path.join(ROOT, "data")
 OUT = os.path.join(DATA, "expansion", "audit")
 CACHE = os.path.join(ROOT, "tools", "expansion", "cache", "audit_media_master.json")
-UA = {"User-Agent": "LenLearnTriviaDataBuilder/1.0 (personal trivia game verification)"}
+UA = {"User-Agent": "TaiKengTriviaDataBuilder/1.0 (personal trivia game verification)"}
 os.makedirs(OUT, exist_ok=True)
 
 _cache = {}
@@ -126,7 +126,7 @@ def check_text(info, fname, names):
     return hits
 
 
-WEB = os.path.join(ROOT, "lenlearn-web", "public", "data")
+WEB = os.path.join(ROOT, "taikeng-web", "public", "data")
 
 
 def webj(n):

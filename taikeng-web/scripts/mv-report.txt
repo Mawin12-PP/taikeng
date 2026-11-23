@@ -1,0 +1,564 @@
+# MV Report (2026-11-22T14:24:49.980Z)
+CSV: C:\file collector\code\Trivia game\data\mv_ids.csv (956 rows)
+Accepted: 956 | Failed checks: 0 | Uncertain channel: 158 | No usual keyword: 70 | Missing from pool: 324/1280
+
+## 1. Failed checks (0)
+(none)
+
+## 2. Uncertain channel match — please verify by eye (158)
+itunes_1356275336 (ก้อง ห้วยไร่ - คู่คอง) | wsHNUOgJJZU | "คู่คอง Ost.นาคี | ก้อง ห้วยไร่ | Official MV" | channel="Ch3Thailand Music" -> channel name does not match artist/known label
+track_curated_044 (Three Man Down - วันเกิดฉันปีนี้) | XTWJFGF-Ev4 | "วันเกิดฉันปีนี้ (HBD to me) - Three Man Down (JOOX 100x100 SEASON 3) 「Official MV」" | channel="GeneLab" -> channel name does not match artist/known label
+itunes_1792968505 (NONT TANONT - พิง) | -tCPuOIeSHo | "【OFFICIAL MV】“พิง” [เพลงจากละครกระเช้าสีดา] - นนท์ ธนนท์" | channel="ช่อง one31" -> channel name does not match artist/known label
+track_curated_288 (ศาล สานศิลป์ - ระเบิดเวลา) | oCJcBfbHFug | "ระเบิดเวลา - ศาล สานศิลป์ OST.ไทบ้านเดอะซีรีส์ 2 Part I【Official MV】" | channel="Taibaan" -> channel name does not match artist/known label
+track_curated_007 (BUS - แค่น้องชาย) | LBSrgQvErZM | "BUS7 'แค่น้องชาย (brother zone)' OFFICIAL MV" | channel="TADA LABELS" -> channel name does not match artist/known label
+track_curated_027 (PiXXiE - งอนละ) | Etq0SPYelLs | "PiXXiE - งอนละ (Boo) OFFICIAL M/V" | channel="LIT Entertainment" -> channel name does not match artist/known label
+itunes_1847802066 (ก้อง ห้วยไร่ - ดอกกระเจียวบาน) | Gy-MZjiFv2M | "ดอกกระเจียวบาน - ก้อง ห้วยไร่ |Official MV|" | channel="GeneLab" -> channel name does not match artist/known label
+itunes_1590513969 (F.HERO - Mirror Mirror) | FZlBKl-spfY | "F.HERO x MILLI Ft. Changbin (Stray Kids) - Mirror Mirror (Prod. by NINO) [Official MV]" | channel="High Cloud Entertainment" -> channel name does not match artist/known label
+itunes_1797480303 (ก้อง ห้วยไร่ - บ่อิน) | adlNayyZh3A | "บ่อิน - ก้อง ห้วยไร่ [Official MV]" | channel="SONG RIDER" -> channel name does not match artist/known label
+itunes_1805001763 (Three Man Down - รักใครไม่ไหว) | F_v_Qj6watw | "รักใครไม่ไหว - Three Man Down |Official MV|" | channel="GeneLab" -> channel name does not match artist/known label
+itunes_1792752621 (Three Man Down - ถ้าเธอรักฉันจริง) | JBAuRoIRAs8 | "ถ้าเธอรักฉันจริง - Three Man Down |Official MV|" | channel="GeneLab" -> channel name does not match artist/known label
+itunes_1792747238 (Three Man Down - ไม่ให้ไป) | 4Ef7jOl8Fw4 | "ไม่ให้ไป - Three Man Down |Official MV|" | channel="GeneLab" -> channel name does not match artist/known label
+itunes_1792753683 (Three Man Down - เพลงรัก) | OYPiXBIgvJ8 | "เพลงรัก - Three Man Down |Official MV|" | channel="GeneLab" -> channel name does not match artist/known label
+itunes_1792752632 (Three Man Down - ฝนตกไหม) | ENnGPkhVu2g | "ฝนตกไหม - Three Man Down |Official MV|" | channel="GeneLab" -> channel name does not match artist/known label
+itunes_1792747696 (Three Man Down - เปิดตัวเขา) | XnxWDyyQj18 | "เปิดตัวเขา (Rebound) - Three Man Down |Official MV|" | channel="GeneLab" -> channel name does not match artist/known label
+itunes_1792764359 (Three Man Down - ไปเถอะเธอ) | wexEbXItRIs | "ไปเถอะเธอ - Three Man Down |Official MV|" | channel="GeneLab" -> channel name does not match artist/known label
+itunes_1792762838 (Three Man Down - ฝันถึงแฟนเก่า) | 3O_Hxdtoyac | "ฝันถึงแฟนเก่า - Three Man Down |Official MV|" | channel="GeneLab" -> channel name does not match artist/known label
+itunes_1792751093 (Three Man Down - คุยคนเดียวเก่ง) | mfsncuaQNtQ | "คุยคนเดียวเก่ง - Three Man Down |Official MV|" | channel="GeneLab" -> channel name does not match artist/known label
+track_curated_045 (Three Man Down - น้อง) | VVs5UHgafv8 | "น้อง - Three Man Down Feat. URBOYTJ |Official MV|" | channel="GeneLab" -> channel name does not match artist/known label
+itunes_1866795653 (Three Man Down - เพื่อนสนิท) | KEq5oiG35hI | "เพื่อนสนิท (Platonic Love) - Three Man Down Feat. PEEMWASU OF BUS |Official MV|" | channel="GeneLab" -> channel name does not match artist/known label
+itunes_1792751092 (Three Man Down - เลือกคนที่เขารักเรา) | HaiMF32P4qM | "เลือกคนที่เขารักเรา - Three Man Down |Official MV|" | channel="GeneLab" -> channel name does not match artist/known label
+itunes_1792751089 (Three Man Down - เดาไม่เก่ง) | -aG0B5NwOuw | "เดาไม่เก่ง - Three Man Down |Official MV|" | channel="GeneLab" -> channel name does not match artist/known label
+itunes_1684939993 (Slot Machine - เคลิ้ม) | UZxDLz-li_c | "Slot Machine: เคลิ้ม - KLOEM [Official Music Video]" | channel="TERO MUSIC" -> channel name does not match artist/known label
+itunes_1684922937 (Slot Machine - ใจหนอใจ) | JrU15mDzVx0 | "Slot Machine - ใจหนอใจ [Official Music Video]" | channel="TERO MUSIC" -> channel name does not match artist/known label
+itunes_1691749405 (Slot Machine - กำเนิด) | Y0RoOLVweSw | "Slot Machine - กำเนิด (Kamnoet) [Official Music Video]" | channel="TERO MUSIC" -> channel name does not match artist/known label
+itunes_1684939630 (Slot Machine - รุ้ง) | jtDtuT75nxs | "Slot Machine: รุ้ง - Rainbow [Official Music Video]" | channel="TERO MUSIC" -> channel name does not match artist/known label
+itunes_1687312757 (Slot Machine - บางสิ่ง) | CBP2PlqiOws | "Slot Machine - บางสิ่ง [Official Music Video]" | channel="TERO MUSIC" -> channel name does not match artist/known label
+itunes_1684939889 (Slot Machine - เหนื่อยบ้างไหม) | 74AbBYhAtws | "Slot Machine - เหนื่อยบ้างไหม (Nueai Bang Mai) Official Music Video" | channel="TERO MUSIC" -> channel name does not match artist/known label
+itunes_1684923676 (Slot Machine - Free Fall) | kmyysYijJ2Y | "Slot Machine - Free Fall  | Theme from KinnPorsche The Series [Official MV]" | channel="TERO MUSIC" -> channel name does not match artist/known label
+itunes_1684922228 (Slot Machine - เพียงไว้ใจ) | ajC57Xg1u-Q | "Slot Machine - เพียงไว้ใจ (PhiangWaichai) | Theme from KinnPorsche The Series [Official MV]" | channel="TERO MUSIC" -> channel name does not match artist/known label
+itunes_1711713416 (Slot Machine - AI) | g8RasrrcGcQ | "Slot Machine - AI feat. Violette Wautier [Official Music Video]" | channel="TERO MUSIC" -> channel name does not match artist/known label
+itunes_1687314401 (Slot Machine - หมื่นล้านคำ) | J4BW2vB3tRQ | "Slot Machine - หมื่นล้านคำ (Marry Me) [Official Music Video]" | channel="TERO MUSIC" -> channel name does not match artist/known label
+itunes_1684940274 (Slot Machine - มีคนคิดถึงเธอ) | PEbfQ7ClCA8 | "Slot Machine - มีคนคิดถึงเธอ (Mi Khon Khitthueng Thoe) - [Official Music Video]" | channel="TERO MUSIC" -> channel name does not match artist/known label
+itunes_1687305035 (Slot Machine - โลกสมมุติ) | 7-NbbnBhy1U | "Slot Machine - โลกสมมุติ [Official Music Video]" | channel="TERO MUSIC" -> channel name does not match artist/known label
+itunes_1687306183 (Slot Machine - Bangkok) | drl2doWFo1U | "Slot Machine - Bangkok [Official Music Video]" | channel="TERO MUSIC" -> channel name does not match artist/known label
+itunes_1871736754 (NONT TANONT - ฝืนตัวเองไม่เป็น) | Gxkfp7iYjW8 | "ฝืนตัวเองไม่เป็น - NONT TANONT นนท์ ธนนท์ [Official MV]" | channel="i am" -> channel name does not match artist/known label
+itunes_1793492318 (Ink Waruntorn - ถ้าเธอรักใครคนหนึ่ง) | yfwmC7X44LM | "ถ้าเธอรักใครคนหนึ่ง - INK WARUNTORN | Ost. บุพเพสันนิวาส ๒ [Official MV]" | channel="GDH" -> channel name does not match artist/known label
+itunes_1871676594 (Palmy - กลัวเครื่องบิน) | vjZWJcQ27n0 | "ILLSLICK - กลัวเครื่องบิน ft. PALMY [Official Music Video]" | channel="Illslick thelegandary" -> channel name does not match artist/known label
+itunes_1580330867 (Billkin - แปลไม่ออก) | zse5I74ctf4 | "Billkin - แปลไม่ออก OST แปลรักฉันด้วยใจเธอ [Official MV]" | channel="Nadao Music" -> channel name does not match artist/known label
+track_curated_058 (Musketeers - แค่คุณ) | 16-wFAbvQiU | "Musketeers - แค่คุณ Official MV" | channel="believe records" -> channel name does not match artist/known label
+itunes_1066766950 (Musketeers - ความทรงจำ) | 3asJg7mRYHg | "ความทรงจำ - Musketeers[Official MV]" | channel="Yayoimusicity" -> channel name does not match artist/known label
+track_curated_059 (Musketeers - อยากให้เธอลอง) | eO8bQOqUU54 | "Musketeers - อยากให้เธอลอง Official MV" | channel="believe records" -> channel name does not match artist/known label
+itunes_1830814365 (Singto Numchok - อยู่ต่อเลยได้ไหม) | JWzsNZsimmw | "สิงโต นำโชค - อยู่ต่อเลยได้ไหม (Official MV)" | channel="believe records" -> channel name does not match artist/known label
+itunes_1831457921 (Singto Numchok - เธอคือของขวัญ) | u0KcNrUVgxM | "สิงโต นำโชค - เธอคือของขวัญ Official MV" | channel="believe records" -> channel name does not match artist/known label
+itunes_1871396075 (Singto Numchok - อาย) | SjEQrlpshSw | "สิงโต นำโชค  - อาย (แจ่มจันทร์ โปรเจค) [Official Music Video]" | channel="Move Records" -> channel name does not match artist/known label
+itunes_1871081693 (Maleehuana - ลมเพ-ลมพัด) | dRoYchbIjtE | "ลมเพ ลมพัด - มาลีฮวนน่า (Official MV)" | channel="เพลงคนเพื่อชีวิต" -> channel name does not match artist/known label
+itunes_1793079468 (TaitosmitH - ทนได้ทุกที) | Z6PQtPL0I6A | "ทนได้ทุกที - TaitosmitH (ซนซน 40 ปี GMM GRAMMY) [Official MV]" | channel="GeneLab" -> channel name does not match artist/known label
+itunes_1792987495 (TaitosmitH - แอบเก็บความในใจไว้ภายในแว่นเรย์แบนสีดำ) | bu-egkiKy78 | "แอบเก็บความในใจไว้ภายในแว่นเรย์แบนสีดำ - TaitosmitH |Official MV|" | channel="GeneLab" -> channel name does not match artist/known label
+itunes_1793186697 (TaitosmitH - Hello Mama) | uefcQzHmA_Y | "Hello Mama - TaitosmitH |Official MV|" | channel="GeneLab" -> channel name does not match artist/known label
+itunes_1847802074 (TaitosmitH - ว่าไงคนเก่ง) | v18ik7DRFNQ | "ว่าไงคนเก่ง - TaitosmitH |Official MV|" | channel="GeneLab" -> channel name does not match artist/known label
+track_curated_072 (TaitosmitH - นักเลงเก่า) | DkKr8fGIrCM | "นักเลงเก่า - TaitosmitH Feat. D GERRARD |Official MV| เพลงประกอบภาพยนตร์ 4KINGS" | channel="GeneLab" -> channel name does not match artist/known label
+itunes_1793230832 (TaitosmitH - โคโยตี้) | wzpfR_bkljM | "โคโยตี้ - TaitosmitH Feat. MILLI |Official MV|" | channel="GeneLab" -> channel name does not match artist/known label
+itunes_1872686454 (PiXXiE - DEJAYOU) | B2VpO6lPsLA | "PiXXiE - DEJAYOU | OFFICIAL M/V" | channel="LIT Entertainment" -> channel name does not match artist/known label
+itunes_1066210087 (25hours - ทำได้เพียง) | MwzbQT0CA1Y | "25hours : ทำได้เพียง (Official Music Video)" | channel="Yossiri Baisri" -> channel name does not match artist/known label
+itunes_1793279024 (25hours - ยินดีที่ไม่รู้จัก) | Whu6oBYdYvk | "ยินดีที่ไม่รู้จัก (official MV)" | channel="GTHchannel" -> channel name does not match artist/known label
+track_curated_081 (SPRITE - บังอร) | k2a27gnrgr4 | "SPRITE - บังอร (Prod. by TPONDABEAT) OFFICIAL MV" | channel="HYPE TRAIN" -> channel name does not match artist/known label
+itunes_1792747376 (Polycat - ล้มแชมป์) | JQqeRJQkVrQ | "ล้มแชมป์ (Only You Can) - Tilly Birds x POLYCAT |Official MV|" | channel="GeneLab" -> channel name does not match artist/known label
+itunes_1792753544 (Tilly Birds - คิด(แต่ไม่)ถึง) | dJ9uVVNWClk | "คิด(แต่ไม่)ถึง [Same Page?] - Tilly Birds |Official MV|" | channel="GeneLab" -> channel name does not match artist/known label
+itunes_1792753812 (Tilly Birds - เพื่อนเล่น ไม่เล่นเพื่อน) | AJEoJYgktb4 | "เพื่อนเล่น ไม่เล่นเพื่อน (Just Being Friendly) - Tilly Birds Feat. MILLI |Official MV|" | channel="GeneLab" -> channel name does not match artist/known label
+itunes_1792747076 (Three Man Down - ความรักทำให้คนตาบอด) | YaaExkMie0M | "ความรักทำให้คนตาบอด - Three Man Down (ซนซน 40 ปี GMM GRAMMY) |Official MV|" | channel="GeneLab" -> channel name does not match artist/known label
+itunes_1793466029 (Cocktail - ความคาดหวัง) | jIjEM2Odfxw | "ความคาดหวัง - COCKTAIL Feat. ตูน bodyslam, ปั๊บ POTATO |Official MV|" | channel="GeneLab" -> channel name does not match artist/known label
+itunes_1792751406 (Cocktail - ดีซะกว่า) | A3g8Gh7GZKY | "ดีซะกว่า - COCKTAIL |Official MV|" | channel="GeneLab" -> channel name does not match artist/known label
+itunes_1800730359 (Slot Machine - Skyline) | CmucYHEDziY | "Slot Machine - Skyline [Official Music Video]" | channel="TERO MUSIC" -> channel name does not match artist/known label
+track_curated_089 (เสือโคร่ง - รถของเล่น) | qJ8BpSaTF5A | "รถของเล่น/Toycar / 玩具车 : เสือโคร่ง/ Tiger (Official MV)" | channel="StudioCommuan Channel" -> channel name does not match artist/known label
+track_curated_016 (WANYAi - ดาวตก) | FbrH6dDPERI | "WANYAi แว่นใหญ่ Feat. Z9 - ดาวตก | Wish [Official MV]" | channel="HolyFox Records" -> channel name does not match artist/known label
+track_curated_080 (SPRITE - ทน) | wNO6kMJB63I | "SPRITE x GUYGEEGEE - ทน (Prod. by MOSSHU x NINO) OFFICIAL MV" | channel="HYPE TRAIN" -> channel name does not match artist/known label
+itunes_1573279631 (Stamp - ความคิด) | w4P2nv65aRE | "MV. ความคิด - แสตมป์ อภิวัชร์ เอื้อถาวรสุข  เพลงประกอบภาพยนตร์ A Moment In June ณ ขณะรัก" | channel="Sahamongkolfilm International Co.,Ltd" -> channel name does not match artist/known label
+track_curated_327 (ลำเพลิน วงศกร - ห่อหมกฮวกไปฝากป้า) | FudAnrJkOb4 | "ห่อหมกฮวกไปฝากป้า - ลำเพลิน วงศกร Feat. เต๊ะ ตระกูลตอ 【OFFICIAL MV】" | channel="Sing Music Channel" -> channel name does not match artist/known label
+track_curated_165 (หิน เหล็ก ไฟ - นางแมว) | Dbo8MdJ6DME | "นางแมว : หิน เหล็ก ไฟ [Official MV]" | channel="RSMUSIC-X" -> channel name does not match artist/known label
+track_curated_164 (หิน เหล็ก ไฟ - ศรัทธา) | 4wdkhztdXmo | "ศรัทธา : หิน เหล็ก ไฟ [Official MV]" | channel="RSMUSIC-X" -> channel name does not match artist/known label
+track_curated_224 (เจมส์ เรืองศักดิ์ - ไม่อาจเปลี่ยนใจ) | SKlRUkLDtHw | "ไม่อาจเปลี่ยนใจ : James เจมส์ เรืองศักดิ์ [Official MV]" | channel="RSMUSIC-X" -> channel name does not match artist/known label
+track_curated_163 (หิน เหล็ก ไฟ - หลงกล) | QmF5JYGTarc | "หลงกล : หิน เหล็ก ไฟ [Official MV]" | channel="RSMUSIC-X" -> channel name does not match artist/known label
+track_curated_296 (เต้ย อภิวัฒน์ - อยู่บ่ได้) | O1dO5lHvfyE | "อยู่บ่ได้ - เต้ย อภิวัฒน์ [ Official MV ]" | channel="Kuentin Studio l คืนถิ่น สตูดิโอ" -> channel name does not match artist/known label
+track_curated_320 (ออย แสงศิลป์ - ภาวะแทรกซ้อน) | 8XTj1pCDdKY | "ภาวะแทรกซ้อน : ออย แสงศิลป์【OFFICIAL MV】" | channel="Guitar Record Channel" -> channel name does not match artist/known label
+track_curated_229 (Endorphine - สองใจ) | Ei1XTuWjoa8 | "สองใจ [เพลงจากละครวันทอง] - ดา เอ็นโดรฟิน【OFFICIAL MV】" | channel="ช่อง one31" -> channel name does not match artist/known label
+track_curated_201 (หวาย - ห่างกันสักพัก) | WsUlfw3mOyQ | "ห่างกันสักพัก (Break) - WAii [Official MV]" | channel="welovekamikaze" -> channel name does not match artist/known label
+track_curated_091 (25hours - คนข้างๆ) | 6Df3d75YgXM | "25 hours - คนข้างๆ Official MV" | channel="believe records" -> channel name does not match artist/known label
+track_curated_323 (เนย ภัสวรรณ - ฝากใบลา) | kxzktVm4FPw | "ฝากใบลา - เนย ภัสวรรณ 【OFFICIAL MUSIC VIDEO มิวสิควิดีโอ】" | channel="พอดีม่วน STUDIO" -> channel name does not match artist/known label
+itunes_1871381683 (Earth Patravee - ห้ามใจไม่อยู่) | MFnKm6aB938 | "ห้ามใจไม่อยู่(is it you?) - Earth Patravee [Official MV]" | channel="Move Records" -> channel name does not match artist/known label
+track_curated_207 (3.2.1 - แค่ที่รัก) | TnqOsoBqVjs | "แค่ที่รัก My Boo l 3.2.1 [Official MV]" | channel="welovekamikaze" -> channel name does not match artist/known label
+track_curated_208 (3.2.1 - มีอีกไหม) | XkhNbsz5rDo | "มีอีกไหม (Want More Shawty) - 3.2.1 [Official MV]" | channel="welovekamikaze" -> channel name does not match artist/known label
+track_curated_218 (D2B - ต่อหน้าฉัน (เธอทำอย่างนั้นได้อย่างไร)) | aa9er8EMrvk | "ต่อหน้าฉัน (เธอทำอย่างนั้นได้อย่างไร) : D2B | Official MV" | channel="RSMUSIC-X" -> channel name does not match artist/known label
+itunes_1754710250 (Faye Fang Kaew - ไม่ใช่อิจฉา) | zpCxTeiaw1k | "ไม่ใช่อิจฉา (Jealous) - เฟย์ ฟาง แก้ว [Official MV]" | channel="welovekamikaze" -> channel name does not match artist/known label
+itunes_1793406548 (Boy Peacemaker - เพียงในใจ) | Ty71vLL4GuM | "เพียงในใจ Boy PeaceMaker Ost.เพลิงทรนง [Official MV]" | channel="werkgang" -> channel name does not match artist/known label
+itunes_1871081687 (Maleehuana - ถนนแปลกแยก) | jOYltHFIALM | "ถนนแปลกแยก - มาลีฮวนน่า (Official MV)" | channel="เพลงคนเพื่อชีวิต" -> channel name does not match artist/known label
+track_curated_215 (Four-Mod - รักได้รักไปแล้ว) | tO-qfHxQod4 | "[Official MV] รักได้รักไปแล้ว : Four-Mod" | channel="welovekamikaze" -> channel name does not match artist/known label
+itunes_1754502684 (Four-Mod - เด็กมีปัญหา) | 2uBAv1tQQm8 | "[Official MV] เด็กมีปัญหา : Four-Mod" | channel="welovekamikaze" -> channel name does not match artist/known label
+itunes_1798726500 (Four-Mod - จีบได้แฟนไม่รัก) | 2EN6jYMiGF4 | "I AM Four-Mod - [Official MV] จีบได้แฟนไม่รัก" | channel="welovekamikaze" -> channel name does not match artist/known label
+itunes_1798728462 (Faye Fang Kaew - MSN) | SeioAfpmHvg | "[Official MV] MSN (^_^ ) : Faye Fang Kaew" | channel="welovekamikaze" -> channel name does not match artist/known label
+itunes_1754710097 (Faye Fang Kaew - Baby Boy) | -r4qauV-lSs | "[MV] Faye Fang Kaew - Baby Boy Feat.Koen K-OTIC" | channel="welovekamikaze" -> channel name does not match artist/known label
+itunes_1754702756 (Faye Fang Kaew - Loveaholic) | rjoiLUTLs9c | "[Official MV] Loveaholic - FFKAHOLIC" | channel="welovekamikaze" -> channel name does not match artist/known label
+itunes_1754706591 (Four-Mod - เจ็บเพราะเขา เหงาเพราะเธอ) | 59oOHvvb9sg | "เจ็บเพราะเขาเหงาเพราะเธอ : Four-Mod [Official MV]" | channel="welovekamikaze" -> channel name does not match artist/known label
+itunes_1792747483 (Cocktail - ไม่เป็นรอง) | 5legRVBfFxk | "ไม่เป็นรอง - COCKTAIL |Official MV|" | channel="GeneLab" -> channel name does not match artist/known label
+itunes_1792752397 (Cocktail - ลั่นทม) | Mra0MJnMHh0 | "ลั่นทม - COCKTAIL |Official MV| เพลงประกอบซีรีส์ หอมกลิ่นความรัก" | channel="GeneLab" -> channel name does not match artist/known label
+itunes_1792747304 (Cocktail - เรื่องธรรมดา) | _ip61Z65wDQ | "เรื่องธรรมดา - COCKTAIL |Official MV|" | channel="GeneLab" -> channel name does not match artist/known label
+itunes_6778619420 (SARAN - เดินมาส่ง) | 6B84ng6UAKI | "เดินมาส่ง (BYE) | First Anuwat x SARAN 「Official Mv」" | channel="First Anuwat" -> channel name does not match artist/known label
+itunes_1793440491 (Zom Marie - เจ้าหญิง) | oOEALOTHbgY | "【OFFICIAL MV】 เจ้าหญิง - ส้ม มารี | OST. My Sassy Princess เจ้าหญิง 2022 | one31" | channel="ช่อง one31" -> channel name does not match artist/known label
+itunes_1515455931 (Punch - Say Yes) | 6GC8JF2FOgA | "[달의 연인 - 보보경심 려 OST Part 2] 로꼬, 펀치 (Loco, Punch) - Say Yes MV" | channel="STONE MUSIC" -> channel name does not match artist/known label
+itunes_1792752890 (Three Man Down - เด็กเกินไป) | SCaVrRWSGic | "เด็กเกินไป - Three Man Down |Official MV|" | channel="GeneLab" -> channel name does not match artist/known label
+itunes_1356273035 (Zeal - ยิ่งห้ามยิ่งหวั่นไหว) | CwA4kWkdKLk | "ยิ่งห้ามยิ่งหวั่นไหว OST.คลื่นชีวิต | Zeal | Official MV" | channel="Ch3Thailand Music" -> channel name does not match artist/known label
+itunes_1577033809 (PP Krit - รู้งี้เป็นแฟนกันตั้งนานแล้ว) | 5wunh46uVKY | "Billkin, PP Krit – รู้งี้เป็นแฟนกันตั้งนานแล้ว (Safe Zone) [Official MV]" | channel="Nadao Music" -> channel name does not match artist/known label
+itunes_1598056346 (PP Krit - หรูเหอ) | PeEDAmd5BiE | "PP Krit - หรูเหอ 如何 (Skyline) OST แปลรักฉันด้วยใจเธอ [Official MV]" | channel="Nadao Music" -> channel name does not match artist/known label
+itunes_1872687408 (PiXXiE - เด็ด) | c-sEwGkqkEo | "PiXXiE - เด็ด (DED) OFFICIAL M/V" | channel="LIT Entertainment" -> channel name does not match artist/known label
+itunes_1684982165 (Jeff Satur - แค่เธอ) | s-MZid-59Hc | "Jeff Satur - แค่เธอ (Why Don't You Stay) OST. KinnPorsche The Series [Official MV]" | channel="Be On Cloud" -> channel name does not match artist/known label
+itunes_1793072043 (NONT TANONT - แน่ใจไหม?) | Ux35pBro240 | "แน่ใจไหม - NONT TANONT (JOOX 100x100 SEASON 3 SPECIAL) 「Official MV」" | channel="GeneLab" -> channel name does not match artist/known label
+itunes_1355794544 (NONT TANONT - ใช่เธอใช่เลย) | Jd7ch0UDDeM | "ใช่เธอใช่เลย Ost.พ่อยุ่งลุงไม่ว่าง | นนท์ ธนนท์ | Official MV" | channel="Ch3Thailand Music" -> channel name does not match artist/known label
+itunes_1362006555 (NONT TANONT - ธรรมดาที่แสนพิเศษ) | yqukF3T0iAA | "ธรรมดาที่แสนพิเศษ Ost.Mr. Merman แฟนฉันเป็นเงือก | นนท์ ธนนท์ | Official MV" | channel="Ch3Thailand Music" -> channel name does not match artist/known label
+itunes_1606423302 (TAEYEON - All With You) | 8Q2mth2bX10 | "[달의 연인 - 보보경심 려 OST Part 5] 태연 (TAEYEON) - All With You MV" | channel="STONE MUSIC" -> channel name does not match artist/known label
+itunes_1872687412 (PiXXiE - มูเตลู) | kQQAp6zfV7U | "PiXXiE - มูเตลู (MUTELU) OFFICIAL M/V" | channel="LIT Entertainment" -> channel name does not match artist/known label
+itunes_6806212954 (Whal & Dolph - ความทรงจำที่ยังหายใจ) | LNItrp2ChGM | "WANYAi x Whal & Dolph - ความทรงจำที่ยังหายใจ (Carousel) [Official MV] [CONLAB Fest Project]" | channel="HolyFox Records" -> channel name does not match artist/known label
+itunes_948365566 (Musketeers - ใจความสำคัญ) | rw1BXzZgoPc | "Musketeers - ใจความสำคัญ (Ost. รักหมดแก้ว Love On The Rocks) [Official MV]" | channel="SRP Label" -> channel name does not match artist/known label
+itunes_1066767071 (Musketeers - ไกล) | hmlTq97_sRQ | "Official MV ไกล - Musketeers (HD)" | channel="believe records" -> channel name does not match artist/known label
+itunes_1684770999 (Scrubb - รอยยิ้ม) | czvDyFfVoVU | "scrubb - รอยยิ้ม (official music video)" | channel="TERO MUSIC" -> channel name does not match artist/known label
+track_curated_219 (D2B - ซ่าส์...(สั่นๆ)) | Ixq9W1XK3g0 | "ซ่าส์...(สั่นๆ) : D2B [Official MV]" | channel="RSMUSIC-X" -> channel name does not match artist/known label
+itunes_1817650827 (Yented - สิ่งที่เธอทิ้งง่ายที่สุด) | 0_brxpPCviw | "guncharlie - สิ่งที่เธอทิ้งง่ายที่สุด feat. Jao Yented [OFFICIAL MV]" | channel="Kicks Records" -> channel name does not match artist/known label
+itunes_1792755131 (Tilly Birds - ถ้าเราเจอกันอีก) | _ivYh1FakjE | "ถ้าเราเจอกันอีก (Until Then) - Tilly Birds |Official MV|" | channel="GeneLab" -> channel name does not match artist/known label
+itunes_6771237142 (BOWKYLION - ดั่งใจฝัน) | H7GS_VQnPY0 | "BOWKYLION - ดั่งใจฝัน (daydream) Ost. ภพเธอ Love Upon a Time Series | Official MV" | channel="DMD MUSIC" -> channel name does not match artist/known label
+track_expanded_5730908daf (Getsunova - แตกต่างเหมือนกัน) | BcUg0XKT3sI | "แตกต่างเหมือนกัน - GETSUNOVA (Official MV)" | channel="duckbarteam" -> channel name does not match artist/known label
+itunes_1570479315 (BOWKYLION - คำว่ารัก) | u0hYBNZUXnQ | "คำว่ารัก OST.แค้นรักสลับชะตา  | BOWKYLION  | Official MV" | channel="Ch3Thailand Music" -> channel name does not match artist/known label
+itunes_1842831990 (LYKN - ฉ่ำ) | EZ7AO_G0MkE | "ฉ่ำ (CHARM) - LYKN x JOONG, POND [ OFFICIAL MV ]" | channel="RISER MUSIC" -> channel name does not match artist/known label
+itunes_1793131008 (Lomosonic - เล่นของสูง) | hOPpREovZ68 | "LOMOSONIC - เล่นของสูง【Official MV】" | channel="Sanamluang Music" -> channel name does not match artist/known label
+itunes_1798529147 (Raptor - เกรงใจ) | Vtm_76deGRA | "เกรงใจ feat.โดม : RAPTOR | THE NEXT [Official MV]" | channel="RSMUSIC-X" -> channel name does not match artist/known label
+itunes_1577033811 (Billkin - โคตรพิเศษ) | jhhPA9GHDg4 | "Billkin - โคตรพิเศษ OST แปลรักฉันด้วยใจเธอ [Official MV]" | channel="Nadao Music" -> channel name does not match artist/known label
+itunes_1559544136 (Billkin - คิดไม่ออก) | 0iww5vMh4J8 | "TangBadVoice X Billkin - คิดไม่ออก🐶 ❤️ [Official Music Video]" | channel="TangBadVoice" -> channel name does not match artist/known label
+itunes_1861530161 (SERIOUS BACON - มีปัญหาปรึกษาดาว) | JJHXm0uzdkE | "มีปัญหาปรึกษาดาว : SERIOUS BACON Ost. Close Friend โครตแฟน [Official MV]" | channel="Viu Thailand" -> channel name does not match artist/known label
+itunes_1498585339 (Dome Pakorn Lam - รักเธอตลอดกาล) | CzqvpNmSeCM | "รักเธอตลอดกาล -โดม ปกรณ์ ลัมOst. รักไม่มีวันตาย Official MV" | channel="Iconic Records" -> channel name does not match artist/known label
+itunes_1891581534 (มาเบล - ใจเจ้าเอ๋ย) | MUKhdfvEUl4 | "ใจเจ้าเอ๋ย - MABELZ PiXXiE | OST. สอดสร้อยมาลา [OFFICIAL MV]" | channel="ONE MUSIC" -> channel name does not match artist/known label
+itunes_1798728742 (K-OTIC - อยู่ในช่วงปรับปรุง) | 83oiRlNNHIQ | "[MV] อยู่ในช่วงปรับปรุง - K-OTIC" | channel="welovekamikaze" -> channel name does not match artist/known label
+itunes_1754829256 (Girly Berry - ขอได้มั้ยผู้ชายของเธอ) | 4l5o0yvnZn8 | "ขอได้มั้ยผู้ชายของเธอ : Girly Berry [Official MV]" | channel="RSMUSIC-X" -> channel name does not match artist/known label
+itunes_1798531004 (Waii - ตกหลุมรัก) | hJvyGWdKkAw | "[Official MV] ตกหลุมรัก : Waii" | channel="welovekamikaze" -> channel name does not match artist/known label
+itunes_1646252749 (ALLY - Heartbeat) | 0KcRFPBpCX4 | "ALLY - 'Heartbeat' M/V" | channel="411ent" -> channel name does not match artist/known label
+itunes_1577034184 (Billkin - กีดกัน) | hJeEOzEZstU | "Billkin - กีดกัน (Skyline) OST.แปลรักฉันด้วยใจเธอ [Official MV]" | channel="Nadao Music" -> channel name does not match artist/known label
+itunes_1645552567 (Lipta - เเฟนผมน่ารัก) | jrgpLYx69ZE | "แฟนผมน่ารัก (CUTE) | BOW Maylada feat. LIPTA | Official MV" | channel="Ch3Thailand Music" -> channel name does not match artist/known label
+itunes_1569279827 (Punch - Stay With Me) | pcKR0LPwoYs | "[도깨비 OST Part 1] 찬열, 펀치 (CHANYEOL, PUNCH) - Stay With Me MV" | channel="STONE MUSIC" -> channel name does not match artist/known label
+itunes_1814543130 (Fellow Fellow - ยิ้มง่าย) | EBJf0slhj5A | "ยิ้มง่าย (Better Together) - fellow fellow [OFFICIAL MV]  | OST. 9 Years of you แต่ละปีที่มีเธอ" | channel="ONE MUSIC" -> channel name does not match artist/known label
+itunes_1793466026 (Cocktail - Yours Ever) | o0U6OLenJyw | "Yours Ever - COCKTAIL Feat. Q Flure |Official MV|" | channel="GeneLab" -> channel name does not match artist/known label
+itunes_1871634629 (Pop Pongkool - ยิ้ม) | HC58Dt2M-ao | "ยิ้ม (Pretend) - โอ๊ต ปราโมทย์ X ป๊อบ ปองกูล [Official MV]" | channel="KHOTKOOL MUSIC" -> channel name does not match artist/known label
+itunes_1684922404 (Fellow Fellow - เมษา) | sRJ6VylvE_k | "fellow fellow - เมษา (Maysa) feat. BLACKSHEEP [Official Music Video]" | channel="TERO MUSIC" -> channel name does not match artist/known label
+itunes_1743723782 (Fellow Fellow - ตามใจ) | WQ0L8RPqNyE | "ตามใจ - fellow fellow【Official MV】OST. Deep Night The Series คืนนี้มีแค่เรา" | channel="The two of us - รักนี้มีแค่เรา" -> channel name does not match artist/known label
+itunes_1871352153 (Silly Fools - แพ้ความอ่อนแอ) | 8ZuEUIaiJi0 | "แพ้ความอ่อนแอ - Silly fools [Official MV]" | channel="ME RECORDS" -> channel name does not match artist/known label
+itunes_6806213918 (Earth Patravee - เศษ) | V6mXmFcA5P8 | "tinn - เศษ l Remain Feat. Earth Patravee [Official MV]" | channel="HolyFox Records" -> channel name does not match artist/known label
+itunes_1871383568 (Earth Patravee - อ๋อค่ะ) | zhx2FLKU2rw | "อ๋อค่ะ - Earth Patravee [OFFICIAL MV]" | channel="Move Records" -> channel name does not match artist/known label
+itunes_1871385895 (Zeal - เจ็บน้อยที่สุด) | IPJcmFjaqEg | "เจ็บน้อยที่สุด - ZEAL [OFFICIAL MV]" | channel="ME RECORDS" -> channel name does not match artist/known label
+itunes_1793414087 (Karn - รอจะบอกคำนั้น) | GvkcCKVbV2Q | "รอจะบอกคำนั้น - กานต์ The Parkinson [Official MV] | Ost. Century of Love ปาฏิหาริย์รักร้อยปี" | channel="ONE MUSIC" -> channel name does not match artist/known label
+itunes_1687327339 (Jeff Satur - ความลับ) | TB0R9bzODiE | "Jeff Satur - ความลับ [Official Music Video]" | channel="TERO MUSIC" -> channel name does not match artist/known label
+itunes_1871381516 (Bell Warisara - เอาปากกามาวง) | WleNnd42Boc | "เอาปากกามาวง - Bell Warisara l Official MV" | channel="Home Run Music" -> channel name does not match artist/known label
+itunes_1792849807 (No More Tear - เพลงที่ฉันไม่ได้แต่ง) | -bLtCKIqZjU | "MV เพลงที่ฉันไม่ได้แต่ง ost. SuckSeed" | channel="GTHchannel" -> channel name does not match artist/known label
+itunes_1792849808 (Paradox - ซักซี้ดนึง) | VrI6Jym7KBc | "MV ซักซี้ดนึง (Ost. SuckSeed)" | channel="GTHchannel" -> channel name does not match artist/known label
+itunes_1839137182 (4EVE - ใจเปิดใจ) | e3k3qBNhJpg | "PROXIE x 4EVE - ใจเปิดใจ (LOVE MODE) | Official MV" | channel="Pepsi Thailand" -> channel name does not match artist/known label
+itunes_1754713679 (Silly Fools - โง่) | 6d1xoV_cyf4 | "โง่ : Silly Fools [Official MV]" | channel="RSMUSIC-X" -> channel name does not match artist/known label
+itunes_1830446513 (Singto Numchok - อยู่อย่างเหงาๆ) | nsyGLksv4dY | "สิงโต นำโชค - อยู่อย่างเหงาๆ Official MV" | channel="believe records" -> channel name does not match artist/known label
+itunes_1676762935 (Violette Wautier - จังหวะจะรัก) | URNttPi5Iio | "Heartbeat จังหวะจะรัก [Official MV]" | channel="Central Department Store" -> channel name does not match artist/known label
+itunes_1871363374 (Karn - เมื่อไหร่จะบอก) | PDjM4kMKZoo | "เมื่อไหร่จะบอก - ETC x The Parkinson [OFFICIAL MV]" | channel="TheETCband" -> channel name does not match artist/known label
+itunes_1633015883 (Blackbeans - Pink) | jFOYXY5DpxA | "Blackbeans - Pink [Official Video]" | channel="Blackbean s" -> channel name does not match artist/known label
+track_curated_260 (บอย โกสิยพงษ์ - เหมือนเคย) | LG1OejDm3Jk | ""เหมือนเคย” เพลงประกอบภาพยนตร์ #LongLiveLove #ลองลีฟเลิฟว์ | Music Video" | channel="SF Cinema" -> channel name does not match artist/known label
+track_curated_406 (Silk Sonic - Leave the Door Open) | adLGHcj_fmA | "Bruno Mars, Anderson .Paak, Silk Sonic - Leave the Door Open [Official Video]" | channel="Bruno Mars" -> channel name does not match artist/known label
+itunes_1497310681 (YOUNGOHM - แสนว่างเปล่า) | cdMTi7z4vNE | "ALREADY DEADD - แสนว่างเปล่า ft. FIIXD & YOUNGOHM (OFFICIAL VIDEO)" | channel="ALREADY DEADD" -> channel name does not match artist/known label
+itunes_1576237877 (Justin Bieber - 10,000 Hours) | Y2E71oe0aSM | "Dan + Shay, Justin Bieber - 10,000 Hours (Official Music Video)" | channel="Dan + Shay" -> channel name does not match artist/known label
+
+## 2b. Accepted without the usual keyword — please verify by eye (70)
+track_curated_398 (Taylor Swift - Blank Space) | e-ORhEE9VVg | "Taylor Swift - Blank Space" | channel="Taylor Swift" -> official channel, no MV keyword
+itunes_1440748753 (Taylor Swift - Love Story) | 8xg3vE8Ie_E | "Taylor Swift - Love Story" | channel="Taylor Swift" -> official channel, no MV keyword
+itunes_1440748935 (Taylor Swift - You Belong With Me) | VuNIsY6JdUw | "Taylor Swift - You Belong With Me" | channel="Taylor Swift" -> official channel, no MV keyword
+itunes_1445882358 (Taylor Swift - Bad Blood) | QcIy9NiNbmo | "Taylor Swift - Bad Blood ft. Kendrick Lamar" | channel="Taylor Swift" -> official channel, no MV keyword
+itunes_1440873516 (Taylor Swift - 22) | AgFeZr5ptV8 | "Taylor Swift - 22" | channel="Taylor Swift" -> official channel, no MV keyword
+track_curated_399 (Harry Styles - As It Was) | H5v3kku4y6Q | "Harry Styles - As It Was (Official Video)" | channel="HarryStylesVEVO" -> official channel, no MV keyword
+itunes_1122773680 (Coldplay - Viva La Vida) | dvgZkm1xWPE | "Coldplay - Viva La Vida (Official Video)" | channel="Coldplay" -> official channel, no MV keyword
+itunes_1053934844 (Coldplay - Hymn for the Weekend) | YykjpeuMNEk | "Coldplay - Hymn For The Weekend (Official Video)" | channel="Coldplay" -> official channel, no MV keyword
+itunes_713912162 (Coldplay - Fix You) | k4V3Mo61fJM | "Coldplay - Fix You (Official Video)" | channel="Coldplay" -> official channel, no MV keyword
+itunes_1443232529 (Rihanna - Stay) | JF8BRvqGCNs | "Rihanna - Stay ft. Mikky Ekko" | channel="RihannaVEVO" -> official channel, no MV keyword
+itunes_1369380479 (Billie Eilish - lovely) | V1Pl8CzNzCw | "Billie Eilish, Khalid - lovely" | channel="BillieEilishVEVO" -> official channel, no MV keyword
+itunes_1364709436 (Dua Lipa - One Kiss) | DkeiKbqa02g | "Calvin Harris, Dua Lipa - One Kiss (Official Video)" | channel="CalvinHarrisVEVO" -> official channel, no MV keyword
+itunes_296016893 (Beyoncé - Halo) | bnVUHWCynig | "Beyoncé - Halo" | channel="BeyoncéVEVO" -> official channel, no MV keyword
+itunes_1536646948 (Sam Smith - Too Good at Goodbyes) | J_ub7Etch2U | "Sam Smith - Too Good At Goodbyes" | channel="SamSmithVEVO" -> official channel, no MV keyword
+itunes_590431785 (Linkin Park - In the End) | eVTXPUF4Oz4 | "In The End [Official HD Music Video] - Linkin Park" | channel="Linkin Park" -> official channel, no MV keyword
+track_curated_353 (JENNIE - Mantra) | bB3-CUMERIU | "JENNIE - Mantra (Official Video)" | channel="JennieRubyJaneVEVO" -> official channel, no MV keyword
+track_curated_004 (PUN - รักให้เธอได้รู้) | 1OMZrYHIim8 | "PUN - รักให้เธอได้รู้ (Proof.)" | channel="PUN" -> official channel, no MV keyword
+track_curated_006 (PUN - I Just Wanna Know) | D1MSMNoqRo4 | "PUN - I Just Wanna Know" | channel="PUNVEVO" -> official channel, no MV keyword
+track_curated_022 (Jeff Satur - เหมือนวิวาห์) | 7lKLFVHAQMo | "Jeff Satur - เหมือนวิวาห์ (Rain wedding)【Ost.วิมานหนาม】" | channel="Jeff Satur" -> official channel, no MV keyword
+track_curated_017 (Z9 - CURSE) | bH3vMDK_Hn0 | "Z9 - CURSE (รักใครไม่เป็น) FT. 2K, SARAN (Prod. by MARXPOLA) | D!EOUT" | channel="Z9" -> official channel, no MV keyword
+itunes_1683064861 (Dept - ถ้ารู้ว่าจะหายไป) | EgM-a3h9dM8 | "Dept - ถ้ารู้ว่าจะหายไป | About Time [Music Video]" | channel="SMALLROOM" -> official channel, no MV keyword
+itunes_1633015883 (Blackbeans - Pink) | jFOYXY5DpxA | "Blackbeans - Pink [Official Video]" | channel="Blackbean s" -> manual: official Blackbeans channel (name spelled Blackbean s)
+itunes_1725291491 (Moving and Cut - ด้วยความไม่จริงใจ) | p5TFyiLPHmo | "Moving and Cut - ด้วยความไม่จริงใจ" | channel="Moving and Cut" -> official channel, no MV keyword
+itunes_1764010444 (Polycat - ข้อความรูปยิ้ม :)) | lBhIgPGCgbI | "POLYCAT - ข้อความรูปยิ้ม :) [Music Video]" | channel="SMALLROOM" -> official channel, no MV keyword
+track_curated_019 (YOUNGOHM - เจิดจรัส) | Rj2iemP05B8 | "YOUNGOHM - เจิดจรัส (Official Video)" | channel="YOUNGOHM" -> official channel, no MV keyword
+itunes_1219881286 (Tattoo Colour - รักแรกพบ) | rc7KnQAh_1I | "Tattoo Colour - รักแรกพบ [Music Video]" | channel="SMALLROOM" -> official channel, no MV keyword
+itunes_1511562950 (Ariana Grande - Stuck with U) | pE49WK-oNjU | "Ariana Grande & Justin Bieber - Stuck with U" | channel="ArianaGrandeVevo" -> official channel, no MV keyword
+itunes_1440852992 (Ariana Grande - Love Me Harder) | g5qU7p7yOY8 | "Ariana Grande, The Weeknd - Love Me Harder" | channel="ArianaGrandeVevo" -> official channel, no MV keyword
+itunes_1762837028 (Ariana Grande - Bang Bang) | 0HDdjwpPM3Y | "Jessie J - Bang Bang ft. Ariana Grande, Nicki Minaj" | channel="JessieJVEVO" -> official channel, no MV keyword
+itunes_1462851266 (Safeplanet - ข้างกาย) | 4xvSFYbVa0U | "Safeplanet - ข้างกาย ( With You )" | channel="safeplanet" -> official channel, no MV keyword
+itunes_1437681026 (Safeplanet - คำตอบ) | P2y-C4sQfCc | "Safeplanet - คำตอบ (Answer)" | channel="safeplanet" -> official channel, no MV keyword
+itunes_1622855275 (Safeplanet - พริบตา) | 4a0-FK0nSGI | "Safeplanet - พริบตา ( The Wind )" | channel="safeplanet" -> official channel, no MV keyword
+itunes_1474313941 (Shawn Mendes - Señorita) | Pkh8UtuejGw | "Shawn Mendes, Camila Cabello - Señorita" | channel="ShawnMendesVEVO" -> official channel, no MV keyword
+itunes_1570532673 (Maroon 5 - Memories) | SlPhMPnQ58k | "Maroon 5 - Memories (Official Video)" | channel="Maroon5VEVO" -> official channel, no MV keyword
+track_curated_401 (Olivia Rodrigo - Vampire) | RlPNh_PBZb4 | "Olivia Rodrigo - vampire (Official Video)" | channel="OliviaRodrigoVEVO" -> official channel, no MV keyword
+track_curated_402 (Olivia Rodrigo - Good 4 U) | gNi_6U5Pm_o | "Olivia Rodrigo - good 4 u (Official Video)" | channel="OliviaRodrigoVEVO" -> official channel, no MV keyword
+itunes_1440494381 (Taylor Swift - Back To December) | QUwxKWT6m7U | "Taylor Swift - Back To December" | channel="Taylor Swift" -> official channel, no MV keyword
+track_curated_359 (Taylor Swift - Cardigan) | K-a8s8OLBSE | "Taylor Swift - cardigan" | channel="Taylor Swift" -> official channel, no MV keyword
+itunes_1483600333 (LANDOKMAI - The Diary) | fxgJ8j4nymY | "LANDOKMAI - The Diary (Official Video)" | channel="LANDOKMAI" -> official channel, no MV keyword
+itunes_1646509886 (MEAN - โสดมาก) | X2PBc3smR1M | "โสดมาก (DM Me) | MEAN x sarah salola 「Official Video」" | channel="MEAN Band Official" -> official channel, no MV keyword
+itunes_1674162056 (Dept - ประกาศให้โลกรู้) | 9walXRMA9Tg | "Dept - ประกาศให้โลกรู้ | Shoutout [Music Video]" | channel="SMALLROOM" -> official channel, no MV keyword
+itunes_1470903191 (LANDOKMAI - On the Train) | 6dbxjziCdas | "LANDOKMAI - On the Train (Official Video)" | channel="LANDOKMAI" -> official channel, no MV keyword
+itunes_1792751039 (Three Man Down - ข้างกัน) | ks7p6DA0dKk | "Three Man Down - ข้างกัน (City) Feat.ออม TELEx TELEXs「Official Video」" | channel="ThreeManDownOfficial" -> official channel, no MV keyword
+track_curated_260 (บอย โกสิยพงษ์ - เหมือนเคย) | LG1OejDm3Jk | ""เหมือนเคย” เพลงประกอบภาพยนตร์ #LongLiveLove #ลองลีฟเลิฟว์ | Music Video" | channel="SF Cinema" -> manual: official film MV on SF Cinema (movie Long Live Love)
+track_curated_360 (Harry Styles - Watermelon Sugar) | E07s5ZYygMg | "Harry Styles - Watermelon Sugar (Official Video)" | channel="HarryStylesVEVO" -> official channel, no MV keyword
+track_curated_366 (Doja Cat - Paint The Town Red) | m4_9TFeMfJE | "Doja Cat - Paint The Town Red (Official Video)" | channel="dojacatVEVO" -> official channel, no MV keyword
+track_curated_367 (Justin Bieber - Peaches) | tQ0yjYUFKAE | "Justin Bieber - Peaches ft. Daniel Caesar, Giveon" | channel="JustinBieberVEVO" -> official channel, no MV keyword
+track_curated_368 (Ed Sheeran - Bad Habits) | orJSJGHjBLI | "Ed Sheeran - Bad Habits [Official Video]" | channel="Ed Sheeran" -> official channel, no MV keyword
+track_curated_403 (The Weeknd - Blinding Lights) | 4NRXx6U8ABQ | "The Weeknd - Blinding Lights (Official Video)" | channel="TheWeekndVEVO" -> official channel, no MV keyword
+track_curated_404 (The Weeknd - Starboy) | 34Na4j8AVgA | "The Weeknd - Starboy ft. Daft Punk (Official Video) ft. Daft Punk" | channel="TheWeekndVEVO" -> official channel, no MV keyword
+track_curated_406 (Silk Sonic - Leave the Door Open) | adLGHcj_fmA | "Bruno Mars, Anderson .Paak, Silk Sonic - Leave the Door Open [Official Video]" | channel="Bruno Mars" -> manual: official Silk Sonic MV on Bruno Mars channel
+itunes_1844797800 (YOUNGOHM - ใจฉันตามเธอไป) | puFt8Otb3Ao | "YOUNGOHM - ใจฉันตามเธอไป (Official Video)" | channel="YOUNGOHM" -> official channel, no MV keyword
+itunes_1497310681 (YOUNGOHM - แสนว่างเปล่า) | cdMTi7z4vNE | "ALREADY DEADD - แสนว่างเปล่า ft. FIIXD & YOUNGOHM (OFFICIAL VIDEO)" | channel="ALREADY DEADD" -> manual: official collab MV on ALREADY DEADD channel ft. YOUNGOHM
+itunes_1468058706 (Taylor Swift - ME!) | FuXNumBwDOM | "Taylor Swift - ME! (feat. Brendon Urie of Panic! At The Disco) ft. Brendon Urie" | channel="Taylor Swift" -> official channel, no MV keyword
+itunes_1440873520 (Taylor Swift - We Are Never Ever Getting Back Together) | WA4iX5D9Z64 | "Taylor Swift - We Are Never Ever Getting Back Together" | channel="Taylor Swift" -> official channel, no MV keyword
+itunes_1443009608 (Justin Bieber - That Should Be Me) | p5Jw-T4dVss | "Justin Bieber - That Should Be Me ft. Rascal Flatts" | channel="JustinBieberVEVO" -> official channel, no MV keyword
+itunes_1440803626 (Justin Bieber - Baby) | kffacxfA7G4 | "Justin Bieber - Baby ft. Ludacris" | channel="JustinBieberVEVO" -> official channel, no MV keyword
+itunes_1440829613 (Justin Bieber - Love Yourself) | oyEuk8j8imI | "Justin Bieber - Love Yourself (PURPOSE : The Movement)" | channel="JustinBieberVEVO" -> official channel, no MV keyword
+itunes_1496639586 (Justin Bieber - Intentions) | 3AyMjyHu1bA | "Justin Bieber - Intentions (Official Video (Short Version)) ft. Quavo" | channel="JustinBieberVEVO" -> manual: official MV short version on JustinBieberVEVO
+itunes_1556175852 (Justin Bieber - Hold On) | LWeiydKl0mU | "Justin Bieber - Hold On" | channel="JustinBieberVEVO" -> official channel, no MV keyword
+itunes_1428782513 (Maroon 5 - This Love) | l_CqMFKak1c | "Maroon 5 - This Love MUSIC VIDEO" | channel="Maroon 5" -> official channel, no MV keyword
+itunes_186166358 (Michael Jackson - Rock with You) | 5X-Mrc2l1d0 | "Michael Jackson - Rock With You (Official Video - Upscaled)" | channel="michaeljacksonVEVO" -> official channel, no MV keyword
+itunes_1041127302 (Charlie Puth - We Don’t Talk Anymore) | 3AtDnEC4zak | "Charlie Puth - We Don't Talk Anymore (feat. Selena Gomez) [Official Video]" | channel="Charlie Puth" -> official channel, no MV keyword
+itunes_1041127298 (Charlie Puth - One Call Away) | BxuY9FET9Y4 | "Charlie Puth - One Call Away [Official Video]" | channel="Charlie Puth" -> official channel, no MV keyword
+itunes_1041127299 (Charlie Puth - Dangerously) | TBXQu8ORnBQ | "Charlie Puth - Dangerously [Official Video]" | channel="Charlie Puth" -> official channel, no MV keyword
+itunes_1684940267 (Slot Machine - ปริศนา) | 4S3J0cSgSFA | "Slot Machine - ปริศนา [Music Video by IOM X]" | channel="Slot Machine Rock" -> official channel, no MV keyword
+itunes_285830663 (Slot Machine - We Are the Rock) | R1D8kP_M1TA | "Slot Machine - We Are The Rock  (Music Video)" | channel="Slot Machine Rock" -> official channel, no MV keyword
+itunes_1684038428 (YUNGTARR - BIG BIG WORLD) | VrWKpdngkLY | "Big big world ( Music Video )" | channel="YUNGTARR" -> official channel, no MV keyword
+itunes_6771746316 (YUNGTARR - นิราศ) | nwQ7kS9Nwqc | "นิราศ ( starring by ยังต้า)" | channel="YUNGTARR" -> official channel, no MV keyword
+itunes_1736460378 (YUNGTARR - IPHONE) | tiRBeV-3JQU | "YUNGTARR - IPHONE (Directed by Tarr)" | channel="YUNGTARR" -> official channel, no MV keyword
+
+## 3. Songs without a valid clip yet (324)
+itunes_1020804082 | Bodyslam - หวั่นไหว [thai-rock, mega-hit]
+itunes_1020385523 | Bodyslam - งมงาย [thai-rock, mega-hit]
+itunes_1792752798 | Bodyslam - แสงสุดท้าย [thai-rock, popular]
+itunes_1792749731 | Bodyslam - ความเชื่อ [thai-rock, popular]
+itunes_1020385524 | Bodyslam - สักวันฉันจะดีพอ [thai-rock, popular]
+itunes_1792755252 | Loso - ซมซาน [thai-rock, popular]
+itunes_1793251307 | Sek Loso - ใจสั่งมา [thai-rock, mega-hit]
+itunes_1793129497 | Silly Fools - ฟังดูง่ายง่าย [thai-rock, mega-hit]
+itunes_1793074517 | Silly Fools - เพียงรัก [thai-rock, mega-hit]
+itunes_1793129501 | Silly Fools - เหนื่อย [thai-rock, popular]
+itunes_1020803873 | Big Ass - ทิ้งไว้ในใจ [thai-rock, mega-hit]
+itunes_1021307947 | Big Ass - ทางผ่าน [thai-rock, popular]
+itunes_1021307958 | Big Ass - เหตุผลง่ายๆ [thai-rock, popular]
+itunes_434593077 | Slot Machine - จันทร์เจ้า [thai-rock, mega-hit]
+itunes_285830617 | Slot Machine - ฝัน [thai-rock, mega-hit]
+itunes_1684932314 | Slot Machine - ย้อน [thai-rock, popular]
+itunes_326582723 | Slot Machine - รอ [thai-rock, popular]
+itunes_685890409 | Slot Machine - สิ่งหนึ่งในใจ [thai-rock, popular]
+itunes_1792750751 | Paradox - มีแต่เธอ [thai-rock, mega-hit]
+itunes_1722578404 | LANDOKMAI - รักเธอทั้งหมดของหัวใจ [indy, popular]
+itunes_1829219340 | LANDOKMAI - เมื่อไหร่ที่คิดถึงเธอ [indy, popular]
+itunes_1669438366 | vavava - แกเคยสัญญาว่าจะมาด้วยกันใหม่ [indy, mega-hit]
+itunes_1592239519 | vavava - เราแม่งโคตรคิดถึงแกเลยหือ [indy, mega-hit]
+itunes_1592243743 | vavava - แกเลิกให้ความหวังเราเหอะแง [indy, mega-hit]
+itunes_1742518133 | vavava - แกเป็นเพลงรัก ที่กลายเป็นเพลงเศร้า [indy, popular]
+itunes_1728285201 | vavava - เราคงเจอแกได้เเค่ในฝัน [indy, popular]
+itunes_1749445453 | vavava - เรากับแก และเพลงสุดท้าย [indy, popular]
+itunes_1648086499 | Anatomy Rabbit - Extraordinary [indy, mega-hit]
+itunes_1206433470 | Whal & Dolph - นานนาน [indy, popular]
+itunes_1449459895 | Safeplanet - กอดความเจ็บช้ำ [indy, mega-hit]
+itunes_1618976856 | Television off - ฟ้าประหลาด [indy, popular]
+itunes_1701760453 | Fellow Fellow - ดาวหางฮัลเลย์ [indy, mega-hit]
+itunes_1701760510 | Fellow Fellow - ฉันคือความทรงจำดีๆของเธอรึเปล่า [indy, popular]
+itunes_1757700564 | Mirrr - อยู่ได้แล้ว [indy, popular]
+itunes_1728901218 | Yented - ที่รักใจเย็น [indy, mega-hit]
+itunes_1471630623 | Blackbeans - Wish [indy, mega-hit]
+itunes_1484658154 | QLER - จีบ [indy, mega-hit]
+itunes_1829216054 | QLER - ใจลอย [indy, mega-hit]
+itunes_1771806322 | Scrubb - ดาว [indy, popular]
+itunes_1793083206 | NONT TANONT - รักแรก [t-pop, popular]
+itunes_1191438822 | The TOYS - หน้าหนาวที่แล้ว [t-pop, mega-hit]
+itunes_1675570157 | Zom Marie - โลกอีกใบ [t-pop, mega-hit]
+itunes_1690516233 | Sarah Salola - ยินดี [t-pop, mega-hit]
+itunes_6778619963 | Bell Warisara - ตกหลุมรักรอบที่ล้าน [t-pop, mega-hit]
+itunes_1821473996 | 4EVE - วัดปะหล่ะ? [t-pop, mega-hit]
+itunes_1868878945 | ก้อง ห้วยไร่ - โลกหลังความเศร้า [lukthung, popular]
+itunes_1199343376 | แซ็ค ชุมแพ - คำแพง [lukthung, mega-hit]
+itunes_250985041 | Carabao - ชีวิตสัมพันธ์ [phua-cheewit, popular]
+itunes_823108635 | Pongsit Kampee - ใจบงการ [phua-cheewit, mega-hit]
+itunes_1016906402 | Pongsit Kampee - อยู่ตรงนี้ [phua-cheewit, popular]
+itunes_1871080677 | Maleehuana - คนเลว [phua-cheewit, mega-hit]
+itunes_1541822168 | Maleehuana - อีกฝั่งของพระจันทร์ [phua-cheewit, mega-hit]
+itunes_1203392889 | Maleehuana - พร้าว [phua-cheewit, popular]
+itunes_1203392725 | Maleehuana - แสงจันทร์ [phua-cheewit, popular]
+itunes_1871081840 | Maleehuana - อาวรณ์ [phua-cheewit, popular]
+itunes_1871080396 | Maleehuana - เด็กน้อย [phua-cheewit, popular]
+itunes_1348328007 | พงษ์เทพ กระโดนชำนาญ - วันเวลา [phua-cheewit, mega-hit]
+track_curated_005 | GAVIN:D - อย่ามากกว่าฉันก็พอ [hip-hop, S]
+track_curated_008 | PUN & THE TOYS - เขียว เหลือง แดง [hip-hop, S]
+track_curated_028 | PiXXiE - ชอบอยู่รู้ยัง [hip-hop, S]
+track_curated_077 | GUNGUN - วาฬเกยตื้น [hip-hop, S]
+track_curated_086 | pcm - ฉันเป็นทะเล (ไม่ใช่เขา) [hip-hop, S]
+track_curated_101 | UrboyTJ - ช่วยไม่ได้ [hip-hop, A]
+track_curated_109 | Bodyslam - เปราะบาง [thai-rock, S]
+track_curated_127 | Big Ass - ก่อนตาย [thai-rock, A]
+track_curated_251 | Colorpitch - ขัดใจ [t-pop, A]
+track_curated_256 | บอย โกสิยพงษ์ - เจ้าหญิง [t-pop, A]
+track_curated_265 | สุชาติ ชวางกูร - ใจรัก [luk-krung, A]
+track_curated_275 | Tata Young - รบกวนมารักกัน [t-pop, A]
+track_curated_284 | ลำเพลิน วงศกร - รำคาญกะบอกกันเด้อ [lukthung, A]
+track_curated_324 | ปรีชา ปัดภัย - แรกตั้งใจฮัก [lukthung, A]
+track_curated_329 | ลำไย ไหทองคำ - ผู้สาวขาเลาะ [lukthung, A]
+track_curated_336 | ปรีชา ปัดภัย - กอดเสาเถียง [lukthung, A]
+track_curated_340 | aespa - YEPPI YEPPI [k-pop, A]
+track_curated_343 | (G)I-DLE - Fate [k-pop, A]
+track_curated_350 | LISA - MONEY [k-pop, A]
+track_curated_395 | Taylor Swift - Cruel Summer [western, S]
+itunes_1792847647 | Asanee-Wasan - เจ้าสาวที่กลัวฝน [thai-rock, popular]
+itunes_1021308245 | Bodyslam - ปลายทาง [thai-rock, mega-hit]
+itunes_1792753249 | Bodyslam - ปล่อย [thai-rock, popular]
+itunes_1793319856 | Sek Loso - เพียงชายคนนี้ [thai-rock, popular]
+itunes_1792750749 | Paradox - Love [thai-rock, popular]
+itunes_1792754127 | Paradox - เธอที่รัก [thai-rock, popular]
+itunes_1880033307 | Ebola - โง่ [thai-rock, popular]
+itunes_434593053 | Slot Machine - สวนดอกไม้ [thai-rock, mega-hit]
+itunes_434593074 | Slot Machine - พระอาทิตย์ทรงกลด [thai-rock, popular]
+itunes_685890410 | Slot Machine - I Should [thai-rock, popular]
+itunes_326582897 | Slot Machine - รางวัลของคนรักจริง [thai-rock, popular]
+itunes_326582794 | Slot Machine - เน้นเลย [thai-rock, popular]
+itunes_1793410192 | Zeal - เสี้ยม [thai-rock, popular]
+itunes_1793340233 | Kala - นาฬิกาของคนรักกัน [thai-rock, mega-hit]
+itunes_1792747347 | Three Man Down - นอนไม่หลับ [thai-rock, popular]
+itunes_1793430846 | Taxi - ชาวนากับงูเห่า [thai-rock, popular]
+itunes_1144202618 | Moderndog - Remind / ทบทวน [indy, mega-hit]
+itunes_1221367201 | Tattoo Colour - อยากรู้..เสมอมา [indy, mega-hit]
+itunes_1845773736 | Tattoo Colour - อยากมองเธอในแง่ร้าย [indy, popular]
+itunes_1652316056 | Tattoo Colour - แล้วแต่แม่คุณ [indy, popular]
+itunes_737705368 | Tattoo Colour - สัญญาหน้าฝน [indy, popular]
+itunes_1221366847 | Tattoo Colour - จากกันด้วยดี [indy, popular]
+itunes_1793226981 | Polycat - เพื่อน [indy, mega-hit]
+itunes_1792751848 | Cocktail - น้ำหอม [indy, mega-hit]
+itunes_1792749203 | Cocktail - คนจริงใจ [indy, mega-hit]
+itunes_1793133889 | The Mousses - หลอกให้รัก [indy, popular]
+itunes_1829115852 | Whal & Dolph - มีความจริงบางอย่างที่เธอไม่ควรรู้ [indy, popular]
+itunes_1829220311 | LANDOKMAI - I miss you when I’m drunk [indy, mega-hit]
+itunes_1829220253 | LANDOKMAI - Bye Bye Neverland [indy, popular]
+itunes_1684922668 | Fellow Fellow - FOLLOWERS [indy, mega-hit]
+itunes_1685269508 | Fellow Fellow - ปล่อย [indy, popular]
+itunes_1846827125 | Singto Numchok - คืนที่หมาเต็มวัด [indy, popular]
+itunes_1573005271 | MEAN - พอเถอะ [indy, mega-hit]
+itunes_1573008285 | MEAN - ผู้ชมที่ดี [indy, mega-hit]
+itunes_1725101815 | MEAN - เราไม่รักกันตอนไหน [indy, popular]
+itunes_1573276627 | MEAN - ถ้าเธอหายไป [indy, popular]
+itunes_1687194155 | Better Weather - อย่าเสียใจคนเดียว [indy, mega-hit]
+itunes_1386783710 | Musketeers - ตลอดเวลา [indy, popular]
+itunes_1489095326 | Solitude Is Bliss - Just One Thing [indy, mega-hit]
+itunes_6790764191 | freehand - ขาดความอบอุ่น [indy, popular]
+itunes_1792843903 | Golf-Mike - ที่ปรึกษา [t-pop, popular]
+itunes_1792755325 | Da Endorphine - ไม่รู้จักฉัน ไม่รู้จักเธอ [t-pop, mega-hit]
+itunes_1793430813 | Da Endorphine - คำขอสุดท้าย [t-pop, popular]
+itunes_1871376583 | Ink Waruntorn - เส้นบางๆ [t-pop, popular]
+itunes_1767303293 | Violette Wautier - The Trouble is..ปัญหาของฉัน [t-pop, mega-hit]
+itunes_1793313805 | NONT TANONT - เจ็บที่ยังรู้สึก [t-pop, mega-hit]
+itunes_6790751980 | Billkin - ไม่มีวันไหนที่ไม่คิดถึง [t-pop, mega-hit]
+itunes_1684984867 | Jeff Satur - Why Don't You Stay [t-pop, popular]
+itunes_1821473786 | 4EVE - 4EVER [t-pop, popular]
+itunes_1821473981 | 4EVE - BOMB! [t-pop, popular]
+itunes_1872687413 | PiXXiE - เกินต้าน [t-pop, mega-hit]
+itunes_1872686666 | PiXXiE - ติดฝน [t-pop, mega-hit]
+itunes_1736929940 | PiXXiE - ล่ำบึก [t-pop, popular]
+itunes_1794751910 | LYKN - จีบได้มั้ย [t-pop, mega-hit]
+itunes_1685021728 | Stamp - Nobody Knows [t-pop, mega-hit]
+itunes_1573281990 | Stamp - ถ้าเธอไม่รู้สึก [t-pop, popular]
+itunes_1792843984 | New Jiew - เรื่องนี้ต้องเห็นแก่ตัว [t-pop, popular]
+itunes_1793431205 | Dome Jaruwat - รักแท้อยู่เหนือกาลเวลา [t-pop, popular]
+itunes_1792840720 | Gam Wichayanee - มหันตภัย [t-pop, mega-hit]
+itunes_1793406555 | Boy Peacemaker - ระยะสุดท้าย [t-pop, mega-hit]
+itunes_1265779183 | Punch - Everytime [t-pop, mega-hit]
+itunes_1804687649 | Punch - 러브 델루나 [t-pop, popular]
+itunes_1792785162 | Bie Sukrit - เผลอรักหมดใจ [t-pop, mega-hit]
+itunes_1793248876 | Gun Napat - นิทานพันดาว [t-pop, mega-hit]
+itunes_1479864907 | Pongsit Kampee - Jao Nay [phua-cheewit, popular]
+itunes_1068811240 | Maleehuana - ละหมาดอารมณ์ [phua-cheewit, mega-hit]
+itunes_1497481009 | Maleehuana - สหายสุรา [phua-cheewit, popular]
+itunes_1792847552 | Joey Boy - ร้ายก็รัก [hip-hop, mega-hit]
+itunes_1792847560 | Joey Boy - Slow Motion [hip-hop, popular]
+itunes_1794722949 | F.HERO - กุหลาบ [hip-hop, mega-hit]
+itunes_1844797576 | YOUNGOHM - Benz ดำ [hip-hop, mega-hit]
+itunes_1844797797 | YOUNGOHM - Sunset In Pattaya [hip-hop, mega-hit]
+itunes_1844797590 | YOUNGOHM - กรุงเทพมหานคร [hip-hop, mega-hit]
+itunes_1844797579 | YOUNGOHM - มอง 2568 [hip-hop, popular]
+itunes_1453959261 | YOUNGOHM - Thararat [hip-hop, popular]
+itunes_1844797587 | YOUNGOHM - หัวใจสีดำ [hip-hop, popular]
+itunes_1613163192 | YOUNGOHM - จูบลา [hip-hop, popular]
+itunes_1398167375 | D GERRARD - เกาะสวาทหาดสวรรค์ [hip-hop, mega-hit]
+itunes_1779813057 | LAZYLOXY - TMRW [hip-hop, mega-hit]
+itunes_1443502414 | LAZYLOXY - ยังไง [hip-hop, mega-hit]
+itunes_1695845033 | LAZYLOXY - คฑา [hip-hop, popular]
+itunes_1510290823 | LAZYLOXY - ไม่ใช่ตอนนี้ [hip-hop, popular]
+itunes_1779813622 | MAIYARAP - เก็บไว้ในใจไม่พอ [hip-hop, mega-hit]
+itunes_1779813428 | MAIYARAP - สุดใจ [hip-hop, mega-hit]
+itunes_1783111253 | CDGuntee - สายตายาว [hip-hop, mega-hit]
+itunes_1783110975 | CDGuntee - ก้อนหินละเมอ [hip-hop, popular]
+itunes_1569745298 | PRODUCE 48 - Rumor [hip-hop, popular]
+itunes_1356994453 | Younggu - วิ่งแบบพี่ตูน [hip-hop, popular]
+itunes_6764785899 | IRONBOY - Baddie [hip-hop, mega-hit]
+itunes_1779812774 | MILLI - 17 นาที [hip-hop, mega-hit]
+itunes_1779813192 | MILLI - ตาแตก [hip-hop, mega-hit]
+itunes_1598661271 | BTS - Anpanman [k-pop, mega-hit]
+itunes_1398185835 | BLACKPINK - Forever Young [k-pop, mega-hit]
+itunes_1533366878 | BLACKPINK - Pretty Savage [k-pop, mega-hit]
+itunes_1434849693 | BLACKPINK - Kiss and Make Up [k-pop, popular]
+itunes_1458318150 | BLACKPINK - Don't Know What To Do [k-pop, popular]
+itunes_1644020445 | BLACKPINK - The Happiest Girl [k-pop, popular]
+itunes_1555405310 | TWICE - LOOK AT ME [k-pop, popular]
+itunes_854908536 | EXO - The First Snow [k-pop, mega-hit]
+itunes_1260294769 | EXO - The Eve [k-pop, mega-hit]
+itunes_980274355 | EXO - Don't Go [k-pop, mega-hit]
+itunes_874164829 | EXO - Moonlight [k-pop, popular]
+itunes_1440782423 | EXO - 24/7 [k-pop, popular]
+itunes_854908248 | EXO - Lucky [k-pop, popular]
+itunes_999675345 | EXO - Promise EXO 2014 [k-pop, popular]
+itunes_1440782413 | EXO - Ooh La La La [k-pop, popular]
+itunes_1446231543 | EXO - Wait [k-pop, popular]
+itunes_1440782415 | EXO - Gravity [k-pop, popular]
+itunes_1260294778 | EXO - Walk On Memories [k-pop, popular]
+itunes_979878882 | EXO - PLAYBOY [k-pop, popular]
+itunes_1681324063 | SEVENTEEN - I Don't Understand But I Luv U [k-pop, popular]
+itunes_1589497192 | SEVENTEEN - To you [k-pop, popular]
+itunes_1551735997 | SEVENTEEN - Kidult [k-pop, popular]
+itunes_1625319414 | SEVENTEEN - DON QUIXOTE [k-pop, popular]
+itunes_1589497205 | SEVENTEEN - Imperfect love [k-pop, popular]
+itunes_1711288574 | SEVENTEEN - SOS [k-pop, popular]
+itunes_1700267019 | SEVENTEEN - Good to Me [k-pop, popular]
+itunes_1539736424 | SEVENTEEN - Our Dawn Is Hotter Than Day [k-pop, popular]
+itunes_1647830404 | LE SSERAFIM - Good Parts [k-pop, mega-hit]
+itunes_1621089614 | LE SSERAFIM - Blue Flame [k-pop, popular]
+itunes_1890586339 | aespa - Illusion [k-pop, mega-hit]
+itunes_1890393513 | aespa - Thirsty [k-pop, mega-hit]
+itunes_1772223475 | aespa - UP [k-pop, mega-hit]
+itunes_1595925413 | aespa - aenergy [k-pop, mega-hit]
+itunes_1823808607 | aespa - Dark Arts [k-pop, popular]
+itunes_1805728269 | SHINee - Stand By Me [k-pop, mega-hit]
+itunes_1804658810 | TAEYEON - 그대라는 시 [k-pop, mega-hit]
+itunes_1773262060 | BABYMONSTER - Woke Up In Tokyo [k-pop, popular]
+itunes_1440724801 | Taylor Swift - Enchanted [western, mega-hit]
+itunes_1528112370 | Taylor Swift - august [western, mega-hit]
+itunes_1440873511 | Taylor Swift - Red [western, popular]
+itunes_1440934258 | Taylor Swift - Gorgeous [western, popular]
+itunes_1468058705 | Taylor Swift - Afterglow [western, popular]
+itunes_1440934421 | Taylor Swift - Dress [western, popular]
+itunes_855630929 | Ed Sheeran - All of the Stars [western, popular]
+itunes_1161504066 | Bruno Mars - Too Good to Say Goodbye [western, mega-hit]
+itunes_576670464 | Bruno Mars - Talking to the Moon [western, mega-hit]
+itunes_1612867423 | Bruno Mars - After Last Night [western, popular]
+itunes_576670463 | Bruno Mars - Marry You [western, popular]
+itunes_1442721925 | Ariana Grande - Beauty and the Beast [western, popular]
+itunes_1496639598 | Justin Bieber - Yummy [western, popular]
+itunes_1440872113 | The Weeknd - A Lonely Night [western, popular]
+itunes_1440850266 | Imagine Dragons - Dream [western, popular]
+itunes_1440896207 | Rihanna - Love the Way You Lie [western, popular]
+itunes_1440808468 | Rihanna - Love the Way You Lie, Pt. II [western, popular]
+itunes_1699799586 | Post Malone - Mourning [western, mega-hit]
+itunes_1440849847 | Shawn Mendes - Imagination [western, popular]
+itunes_1713689509 | Sabrina Carpenter - A Nonsense Christmas [western, popular]
+itunes_6773955329 | TREASURE - ZOOM ZOOM [k-pop, popular]
+itunes_1608994382 | TREASURE - DARARI [k-pop, popular]
+itunes_1547403590 | TREASURE - GOING CRAZY [k-pop, popular]
+itunes_1653549293 | TREASURE - YAMAI [k-pop, popular]
+itunes_1547403589 | TREASURE - ORANGE [k-pop, popular]
+itunes_1608994381 | TREASURE - U [k-pop, popular]
+itunes_1547403583 | TREASURE - SLOWMOTION [k-pop, popular]
+itunes_1547403582 | TREASURE - BE WITH ME [k-pop, popular]
+itunes_1547403585 | TREASURE - COME TO ME [k-pop, popular]
+itunes_1608994383 | TREASURE - IT'S OKAY [k-pop, popular]
+itunes_1647718920 | TREASURE - THANK YOU [k-pop, popular]
+itunes_1647718921 | TREASURE - HOLD IT IN [k-pop, popular]
+itunes_1696542997 | TREASURE - I WANT YOUR LOVE [k-pop, popular]
+itunes_1547403587 | TREASURE - B.L.T [k-pop, popular]
+itunes_1647718918 | TREASURE - CLAP! [k-pop, popular]
+itunes_1696543282 | TREASURE - LOVESICK [k-pop, popular]
+itunes_1696543003 | TREASURE - G.O.A.T [k-pop, popular]
+itunes_1798914518 | TREASURE - SARURU [k-pop, popular]
+itunes_1798914520 | TREASURE - WHATEVER, WHENEVER [k-pop, popular]
+itunes_1835346748 | TREASURE - NOW FOREVER [k-pop, popular]
+itunes_1835346749 | TREASURE - BETTER THAN ME [k-pop, popular]
+itunes_6773955331 | TREASURE - DANGER [k-pop, popular]
+itunes_1727326144 | TREASURE - LET IT BURN [k-pop, popular]
+itunes_1613319222 | TREASURE - DARARI - JP ver. - [k-pop, popular]
+itunes_1613319219 | TREASURE - JIKJIN - JP ver. - [k-pop, popular]
+itunes_1717394191 | TREASURE - BFF [k-pop, popular]
+itunes_1755168634 | TREASURE - REVERSE [k-pop, popular]
+itunes_1440782426 | EXO - Smile On My Face [k-pop, popular]
+itunes_1440782412 | EXO - Sign [k-pop, popular]
+itunes_1278809262 | EXO - Boomerang [k-pop, popular]
+itunes_1260294776 | EXO - Touch It [k-pop, popular]
+itunes_1260294779 | EXO - Going Crazy [k-pop, popular]
+itunes_1064933620 | EXO - On the Snow [k-pop, popular]
+itunes_1440782427 | EXO - Oasis [k-pop, popular]
+itunes_1570253452 | EXO - Just as usual [k-pop, popular]
+itunes_874164830 | EXO - Thunder [k-pop, popular]
+itunes_1346991505 | EXO - Cosmic Railway [k-pop, popular]
+itunes_1440782425 | EXO - Damage [k-pop, popular]
+itunes_1440782424 | EXO - Bad Dream [k-pop, popular]
+itunes_952213764 | EXO - December, 2014 [k-pop, popular]
+itunes_1440782416 | EXO - With You [k-pop, popular]
+itunes_999675341 | EXO - FIRST LOVE [k-pop, popular]
+itunes_1328808463 | EXO - Lights Out [k-pop, popular]
+itunes_999674733 | EXO - TENDER LOVE [k-pop, popular]
+itunes_1446231542 | EXO - Trauma [k-pop, popular]
+itunes_979878881 | EXO - EL DORADO [k-pop, popular]
+itunes_1488308595 | EXO - Jekyll [k-pop, popular]
+itunes_1187032661 | EXO - What I Want For Christmas [k-pop, popular]
+itunes_1143528068 | EXO - Cloud 9 [k-pop, popular]
+itunes_854908250 | EXO - Black Pearl [k-pop, popular]
+itunes_854908260 | EXO - Baby [k-pop, popular]
+itunes_1143528131 | EXO - White Noise [k-pop, popular]
+itunes_854908262 | EXO - My Lady [k-pop, popular]
+itunes_979878880 | EXO - EXODUS [k-pop, popular]
+itunes_1488308605 | EXO - Groove [k-pop, popular]
+itunes_874164834 | EXO - Love, Love, Love [k-pop, popular]
+itunes_1684940575 | Slot Machine - ค่ำคืนที่เดียวดาย [thai-rock, popular]
+itunes_1684940282 | Slot Machine - ฝันของดวงจันทร์ [thai-rock, popular]
+itunes_685890332 | Slot Machine - Your Eyes [thai-rock, popular]
+itunes_685890337 | Slot Machine - หลอน [thai-rock, popular]
+itunes_285830662 | Slot Machine - Anyday [thai-rock, popular]
+itunes_326582911 | Slot Machine - สัญญาณไม่ดี [thai-rock, popular]
+itunes_285830620 | Slot Machine - You Are Nothing [thai-rock, popular]
+itunes_1687309039 | Slot Machine - 4th Kind [thai-rock, popular]
+itunes_1684940290 | Slot Machine - อนาคต [thai-rock, popular]
+itunes_1687309399 | Slot Machine - 75% [thai-rock, popular]
+itunes_1687309049 | Slot Machine - Who Are You [thai-rock, popular]
+itunes_1687309416 | Slot Machine - Siren Song [thai-rock, popular]
+itunes_1687309402 | Slot Machine - Blue Sky [thai-rock, popular]
+itunes_1702129072 | YUNGTARR - รบกวนไปไหม [hip-hop, popular]
+itunes_1696590377 | YUNGTARR - มีร่มให้ยืม [hip-hop, mega-hit]
+itunes_1708933448 | YUNGTARR - kuromi (ได้แค่มอง) [hip-hop, popular]
+itunes_6771744070 | YUNGTARR - วุ่นวาย [hip-hop, popular]
+itunes_1773911761 | YUNGTARR - Feel Like Akon [hip-hop, popular]
+itunes_6771743860 | YUNGTARR - Boquet [hip-hop, popular]
+itunes_1666473721 | ELMA$ & Yungtarr - CUPID [hip-hop, popular]
+itunes_1680812287 | San-T, Yungtarr & YUNGWE1R - Heart to Heart [hip-hop, popular]
+itunes_1680437762 | YUNGTARR - ดาวร้าย [hip-hop, popular]
+itunes_1716416525 | YUNGTARR - วัยละอ่อน [hip-hop, popular]
+itunes_1741548771 | YUNGTARR - Innerchild [hip-hop, popular]
+itunes_1782871894 | YUNGTARR - Orchids [hip-hop, popular]
+itunes_1782871896 | YUNGTARR - สมพรปาก [hip-hop, popular]
+itunes_1782871899 | YUNGTARR - ใกล้กว่านี้ [hip-hop, popular]
+itunes_1782871885 | YUNGTARR - แก้วตา wya? [hip-hop, popular]
+itunes_1782871897 | YUNGTARR - สวัสดีค้าบ [hip-hop, mega-hit]
+itunes_1782871880 | YUNGTARR - แก้วโฟมมหาสเน่ห์ [hip-hop, mega-hit]
+itunes_1782871881 | YUNGTARR - After Party [hip-hop, popular]
+itunes_6771746344 | YUNGTARR - โคมไฟระย้า [hip-hop, popular]
+itunes_1871360094 | Tuesday, Yungtarr & ckxck - 7 ขวด [hip-hop, popular]
+itunes_6771745606 | YUNGTARR - MTV Cribs [hip-hop, popular]
+itunes_6771747497 | YUNGTARR - Blonde II [hip-hop, popular]
+itunes_6771746364 | YUNGTARR - ประดับ [hip-hop, popular]
+itunes_6771744518 | YUNGTARR - ยินดีต้อนทรัพย์ [hip-hop, popular]
+itunes_6771744258 | YUNGTARR - LEFT 4 ซึ้ง [hip-hop, popular]
+itunes_6771744058 | YUNGTARR - จุมพิต [hip-hop, popular]
+itunes_6771744251 | YUNGTARR - ชัดเจนในเลนเรา [hip-hop, popular]
+itunes_6771744247 | YUNGTARR - คุณนายจักรวาล [hip-hop, popular]
+itunes_6771743858 | YUNGTARR - กรุณา [hip-hop, popular]
+itunes_6771744077 | YUNGTARR - อำเภอใจ [hip-hop, popular]

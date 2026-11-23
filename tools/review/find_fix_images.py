@@ -21,7 +21,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 DATA = os.path.join(ROOT, "data")
 EXP = os.path.join(DATA, "expansion")
-UA = {"User-Agent": "LenLearnTriviaDataBuilder/1.0 (personal trivia game; image lookup)"}
+UA = {"User-Agent": "TaiKengTriviaDataBuilder/1.0 (personal trivia game; image lookup)"}
 BAD = re.compile(r"emoji|icon|flag_of|map_of|commons-logo|wikimedia|question_mark|ambox|disambig|increase|decrease|edit-", re.I)
 
 
@@ -130,7 +130,7 @@ def main():
     P = {r["image_id"]: r for r in L_(os.path.join(DATA, "Picture_MasterData.json"))}
     LG = {r["id"]: r for r in L_(os.path.join(DATA, "Logo_MasterData.json"))}
     G = {g["code"]: g for g in L_(os.path.join(DATA, "Geography_MasterData.json"))}
-    fin = L_(os.path.join(ROOT, "lenlearn-web", "scripts", "image-final.json"))
+    fin = L_(os.path.join(ROOT, "taikeng-web", "scripts", "image-final.json"))
     out = {"picture": {}, "logo": {}, "landmark": {}}
     cache_p = os.path.join(EXP, "audit", "fix_proposals.json")
     if os.path.exists(cache_p):

@@ -23,7 +23,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 EXP = os.path.join(ROOT, "data", "expansion")
 ASSETS = os.path.join(EXP, "logo_assets")
-UA = {"User-Agent": "LenLearnTriviaDataBuilder/1.0 (educational trivia game)"}
+UA = {"User-Agent": "TaiKengTriviaDataBuilder/1.0 (educational trivia game)"}
 VER = "16.37.0"
 CDN = f"https://cdn.jsdelivr.net/npm/simple-icons@{VER}"
 

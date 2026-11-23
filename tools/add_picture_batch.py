@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """Merge reviewed picture candidates (data/expansion/picture_new_all.json) into Picture_MasterData:
-fix names/aliases, add Thai hints, assign ids, download images to lenlearn-web/public/img/new/picture/, sync json+xlsx."""
+fix names/aliases, add Thai hints, assign ids, download images to taikeng-web/public/img/new/picture/, sync json+xlsx."""
 import json, os, re, sys, io, time, shutil, unicodedata, urllib.request, urllib.error, collections
 from concurrent.futures import ThreadPoolExecutor
 sys.stdout.reconfigure(encoding="utf-8")
@@ -102,7 +102,7 @@ def main():
         new.append(r)
 
     def dl(r):
-        d = 'lenlearn-web/public/img/new/picture'
+        d = 'taikeng-web/public/img/new/picture'
         os.makedirs(d, exist_ok=True)
         u = r['image_url']
         err = ''

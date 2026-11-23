@@ -50,7 +50,7 @@ animals,สัตว์,general,ทั่วไป,word,120,
 act-fruits,ทำท่าผลไม้,act,แสดงท่าทาง / เลียนแบบ,act,40,
 ```
 
-เว็บจะสร้าง `lenlearn-web/public/data/chayen.json` จาก 2 ไฟล์นี้ภายหลัง (ส่วนเว็บ Claude ทำเอง)
+เว็บจะสร้าง `taikeng-web/public/data/chayen.json` จาก 2 ไฟล์นี้ภายหลัง (ส่วนเว็บ Claude ทำเอง)
 
 ## ระบบแท็ก
 
@@ -102,7 +102,7 @@ act-fruits,ทำท่าผลไม้,act,แสดงท่าทาง / �
 
 ## ข้อมูลที่มีอยู่แล้วในโปรเจกต์ (ดึงมาใช้ได้)
 
-| ไฟล์ใน `lenlearn-web/public/data/` | ใช้กับเด็ค |
+| ไฟล์ใน `taikeng-web/public/data/` | ใช้กับเด็ค |
 |---|---|
 | `provinces.json` (77) | จังหวัดประเทศไทย |
 | `countries.json` (250, มี `capital`) | ประเทศ, เมืองหลวงรอบโลก |

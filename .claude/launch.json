@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "taikeng-dev", "runtimeExecutable": "npm.cmd", "runtimeArgs": ["--prefix", "taikeng-web", "run", "dev"], "port": 3100 }
+  ]
+}

@@ -24,7 +24,7 @@ import urllib.request
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 EXP = os.path.join(ROOT, "data", "expansion")
-UA = {"User-Agent": "LenLearnTriviaDataBuilder/1.0 (educational trivia game)"}
+UA = {"User-Agent": "TaiKengTriviaDataBuilder/1.0 (educational trivia game)"}
 WORDMARK_NAME = re.compile(r"wordmark|logotype|lettering|\btext\b|typeface|nameplate|wortmarke|lettermark|name[ _-]?logo|_text|\(text\)", re.I)
 SYMBOL_NAME = re.compile(r"icon|symbol|emblem|badge|crest|shield|monogram|logomark|pictogram|\bmark\b|app[ _-]?icon|square|avatar|roundel|mascot", re.I)
 BAD_NAME = re.compile(r"old|vintage|historic|retro|\b(19|20)\d\d\b|variant|proposed|concept|fake|parody|flag|stamp|building|store|shop|car\b|plane|truck", re.I)
