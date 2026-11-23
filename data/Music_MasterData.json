@@ -66122,5 +66122,2247 @@
    "popular",
    "thai-rock"
   ]
+ },
+ {
+  "track_id": "itunes_1702129072",
+  "artist": "YUNGTARR",
+  "title": "รบกวนไปไหม",
+  "raw_title": "รบกวนไปไหม",
+  "release_year": 2023,
+  "fame_tier": "popular",
+  "genre": "hip-hop",
+  "artist_type": "solo",
+  "vocal_gender": "male-vocal",
+  "language": "th",
+  "audio_preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/9a/1b/0d/9a1b0d43-103a-8163-0d24-e26258ce2e19/mzaf_6340540086960718323.plus.aac.p.m4a",
+  "cover_image_url": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/7f/4d/79/7f4d79c3-bbf8-c023-de72-acdd0cd358ba/197189663796.jpg/600x600bb.jpg",
+  "era_tag": "2020s",
+  "lyrics_status": "available",
+  "lyrics_source": "lrclib",
+  "is_verified": true,
+  "lyrics_hook": "ถ้าโทรไปตอนนี้\nเธอจะรับสายผมมั้ย\nผมรบกวนเวลาเธอมากไป\nทำเธอต้องลำบากใจ",
+  "translated_lyrics": "If I call you right now\nwill you pick up my call?\nAm I taking up too much of your time\nand making things hard for you?",
+  "stem_status": "dsp-ready",
+  "tags": [
+   "2020s",
+   "hip-hop",
+   "lang-th",
+   "lyric-sections",
+   "male-vocal",
+   "medium-diff",
+   "mode-audio-snippet",
+   "mode-classic-audio",
+   "mode-cross-translate",
+   "mode-distorted",
+   "mode-pixel-cover",
+   "mode-stem",
+   "mode-tts",
+   "music",
+   "popular",
+   "solo"
+  ],
+  "lyric_sections": {
+   "easy": {
+    "label": "chorus",
+    "lines": [
+     "ถ้าโทรไปตอนนี้",
+     "เธอจะรับสายผมมั้ย",
+     "ผมรบกวนเวลาเธอมากไป",
+     "ทำเธอต้องลำบากใจ"
+    ]
+   },
+   "medium": {
+    "label": "verse",
+    "lines": [
+     "บางทีก็ไม่อยากคิดมากเลยปล่อย",
+     "บางทีก็ผมก็คิดมากไปหน่อย",
+     "เพื่อนบอกว่าผมนั้นคิดมากเกิน ตอนนี้แทบบ้าเลย",
+     "เพราะนึกถึงหน้าเธอบ่อย"
+    ]
+   },
+   "hard": {
+    "label": "bridge",
+    "lines": [
+     "Counting by my self again",
+     "ไม่มีเธอมา hold my hand",
+     "Pound my feel like self again, no",
+     "กูนึกถึงแต่เธอ again (ขอโทษที่รบกวน)"
+    ]
+   }
+  }
+ },
+ {
+  "track_id": "itunes_1696590377",
+  "artist": "YUNGTARR",
+  "title": "มีร่มให้ยืม",
+  "raw_title": "มีร่มให้ยืม",
+  "release_year": 2023,
+  "fame_tier": "mega-hit",
+  "genre": "hip-hop",
+  "artist_type": "solo",
+  "vocal_gender": "male-vocal",
+  "language": "th",
+  "audio_preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ee/0b/ce/ee0bcee4-2d84-64a5-e9cd-77310387541a/mzaf_11325362257233207755.plus.aac.p.m4a",
+  "cover_image_url": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/d7/7a/9f/d77a9f52-361c-ee0a-3029-f73801702328/197189375064.jpg/600x600bb.jpg",
+  "era_tag": "2020s",
+  "lyrics_status": "available",
+  "lyrics_source": "lrclib",
+  "is_verified": true,
+  "lyrics_hook": "ข้างนอกฝนตกแล้วนะ ร่มหน่อยไหม กลัวว่าเธอจะเปียก\nแล้วเธอนั้นจะไปไหน อยู่ก่อนไหมเพราะข้างนอกยังเปียก\nเธอนั้นมากับความสดใส แล้วเธอเองก็ไปกับฝน (oh my)\nเดินท่ามกลางถนน โอ๊ยตายแล้ว",
+  "translated_lyrics": "It's raining outside now, want an umbrella? I'm afraid you'll get wet\nWhere are you going? Stay a while, it's still wet outside\nYou came in with all your brightness, and you leave with the rain (oh my)\nWalking out in the middle of the road, oh my goodness",
+  "stem_status": "dsp-ready",
+  "tags": [
+   "2020s",
+   "easy-diff",
+   "hip-hop",
+   "lang-th",
+   "lyric-sections",
+   "male-vocal",
+   "mega-hit",
+   "mode-audio-snippet",
+   "mode-classic-audio",
+   "mode-cross-translate",
+   "mode-distorted",
+   "mode-pixel-cover",
+   "mode-stem",
+   "mode-tts",
+   "music",
+   "solo"
+  ],
+  "lyric_sections": {
+   "easy": {
+    "label": "chorus",
+    "lines": [
+     "ข้างนอกฝนตกแล้วนะ ร่มหน่อยไหม กลัวว่าเธอจะเปียก",
+     "แล้วเธอนั้นจะไปไหน อยู่ก่อนไหมเพราะข้างนอกยังเปียก",
+     "เธอนั้นมากับความสดใส แล้วเธอเองก็ไปกับฝน (oh my)",
+     "เดินท่ามกลางถนน โอ๊ยตายแล้ว"
+    ]
+   },
+   "medium": {
+    "label": "verse",
+    "lines": [
+     "เธออยากจะพักนานแค่ไหนนั้นก็ไม่ต้องบอกผม",
+     "ตัวเธอก็แห้งแล้วทำไมบนแก้มเธอยังมีฝน",
+     "เธอเก็บมันไว้ รู้ใช่ไหมวันนึงต้องปล่อยออกมา",
+     "เธอเหมือนเมฆฝน เพราะมีความเศร้ามันนั้นไหลออกตา"
+    ]
+   },
+   "hard": {
+    "label": "verse2",
+    "lines": [
+     "คนใจร้ายมาในรูปแบบของคนที่เธอรัก",
+     "ดวงซวยไปไหม ทำไมฝนต้องมาตกตรงที่เธอพัก",
+     "ได้ ได้โปรดอย่าบอกผมยุ่งไป",
+     "I just wanna see you smile (just wanna see you smile)"
+    ]
+   }
+  }
+ },
+ {
+  "track_id": "itunes_6824993194",
+  "artist": "YUNGTARR",
+  "title": "วิคตอเรีย",
+  "raw_title": "วิคตอเรีย",
+  "release_year": 2026,
+  "fame_tier": "popular",
+  "genre": "hip-hop",
+  "artist_type": "solo",
+  "vocal_gender": "male-vocal",
+  "language": "th",
+  "audio_preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/40/61/9c/40619ce7-7a0a-919b-8fcd-152286685fb1/mzaf_1346107185060024607.plus.aac.p.m4a",
+  "cover_image_url": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/c7/86/b4/c786b48b-be25-2498-a93e-cb8476449a52/711641047100.jpg/600x600bb.jpg",
+  "era_tag": "2020s",
+  "lyrics_status": "none",
+  "lyrics_source": "none",
+  "is_verified": false,
+  "lyrics_hook": "",
+  "translated_lyrics": "",
+  "stem_status": "dsp-ready",
+  "tags": [
+   "2020s",
+   "hip-hop",
+   "lang-th",
+   "male-vocal",
+   "medium-diff",
+   "mode-audio-snippet",
+   "mode-classic-audio",
+   "mode-distorted",
+   "mode-pixel-cover",
+   "mode-stem",
+   "mode-tts",
+   "music",
+   "popular",
+   "solo"
+  ]
+ },
+ {
+  "track_id": "itunes_1708933448",
+  "artist": "YUNGTARR",
+  "title": "kuromi (ได้แค่มอง)",
+  "raw_title": "kuromi (ได้แค่มอง)",
+  "release_year": 2023,
+  "fame_tier": "popular",
+  "genre": "hip-hop",
+  "artist_type": "solo",
+  "vocal_gender": "male-vocal",
+  "language": "th",
+  "audio_preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview126/v4/27/55/14/2755141f-9330-7850-fe73-f87a928a6453/mzaf_10192083976753522042.plus.aac.p.m4a",
+  "cover_image_url": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/4b/bb/50/4bbb50ba-9fa2-5b2a-71ea-105c913c4228/197190030655.jpg/600x600bb.jpg",
+  "era_tag": "2020s",
+  "lyrics_status": "none",
+  "lyrics_source": "none",
+  "is_verified": false,
+  "lyrics_hook": "",
+  "translated_lyrics": "",
+  "stem_status": "dsp-ready",
+  "tags": [
+   "2020s",
+   "hip-hop",
+   "lang-th",
+   "male-vocal",
+   "medium-diff",
+   "mode-audio-snippet",
+   "mode-classic-audio",
+   "mode-distorted",
+   "mode-pixel-cover",
+   "mode-stem",
+   "mode-tts",
+   "music",
+   "popular",
+   "solo"
+  ]
+ },
+ {
+  "track_id": "itunes_6771744070",
+  "artist": "YUNGTARR",
+  "title": "วุ่นวาย",
+  "raw_title": "วุ่นวาย",
+  "release_year": 2026,
+  "fame_tier": "popular",
+  "genre": "hip-hop",
+  "artist_type": "solo",
+  "vocal_gender": "male-vocal",
+  "language": "th",
+  "audio_preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/e1/52/98/e1529839-0c9b-996e-ad7b-2582e8c7fe7a/mzaf_15555465825820598715.plus.aac.p.m4a",
+  "cover_image_url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/6c/03/35/6c0335c1-86d7-8f69-d048-fcffa7494401/820233476157.jpg/600x600bb.jpg",
+  "era_tag": "2020s",
+  "lyrics_status": "none",
+  "lyrics_source": "none",
+  "is_verified": false,
+  "lyrics_hook": "",
+  "translated_lyrics": "",
+  "stem_status": "dsp-ready",
+  "tags": [
+   "2020s",
+   "hip-hop",
+   "lang-th",
+   "male-vocal",
+   "medium-diff",
+   "mode-audio-snippet",
+   "mode-classic-audio",
+   "mode-distorted",
+   "mode-pixel-cover",
+   "mode-stem",
+   "mode-tts",
+   "music",
+   "popular",
+   "solo"
+  ]
+ },
+ {
+  "track_id": "itunes_1773911761",
+  "artist": "YUNGTARR",
+  "title": "Feel Like Akon",
+  "raw_title": "Feel Like Akon",
+  "release_year": 2024,
+  "fame_tier": "popular",
+  "genre": "hip-hop",
+  "artist_type": "solo",
+  "vocal_gender": "male-vocal",
+  "language": "th",
+  "audio_preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ca/4e/f4/ca4ef428-a3d0-5a2d-68fc-2a23c6d00615/mzaf_10276797095582689585.plus.aac.p.m4a",
+  "cover_image_url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/9c/64/28/9c6428bc-a3a9-fd36-d968-0a7e1181c20b/198846631363.jpg/600x600bb.jpg",
+  "era_tag": "2020s",
+  "lyrics_status": "none",
+  "lyrics_source": "none",
+  "is_verified": false,
+  "lyrics_hook": "",
+  "translated_lyrics": "",
+  "stem_status": "dsp-ready",
+  "tags": [
+   "2020s",
+   "hip-hop",
+   "lang-th",
+   "male-vocal",
+   "medium-diff",
+   "mode-audio-snippet",
+   "mode-classic-audio",
+   "mode-distorted",
+   "mode-pixel-cover",
+   "mode-stem",
+   "mode-tts",
+   "music",
+   "popular",
+   "solo"
+  ]
+ },
+ {
+  "track_id": "itunes_6771743860",
+  "artist": "YUNGTARR",
+  "title": "Boquet",
+  "raw_title": "Boquet",
+  "release_year": 2026,
+  "fame_tier": "popular",
+  "genre": "hip-hop",
+  "artist_type": "solo",
+  "vocal_gender": "male-vocal",
+  "language": "th",
+  "audio_preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/f6/fc/cd/f6fccd22-320f-8878-feeb-a5b98c838511/mzaf_4142379359989506429.plus.aac.p.m4a",
+  "cover_image_url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/6c/03/35/6c0335c1-86d7-8f69-d048-fcffa7494401/820233476157.jpg/600x600bb.jpg",
+  "era_tag": "2020s",
+  "lyrics_status": "none",
+  "lyrics_source": "none",
+  "is_verified": false,
+  "lyrics_hook": "",
+  "translated_lyrics": "",
+  "stem_status": "dsp-ready",
+  "tags": [
+   "2020s",
+   "hip-hop",
+   "lang-th",
+   "male-vocal",
+   "medium-diff",
+   "mode-audio-snippet",
+   "mode-classic-audio",
+   "mode-distorted",
+   "mode-pixel-cover",
+   "mode-stem",
+   "mode-tts",
+   "music",
+   "popular",
+   "solo"
+  ]
+ },
+ {
+  "track_id": "itunes_1666473721",
+  "artist": "ELMA$ & Yungtarr",
+  "title": "CUPID",
+  "raw_title": "CUPID",
+  "release_year": 2023,
+  "fame_tier": "popular",
+  "genre": "hip-hop",
+  "artist_type": "duo",
+  "vocal_gender": "male-vocal",
+  "language": "th",
+  "audio_preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview123/v4/34/8b/7e/348b7e39-23a6-807a-f833-2e5a72497e21/mzaf_13014373138875937923.plus.aac.p.m4a",
+  "cover_image_url": "https://is1-ssl.mzstatic.com/image/thumb/Music113/v4/62/7f/e4/627fe424-aed6-3347-00c3-5771524e51f7/cover.jpg/600x600bb.jpg",
+  "era_tag": "2020s",
+  "lyrics_status": "none",
+  "lyrics_source": "none",
+  "is_verified": false,
+  "lyrics_hook": "",
+  "translated_lyrics": "",
+  "stem_status": "dsp-ready",
+  "tags": [
+   "2020s",
+   "duo",
+   "hip-hop",
+   "lang-th",
+   "male-vocal",
+   "medium-diff",
+   "mode-audio-snippet",
+   "mode-classic-audio",
+   "mode-distorted",
+   "mode-pixel-cover",
+   "mode-stem",
+   "mode-tts",
+   "music",
+   "popular"
+  ]
+ },
+ {
+  "track_id": "itunes_1680812287",
+  "artist": "San-T, Yungtarr & YUNGWE1R",
+  "title": "Heart to Heart",
+  "raw_title": "Heart to Heart",
+  "release_year": 2023,
+  "fame_tier": "popular",
+  "genre": "hip-hop",
+  "artist_type": "group",
+  "vocal_gender": "male-vocal",
+  "language": "th",
+  "audio_preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview126/v4/91/82/56/91825668-551c-2258-4c05-90fb3025127a/mzaf_12319647351091058266.plus.aac.p.m4a",
+  "cover_image_url": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/5f/2c/04/5f2c041b-fc8c-09c9-94d1-b625571101a6/cover.jpg/600x600bb.jpg",
+  "era_tag": "2020s",
+  "lyrics_status": "none",
+  "lyrics_source": "none",
+  "is_verified": false,
+  "lyrics_hook": "",
+  "translated_lyrics": "",
+  "stem_status": "dsp-ready",
+  "tags": [
+   "2020s",
+   "group",
+   "hip-hop",
+   "lang-th",
+   "male-vocal",
+   "medium-diff",
+   "mode-audio-snippet",
+   "mode-classic-audio",
+   "mode-distorted",
+   "mode-pixel-cover",
+   "mode-stem",
+   "mode-tts",
+   "music",
+   "popular"
+  ]
+ },
+ {
+  "track_id": "itunes_1680437762",
+  "artist": "YUNGTARR",
+  "title": "ดาวร้าย",
+  "raw_title": "ดาวร้าย",
+  "release_year": 2023,
+  "fame_tier": "popular",
+  "genre": "hip-hop",
+  "artist_type": "solo",
+  "vocal_gender": "male-vocal",
+  "language": "th",
+  "audio_preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/7c/b5/48/7cb548b9-d8d7-6b32-5960-d68e7d09f61f/mzaf_9043276044561994413.plus.aac.p.m4a",
+  "cover_image_url": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/f9/a1/4f/f9a14f87-247c-a725-e560-0f69bc3ac766/197188585341.jpg/600x600bb.jpg",
+  "era_tag": "2020s",
+  "lyrics_status": "none",
+  "lyrics_source": "none",
+  "is_verified": false,
+  "lyrics_hook": "",
+  "translated_lyrics": "",
+  "stem_status": "dsp-ready",
+  "tags": [
+   "2020s",
+   "hip-hop",
+   "lang-th",
+   "male-vocal",
+   "medium-diff",
+   "mode-audio-snippet",
+   "mode-classic-audio",
+   "mode-distorted",
+   "mode-pixel-cover",
+   "mode-stem",
+   "mode-tts",
+   "music",
+   "popular",
+   "solo"
+  ]
+ },
+ {
+  "track_id": "itunes_1684038428",
+  "artist": "YUNGTARR",
+  "title": "BIG BIG WORLD",
+  "raw_title": "BIG BIG WORLD",
+  "release_year": 2023,
+  "fame_tier": "popular",
+  "genre": "hip-hop",
+  "artist_type": "solo",
+  "vocal_gender": "male-vocal",
+  "language": "th",
+  "audio_preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/25/b3/ac/25b3acd4-8f64-e698-fff5-4b8c5928fd14/mzaf_13742865790034256485.plus.aac.p.m4a",
+  "cover_image_url": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/0c/38/b5/0c38b5e2-79d8-deb7-e4d3-af96c072b86c/197188768096.jpg/600x600bb.jpg",
+  "era_tag": "2020s",
+  "lyrics_status": "available",
+  "lyrics_source": "lrclib",
+  "is_verified": true,
+  "lyrics_hook": "เหมือนที่ผมบอกว่าสักวันเธอต้องโต\nและเธอจะโตกว่านี้\nเธอนั้นสดใสพร้อมจะเจอโลกใบใหญ่\nโลกมันใหญ่กว่านี้",
+  "translated_lyrics": "Like I told you, someday you'll grow up\nand you'll grow bigger than this\nYou're so bright, ready to face the big world\nThe world is bigger than this",
+  "stem_status": "dsp-ready",
+  "tags": [
+   "2020s",
+   "hip-hop",
+   "lang-th",
+   "lyric-sections",
+   "male-vocal",
+   "medium-diff",
+   "mode-audio-snippet",
+   "mode-classic-audio",
+   "mode-cross-translate",
+   "mode-distorted",
+   "mode-pixel-cover",
+   "mode-stem",
+   "mode-tts",
+   "music",
+   "popular",
+   "solo"
+  ],
+  "lyric_sections": {
+   "easy": {
+    "label": "chorus",
+    "lines": [
+     "เหมือนที่ผมบอกว่าสักวันเธอต้องโต",
+     "และเธอจะโตกว่านี้",
+     "เธอนั้นสดใสพร้อมจะเจอโลกใบใหญ่",
+     "โลกมันใหญ่กว่านี้"
+    ]
+   },
+   "medium": {
+    "label": "verse",
+    "lines": [
+     "Yea, ไปอยู่ที่นู่นสบายดีมั้ย",
+     "ผมเป็นห่วงว่าทีที่นั่นเขาดูแลเธอดีมั้ย",
+     "ผมคิดถึงมากๆ แต่ไม่ได้อยากรบกวนเธอเท่าไหร่หรอก",
+     "ถ้าดีก็ไปต่อ ของเธอ"
+    ]
+   },
+   "hard": {
+    "label": "verse2",
+    "lines": [
+     "โอเค ผมแค่ไม่อยากจะพูด",
+     "ก็แค่เรื่องบางครั้งบางคราวแค่จะน้อยใจที่ว่าเธอไม่พูดเหมือนที่พูด",
+     "เธอจะไปหรือจะอยู่เหมือนที่พูด",
+     "เก็บมันไว้ในใจแค่ไม่อยากจะบอกให้เธอได้รู้"
+    ]
+   },
+   "stats": {
+    "stanzas": 5,
+    "chorus_repeats": 2,
+    "candidates": 2
+   }
+  }
+ },
+ {
+  "track_id": "itunes_1691333181",
+  "artist": "YUNGTARR",
+  "title": "I GO",
+  "raw_title": "I GO",
+  "release_year": 2023,
+  "fame_tier": "popular",
+  "genre": "hip-hop",
+  "artist_type": "solo",
+  "vocal_gender": "male-vocal",
+  "language": "th",
+  "audio_preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview126/v4/e4/0e/a3/e40ea341-882d-2012-376f-1ed7db913424/mzaf_11359487865525942370.plus.aac.p.m4a",
+  "cover_image_url": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/f8/ba/0d/f8ba0d80-8f8e-a3d9-8f47-a078dfc91b27/197189054655.jpg/600x600bb.jpg",
+  "era_tag": "2020s",
+  "lyrics_status": "available",
+  "lyrics_source": "lrclib",
+  "is_verified": true,
+  "lyrics_hook": "I see you whole time, you look me both eye\nYeah ตอนนี้ผม fall\nShe said \"Bae, it's alright\"\nก่อนที่ผมจะไป ใจอย่าเอาให้ใคร",
+  "translated_lyrics": "I see you the whole time, you look me in both eyes\nYeah, right now I fall\nShe said \"Bae, it's alright\"\nBefore I go, don't give your heart to anyone",
+  "stem_status": "dsp-ready",
+  "tags": [
+   "2020s",
+   "hip-hop",
+   "lang-th",
+   "lyric-sections",
+   "male-vocal",
+   "medium-diff",
+   "mode-audio-snippet",
+   "mode-classic-audio",
+   "mode-cross-translate",
+   "mode-distorted",
+   "mode-pixel-cover",
+   "mode-stem",
+   "mode-tts",
+   "music",
+   "popular",
+   "solo"
+  ],
+  "lyric_sections": {
+   "easy": {
+    "label": "chorus",
+    "lines": [
+     "I see you whole time, you look me both eye",
+     "Yeah ตอนนี้ผม fall",
+     "She said \"Bae, it's alright\"",
+     "ก่อนที่ผมจะไป ใจอย่าเอาให้ใคร"
+    ]
+   },
+   "medium": {
+    "label": "verse",
+    "lines": [
+     "I'm so high can't feel nun'",
+     "Baby please give your love",
+     "Put ALYX on my waist และ Vivienne on my purse",
+     "นอกจาก fashion และยาและในใจผมเองมีแค่เธอ"
+    ]
+   },
+   "hard": null,
+   "stats": {
+    "stanzas": 4,
+    "chorus_repeats": 2,
+    "candidates": 1
+   }
+  }
+ },
+ {
+  "track_id": "itunes_1707798303",
+  "artist": "ALMOND & Yungtarr",
+  "title": "เมฆฝน",
+  "raw_title": "เมฆฝน",
+  "release_year": 2023,
+  "fame_tier": "popular",
+  "genre": "hip-hop",
+  "artist_type": "duo",
+  "vocal_gender": "male-vocal",
+  "language": "th",
+  "audio_preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview116/v4/8d/19/60/8d19600c-25ad-cb77-ba3c-99dd0894726e/mzaf_6773820753331841198.plus.aac.p.m4a",
+  "cover_image_url": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/27/b5/d5/27b5d54c-32fa-991f-64d2-ecc89cbf693c/cover.jpg/600x600bb.jpg",
+  "era_tag": "2020s",
+  "lyrics_status": "none",
+  "lyrics_source": "none",
+  "is_verified": false,
+  "lyrics_hook": "",
+  "translated_lyrics": "",
+  "stem_status": "dsp-ready",
+  "tags": [
+   "2020s",
+   "duo",
+   "hip-hop",
+   "lang-th",
+   "male-vocal",
+   "medium-diff",
+   "mode-audio-snippet",
+   "mode-classic-audio",
+   "mode-distorted",
+   "mode-pixel-cover",
+   "mode-stem",
+   "mode-tts",
+   "music",
+   "popular"
+  ]
+ },
+ {
+  "track_id": "itunes_1716416525",
+  "artist": "YUNGTARR",
+  "title": "วัยละอ่อน",
+  "raw_title": "วัยละอ่อน",
+  "release_year": 2023,
+  "fame_tier": "popular",
+  "genre": "hip-hop",
+  "artist_type": "solo",
+  "vocal_gender": "male-vocal",
+  "language": "th",
+  "audio_preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/cb/56/e6/cb56e691-32c3-6a79-1c38-1e359d9527e2/mzaf_1665670596707839872.plus.aac.p.m4a",
+  "cover_image_url": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/41/c4/e6/41c4e66e-4caf-f907-43d9-d93c85558a86/197190442182.jpg/600x600bb.jpg",
+  "era_tag": "2020s",
+  "lyrics_status": "none",
+  "lyrics_source": "none",
+  "is_verified": false,
+  "lyrics_hook": "",
+  "translated_lyrics": "",
+  "stem_status": "dsp-ready",
+  "tags": [
+   "2020s",
+   "hip-hop",
+   "lang-th",
+   "male-vocal",
+   "medium-diff",
+   "mode-audio-snippet",
+   "mode-classic-audio",
+   "mode-distorted",
+   "mode-pixel-cover",
+   "mode-stem",
+   "mode-tts",
+   "music",
+   "popular",
+   "solo"
+  ]
+ },
+ {
+  "track_id": "itunes_1736460378",
+  "artist": "YUNGTARR",
+  "title": "IPHONE",
+  "raw_title": "IPHONE",
+  "release_year": 2024,
+  "fame_tier": "popular",
+  "genre": "hip-hop",
+  "artist_type": "solo",
+  "vocal_gender": "male-vocal",
+  "language": "th",
+  "audio_preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview112/v4/f0/36/cb/f036cb02-5059-deee-44dc-73a2e914c9ac/mzaf_7416427678828181371.plus.aac.p.m4a",
+  "cover_image_url": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/d3/61/60/d36160a7-5abc-108b-0241-acaceea70c12/198391545504.jpg/600x600bb.jpg",
+  "era_tag": "2020s",
+  "lyrics_status": "available",
+  "lyrics_source": "lrclib",
+  "is_verified": true,
+  "lyrics_hook": "เธอรู้จักฉันตั้งแต่ไม่ใช้ iPhone\nมือของผมเผลอพลาดไปโดนที่เบอร์เธอ อีกครั้ง\nเอาจริง ๆ ฉันตั้งใจโทร\nก็รูู้ว่าเธอนั้นใช้เบอร์เดิม",
+  "translated_lyrics": "You've known me since before I had an iPhone\nMy hand slipped and hit your number again\nHonestly, I meant to call\nI know you still use the same number",
+  "stem_status": "dsp-ready",
+  "tags": [
+   "2020s",
+   "hip-hop",
+   "lang-th",
+   "lyric-sections",
+   "male-vocal",
+   "medium-diff",
+   "mode-audio-snippet",
+   "mode-classic-audio",
+   "mode-cross-translate",
+   "mode-distorted",
+   "mode-pixel-cover",
+   "mode-stem",
+   "mode-tts",
+   "music",
+   "popular",
+   "solo"
+  ],
+  "lyric_sections": {
+   "easy": {
+    "label": "chorus",
+    "lines": [
+     "เธอรู้จักฉันตั้งแต่ไม่ใช้ iPhone",
+     "มือของผมเผลอพลาดไปโดนที่เบอร์เธอ อีกครั้ง",
+     "เอาจริง ๆ ฉันตั้งใจโทร",
+     "ก็รูู้ว่าเธอนั้นใช้เบอร์เดิม"
+    ]
+   },
+   "medium": {
+    "label": "verse",
+    "lines": [
+     "ฉันในเมืองใหญ่ outta brick, catch a cold",
+     "กู switch ออกมาจาก bricks ดูด OG ตัวจริงกูก็โต",
+     "มองที่หน้าเธอและดูกี่ทีเธอก็โต",
+     "Lean ผมก็ pour"
+    ]
+   },
+   "hard": {
+    "label": "bridge",
+    "lines": [
+     "อยากให้เธอกลับมา",
+     "ให้ง่ายเหมือนหลับตา",
+     "เธอบอกว่าที่เธอเองนั้นจะกลับไป",
+     "แต่ผมรู้ในใจว่ายังไงเธอก็ไม่กลับมา"
+    ]
+   },
+   "stats": {
+    "stanzas": 4,
+    "chorus_repeats": 2,
+    "candidates": 2
+   }
+  }
+ },
+ {
+  "track_id": "itunes_1741548771",
+  "artist": "YUNGTARR",
+  "title": "Innerchild",
+  "raw_title": "Innerchild",
+  "release_year": 2024,
+  "fame_tier": "popular",
+  "genre": "hip-hop",
+  "artist_type": "solo",
+  "vocal_gender": "male-vocal",
+  "language": "th",
+  "audio_preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/34/3b/e0/343be0d8-465f-b4f5-78e1-22359c306f34/mzaf_5681988146793302802.plus.aac.p.m4a",
+  "cover_image_url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/67/dd/29/67dd2916-b340-69fd-8678-d14979fb5679/198391825507.jpg/600x600bb.jpg",
+  "era_tag": "2020s",
+  "lyrics_status": "available",
+  "lyrics_source": "lrclib",
+  "is_verified": true,
+  "lyrics_hook": "และฉันในตอนเด็กคงจะยิ้ม ยิ้มมากกว่านี้\nที่ได้รู้ว่ามีเธออยู่ในชีวิต ฉันอย่างตอนนี้\nผมในวัยเด็กบอกว่าอยากกอดอีกครั้ง\nผมในวัยเด็กอยากโตมาเป็นนักบิน",
+  "translated_lyrics": "And the child me would smile, smile more than this\nto know that you're in my life like now\nThe child me says he wants a hug once more\nThe child me wanted to grow up to be a pilot",
+  "stem_status": "dsp-ready",
+  "tags": [
+   "2020s",
+   "hip-hop",
+   "lang-th",
+   "lyric-sections",
+   "male-vocal",
+   "medium-diff",
+   "mode-audio-snippet",
+   "mode-classic-audio",
+   "mode-cross-translate",
+   "mode-distorted",
+   "mode-pixel-cover",
+   "mode-stem",
+   "mode-tts",
+   "music",
+   "popular",
+   "solo"
+  ],
+  "lyric_sections": {
+   "easy": {
+    "label": "chorus",
+    "lines": [
+     "และฉันในตอนเด็กคงจะยิ้ม ยิ้มมากกว่านี้",
+     "ที่ได้รู้ว่ามีเธออยู่ในชีวิต ฉันอย่างตอนนี้",
+     "ผมในวัยเด็กบอกว่าอยากกอดอีกครั้ง",
+     "ผมในวัยเด็กอยากโตมาเป็นนักบิน"
+    ]
+   },
+   "medium": {
+    "label": "verse",
+    "lines": [
+     "เธอทำให้ฉันรู้สึก เป็นเด็กอีกครั้ง",
+     "เธอทำให้โลกใบใหญ่ มันมีแค่เพียงเธอเท่านั้น",
+     "แสงแดดเบาๆ มันกระทบลง",
+     "ถ้าเธอกับฉันไม่ได้พบคง"
+    ]
+   },
+   "hard": {
+    "label": "bridge",
+    "lines": [
+     "เธอทำให้ฝันวัยเด็ก ของฉันเบ่งบานอีกครั้ง",
+     "เธอคือหนึ่งในแรงบันดาลใจ",
+     "ฉันพูดถึงแต่เธอทั้งนั้น",
+     "Baby เธออยู่ตั้งแต่ผมไม่มี Bands"
+    ]
+   },
+   "stats": {
+    "stanzas": 4,
+    "chorus_repeats": 2,
+    "candidates": 2
+   }
+  }
+ },
+ {
+  "track_id": "itunes_1782871894",
+  "artist": "YUNGTARR",
+  "title": "Orchids",
+  "raw_title": "Orchids",
+  "release_year": 2024,
+  "fame_tier": "popular",
+  "genre": "hip-hop",
+  "artist_type": "solo",
+  "vocal_gender": "male-vocal",
+  "language": "th",
+  "audio_preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/e1/cf/6f/e1cf6f8f-6da2-e5e0-820a-1b18d3f97540/mzaf_16937748564402757586.plus.aac.p.m4a",
+  "cover_image_url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/92/4e/b6/924eb6aa-e524-564e-1c43-3aee2a24fe46/199066005361.jpg/600x600bb.jpg",
+  "era_tag": "2020s",
+  "lyrics_status": "none",
+  "lyrics_source": "none",
+  "is_verified": false,
+  "lyrics_hook": "",
+  "translated_lyrics": "",
+  "stem_status": "dsp-ready",
+  "tags": [
+   "2020s",
+   "hip-hop",
+   "lang-th",
+   "male-vocal",
+   "medium-diff",
+   "mode-audio-snippet",
+   "mode-classic-audio",
+   "mode-distorted",
+   "mode-pixel-cover",
+   "mode-stem",
+   "mode-tts",
+   "music",
+   "popular",
+   "solo"
+  ]
+ },
+ {
+  "track_id": "itunes_1782871895",
+  "artist": "YUNGTARR",
+  "title": "Satin",
+  "raw_title": "Satin",
+  "release_year": 2024,
+  "fame_tier": "popular",
+  "genre": "hip-hop",
+  "artist_type": "solo",
+  "vocal_gender": "male-vocal",
+  "language": "th",
+  "audio_preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/1a/0a/f1/1a0af187-5871-6f31-51d5-9e0e186a687b/mzaf_14094248063610906948.plus.aac.p.m4a",
+  "cover_image_url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/92/4e/b6/924eb6aa-e524-564e-1c43-3aee2a24fe46/199066005361.jpg/600x600bb.jpg",
+  "era_tag": "2020s",
+  "lyrics_status": "available",
+  "lyrics_source": "lrclib",
+  "is_verified": true,
+  "lyrics_hook": "เทความกังวลฉันลงในแก้ว\nเธอก็รู้อยู่แล้ว\nLifestyle ที่เราเลือกกันแล้ว\nเธอก็รู้อยู่แล้ว",
+  "translated_lyrics": "I pour my worries into the glass\nYou already know\nThe lifestyle we've already chosen\nYou already know",
+  "stem_status": "dsp-ready",
+  "tags": [
+   "2020s",
+   "hip-hop",
+   "lang-th",
+   "lyric-sections",
+   "male-vocal",
+   "medium-diff",
+   "mode-audio-snippet",
+   "mode-classic-audio",
+   "mode-cross-translate",
+   "mode-distorted",
+   "mode-pixel-cover",
+   "mode-stem",
+   "mode-tts",
+   "music",
+   "popular",
+   "solo"
+  ],
+  "lyric_sections": {
+   "easy": {
+    "label": "chorus",
+    "lines": [
+     "เทความกังวลฉันลงในแก้ว",
+     "เธอก็รู้อยู่แล้ว",
+     "Lifestyle ที่เราเลือกกันแล้ว",
+     "เธอก็รู้อยู่แล้ว"
+    ]
+   },
+   "medium": {
+    "label": "verse",
+    "lines": [
+     "Feel like ลมกระทบที่ริมหาด",
+     "เหมือนกะจิบลีน แล้วตอนกระทบที่ริมปาก",
+     "ทำให้ฉันนั้นคิดว่าความรู้สึกนี้จริงเปล่า",
+     "เชี่ยแม่งจริงสัส เดี๋ยวสักพักกูพิงหลับ"
+    ]
+   },
+   "hard": {
+    "label": "verse2",
+    "lines": [
+     "Bond NO.9 นี่ไม่ใช่เสื้อผ้าใหม่แต่เธอบอกว่าหอมจัง",
+     "และช่วงนี้ผมไม่ค่อยกิน Lately I been ผอมจัง",
+     "และกระเป๋าตังค์ผมยังอ้วน และ Two bands ตั้งสองพัน",
+     "แล้วผู้คนในทุกวันนี้ และเขายังเดินสวนกัน"
+    ]
+   },
+   "stats": {
+    "stanzas": 7,
+    "chorus_repeats": 2,
+    "candidates": 3
+   }
+  }
+ },
+ {
+  "track_id": "itunes_1782871890",
+  "artist": "YUNGTARR",
+  "title": "มั่นใจหน่อยดิว่ะ",
+  "raw_title": "มั่นใจหน่อยดิว่ะ",
+  "release_year": 2024,
+  "fame_tier": "mega-hit",
+  "genre": "hip-hop",
+  "artist_type": "solo",
+  "vocal_gender": "male-vocal",
+  "language": "th",
+  "audio_preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/2a/0b/26/2a0b266a-c53b-c3de-bbfc-32389acb7d8d/mzaf_9404318730771481023.plus.aac.p.m4a",
+  "cover_image_url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/92/4e/b6/924eb6aa-e524-564e-1c43-3aee2a24fe46/199066005361.jpg/600x600bb.jpg",
+  "era_tag": "2020s",
+  "lyrics_status": "available",
+  "lyrics_source": "lrclib",
+  "is_verified": true,
+  "lyrics_hook": "นั่นไงๆ เอาอีกละ เธอนั้นปากแข็งอีกละ\nพูดว่ารักให้ชัดๆ แบบว่ามันใจหน่อยดิวะ\nการกระทำสวนทางกับคำพูด แบบว่าซื่อสัตย์หน่อยดิวะ\nบอกคิดถึงก็แค่คิดถึง เธอมาอ้างอะไรกันวะ",
+  "translated_lyrics": "There, there, you're at it again, being stubborn again\nSay you love me clearly, like, be confident, will ya\nYour actions go against your words, like, be honest, will ya\nIf you miss me, just say you miss me, what excuse are you making",
+  "stem_status": "dsp-ready",
+  "tags": [
+   "2020s",
+   "easy-diff",
+   "hip-hop",
+   "lang-th",
+   "lyric-sections",
+   "male-vocal",
+   "mega-hit",
+   "mode-audio-snippet",
+   "mode-classic-audio",
+   "mode-cross-translate",
+   "mode-distorted",
+   "mode-pixel-cover",
+   "mode-stem",
+   "mode-tts",
+   "music",
+   "solo"
+  ],
+  "lyric_sections": {
+   "easy": {
+    "label": "chorus",
+    "lines": [
+     "นั่นไงๆ เอาอีกละ เธอนั้นปากแข็งอีกละ",
+     "พูดว่ารักให้ชัดๆ แบบว่ามันใจหน่อยดิวะ",
+     "การกระทำสวนทางกับคำพูด แบบว่าซื่อสัตย์หน่อยดิวะ",
+     "บอกคิดถึงก็แค่คิดถึง เธอมาอ้างอะไรกันวะ"
+    ]
+   },
+   "medium": {
+    "label": "verse",
+    "lines": [
+     "สวัสดีครับผมคุณแม่",
+     "I'mma tryna get your daughter",
+     "แต่ไปห้องเธอ Hope you don't mad",
+     "Please don't judge me ว่า I'm bad"
+    ]
+   },
+   "hard": {
+    "label": "bridge",
+    "lines": [
+     "ฉันพยายามเท่าที่ฉันทำให้ได้",
+     "คนจะว่ายังไงก็ตาม Baby ช่างมัน",
+     "เพราะว่าฉันเกิดมาเท่อย่างงี้"
+    ]
+   },
+   "stats": {
+    "stanzas": 8,
+    "chorus_repeats": 2,
+    "candidates": 6
+   }
+  }
+ },
+ {
+  "track_id": "itunes_1782871888",
+  "artist": "YUNGTARR",
+  "title": "เข้าใจในส่วนผสม",
+  "raw_title": "เข้าใจในส่วนผสม",
+  "release_year": 2024,
+  "fame_tier": "popular",
+  "genre": "hip-hop",
+  "artist_type": "solo",
+  "vocal_gender": "male-vocal",
+  "language": "th",
+  "audio_preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ae/09/5f/ae095f4e-b681-8aff-55d8-fd8da2c651b2/mzaf_18332009791731704947.plus.aac.p.m4a",
+  "cover_image_url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/92/4e/b6/924eb6aa-e524-564e-1c43-3aee2a24fe46/199066005361.jpg/600x600bb.jpg",
+  "era_tag": "2020s",
+  "lyrics_status": "none",
+  "lyrics_source": "none",
+  "is_verified": false,
+  "lyrics_hook": "",
+  "translated_lyrics": "",
+  "stem_status": "dsp-ready",
+  "tags": [
+   "2020s",
+   "hip-hop",
+   "lang-th",
+   "male-vocal",
+   "medium-diff",
+   "mode-audio-snippet",
+   "mode-classic-audio",
+   "mode-distorted",
+   "mode-pixel-cover",
+   "mode-stem",
+   "mode-tts",
+   "music",
+   "popular",
+   "solo"
+  ]
+ },
+ {
+  "track_id": "itunes_1782871896",
+  "artist": "YUNGTARR",
+  "title": "สมพรปาก",
+  "raw_title": "สมพรปาก",
+  "release_year": 2024,
+  "fame_tier": "popular",
+  "genre": "hip-hop",
+  "artist_type": "solo",
+  "vocal_gender": "male-vocal",
+  "language": "th",
+  "audio_preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/f8/e0/6d/f8e06dd8-2da3-300c-059c-12fe0d0c9b12/mzaf_16857548003853185072.plus.aac.p.m4a",
+  "cover_image_url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/92/4e/b6/924eb6aa-e524-564e-1c43-3aee2a24fe46/199066005361.jpg/600x600bb.jpg",
+  "era_tag": "2020s",
+  "lyrics_status": "available",
+  "lyrics_source": "lrclib",
+  "is_verified": true,
+  "lyrics_hook": "Got a grillz and เพชร\nละอยู่บนคออยู่บนปาก\nถ้าเธอขออะไร\nให้เธอสมพรเหมือนกับปาก",
+  "translated_lyrics": "Got grillz and diamonds\non my neck and on my mouth\nIf you ask for anything\nmay your wish come true, just like the words from your mouth",
+  "stem_status": "dsp-ready",
+  "tags": [
+   "2020s",
+   "hip-hop",
+   "lang-th",
+   "lyric-sections",
+   "male-vocal",
+   "medium-diff",
+   "mode-audio-snippet",
+   "mode-classic-audio",
+   "mode-cross-translate",
+   "mode-distorted",
+   "mode-pixel-cover",
+   "mode-stem",
+   "mode-tts",
+   "music",
+   "popular",
+   "solo"
+  ],
+  "lyric_sections": {
+   "easy": {
+    "label": "chorus",
+    "lines": [
+     "Got a grillz and เพชร",
+     "ละอยู่บนคออยู่บนปาก",
+     "ถ้าเธอขออะไร",
+     "ให้เธอสมพรเหมือนกับปาก"
+    ]
+   },
+   "medium": {
+    "label": "verse",
+    "lines": [
+     "ตอนนี้ผม โคตรเมา โคตร High",
+     "เข้านอนก็สาย เกือบจะไปโรงเรียนไม่ไหว",
+     "Money stacks I'll count it up",
+     "แล้วคนรู้ใจก็หาย"
+    ]
+   },
+   "hard": {
+    "label": "bridge",
+    "lines": [
+     "Baby ผมแค่ขอ",
+     "แล้วผมแค่ขอ แค่ขอ แค่ขอ แค่ขอ",
+     "Shawty came from southside"
+    ]
+   },
+   "stats": {
+    "stanzas": 7,
+    "chorus_repeats": 2,
+    "candidates": 4
+   }
+  }
+ },
+ {
+  "track_id": "itunes_1782871899",
+  "artist": "YUNGTARR",
+  "title": "ใกล้กว่านี้",
+  "raw_title": "ใกล้กว่านี้",
+  "release_year": 2024,
+  "fame_tier": "popular",
+  "genre": "hip-hop",
+  "artist_type": "solo",
+  "vocal_gender": "male-vocal",
+  "language": "th",
+  "audio_preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/79/be/55/79be555c-912d-7cfc-f3c9-7defe4e024a1/mzaf_16244359352512013305.plus.aac.p.m4a",
+  "cover_image_url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/92/4e/b6/924eb6aa-e524-564e-1c43-3aee2a24fe46/199066005361.jpg/600x600bb.jpg",
+  "era_tag": "2020s",
+  "lyrics_status": "available",
+  "lyrics_source": "lrclib",
+  "is_verified": true,
+  "lyrics_hook": "อยากจะให้โรงเรียนเราเองนั้นใกล้กว่านี้\nI was worried about myself อยากให้ความคิดถึงใกล้กว่านี้\nWanna hold your hands กลับบ้าน ถ้าเกิดโรงเรียนเราใกล้กว่านี้\nความคิดถึงของฉันทำงานเมื่อตอนฉันห่างไกลเธอทุกที",
+  "translated_lyrics": "I wish our school were closer than this\nI was worried about myself, I wish missing you were closer than this\nWanna hold your hands going home, if our school were closer than this\nMy missing you kicks in every time I'm far from you",
+  "stem_status": "dsp-ready",
+  "tags": [
+   "2020s",
+   "hip-hop",
+   "lang-th",
+   "lyric-sections",
+   "male-vocal",
+   "medium-diff",
+   "mode-audio-snippet",
+   "mode-classic-audio",
+   "mode-cross-translate",
+   "mode-distorted",
+   "mode-pixel-cover",
+   "mode-stem",
+   "mode-tts",
+   "music",
+   "popular",
+   "solo"
+  ],
+  "lyric_sections": {
+   "easy": {
+    "label": "chorus",
+    "lines": [
+     "อยากจะให้โรงเรียนเราเองนั้นใกล้กว่านี้",
+     "I was worried about myself อยากให้ความคิดถึงใกล้กว่านี้",
+     "Wanna hold your hands กลับบ้าน ถ้าเกิดโรงเรียนเราใกล้กว่านี้",
+     "ความคิดถึงของฉันทำงานเมื่อตอนฉันห่างไกลเธอทุกที"
+    ]
+   },
+   "medium": {
+    "label": "verse",
+    "lines": [
+     "เพิ่งจะ text ไป รอเธอตอบ",
+     "บินไปหา ไปรอเธอสอบ",
+     "เธอชอบ archive ไม่ใช่กระสอบ",
+     "She pull up with yeah Undercover"
+    ]
+   },
+   "hard": {
+    "label": "verse2",
+    "lines": [
+     "Trappin' trappin' trappin' เปล่าในบ้านนอก",
+     "He be littin' when he's flippin' all his bricks he ran off",
+     "Yeah she hop up on my Mio เธอไม่กลัวถึงแดดร้อน",
+     "แล้วว่าตังค์มันไม่จำเป็น เข้าใจอีกทีแค่นั้นพอดี"
+    ]
+   },
+   "stats": {
+    "stanzas": 7,
+    "chorus_repeats": 4,
+    "candidates": 3
+   }
+  }
+ },
+ {
+  "track_id": "itunes_1782871885",
+  "artist": "YUNGTARR",
+  "title": "แก้วตา wya?",
+  "raw_title": "แก้วตา wya?",
+  "release_year": 2024,
+  "fame_tier": "popular",
+  "genre": "hip-hop",
+  "artist_type": "solo",
+  "vocal_gender": "male-vocal",
+  "language": "th",
+  "audio_preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/18/dd/2a/18dd2ad7-6313-866f-cae1-f4b2c079afaa/mzaf_3168395404645866492.plus.aac.p.m4a",
+  "cover_image_url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/92/4e/b6/924eb6aa-e524-564e-1c43-3aee2a24fe46/199066005361.jpg/600x600bb.jpg",
+  "era_tag": "2020s",
+  "lyrics_status": "available",
+  "lyrics_source": "lrclib",
+  "is_verified": true,
+  "lyrics_hook": "ผมไปเจอเธอวันอังคาร\nวันจันทร์ผมทำงาน\nอยากอยู่กับเธอนานๆ กลัวเธอรำคาญกันก่อน\nไหนคุณลองเรียกผมว่าที่รัก",
+  "translated_lyrics": "I met you on Tuesday\nOn Monday I work\nI want to be with you for long, afraid you'll get annoyed first\nGo on, try calling me darling",
+  "stem_status": "dsp-ready",
+  "tags": [
+   "2020s",
+   "hip-hop",
+   "lang-th",
+   "lyric-sections",
+   "male-vocal",
+   "medium-diff",
+   "mode-audio-snippet",
+   "mode-classic-audio",
+   "mode-cross-translate",
+   "mode-distorted",
+   "mode-pixel-cover",
+   "mode-stem",
+   "mode-tts",
+   "music",
+   "popular",
+   "solo"
+  ],
+  "lyric_sections": {
+   "easy": {
+    "label": "chorus",
+    "lines": [
+     "ผมไปเจอเธอวันอังคาร",
+     "วันจันทร์ผมทำงาน",
+     "อยากอยู่กับเธอนานๆ กลัวเธอรำคาญกันก่อน",
+     "ไหนคุณลองเรียกผมว่าที่รัก"
+    ]
+   },
+   "medium": {
+    "label": "verse",
+    "lines": [
+     "เธออยากให้ผมเองนั้น Catch up",
+     "Baby where yo at kub",
+     "Baby text me and text me อยากจะเจอ",
+     "Baby ผมก็ไม่ได้ Trap โคตร"
+    ]
+   },
+   "hard": {
+    "label": "verse2",
+    "lines": [
+     "I used to speak foreign",
+     "สวัสดี Lil shawty, yea",
+     "That dress look gorgeous, yea",
+     "Tryna treat you so well"
+    ]
+   },
+   "stats": {
+    "stanzas": 6,
+    "chorus_repeats": 3,
+    "candidates": 3
+   }
+  }
+ },
+ {
+  "track_id": "itunes_1782871897",
+  "artist": "YUNGTARR",
+  "title": "สวัสดีค้าบ",
+  "raw_title": "สวัสดีค้าบ",
+  "release_year": 2024,
+  "fame_tier": "mega-hit",
+  "genre": "hip-hop",
+  "artist_type": "solo",
+  "vocal_gender": "male-vocal",
+  "language": "th",
+  "audio_preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/3d/bc/3f/3dbc3fcf-d42c-b95d-1e8c-d9b9ae35522c/mzaf_12225833146603958465.plus.aac.p.m4a",
+  "cover_image_url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/92/4e/b6/924eb6aa-e524-564e-1c43-3aee2a24fe46/199066005361.jpg/600x600bb.jpg",
+  "era_tag": "2020s",
+  "lyrics_status": "none",
+  "lyrics_source": "none",
+  "is_verified": false,
+  "lyrics_hook": "",
+  "translated_lyrics": "",
+  "stem_status": "dsp-ready",
+  "tags": [
+   "2020s",
+   "easy-diff",
+   "hip-hop",
+   "lang-th",
+   "male-vocal",
+   "mega-hit",
+   "mode-audio-snippet",
+   "mode-classic-audio",
+   "mode-distorted",
+   "mode-pixel-cover",
+   "mode-stem",
+   "mode-tts",
+   "music",
+   "solo"
+  ]
+ },
+ {
+  "track_id": "itunes_1782871880",
+  "artist": "YUNGTARR",
+  "title": "แก้วโฟมมหาสเน่ห์",
+  "raw_title": "แก้วโฟมมหาสเน่ห์",
+  "release_year": 2024,
+  "fame_tier": "mega-hit",
+  "genre": "hip-hop",
+  "artist_type": "solo",
+  "vocal_gender": "male-vocal",
+  "language": "th",
+  "audio_preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/9d/12/1d/9d121d32-9f88-c11a-9cef-73fbfb0ab4d8/mzaf_3865185538873181073.plus.aac.p.m4a",
+  "cover_image_url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/92/4e/b6/924eb6aa-e524-564e-1c43-3aee2a24fe46/199066005361.jpg/600x600bb.jpg",
+  "era_tag": "2020s",
+  "lyrics_status": "available",
+  "lyrics_source": "lrclib",
+  "is_verified": true,
+  "lyrics_hook": "I pour that lean up in my cup แล้ว shawty sippin'\nผมเที่ยวกลางคืนไม่ค่อยจะบ่อย ผมไม่ค่อย drinking\nLook like a slime in the bottle baby you thinking\nกลับห้องไม่ไหว จะให้ไปส่ง baby you trippin'",
+  "translated_lyrics": "I pour that lean up in my cup and shawty sippin'\nI don't go out at night that often, I don't really drink\nLook like a slime in the bottle, baby, you thinking\nCan't make it back to the room, want me to take you home? Baby, you trippin'",
+  "stem_status": "dsp-ready",
+  "tags": [
+   "2020s",
+   "easy-diff",
+   "hip-hop",
+   "lang-th",
+   "lyric-sections",
+   "male-vocal",
+   "mega-hit",
+   "mode-audio-snippet",
+   "mode-classic-audio",
+   "mode-cross-translate",
+   "mode-distorted",
+   "mode-pixel-cover",
+   "mode-stem",
+   "mode-tts",
+   "music",
+   "solo"
+  ],
+  "lyric_sections": {
+   "easy": {
+    "label": "chorus",
+    "lines": [
+     "I pour that lean up in my cup แล้ว shawty sippin'",
+     "ผมเที่ยวกลางคืนไม่ค่อยจะบ่อย ผมไม่ค่อย drinking",
+     "Look like a slime in the bottle baby you thinking",
+     "กลับห้องไม่ไหว จะให้ไปส่ง baby you trippin'"
+    ]
+   },
+   "medium": {
+    "label": "verse",
+    "lines": [
+     "Baby ผมแค่พาเธอเองไปเมา",
+     "ใจที่เก็บไว้ และ baby ผมไม่ได้จะเอา",
+     "เธอบอกว่าเธอรัก Yungtarr เหมือนที่ Yungtarr นั้นรักแบงค์เทา",
+     "Baby เธออย่าใช้สายตา ผมแค่จะพาเธอเองมาเมา"
+    ]
+   },
+   "hard": {
+    "label": "verse2",
+    "lines": [
+     "เบื่อรองเท้านักเรียนกูเลย put them ricks on",
+     "ไม่ได้มีเหล็กดัด but I put the grillz on",
+     "Shawty want me back at her crib",
+     "เพราะว่า shawty เธอแค่อยากจะกิน lean"
+    ]
+   },
+   "stats": {
+    "stanzas": 6,
+    "chorus_repeats": 2,
+    "candidates": 3
+   }
+  }
+ },
+ {
+  "track_id": "itunes_1782871881",
+  "artist": "YUNGTARR",
+  "title": "After Party",
+  "raw_title": "After Party",
+  "release_year": 2024,
+  "fame_tier": "popular",
+  "genre": "hip-hop",
+  "artist_type": "solo",
+  "vocal_gender": "male-vocal",
+  "language": "th",
+  "audio_preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/39/54/b1/3954b149-4e49-953e-f397-ff52e00367c3/mzaf_1872503061383376219.plus.aac.p.m4a",
+  "cover_image_url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/92/4e/b6/924eb6aa-e524-564e-1c43-3aee2a24fe46/199066005361.jpg/600x600bb.jpg",
+  "era_tag": "2020s",
+  "lyrics_status": "available",
+  "lyrics_source": "lrclib",
+  "is_verified": true,
+  "lyrics_hook": "ผมจะกลับกันแล้วนะ baby\nเอาไว้เราค่อยเจอนะ baby\nความคิดถึงมันคงจะทำงานเต็มที่\nเอาไว้เราค่อยเจอกัน baby",
+  "translated_lyrics": "I'm heading home now, baby\nLet's meet again later, baby\nMissing you will be working full time\nLet's meet again later, baby",
+  "stem_status": "dsp-ready",
+  "tags": [
+   "2020s",
+   "hip-hop",
+   "lang-th",
+   "lyric-sections",
+   "male-vocal",
+   "medium-diff",
+   "mode-audio-snippet",
+   "mode-classic-audio",
+   "mode-cross-translate",
+   "mode-distorted",
+   "mode-pixel-cover",
+   "mode-stem",
+   "mode-tts",
+   "music",
+   "popular",
+   "solo"
+  ],
+  "lyric_sections": {
+   "easy": {
+    "label": "chorus",
+    "lines": [
+     "ผมจะกลับกันแล้วนะ baby",
+     "เอาไว้เราค่อยเจอนะ baby",
+     "ความคิดถึงมันคงจะทำงานเต็มที่",
+     "เอาไว้เราค่อยเจอกัน baby"
+    ]
+   },
+   "medium": {
+    "label": "verse",
+    "lines": [
+     "เอาเป็นว่าและเราค่อยเจอกันหลังจากโชว์",
+     "เอาไว้เจอกันตอนอีกทีสิ เราแยกย้ายไปโต",
+     "ฉันไม่ใช่เด็กปอหก",
+     "ผมสังเกตว่าการแต่งตัวเปลี่ยนไป"
+    ]
+   },
+   "hard": {
+    "label": "verse2",
+    "lines": [
+     "ถ้าพวกมึงไม่ชอบใจ ก็ขออภัยถ้ามึงรำคาญ",
+     "เพราะว่านี่ Yungtarr กูไม่ได้เป็นเหมือนจักรวาล",
+     "ไม่ได้ดีอะไร แต่พวกกูเก่งกว่ามึงทุกอย่าง"
+    ]
+   },
+   "stats": {
+    "stanzas": 6,
+    "chorus_repeats": 2,
+    "candidates": 3
+   }
+  }
+ },
+ {
+  "track_id": "itunes_6771746344",
+  "artist": "YUNGTARR",
+  "title": "โคมไฟระย้า",
+  "raw_title": "โคมไฟระย้า",
+  "release_year": 2025,
+  "fame_tier": "popular",
+  "genre": "hip-hop",
+  "artist_type": "solo",
+  "vocal_gender": "male-vocal",
+  "language": "th",
+  "audio_preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/a3/ac/51/a3ac51cc-e507-756c-1cf3-470f126ca7c2/mzaf_2863263692870358002.plus.aac.p.m4a",
+  "cover_image_url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/6c/03/35/6c0335c1-86d7-8f69-d048-fcffa7494401/820233476157.jpg/600x600bb.jpg",
+  "era_tag": "2020s",
+  "lyrics_status": "available",
+  "lyrics_source": "lrclib",
+  "is_verified": true,
+  "lyrics_hook": "Walk around with bling around my body look like โคมไฟระย้า\nโคมไฟระย้า\nโคมไฟระย้า\nYea I see you babe มีเธอมองมาเป็นระยะ",
+  "translated_lyrics": "Walk around with bling around my body, look like a chandelier\nChandelier\nChandelier\nYeah, I see you babe, you keep glancing over at me",
+  "stem_status": "dsp-ready",
+  "tags": [
+   "2020s",
+   "hip-hop",
+   "lang-th",
+   "lyric-sections",
+   "male-vocal",
+   "medium-diff",
+   "mode-audio-snippet",
+   "mode-classic-audio",
+   "mode-cross-translate",
+   "mode-distorted",
+   "mode-pixel-cover",
+   "mode-stem",
+   "mode-tts",
+   "music",
+   "popular",
+   "solo"
+  ],
+  "lyric_sections": {
+   "easy": {
+    "label": "chorus",
+    "lines": [
+     "Walk around with bling around my body look like โคมไฟระย้า",
+     "โคมไฟระย้า",
+     "โคมไฟระย้า",
+     "Yea I see you babe มีเธอมองมาเป็นระยะ"
+    ]
+   },
+   "medium": {
+    "label": "verse",
+    "lines": [
+     "Came from จาก mud ผมไม่มีตังค์",
+     "I was shine by myself",
+     "แม่ผมนั้นสอนไว้ทุกครั้ง",
+     "ให้เรามีมากแค่ไหนแต่สุดท้ายก็มันหมดไปถ้าเราไม่เซฟ"
+    ]
+   },
+   "hard": {
+    "label": "verse2",
+    "lines": [
+     "ยังจำได้ดีในตอนที่กูไม่มีตัง กูจำได้ว่าเท่านี้มันมีไม่พอ",
+     "Remember กันได้ดีคนไหนที่ไม่รอ",
+     "กูเลยแต่งตัวเท่เท่ให้ตัวกูก็พอ",
+     "She said she proud of me"
+    ]
+   },
+   "stats": {
+    "stanzas": 15,
+    "chorus_repeats": 5,
+    "candidates": 9
+   }
+  }
+ },
+ {
+  "track_id": "itunes_1871360094",
+  "artist": "Tuesday, Yungtarr & ckxck",
+  "title": "7 ขวด",
+  "raw_title": "7 ขวด",
+  "release_year": 2025,
+  "fame_tier": "popular",
+  "genre": "hip-hop",
+  "artist_type": "group",
+  "vocal_gender": "male-vocal",
+  "language": "th",
+  "audio_preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/cf/ab/f2/cfabf2f6-fbf1-f13e-41f1-48c130a95b57/mzaf_17772827159286484710.plus.aac.p.m4a",
+  "cover_image_url": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/c3/7e/b2/c37eb2a8-9f23-0cfc-237c-a4e9b643cd56/0840410491254_Cover.jpg/600x600bb.jpg",
+  "era_tag": "2020s",
+  "lyrics_status": "none",
+  "lyrics_source": "none",
+  "is_verified": false,
+  "lyrics_hook": "",
+  "translated_lyrics": "",
+  "stem_status": "dsp-ready",
+  "tags": [
+   "2020s",
+   "group",
+   "hip-hop",
+   "lang-th",
+   "male-vocal",
+   "medium-diff",
+   "mode-audio-snippet",
+   "mode-classic-audio",
+   "mode-distorted",
+   "mode-pixel-cover",
+   "mode-stem",
+   "mode-tts",
+   "music",
+   "popular"
+  ]
+ },
+ {
+  "track_id": "itunes_6771745606",
+  "artist": "YUNGTARR",
+  "title": "MTV Cribs",
+  "raw_title": "MTV Cribs",
+  "release_year": 2025,
+  "fame_tier": "popular",
+  "genre": "hip-hop",
+  "artist_type": "solo",
+  "vocal_gender": "male-vocal",
+  "language": "th",
+  "audio_preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/c9/b4/c1/c9b4c14e-2070-0159-c93c-e5f6c7842bb6/mzaf_4329065194850452333.plus.aac.p.m4a",
+  "cover_image_url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/6c/03/35/6c0335c1-86d7-8f69-d048-fcffa7494401/820233476157.jpg/600x600bb.jpg",
+  "era_tag": "2020s",
+  "lyrics_status": "available",
+  "lyrics_source": "lrclib",
+  "is_verified": true,
+  "lyrics_hook": "Yea I need more racks\nBi-Big crib like MTV Crib\nBig garden, Grass green ชวนเธอ picnic\nYea we're plan this shit together we're in big crib",
+  "translated_lyrics": "Yeah, I need more racks\nBig crib like MTV Cribs\nBig garden, green grass, I'll invite you to a picnic\nYeah, we planned this together, we're in a big crib",
+  "stem_status": "dsp-ready",
+  "tags": [
+   "2020s",
+   "hip-hop",
+   "lang-th",
+   "lyric-sections",
+   "male-vocal",
+   "medium-diff",
+   "mode-audio-snippet",
+   "mode-classic-audio",
+   "mode-cross-translate",
+   "mode-distorted",
+   "mode-pixel-cover",
+   "mode-stem",
+   "mode-tts",
+   "music",
+   "popular",
+   "solo"
+  ],
+  "lyric_sections": {
+   "easy": {
+    "label": "chorus",
+    "lines": [
+     "Yea I need more racks",
+     "Bi-Big crib like MTV Crib",
+     "Big garden, Grass green ชวนเธอ picnic",
+     "Yea we're plan this shit together we're in big crib"
+    ]
+   },
+   "medium": {
+    "label": "verse",
+    "lines": [
+     "ถ้าเขารุนแรง ให้นั้นเธอกลับมาที่ต้า",
+     "I need more cash",
+     "Yea for me เธอเข้าใจป่าว",
+     "อยู่ที่ไร่เลย์ baby ผมอยู่โคตรไกลอ่าว"
+    ]
+   },
+   "hard": null,
+   "stats": {
+    "stanzas": 3,
+    "chorus_repeats": 2,
+    "candidates": 1
+   }
+  }
+ },
+ {
+  "track_id": "itunes_6771747497",
+  "artist": "YUNGTARR",
+  "title": "Blonde II",
+  "raw_title": "Blonde II",
+  "release_year": 2025,
+  "fame_tier": "popular",
+  "genre": "hip-hop",
+  "artist_type": "solo",
+  "vocal_gender": "male-vocal",
+  "language": "th",
+  "audio_preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/a1/13/88/a1138847-efa1-b449-6c43-63e010672b30/mzaf_3321637468674667930.plus.aac.p.m4a",
+  "cover_image_url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/6c/03/35/6c0335c1-86d7-8f69-d048-fcffa7494401/820233476157.jpg/600x600bb.jpg",
+  "era_tag": "2020s",
+  "lyrics_status": "available",
+  "lyrics_source": "lrclib",
+  "is_verified": true,
+  "lyrics_hook": "ไม่ต้องเป็นห่วง cuz I got that guap a lot\nใจเธอนั้นอยากจะปล่อยฉันเหงา\nฉันเองคงจะชื่นใจถ้าได้หอม\nCuz I like the way u มอง a lot",
+  "translated_lyrics": "Don't worry, cuz I got that guap a lot\nYour heart wants to leave me lonely\nI'd be delighted if I could kiss you\nCuz I like the way you look a lot",
+  "stem_status": "dsp-ready",
+  "tags": [
+   "2020s",
+   "hip-hop",
+   "lang-th",
+   "lyric-sections",
+   "male-vocal",
+   "medium-diff",
+   "mode-audio-snippet",
+   "mode-classic-audio",
+   "mode-cross-translate",
+   "mode-distorted",
+   "mode-pixel-cover",
+   "mode-stem",
+   "mode-tts",
+   "music",
+   "popular",
+   "solo"
+  ],
+  "lyric_sections": {
+   "easy": {
+    "label": "chorus",
+    "lines": [
+     "ไม่ต้องเป็นห่วง cuz I got that guap a lot",
+     "ใจเธอนั้นอยากจะปล่อยฉันเหงา",
+     "ฉันเองคงจะชื่นใจถ้าได้หอม",
+     "Cuz I like the way u มอง a lot"
+    ]
+   },
+   "medium": {
+    "label": "verse",
+    "lines": [
+     "บ้านเธอฝนตกรึยัง (ยังไม่ตก ยังไม่ตก)",
+     "บ้านผมก็ตกเหมือนกัน (ยังไม่ตก ยังไม่ตก)",
+     "Count that guap ให้ได้คลายเหงา",
+     "เธอจะ outside มาหามั้ย (What!?)"
+    ]
+   },
+   "hard": {
+    "label": "bridge",
+    "lines": [
+     "I just go with my flow so ธรรมชาติ",
+     "ผมนั้นโคตรงงการเป็นตัวเอง มันเป็นกันยาก?",
+     "Baby เธอกำลังจะเป็นตัวเอง ไม่แอ็คกันมาก",
+     "คนพวกนั้นพยามหากินกะ swag ยังต้า"
+    ]
+   },
+   "stats": {
+    "stanzas": 6,
+    "chorus_repeats": 3,
+    "candidates": 3
+   }
+  }
+ },
+ {
+  "track_id": "itunes_6771746364",
+  "artist": "YUNGTARR",
+  "title": "ประดับ",
+  "raw_title": "ประดับ",
+  "release_year": 2025,
+  "fame_tier": "popular",
+  "genre": "hip-hop",
+  "artist_type": "solo",
+  "vocal_gender": "male-vocal",
+  "language": "th",
+  "audio_preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/e6/20/e7/e620e7f7-c291-4e3b-3a7f-545673100998/mzaf_16462147558081148045.plus.aac.p.m4a",
+  "cover_image_url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/6c/03/35/6c0335c1-86d7-8f69-d048-fcffa7494401/820233476157.jpg/600x600bb.jpg",
+  "era_tag": "2020s",
+  "lyrics_status": "available",
+  "lyrics_source": "lrclib",
+  "is_verified": true,
+  "lyrics_hook": "เก็บดาวเอามาประดับแก้มเธอ\nคงเข้ากะ Baby เธอแน่เลย\nเธอคงเข้ากับไม้ประดับตอนแนบเธอ\nประดับฉันไว้ในใจลืมกันไปแย่เลย",
+  "translated_lyrics": "I'll gather stars to decorate your cheeks\nThey'd surely suit you, baby\nYou'd go well with an ornamental plant when I'm close to you\nKeep me as an ornament in your heart, forgetting me would be bad",
+  "stem_status": "dsp-ready",
+  "tags": [
+   "2020s",
+   "hip-hop",
+   "lang-th",
+   "lyric-sections",
+   "male-vocal",
+   "medium-diff",
+   "mode-audio-snippet",
+   "mode-classic-audio",
+   "mode-cross-translate",
+   "mode-distorted",
+   "mode-pixel-cover",
+   "mode-stem",
+   "mode-tts",
+   "music",
+   "popular",
+   "solo"
+  ],
+  "lyric_sections": {
+   "easy": {
+    "label": "chorus",
+    "lines": [
+     "เก็บดาวเอามาประดับแก้มเธอ",
+     "คงเข้ากะ Baby เธอแน่เลย",
+     "เธอคงเข้ากับไม้ประดับตอนแนบเธอ",
+     "ประดับฉันไว้ในใจลืมกันไปแย่เลย"
+    ]
+   },
+   "medium": {
+    "label": "verse",
+    "lines": [
+     "You got me feelin'",
+     "แต่พูดออกไปช้า",
+     "ชอบฟังที่เธอพูดแล้วเบบี้พูดออกไปนะ",
+     "ผมเองก็มีฝัน"
+    ]
+   },
+   "hard": {
+    "label": "verse2",
+    "lines": [
+     "เด็กๆอยากจะเป็นเหมือนกู พี่เลือกความมั่นคง",
+     "น้องเหมือนกับต้ายัง?",
+     "เตือนสติให้พวกมึงเป็นตัวเอง",
+     "นี้เรื่อง Auto Tune มึงจะฆ่ากัน"
+    ]
+   },
+   "stats": {
+    "stanzas": 5,
+    "chorus_repeats": 2,
+    "candidates": 3
+   }
+  }
+ },
+ {
+  "track_id": "itunes_6771746316",
+  "artist": "YUNGTARR",
+  "title": "นิราศ",
+  "raw_title": "นิราศ",
+  "release_year": 2026,
+  "fame_tier": "mega-hit",
+  "genre": "hip-hop",
+  "artist_type": "solo",
+  "vocal_gender": "male-vocal",
+  "language": "th",
+  "audio_preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/2a/3b/0d/2a3b0ddd-6181-4ae0-9f9b-44e1e160a5a8/mzaf_12889113394540265794.plus.aac.p.m4a",
+  "cover_image_url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/6c/03/35/6c0335c1-86d7-8f69-d048-fcffa7494401/820233476157.jpg/600x600bb.jpg",
+  "era_tag": "2020s",
+  "lyrics_status": "available",
+  "lyrics_source": "lrclib",
+  "is_verified": true,
+  "lyrics_hook": "แก้มเธอคงจะหอม ขอหอมหน่อย\nก่อนที่ผมจะนอน ขอกอดหน่อย\nแก้มเธอเองหอมเหมือนเกสร ขอผมลองหน่อย\nกลิ่นตัวเธอยังหอมขจรไกล",
+  "translated_lyrics": "Your cheek must smell sweet, let me kiss it\nBefore I go to sleep, let me hug you\nYour cheek smells sweet like pollen, let me try\nYour scent still carries far",
+  "stem_status": "dsp-ready",
+  "tags": [
+   "2020s",
+   "easy-diff",
+   "hip-hop",
+   "lang-th",
+   "lyric-sections",
+   "male-vocal",
+   "mega-hit",
+   "mode-audio-snippet",
+   "mode-classic-audio",
+   "mode-cross-translate",
+   "mode-distorted",
+   "mode-pixel-cover",
+   "mode-stem",
+   "mode-tts",
+   "music",
+   "solo"
+  ],
+  "lyric_sections": {
+   "easy": {
+    "label": "chorus",
+    "lines": [
+     "แก้มเธอคงจะหอม ขอหอมหน่อย",
+     "ก่อนที่ผมจะนอน ขอกอดหน่อย",
+     "แก้มเธอเองหอมเหมือนเกสร ขอผมลองหน่อย",
+     "กลิ่นตัวเธอยังหอมขจรไกล"
+    ]
+   },
+   "medium": {
+    "label": "verse",
+    "lines": [
+     "Yea ice out และ all my chips babe",
+     "เก็บเอามาประดับและ let me trip babe",
+     "Yea i swag out เธออย่าเพิ่ง trip babe",
+     "เธอน่ะเห็นเราอยู่บนเวที babe, shit crazy"
+    ]
+   },
+   "hard": {
+    "label": "verse2",
+    "lines": [
+     "Let's me นิราศเพราะคิดถึง",
+     "Shawty you look sexy ในบางครั้งผมคิดหึง",
+     "เธอบอกว่าเธอจะลืมแต่เธอไม่ลืมเพราะเธอคิดถึง",
+     "ฉันดันลบออกจากแชท เพราะมือเอาฉันนั้นไปวิดพื้น"
+    ]
+   },
+   "stats": {
+    "stanzas": 5,
+    "chorus_repeats": 3,
+    "candidates": 2
+   }
+  }
+ },
+ {
+  "track_id": "itunes_6771744518",
+  "artist": "YUNGTARR",
+  "title": "ยินดีต้อนทรัพย์",
+  "raw_title": "ยินดีต้อนทรัพย์",
+  "release_year": 2026,
+  "fame_tier": "popular",
+  "genre": "hip-hop",
+  "artist_type": "solo",
+  "vocal_gender": "male-vocal",
+  "language": "th",
+  "audio_preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/fc/65/40/fc654038-81b3-6e6e-afe9-8bb7408861b4/mzaf_10430519036419445339.plus.aac.p.m4a",
+  "cover_image_url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/6c/03/35/6c0335c1-86d7-8f69-d048-fcffa7494401/820233476157.jpg/600x600bb.jpg",
+  "era_tag": "2020s",
+  "lyrics_status": "available",
+  "lyrics_source": "lrclib",
+  "is_verified": true,
+  "lyrics_hook": "ร้อย ห้าร้อยพัน in my pocket baby\nBands ต้องหาสักวัน finna work baby\nI put back to the crib baby I am crazy\nYeah I like the way you dress let me go crazy",
+  "translated_lyrics": "Hundreds, five hundreds, thousands in my pocket, baby\nGotta get bands someday, finna work, baby\nI put it back to the crib, baby, I am crazy\nYeah, I like the way you dress, let me go crazy",
+  "stem_status": "dsp-ready",
+  "tags": [
+   "2020s",
+   "hip-hop",
+   "lang-th",
+   "lyric-sections",
+   "male-vocal",
+   "medium-diff",
+   "mode-audio-snippet",
+   "mode-classic-audio",
+   "mode-cross-translate",
+   "mode-distorted",
+   "mode-pixel-cover",
+   "mode-stem",
+   "mode-tts",
+   "music",
+   "popular",
+   "solo"
+  ],
+  "lyric_sections": {
+   "easy": {
+    "label": "chorus",
+    "lines": [
+     "ร้อย ห้าร้อยพัน in my pocket baby",
+     "Bands ต้องหาสักวัน finna work baby",
+     "I put back to the crib baby I am crazy",
+     "Yeah I like the way you dress let me go crazy"
+    ]
+   },
+   "medium": {
+    "label": "verse",
+    "lines": [
+     "บรร บรร บรรยากาศแบบนี้น่านับตังค์",
+     "Shawty ร้อน spread that Bankroll พัดกัน (Bankroll พัดกัน)",
+     "My pocket that be hurt Bankrolls มันทับจัง (Yeah countin' bands)",
+     "ออมตังค์กันมาตั้งนานแล้ว ถือโอกาสจะนับมัน (Damn ซึ้ง)"
+    ]
+   },
+   "hard": {
+    "label": "verse2",
+    "lines": [
+     "Oh อย่าร้องนะ my pocket be hurt",
+     "Oh I am sorry yeah ผมซัดไปเยอะ",
+     "Yeah that why I stay one place can't find this time time time",
+     "ให้ฉันได้นับตังค์ทุกวันดีที่สุดไปเลย"
+    ]
+   },
+   "stats": {
+    "stanzas": 10,
+    "chorus_repeats": 2,
+    "candidates": 8
+   }
+  }
+ },
+ {
+  "track_id": "itunes_6771746295",
+  "artist": "YUNGTARR",
+  "title": "คำนึง",
+  "raw_title": "คำนึง",
+  "release_year": 2026,
+  "fame_tier": "mega-hit",
+  "genre": "hip-hop",
+  "artist_type": "solo",
+  "vocal_gender": "male-vocal",
+  "language": "th",
+  "audio_preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/0e/a0/09/0ea009d1-d988-c630-462d-6e0aa0b9741b/mzaf_13164370892169382853.plus.aac.p.m4a",
+  "cover_image_url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/6c/03/35/6c0335c1-86d7-8f69-d048-fcffa7494401/820233476157.jpg/600x600bb.jpg",
+  "era_tag": "2020s",
+  "lyrics_status": "available",
+  "lyrics_source": "lrclib",
+  "is_verified": true,
+  "lyrics_hook": "และผมจะได้จำว่า baby เราเคยรักกัน\nนึกไปถึงเรื่องราวดีดี ภาพมันซ้อนทับกัน\nว่าครั้งหนึ่งพระเจ้าก็เคยอยากให้เราสองได้รักกัน\nเธอจะเชื่อหรือไม่",
+  "translated_lyrics": "And I'll remember, baby, that we once loved each other\nThinking back to the good times, the pictures overlap\nThat once, even God wanted the two of us to love each other\nWould you believe it or not",
+  "stem_status": "dsp-ready",
+  "tags": [
+   "2020s",
+   "easy-diff",
+   "hip-hop",
+   "lang-th",
+   "lyric-sections",
+   "male-vocal",
+   "mega-hit",
+   "mode-audio-snippet",
+   "mode-classic-audio",
+   "mode-cross-translate",
+   "mode-distorted",
+   "mode-pixel-cover",
+   "mode-stem",
+   "mode-tts",
+   "music",
+   "solo"
+  ],
+  "lyric_sections": {
+   "easy": {
+    "label": "chorus",
+    "lines": [
+     "และผมจะได้จำว่า baby เราเคยรักกัน",
+     "นึกไปถึงเรื่องราวดีดี ภาพมันซ้อนทับกัน",
+     "ว่าครั้งหนึ่งพระเจ้าก็เคยอยากให้เราสองได้รักกัน",
+     "เธอจะเชื่อหรือไม่"
+    ]
+   },
+   "medium": {
+    "label": "verse",
+    "lines": [
+     "Can you give me a kiss และ baby promise me (promise me)",
+     "Can you give me a kiss ให้ผมได้ชื่นใจ (ชื่นใจ)",
+     "เพราะใน your heart lil baby เป็นคนอื่นไป (damn)",
+     "อาจจะผิดที่พี่ shawty ที่เป็นคนอื่นไกล"
+    ]
+   },
+   "hard": {
+    "label": "verse2",
+    "lines": [
+     "Can you give me a หอมสักฟอดให้ผมได้ชื่นใจ",
+     "พูดลงเพลงมี yeah ทุกเรื่อง ทำให้ผมเองนึกถึงไมค์",
+     "Shawty come give me that like หอมสักฟอด และให้ผม inspires",
+     "Yeah you give me yeah like kiss me yeah (อะไรนะ)"
+    ]
+   },
+   "stats": {
+    "stanzas": 11,
+    "chorus_repeats": 2,
+    "candidates": 9
+   }
+  }
+ },
+ {
+  "track_id": "itunes_6771746349",
+  "artist": "YUNGTARR",
+  "title": "ครองโลก",
+  "raw_title": "ครองโลก",
+  "release_year": 2026,
+  "fame_tier": "mega-hit",
+  "genre": "hip-hop",
+  "artist_type": "solo",
+  "vocal_gender": "male-vocal",
+  "language": "th",
+  "audio_preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/2f/cb/b6/2fcbb6b8-f211-c323-92de-c700979a11fd/mzaf_11213401635236983784.plus.aac.p.m4a",
+  "cover_image_url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/6c/03/35/6c0335c1-86d7-8f69-d048-fcffa7494401/820233476157.jpg/600x600bb.jpg",
+  "era_tag": "2020s",
+  "lyrics_status": "available",
+  "lyrics_source": "lrclib",
+  "is_verified": true,
+  "lyrics_hook": "Tell me your favorite colors, I wanna know you\nแล้วว่าเธอชอบกินอะไร I wanna go too\nAnd your lifestyle baby, let me เอง just stole you\nYeah, these bands มันยัง still running",
+  "translated_lyrics": "Tell me your favorite colors, I wanna know you\nAnd what you like to eat, I wanna go too\nAnd your lifestyle, baby, let me just steal you\nYeah, these bands are still running",
+  "stem_status": "dsp-ready",
+  "tags": [
+   "2020s",
+   "easy-diff",
+   "hip-hop",
+   "lang-th",
+   "lyric-sections",
+   "male-vocal",
+   "mega-hit",
+   "mode-audio-snippet",
+   "mode-classic-audio",
+   "mode-cross-translate",
+   "mode-distorted",
+   "mode-pixel-cover",
+   "mode-stem",
+   "mode-tts",
+   "music",
+   "solo"
+  ],
+  "lyric_sections": {
+   "easy": {
+    "label": "chorus",
+    "lines": [
+     "Tell me your favorite colors, I wanna know you",
+     "แล้วว่าเธอชอบกินอะไร I wanna go too",
+     "And your lifestyle baby, let me เอง just stole you",
+     "Yeah, these bands มันยัง still running"
+    ]
+   },
+   "medium": {
+    "label": "verse",
+    "lines": [
+     "Yeah ฝากความคิดถึงผมพัดไปหาเธอ",
+     "อิถึงหรือเปล่า อิถึงบ้างไหม"
+    ]
+   },
+   "hard": {
+    "label": "verse2",
+    "lines": [
+     "สีผมเธอเหมือนแม่ฉัน and this is my comfort zone",
+     "Oh baby, I can't อ่อนแอ แต่ผมสามารถอ่อนโยน",
+     "I throw my money in dance floor",
+     "Lifestyle ที่เราคิดกันไว้ จับมือฉันไว้ฉันหวังว่าเธอไม่แพ้ก่อน"
+    ]
+   },
+   "stats": {
+    "stanzas": 10,
+    "chorus_repeats": 2,
+    "candidates": 7
+   }
+  }
+ },
+ {
+  "track_id": "itunes_6771744258",
+  "artist": "YUNGTARR",
+  "title": "LEFT 4 ซึ้ง",
+  "raw_title": "LEFT 4 ซึ้ง",
+  "release_year": 2026,
+  "fame_tier": "popular",
+  "genre": "hip-hop",
+  "artist_type": "solo",
+  "vocal_gender": "male-vocal",
+  "language": "th",
+  "audio_preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ad/17/d7/ad17d7a2-5d30-8cec-8474-0bc0ed3e1c2d/mzaf_14716757829860683677.plus.aac.p.m4a",
+  "cover_image_url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/6c/03/35/6c0335c1-86d7-8f69-d048-fcffa7494401/820233476157.jpg/600x600bb.jpg",
+  "era_tag": "2020s",
+  "lyrics_status": "none",
+  "lyrics_source": "none",
+  "is_verified": false,
+  "lyrics_hook": "",
+  "translated_lyrics": "",
+  "stem_status": "dsp-ready",
+  "tags": [
+   "2020s",
+   "hip-hop",
+   "lang-th",
+   "male-vocal",
+   "medium-diff",
+   "mode-audio-snippet",
+   "mode-classic-audio",
+   "mode-distorted",
+   "mode-pixel-cover",
+   "mode-stem",
+   "mode-tts",
+   "music",
+   "popular",
+   "solo"
+  ]
+ },
+ {
+  "track_id": "itunes_6771744058",
+  "artist": "YUNGTARR",
+  "title": "จุมพิต",
+  "raw_title": "จุมพิต",
+  "release_year": 2026,
+  "fame_tier": "popular",
+  "genre": "hip-hop",
+  "artist_type": "solo",
+  "vocal_gender": "male-vocal",
+  "language": "th",
+  "audio_preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/84/23/bd/8423bd6b-3205-f23c-752f-0a973b8fc554/mzaf_5565818260914484508.plus.aac.p.m4a",
+  "cover_image_url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/6c/03/35/6c0335c1-86d7-8f69-d048-fcffa7494401/820233476157.jpg/600x600bb.jpg",
+  "era_tag": "2020s",
+  "lyrics_status": "none",
+  "lyrics_source": "none",
+  "is_verified": false,
+  "lyrics_hook": "",
+  "translated_lyrics": "",
+  "stem_status": "dsp-ready",
+  "tags": [
+   "2020s",
+   "hip-hop",
+   "lang-th",
+   "male-vocal",
+   "medium-diff",
+   "mode-audio-snippet",
+   "mode-classic-audio",
+   "mode-distorted",
+   "mode-pixel-cover",
+   "mode-stem",
+   "mode-tts",
+   "music",
+   "popular",
+   "solo"
+  ]
+ },
+ {
+  "track_id": "itunes_6771744251",
+  "artist": "YUNGTARR",
+  "title": "ชัดเจนในเลนเรา",
+  "raw_title": "ชัดเจนในเลนเรา",
+  "release_year": 2026,
+  "fame_tier": "popular",
+  "genre": "hip-hop",
+  "artist_type": "solo",
+  "vocal_gender": "male-vocal",
+  "language": "th",
+  "audio_preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/2e/5b/aa/2e5baadb-3246-4197-2d5a-dbb18d0f59bd/mzaf_13369097119039236343.plus.aac.p.m4a",
+  "cover_image_url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/6c/03/35/6c0335c1-86d7-8f69-d048-fcffa7494401/820233476157.jpg/600x600bb.jpg",
+  "era_tag": "2020s",
+  "lyrics_status": "none",
+  "lyrics_source": "none",
+  "is_verified": false,
+  "lyrics_hook": "",
+  "translated_lyrics": "",
+  "stem_status": "dsp-ready",
+  "tags": [
+   "2020s",
+   "hip-hop",
+   "lang-th",
+   "male-vocal",
+   "medium-diff",
+   "mode-audio-snippet",
+   "mode-classic-audio",
+   "mode-distorted",
+   "mode-pixel-cover",
+   "mode-stem",
+   "mode-tts",
+   "music",
+   "popular",
+   "solo"
+  ]
+ },
+ {
+  "track_id": "itunes_6771744247",
+  "artist": "YUNGTARR",
+  "title": "คุณนายจักรวาล",
+  "raw_title": "คุณนายจักรวาล",
+  "release_year": 2026,
+  "fame_tier": "popular",
+  "genre": "hip-hop",
+  "artist_type": "solo",
+  "vocal_gender": "male-vocal",
+  "language": "th",
+  "audio_preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/33/f4/10/33f4108d-ee2f-4062-b643-3c9b217bda99/mzaf_15870208803792286526.plus.aac.p.m4a",
+  "cover_image_url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/6c/03/35/6c0335c1-86d7-8f69-d048-fcffa7494401/820233476157.jpg/600x600bb.jpg",
+  "era_tag": "2020s",
+  "lyrics_status": "none",
+  "lyrics_source": "none",
+  "is_verified": false,
+  "lyrics_hook": "",
+  "translated_lyrics": "",
+  "stem_status": "dsp-ready",
+  "tags": [
+   "2020s",
+   "hip-hop",
+   "lang-th",
+   "male-vocal",
+   "medium-diff",
+   "mode-audio-snippet",
+   "mode-classic-audio",
+   "mode-distorted",
+   "mode-pixel-cover",
+   "mode-stem",
+   "mode-tts",
+   "music",
+   "popular",
+   "solo"
+  ]
+ },
+ {
+  "track_id": "itunes_6771743858",
+  "artist": "YUNGTARR",
+  "title": "กรุณา",
+  "raw_title": "กรุณา",
+  "release_year": 2026,
+  "fame_tier": "popular",
+  "genre": "hip-hop",
+  "artist_type": "solo",
+  "vocal_gender": "male-vocal",
+  "language": "th",
+  "audio_preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/90/15/ae/9015ae98-4cd9-2455-5675-5943ed0f8a1c/mzaf_11801398358533268916.plus.aac.p.m4a",
+  "cover_image_url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/6c/03/35/6c0335c1-86d7-8f69-d048-fcffa7494401/820233476157.jpg/600x600bb.jpg",
+  "era_tag": "2020s",
+  "lyrics_status": "none",
+  "lyrics_source": "none",
+  "is_verified": false,
+  "lyrics_hook": "",
+  "translated_lyrics": "",
+  "stem_status": "dsp-ready",
+  "tags": [
+   "2020s",
+   "hip-hop",
+   "lang-th",
+   "male-vocal",
+   "medium-diff",
+   "mode-audio-snippet",
+   "mode-classic-audio",
+   "mode-distorted",
+   "mode-pixel-cover",
+   "mode-stem",
+   "mode-tts",
+   "music",
+   "popular",
+   "solo"
+  ]
+ },
+ {
+  "track_id": "itunes_6771744077",
+  "artist": "YUNGTARR",
+  "title": "อำเภอใจ",
+  "raw_title": "อำเภอใจ",
+  "release_year": 2026,
+  "fame_tier": "popular",
+  "genre": "hip-hop",
+  "artist_type": "solo",
+  "vocal_gender": "male-vocal",
+  "language": "th",
+  "audio_preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/91/8c/de/918cdee9-abf4-e649-65d9-9e5f7fb13d82/mzaf_8170864519479221241.plus.aac.p.m4a",
+  "cover_image_url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/6c/03/35/6c0335c1-86d7-8f69-d048-fcffa7494401/820233476157.jpg/600x600bb.jpg",
+  "era_tag": "2020s",
+  "lyrics_status": "none",
+  "lyrics_source": "none",
+  "is_verified": false,
+  "lyrics_hook": "",
+  "translated_lyrics": "",
+  "stem_status": "dsp-ready",
+  "tags": [
+   "2020s",
+   "hip-hop",
+   "lang-th",
+   "male-vocal",
+   "medium-diff",
+   "mode-audio-snippet",
+   "mode-classic-audio",
+   "mode-distorted",
+   "mode-pixel-cover",
+   "mode-stem",
+   "mode-tts",
+   "music",
+   "popular",
+   "solo"
+  ]
  }
 ]
