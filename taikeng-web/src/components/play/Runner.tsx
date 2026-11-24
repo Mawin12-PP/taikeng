@@ -133,7 +133,7 @@ function StageView({ q, hint, progress, done, videoTick, onPlay, onVideoReplay, 
       {hasSound && (
         <div className="sound-row">
           <button type="button" className="sound" onClick={onPlay}>
-            <Icon name="volume" size={22} /><span>{s.mix ? 'ฟังสองเพลงซ้อนกัน' : 'ฟัง'}</span><em className="kbd kbd-on-dark">Alt+S</em>
+            <Icon name="volume" size={22} /><span>{s.mix ? 'ฟังสองเพลงซ้อนกัน' : s.audio?.steps ? 'ฟัง ' + (s.audio.steps[Math.min(hint, s.audio.steps.length - 1)]) + ' วินาที' : 'ฟัง'}</span><em className="kbd kbd-on-dark">Alt+S</em>
           </button>
           <VolumeControl />
         </div>
@@ -281,6 +281,11 @@ export function GameRunner({ config }: { config: MatchConfig }) {
     if (s.mix) {
       if (pan && s.mixLocal) playMixPan(s.mixLocal, { pan: true, start: s.mixWin?.start, dur: s.mixWin?.dur }).catch(() => playMix(s.mix as string[], 0.85, s.mixWin?.start ?? 0, s.mixWin?.dur ?? 0))
       else playMix(s.mix, 0.85, s.mixWin?.start ?? 0, s.mixWin?.dur ?? 0)
+    } else if (s.audio?.steps) {
+      // step-up: the same start each time, the clip grows with the hint level; a decoded slice keeps a 1 second clip exact
+      const a = s.audio, steps = s.audio.steps
+      const o = { start: a.start, dur: steps[Math.min(hint, steps.length - 1)] }
+      ;(a.local ? playBuffer(a.local, o) : Promise.reject()).catch(() => playBuffer(a.src, o)).catch(() => playClip(a.src, 1, undefined, o.dur * 1000, a.start ?? 0))
     } else if (s.audio?.reverse) {
       // our own copy first; the iTunes preview also allows cross-origin decoding, so it is the fallback; plain playback last
       const a = s.audio
@@ -291,13 +296,21 @@ export function GameRunner({ config }: { config: MatchConfig }) {
       playClip(s.audio.src, easier ? 1 + (base - 1) / 2 : base, speakIt, s.audio.dur ? (s.audio.dur / Math.abs(easier ? 1 + (base - 1) / 2 : base)) * 1000 : undefined, s.audio.start ?? 0)
     } else speakIt()
   }, [qs, idx, hint, replayVideo])
+  const playStageRef = useRef(playStage)
+  useEffect(() => { playStageRef.current = playStage }, [playStage])
   const playClipHint = useCallback(() => { const c = qs[idx]?.stage.clip; if (c) playClip(c, 1, undefined, 2000) }, [qs, idx])
   const playSolo = useCallback((i: number) => { const m = qs[idx]?.stage.mix; if (m) playClip(m[i]) }, [qs, idx])
   useEffect(() => {
-    if (phase === 'question' && !qs[idx]?.stage.video) { const id = setTimeout(playStage, 250); return () => { clearTimeout(id); } }
+    // through a ref: by the time the delay ends the hint level has been reset for the new question
+    if (phase === 'question' && !qs[idx]?.stage.video) { const id = setTimeout(() => playStageRef.current(), 250); return () => { clearTimeout(id); } }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [phase, idx])
   useEffect(() => { if (phase !== 'question') stopAll() }, [phase])
+  // step-up music: opening the next step plays the longer clip straight away
+  useEffect(() => {
+    if (phase === 'question' && hint > 0 && qs[idx]?.stage.audio?.steps) playStage()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [hint])
 
   const resolve = useCallback((ok: boolean, reason: Res['reason'], given: string, opts?: { points?: number; scale?: number; note?: string }) => {
     if (phase !== 'question' || !q || locked.current) return
@@ -660,11 +673,11 @@ export function GameRunner({ config }: { config: MatchConfig }) {
       {phase === 'question' && (
         <div className="play-answer">
           <div className="hintbar">
-            <button className="btn btn-sec" disabled={hint !== 0} onClick={useHint}><Icon name="bulb" size={16} />ใบ้ 1 <em>−{hintCost[0]}</em>{hint === 0 && <em className="kbd">Alt+H</em>}</button>
-            <button className="btn btn-sec" disabled={hint !== 1} onClick={useHint}><Icon name="bulb" size={16} />ใบ้ 2 <em>−{hintCost[1]}</em>{hint === 1 && <em className="kbd">Alt+H</em>}</button>
+            <button className="btn btn-sec" disabled={hint !== 0} onClick={useHint}><Icon name={q.hints[0].listen ? 'volume' : 'bulb'} size={16} />{q.hints[0].listen ? 'ฟัง ' + q.hints[0].listen + ' วิ' : 'ใบ้ 1'} <em>−{hintCost[0]}</em>{hint === 0 && <em className="kbd">Alt+H</em>}</button>
+            <button className="btn btn-sec" disabled={hint !== 1} onClick={useHint}><Icon name={q.hints[1].listen ? 'volume' : 'bulb'} size={16} />{q.hints[1].listen ? 'ฟัง ' + q.hints[1].listen + ' วิ' : 'ใบ้ 2'} <em>−{hintCost[1]}</em>{hint === 1 && <em className="kbd">Alt+H</em>}</button>
             <button className="btn btn-sec" onClick={() => resolve(false, 'skip', '')}><Icon name="skip" size={16} />ข้าม <em className="kbd">{altSkip ? 'Alt+N' : 'N'}</em></button>
           </div>
-          <p className="kbd-hint kbd">คีย์ลัด: {q.stage.video ? 'Alt+S ดูอีกครั้ง · Alt+↑/↓ ปรับเสียง · ' : q.stage.audio || q.stage.tts || q.stage.mix ? 'Alt+S ฟังซ้ำ · Alt+↑/↓ ปรับเสียง · ' : ''}Alt+H ใบ้ · {altSkip ? 'Alt+N' : 'N'} ข้าม · Esc ออก{q.input.type === 'search' || q.input.type === 'search2' ? ' · ↑/↓ เลือกคำตอบ' : ''}</p>
+          <p className="kbd-hint kbd">คีย์ลัด: {q.stage.video ? 'Alt+S ดูอีกครั้ง · Alt+↑/↓ ปรับเสียง · ' : q.stage.audio || q.stage.tts || q.stage.mix ? 'Alt+S ฟังซ้ำ · Alt+↑/↓ ปรับเสียง · ' : ''}Alt+H {q.hints[0].listen ? 'ฟังยาวขึ้น' : 'ใบ้'} · {altSkip ? 'Alt+N' : 'N'} ข้าม · Esc ออก{q.input.type === 'search' || q.input.type === 'search2' ? ' · ↑/↓ เลือกคำตอบ' : ''}</p>
           {boardInput ? null : (
           <>
           {swapToChoices ? (

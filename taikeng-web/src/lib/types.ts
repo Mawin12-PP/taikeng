@@ -13,6 +13,7 @@ export type Hint = {
   easier?: boolean
   unmute?: boolean // video: unmute clip
   unblur?: boolean // video: remove blur filter
+  listen?: number // step-up music: this hint lets the clip play this many seconds
 }
 
 export type Stage = {
@@ -25,7 +26,7 @@ export type Stage = {
   silhouette?: boolean
   imageAtHint?: number
   swatches?: string[]
-  audio?: { src: string; rate?: number; start?: number; dur?: number; reverse?: boolean; local?: string }
+  audio?: { src: string; rate?: number; start?: number; dur?: number; reverse?: boolean; local?: string; steps?: number[] } // steps: step-up music, the clip length for each hint level
   video?: { yt: string; start: number; dur: number; startPct?: number; muted?: boolean; filter?: string; mirror?: boolean; maskBottom?: boolean }
   mix?: [string, string]
   mixWin?: { start: number; dur: number }

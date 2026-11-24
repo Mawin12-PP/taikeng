@@ -242,6 +242,27 @@ const reverseSong: GameDef = {
   }}),
 }
 
+// Step-up: the clip starts at 1 second and the player may open it to 3 and then 5 seconds.
+// Each step is one hint level, so the usual 10 / 7 / 4 points follow the step the answer came at.
+const STEPS = [1, 3, 5]
+const stepUp: GameDef = {
+  id: 'music-stepup', category: 'music', title: 'ฟัง 1-3-5 วินาที', tagline: 'ฟังเพลงสั้นที่สุด ยิ่งสั้นยิ่งได้มาก', icon: 'timer',
+  status: 'live', timer: 30, input: 'search',
+  how: 'ฟังเพลง 1 วินาทีแล้วพิมพ์ทายชื่อเพลง ถ้ายังไม่รู้กดฟังยาวขึ้นเป็น 3 และ 5 วินาที ตอบได้ทุกเมื่อ ตอบถูกตอนฟัง 1 วิ ได้ 10 คะแนน 3 วิ ได้ 7 และ 5 วิ ได้ 4',
+  filters: musicFilters(), load: loadMusic(),
+  build: (pool, ctx, n, rnd) => take(pool, n, rnd).map(t => {
+    // skip the first seconds of the preview (often a fade-in) and keep 5 seconds of room after the start
+    const start = 3 + Math.round(rnd() * 20 * 2) / 2
+    return {
+      id: t.id,
+      stage: { prompt: 'เพลงนี้ชื่ออะไร', audio: { src: t.audio, local: ctx.previews.has(t.id) ? '/audio/previews/' + t.id + '.mp3' : undefined, start, dur: STEPS[0], steps: STEPS }, note: 'ตอบถูกตอนฟัง 1 วิ ได้ 10 · 3 วิ ได้ 7 · 5 วิ ได้ 4' },
+      input: { type: 'search', options: ctx.options, placeholder: 'พิมพ์ชื่อเพลง' },
+      answers: [t.id], reveal: { answer: songAnswer(t), image: t.cover, note: 'ปี ' + t.year + ' · ' + (GENRE_TH[t.genre] ?? t.genre) },
+      hints: [{ listen: STEPS[1] }, { listen: STEPS[2] }],
+    } as Question
+  }),
+}
+
 const crossTranslate: GameDef = {
   id: 'cross-translate', category: 'music', title: 'Cross-Translate', tagline: 'เนื้อเพลงที่ถูกแปลข้ามภาษา', icon: 'languages',
   status: 'live', timer: 40, input: 'search', how: 'อ่านเนื้อเพลงท่อนฮุกที่แปลข้ามภาษา แล้วทายชื่อเพลงต้นฉบับ',
@@ -615,7 +636,7 @@ const ALL_GAMES: GameDef[] = [
   borderChain, targetRadar,
   nextStation,
   landmarkStation, metroConnect,
-  musicNormal, distorted, reverseSong,
+  musicNormal, stepUp, distorted, reverseSong,
   musicWordle,
   deadpan,
   crossTranslate, oddOne,
