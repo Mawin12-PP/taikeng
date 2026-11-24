@@ -38,6 +38,7 @@ export function FeedbackButton() {
   }, [open])
 
   if (path.startsWith('/admin') || (path.startsWith('/party/') && path.endsWith('/screen'))) return null // the shared screen is for watching, not typing
+  if (path === '/party/host' || path === '/party/join' || path === '/party/test') return null // board game screens and phones are full screen
 
   function show() {
     setFrozen(qctx)

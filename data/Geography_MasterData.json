@@ -2773,8 +2773,8 @@
   {
     "type": "thai_landmark",
     "code": "TLM_012_WATRONGKHU",
-    "name_th": "วัดร่องขุ่น (วัดขาว)",
-    "name_en": "Wat Rong Khun (White Temple)",
+    "name_th": "วัดร่องขุ่น",
+    "name_en": "Wat Rong Khun",
     "region": "เชียงราย",
     "latitude": 19.8242,
     "longitude": 99.7633,
@@ -2800,7 +2800,7 @@
     "type": "thai_landmark",
     "code": "TLM_017_PANGUNGMAE",
     "name_th": "ปางอุ๋ง",
-    "name_en": "Pang Ung (Mae Hong Son Lake)",
+    "name_en": "Pang Ung",
     "region": "แม่ฮ่องสอน",
     "latitude": 19.4983,
     "longitude": 97.9097,
@@ -3085,7 +3085,7 @@
   {
     "type": "thai_landmark",
     "code": "TLM_036_WATCHAIWAT",
-    "name_th": "อุทยานประวัติศาสตร์พระนครศรีอยุธยา (วัดไชยวัฒนาราม)",
+    "name_th": "วัดไชยวัฒนาราม",
     "name_en": "Wat Chaiwatthanaram",
     "region": "พระนครศรีอยุธยา",
     "latitude": 14.3431,
@@ -3189,7 +3189,7 @@
   {
     "type": "thai_landmark",
     "code": "TLM_043_PHRAYANAKH",
-    "name_th": "ถ้ำพระยานคร (พระที่นั่งคูหาคฤหาสน์)",
+    "name_th": "ถ้ำพระยานคร",
     "name_en": "Phraya Nakhon Cave",
     "region": "ประจวบคีรีขันธ์",
     "latitude": 12.1989,
@@ -3293,8 +3293,8 @@
   {
     "type": "thai_landmark",
     "code": "TLM_056_KHAOPHINGK",
-    "name_th": "เขาตาปู (เกาะเจมส์บอนด์) อ่าวพังงา",
-    "name_en": "Khao Phing Kan (James Bond Island)",
+    "name_th": "เขาตาปู",
+    "name_en": "Khao Phing Kan",
     "region": "พังงา",
     "latitude": 8.2744,
     "longitude": 98.5008,
@@ -3319,7 +3319,7 @@
   {
     "type": "thai_landmark",
     "code": "TLM_059_HINTAANDHI",
-    "name_th": "หินตาหินยาย (เกาะสมุย)",
+    "name_th": "หินตาหินยาย",
     "name_en": "Hin Ta and Hin Yai Rocks",
     "region": "สุราษฎร์ธานี",
     "latitude": 9.4522,
@@ -3465,7 +3465,7 @@
       "continent": "Europe"
     },
     "media_urls": {
-      "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Chateau_Versailles_Galerie_des_Glaces.jpg/960px-Chateau_Versailles_Galerie_des_Glaces.jpg"
+      "photo": "/img/fix/landmark/WLM_005_PALACEOFVE.jpg"
     },
     "tags": [
       "world-landmark",
@@ -3546,7 +3546,7 @@
       "continent": "Europe"
     },
     "media_urls": {
-      "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/The_Duomo_and_Tower_of_Pisa_at_sunrise.jpg/960px-The_Duomo_and_Tower_of_Pisa_at_sunrise.jpg"
+      "photo": "/img/fix/landmark/WLM_008_LEANINGTOW.jpg"
     },
     "tags": [
       "world-landmark",
@@ -3587,7 +3587,7 @@
   {
     "type": "world_landmark",
     "code": "WLM_014_LONDONEYE",
-    "name_th": "ชิงช้าสวรรค์ ลอนดอนอาย",
+    "name_th": "ลอนดอนอาย",
     "name_en": "London Eye",
     "region": "Europe",
     "latitude": 51.5033,
@@ -3762,7 +3762,7 @@
       "continent": "Europe"
     },
     "media_urls": {
-      "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Parthenon_from_south.jpg/960px-Parthenon_from_south.jpg"
+      "photo": "/img/fix/landmark/WLM_023_PARTHENONA.jpg"
     },
     "tags": [
       "world-landmark",
@@ -4086,7 +4086,7 @@
       "continent": "Asia"
     },
     "media_urls": {
-      "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Angkor_Wat_Sunrise_%28209237385%29.jpeg/960px-Angkor_Wat_Sunrise_%28209237385%29.jpeg"
+      "photo": "/img/fix/landmark/WLM_042_ANGKORWAT.jpg"
     },
     "tags": [
       "world-landmark",
@@ -4113,7 +4113,7 @@
       "continent": "Asia"
     },
     "media_urls": {
-      "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/ArtScience_Museum%2C_Marina_Bay_Sands%2C_Singapore.jpg/960px-ArtScience_Museum%2C_Marina_Bay_Sands%2C_Singapore.jpg"
+      "photo": "/img/fix/landmark/WLM_043_MARINABAYS.jpg"
     },
     "tags": [
       "world-landmark",
@@ -4221,7 +4221,7 @@
       "continent": "Asia"
     },
     "media_urls": {
-      "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Burj_dubai_3.11.08.jpg/960px-Burj_dubai_3.11.08.jpg"
+      "photo": "/img/fix/landmark/WLM_047_BURJKHALIF.jpg"
     },
     "tags": [
       "world-landmark",
@@ -4275,7 +4275,7 @@
       "continent": "Asia"
     },
     "media_urls": {
-      "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Dead_Sea_salt_formation_%28Aerial_view%2C_2007%29.jpg/960px-Dead_Sea_salt_formation_%28Aerial_view%2C_2007%29.jpg"
+      "photo": "/img/fix/landmark/WLM_051_DEADSEA.jpg"
     },
     "tags": [
       "world-landmark",
@@ -4329,7 +4329,7 @@
       "continent": "Asia"
     },
     "media_urls": {
-      "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Borobudur-Nothwest-view.jpg/960px-Borobudur-Nothwest-view.jpg"
+      "photo": "/img/fix/landmark/WLM_053_BOROBUDUR.jpg"
     },
     "tags": [
       "world-landmark",
@@ -4356,7 +4356,7 @@
       "continent": "Asia"
     },
     "media_urls": {
-      "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/20160813_Shwedagon_Pagoda_9949_DxO.jpg/960px-20160813_Shwedagon_Pagoda_9949_DxO.jpg"
+      "photo": "/img/fix/landmark/WLM_055_SHWEDAGONP.jpg"
     },
     "tags": [
       "world-landmark",
@@ -4491,7 +4491,7 @@
       "continent": "North America"
     },
     "media_urls": {
-      "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Grand_Canyon_South_Rim_at_Sunset.jpg/960px-Grand_Canyon_South_Rim_at_Sunset.jpg"
+      "photo": "/img/fix/landmark/WLM_061_GRANDCANYO.jpg"
     },
     "tags": [
       "world-landmark",
@@ -4627,33 +4627,6 @@
     },
     "media_urls": {
       "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Brooklyn_Bridge_at_Night.jpg/960px-Brooklyn_Bridge_at_Night.jpg"
-    },
-    "tags": [
-      "world-landmark",
-      "landmark",
-      "North America",
-      "easy-diff",
-      "mode-landmark",
-      "mode-radar"
-    ]
-  },
-  {
-    "type": "world_landmark",
-    "code": "WLM_067_GRANDPRISM",
-    "name_th": "บ่อน้ำพุร้อนสีรุ้ง เยลโลว์สโตน",
-    "name_en": "Grand Prismatic Spring (Yellowstone)",
-    "region": "North America",
-    "latitude": 44.525,
-    "longitude": -110.8382,
-    "adjacent_to": [
-      "United States"
-    ],
-    "hints": {
-      "country": "United States",
-      "continent": "North America"
-    },
-    "media_urls": {
-      "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Yellowstone_National_Park_%28WY%2C_USA%29%2C_Grand_Prismatic_Spring_--_2022_--_2514.jpg/960px-Yellowstone_National_Park_%28WY%2C_USA%29%2C_Grand_Prismatic_Spring_--_2022_--_2514.jpg"
     },
     "tags": [
       "world-landmark",
@@ -4842,34 +4815,7 @@
       "continent": "Africa"
     },
     "media_urls": {
-      "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Great_Sphinx_of_Giza_%28%D8%A3%D8%A8%D9%88_%D8%A7%D9%84%D9%87%D9%88%D9%84%29.jpg/960px-Great_Sphinx_of_Giza_%28%D8%A3%D8%A8%D9%88_%D8%A7%D9%84%D9%87%D9%88%D9%84%29.jpg"
-    },
-    "tags": [
-      "world-landmark",
-      "landmark",
-      "Africa",
-      "easy-diff",
-      "mode-landmark",
-      "mode-radar"
-    ]
-  },
-  {
-    "type": "world_landmark",
-    "code": "WLM_077_GREATSPHIN",
-    "name_th": "มหาสฟิงซ์แห่งกิซา",
-    "name_en": "Great Sphinx of Giza",
-    "region": "Africa",
-    "latitude": 29.9753,
-    "longitude": 31.1376,
-    "adjacent_to": [
-      "Egypt"
-    ],
-    "hints": {
-      "country": "Egypt",
-      "continent": "Africa"
-    },
-    "media_urls": {
-      "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Great_Sphinx_%28%D8%A3%D8%A8%D9%88_%D8%A7%D9%84%D9%87%D9%88%D9%84%29.jpg/960px-Great_Sphinx_%28%D8%A3%D8%A8%D9%88_%D8%A7%D9%84%D9%87%D9%88%D9%84%29.jpg"
+      "photo": "/img/fix/landmark/WLM_076_GREATPYRAM.jpg"
     },
     "tags": [
       "world-landmark",
@@ -4896,7 +4842,7 @@
       "continent": "Africa"
     },
     "media_urls": {
-      "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Erg_Chebbi_sunset.jpg/960px-Erg_Chebbi_sunset.jpg"
+      "photo": "/img/fix/landmark/WLM_079_SAHARADESE.jpg"
     },
     "tags": [
       "world-landmark",
@@ -13397,7 +13343,7 @@
       "clue": "ยอดเขาหินปูนสูงตระหง่านอันดับสามของประเทศที่มีระบบนิเวศพืชพรรณกึ่งอัลไพน์"
     },
     "media_urls": {
-      "photo": "/img/new/landmark/TLM_074_DOICHIAN.jpg"
+      "photo": "/img/fix/landmark/TLM_074_DOICHIAN.jpg"
     },
     "tags": [
       "thai-landmark",
@@ -13431,7 +13377,7 @@
       "clue": "พระอุโบสถจตุรมุขที่มีจิตรกรรมฝาผนังภาพกระซิบรักบันลือโลกอันเลื่องชื่อ"
     },
     "media_urls": {
-      "photo": "/img/new/landmark/TLM_075_WATPHUMI.jpg"
+      "photo": "/img/fix/landmark/TLM_075_WATPHUMI.jpg"
     },
     "tags": [
       "thai-landmark",
@@ -13456,40 +13402,6 @@
   },
   {
     "type": "thai_landmark",
-    "code": "TLM_076_PHAEMUEA",
-    "region": "แพร่",
-    "adjacent_to": [
-      "แพร่"
-    ],
-    "hints": {
-      "clue": "ประติมากรรมดินธรรมชาติที่ถูกกัดเซาะจนเกิดเป็นเสาดินและหน้าผารูปทรงแปลกตา"
-    },
-    "media_urls": {
-      "photo": "/img/new/landmark/TLM_076_PHAEMUEA.jpg"
-    },
-    "tags": [
-      "thai-landmark",
-      "landmark",
-      "tourism",
-      "ภาคเหนือ",
-      "mode-radar",
-      "mode-landmark",
-      "hard-diff"
-    ],
-    "name_th": "แพะเมืองผี",
-    "name_en": "Phae Mueang Phi",
-    "latitude": 18.1853,
-    "longitude": 100.2106,
-    "wikidata_qid": "Q7179971",
-    "commons_file": "Ghost_Canyon,_Phae_Muang_Phi,_Northern_Thailand.jpg",
-    "source_extract_en": "Phae Mueang Phi (Thai: แพะเมืองผี, pronounced [pʰɛ́ʔ mɯ̄a̯ŋ pʰǐː]) is a place with original rock formations in the Phi Pan Nam Range, Thailand. It is about eight kilometres northeast of Phrae town in Mueang Phrae District, Phrae Province. Named after the local ghosts (ผี), the zone of Phae Mueang Phi includes mushroom rocks and distinctive pillars shaped by natural erosive action. The term Phae Mueang Phi is northern expression meaning 'ghost town grove' because the terrain is otherworldly.",
-    "license": "CC BY-SA 2.0",
-    "attribution": "Steve",
-    "commons_page": "https://commons.wikimedia.org/wiki/File:Ghost_Canyon,_Phae_Muang_Phi,_Northern_Thailand.jpg",
-    "difficulty": "hard"
-  },
-  {
-    "type": "thai_landmark",
     "code": "TLM_077_WATPHRAT",
     "region": "ลำปาง",
     "adjacent_to": [
@@ -13499,7 +13411,7 @@
       "clue": "ศาสนสถานไม้สักเก่าแก่ทรงคุณค่าและเป็นพระธาตุประจำปีเกิดของคนปีฉลู"
     },
     "media_urls": {
-      "photo": "/img/new/landmark/TLM_077_WATPHRAT.jpg"
+      "photo": "/img/fix/landmark/TLM_077_WATPHRAT.jpg"
     },
     "tags": [
       "thai-landmark",
@@ -13567,7 +13479,7 @@
       "clue": "อดีตพระอารามหลวงในพระราชวังโบราณที่โดดเด่นด้วยเจดีย์ทรงลังกาสามองค์เรียงราย"
     },
     "media_urls": {
-      "photo": "/img/new/landmark/TLM_094_WATPHRAS.jpg"
+      "photo": "/img/fix/landmark/TLM_094_WATPHRAS.jpg"
     },
     "tags": [
       "thai-landmark",
@@ -13601,7 +13513,7 @@
       "clue": "ศาสนสถานศิลาแลงขอมโบราณที่มีฝูงลิงอาศัยอยู่โดยรอบเป็นสัญลักษณ์คู่เมือง"
     },
     "media_urls": {
-      "photo": "/img/new/landmark/TLM_095_PRANGSAM.jpg"
+      "photo": "/img/fix/landmark/TLM_095_PRANGSAM.jpg"
     },
     "tags": [
       "thai-landmark",
@@ -13635,7 +13547,7 @@
       "clue": "พิพิธภัณฑ์กลางแจ้งรูปทรงด้ามขวานทองที่จำลองสถาปัตยกรรมสำคัญจากทั่วประเทศ"
     },
     "media_urls": {
-      "photo": "/img/new/landmark/TLM_098_ANCIENTS.jpg"
+      "photo": "/img/fix/landmark/TLM_098_ANCIENTS.jpg"
     },
     "tags": [
       "thai-landmark",
@@ -13669,7 +13581,7 @@
       "clue": "ประติมากรรมสัตว์เทพพาหนะทองแดงสามเศียรขนาดใหญ่ยักษ์ตั้งตระหง่านเหนืออาคารทรงกลม"
     },
     "media_urls": {
-      "photo": "/img/new/landmark/TLM_099_ERAWANMU.jpg"
+      "photo": "/img/fix/landmark/TLM_099_ERAWANMU.jpg"
     },
     "tags": [
       "thai-landmark",
@@ -13737,7 +13649,7 @@
       "clue": "เกาะสวรรค์กลางอ่าวไทยที่เป็นแหล่งท่องเที่ยวนานาชาติชื่อดังและดงมะพร้าวริมทะเล"
     },
     "media_urls": {
-      "photo": "/img/new/landmark/TLM_107_KOSAMUIX.jpg"
+      "photo": "/img/fix/landmark/TLM_107_KOSAMUIX.jpg"
     },
     "tags": [
       "thai-landmark",
@@ -13771,7 +13683,7 @@
       "clue": "ผืนป่าดงดิบชื้นที่เก่าแก่ที่สุดแห่งหนึ่งของโลกและเป็นถิ่นกำเนิดของดอกบัวผุดยักษ์"
     },
     "media_urls": {
-      "photo": "/img/new/landmark/TLM_110_KHAOSOKX.jpg"
+      "photo": "/img/fix/landmark/TLM_110_KHAOSOKX.jpg"
     },
     "tags": [
       "thai-landmark",
@@ -13805,7 +13717,7 @@
       "clue": "เจดีย์โบราณทรงปราสาทแบบศรีวิชัยที่ยังคงสภาพสมบูรณ์ที่สุดในคาบสมุทรภาคใต้"
     },
     "media_urls": {
-      "photo": "/img/new/landmark/TLM_112_WATPHRAB.jpg"
+      "photo": "/img/fix/landmark/TLM_112_WATPHRAB.jpg"
     },
     "tags": [
       "thai-landmark",
@@ -13830,40 +13742,6 @@
   },
   {
     "type": "thai_landmark",
-    "code": "TLM_122_WATTRAIM",
-    "region": "กรุงเทพมหานคร",
-    "adjacent_to": [
-      "กรุงเทพมหานคร"
-    ],
-    "hints": {
-      "clue": "พระพุทธรูปทองคำบริสุทธิ์ขนาดใหญ่ที่สุดในโลกที่มีน้ำหนักกว่าห้าตันครึ่ง"
-    },
-    "media_urls": {
-      "photo": "/img/new/landmark/TLM_122_WATTRAIM.jpg"
-    },
-    "tags": [
-      "thai-landmark",
-      "landmark",
-      "tourism",
-      "ภาคกลาง",
-      "mode-radar",
-      "mode-landmark",
-      "medium-diff"
-    ],
-    "name_th": "วัดไตรมิตรวิทยารามวรวิหาร",
-    "name_en": "Wat Traimit",
-    "latitude": 13.7381,
-    "longitude": 100.514,
-    "wikidata_qid": "Q2552433",
-    "commons_file": "0005387_-_Wat_Traimitr_Withayaram_003.jpg",
-    "source_extract_en": "Wat Traimit Witthayaram Worawihan (Thai: วัดไตรมิตรวิทยารามวรวิหาร) is a Theravada Buddhist temple (wat) in Samphanthawong district, the Chinatown area of the Thai capital Bangkok. Probably dating to the early Rattanakosin period, it was previously known as Wat Sam Chin (วัดสามจีน) and received its current name in 1940. Today, the temple is best known for the golden Buddha statue enshrined there. It also houses the Yaowarat Chinatown Heritage Center.",
-    "license": "CC BY-SA 4.0",
-    "attribution": "Preecha.MJ",
-    "commons_page": "https://commons.wikimedia.org/wiki/File:0005387_-_Wat_Traimitr_Withayaram_003.jpg",
-    "difficulty": "medium"
-  },
-  {
-    "type": "thai_landmark",
     "code": "TLM_123_WATSUTHA",
     "region": "กรุงเทพมหานคร",
     "adjacent_to": [
@@ -13873,7 +13751,7 @@
       "clue": "พระวิหารหลวงสูงเด่นใจกลางพระนครที่มีจิตรกรรมฝาผนังอันทรงคุณค่าและพระศรีศากยมุนี"
     },
     "media_urls": {
-      "photo": "/img/new/landmark/TLM_123_WATSUTHA.jpg"
+      "photo": "/img/fix/landmark/TLM_123_WATSUTHA.jpg"
     },
     "tags": [
       "thai-landmark",
@@ -13975,7 +13853,7 @@
       "clue": "สถาปัตยกรรมหินอ่อนแบบเรเนซองส์และนีโอคลาสสิกของอิตาลีที่สร้างขึ้นในสมัยรัชกาลที่ห้า"
     },
     "media_urls": {
-      "photo": "/img/new/landmark/TLM_131_ANANTASA.jpg"
+      "photo": "/img/fix/landmark/TLM_131_ANANTASA.png"
     },
     "tags": [
       "thai-landmark",
@@ -14009,7 +13887,7 @@
       "clue": "พระเจดีย์โบราณริมแม่น้ำเจ้าพระยาที่ในอดีตเคยตั้งอยู่บนเกาะกลางน้ำก่อนจะตื้นเขิน"
     },
     "media_urls": {
-      "photo": "/img/new/landmark/TLM_135_WATPHRAS.jpg"
+      "photo": "/img/fix/landmark/TLM_135_WATPHRAS.jpg"
     },
     "tags": [
       "thai-landmark",
@@ -14034,40 +13912,6 @@
   },
   {
     "type": "thai_landmark",
-    "code": "TLM_137_WATYAICH",
-    "region": "พระนครศรีอยุธยา",
-    "adjacent_to": [
-      "พระนครศรีอยุธยา"
-    ],
-    "hints": {
-      "clue": "เจดีย์ทรงระฆังคว่ำสูงเด่นที่สุดในเมืองเก่าที่สร้างขึ้นเพื่อเฉลิมพระเกียรติศึกยุทธหัตถี"
-    },
-    "media_urls": {
-      "photo": "/img/new/landmark/TLM_137_WATYAICH.jpg"
-    },
-    "tags": [
-      "thai-landmark",
-      "landmark",
-      "tourism",
-      "ภาคกลาง",
-      "mode-radar",
-      "mode-landmark",
-      "medium-diff"
-    ],
-    "name_th": "วัดใหญ่ชัยมงคล",
-    "name_en": "Wat Yai Chai Mongkhon",
-    "latitude": 14.3453,
-    "longitude": 100.5925,
-    "wikidata_qid": "Q2552414",
-    "commons_file": "Ayutthaya_Wat_Yai_Chai_Mongkhon_2.jpg",
-    "source_extract_en": "Wat Yai Chai Mongkhon (Thai: วัดใหญ่ชัยมงคล) is a Buddhist temple located in Ayutthaya, Thailand. It is notable for having the tallest chedi (pagoda) in the city.",
-    "license": "CC BY-SA 4.0",
-    "attribution": "Mr.Peerapong Prasutr",
-    "commons_page": "https://commons.wikimedia.org/wiki/File:Ayutthaya_Wat_Yai_Chai_Mongkhon_2.jpg",
-    "difficulty": "medium"
-  },
-  {
-    "type": "thai_landmark",
     "code": "TLM_138_WATSOTHO",
     "region": "ฉะเชิงเทรา",
     "adjacent_to": [
@@ -14077,7 +13921,7 @@
       "clue": "พระอุโบสถหินอ่อนหลังใหญ่ริมแม่น้ำบางปะกงที่ประดิษฐานพระพุทธรูปลอยน้ำศักดิ์สิทธิ์"
     },
     "media_urls": {
-      "photo": "/img/new/landmark/TLM_138_WATSOTHO.jpg"
+      "photo": "/img/fix/landmark/TLM_138_WATSOTHO.jpg"
     },
     "tags": [
       "thai-landmark",
@@ -14136,40 +13980,6 @@
   },
   {
     "type": "world_landmark",
-    "code": "WLM_088_CASABATL",
-    "region": "Europe",
-    "adjacent_to": [
-      "Spain"
-    ],
-    "hints": {
-      "country": "Spain",
-      "continent": "Europe"
-    },
-    "media_urls": {
-      "photo": "/img/new/landmark/WLM_088_CASABATL.jpg"
-    },
-    "tags": [
-      "world-landmark",
-      "landmark",
-      "Europe",
-      "mode-landmark",
-      "mode-radar",
-      "medium-diff"
-    ],
-    "name_th": "กาซาบัตโย",
-    "name_en": "Casa Batlló",
-    "latitude": 41.3916,
-    "longitude": 2.1649,
-    "wikidata_qid": "Q461371",
-    "commons_file": "Casa Batllo Overview Barcelona Spain cut.jpg",
-    "source_extract_en": "Casa Batlló (Catalan pronunciation: [ˈkazə βəˈʎːo] ) is a building in the center of Barcelona, Spain. It was designed by Antoni Gaudí, and is considered one of his masterpieces. A remodel of a previously built house, it was redesigned in 1904 by Gaudí (although the actual construction had not begun at this point) and has been refurbished several times since. Gaudí's assistants Domènec Sugrañes i Gras, Josep Canaleta and Joan Rubió also contributed to the renovation project. Casa Batlló is located on the Passeig de Gràcia in the Eixample district and forms part of a row of houses known as the I",
-    "license": "CC BY-SA 3.0",
-    "attribution": "ChristianSchd",
-    "commons_page": "https://commons.wikimedia.org/wiki/File:Casa_Batllo_Overview_Barcelona_Spain_cut.jpg",
-    "difficulty": "medium"
-  },
-  {
-    "type": "world_landmark",
     "code": "WLM_089_PANTHEON",
     "region": "Europe",
     "adjacent_to": [
@@ -14180,7 +13990,7 @@
       "continent": "Europe"
     },
     "media_urls": {
-      "photo": "/img/new/landmark/WLM_089_PANTHEON.jpg"
+      "photo": "/img/fix/landmark/WLM_089_PANTHEON.jpg"
     },
     "tags": [
       "world-landmark",
@@ -14204,74 +14014,6 @@
   },
   {
     "type": "world_landmark",
-    "code": "WLM_090_STMARKSB",
-    "region": "Europe",
-    "adjacent_to": [
-      "Italy"
-    ],
-    "hints": {
-      "country": "Italy",
-      "continent": "Europe"
-    },
-    "media_urls": {
-      "photo": "/img/new/landmark/WLM_090_STMARKSB.jpg"
-    },
-    "tags": [
-      "world-landmark",
-      "landmark",
-      "Europe",
-      "mode-landmark",
-      "mode-radar",
-      "medium-diff"
-    ],
-    "name_th": "มหาวิหารซันมาร์โก",
-    "name_en": "St Mark's Basilica",
-    "latitude": 45.4344,
-    "longitude": 12.3397,
-    "wikidata_qid": "Q172988",
-    "commons_file": "Venice - St. Marc's Basilica 01.jpg",
-    "source_extract_en": "The Patriarchal Cathedral Basilica of Saint Mark (Italian: Basilica Cattedrale Patriarcale di San Marco), commonly known as St Mark's Basilica (Italian: Basilica di San Marco; Venetian: Baxéłega de San Marco), is the cathedral church of the Patriarchate of Venice; it became the episcopal seat of the Patriarch of Venice in 1807, replacing the earlier cathedral of San Pietro di Castello. It is dedicated to and holds the relics of Saint Mark the Evangelist, the patron saint of the city. The church is located on the eastern end of Saint Mark's Square, the former political and religious centre of t",
-    "license": "CC BY-SA 2.5",
-    "attribution": "Nino Barbieri",
-    "commons_page": "https://commons.wikimedia.org/wiki/File:Venice_-_St._Marc%27s_Basilica_01.jpg",
-    "difficulty": "medium"
-  },
-  {
-    "type": "world_landmark",
-    "code": "WLM_091_FLORENCE",
-    "region": "Europe",
-    "adjacent_to": [
-      "Italy"
-    ],
-    "hints": {
-      "country": "Italy",
-      "continent": "Europe"
-    },
-    "media_urls": {
-      "photo": "/img/new/landmark/WLM_091_FLORENCE.jpg"
-    },
-    "tags": [
-      "world-landmark",
-      "landmark",
-      "Europe",
-      "mode-landmark",
-      "mode-radar",
-      "medium-diff"
-    ],
-    "name_th": "มหาวิหารฟลอเรนซ์",
-    "name_en": "Florence Cathedral",
-    "latitude": 43.7731,
-    "longitude": 11.2569,
-    "wikidata_qid": "Q191739",
-    "commons_file": "Florence Duomo from Michelangelo hill.jpg",
-    "source_extract_en": "Florence Cathedral (Italian: Duomo di Firenze), formally the Cathedral of Saint Mary of the Flower (Italian: Cattedrale di Santa Maria del Fiore [katteˈdraːle di ˈsanta maˈriːa del ˈfjoːre]), is the cathedral of the Catholic Archdiocese of Florence in Florence, Italy. Commenced in 1296 in the Gothic style to a design of Arnolfo di Cambio and completed by 1436 with a dome engineered by Filippo Brunelleschi, the basilica's exterior is faced with polychrome marble panels in various shades of green and pink, alternated by white, and features an elaborate 19th-century Gothic Revival western façade ",
-    "license": "CC BY-SA 4.0",
-    "attribution": "Petar Milošević",
-    "commons_page": "https://commons.wikimedia.org/wiki/File:Florence_Duomo_from_Michelangelo_hill.jpg",
-    "difficulty": "medium"
-  },
-  {
-    "type": "world_landmark",
     "code": "WLM_092_WINDSORC",
     "region": "Europe",
     "adjacent_to": [
@@ -14282,7 +14024,7 @@
       "continent": "Europe"
     },
     "media_urls": {
-      "photo": "/img/new/landmark/WLM_092_WINDSORC.jpg"
+      "photo": "/img/fix/landmark/WLM_092_WINDSORC.jpg"
     },
     "tags": [
       "world-landmark",
@@ -14306,40 +14048,6 @@
   },
   {
     "type": "world_landmark",
-    "code": "WLM_093_EDINBURG",
-    "region": "Europe",
-    "adjacent_to": [
-      "United Kingdom"
-    ],
-    "hints": {
-      "country": "United Kingdom",
-      "continent": "Europe"
-    },
-    "media_urls": {
-      "photo": "/img/new/landmark/WLM_093_EDINBURG.jpg"
-    },
-    "tags": [
-      "world-landmark",
-      "landmark",
-      "Europe",
-      "mode-landmark",
-      "mode-radar",
-      "medium-diff"
-    ],
-    "name_th": "ปราสาทเอดินบะระ",
-    "name_en": "Edinburgh Castle",
-    "latitude": 55.9487,
-    "longitude": -3.2007,
-    "wikidata_qid": "Q212065",
-    "commons_file": "Edinburgh Castle from the Grassmarket.jpg",
-    "source_extract_en": "Edinburgh Castle (Scottish Gaelic: Caisteal Dhùn Èideann) is a historic castle in Edinburgh, Scotland. It stands on Castle Rock, which has been occupied by humans since at least the Iron Age. There has been a royal castle on the rock since the reign of Malcolm III in the 11th century, and the castle continued to be a royal residence until 1633. From the 15th century, the castle's residential role declined, and by the 17th century it was principally used as a military garrison. Its importance as a part of Scotland's national heritage was recognised increasingly from the early 19th century onwar",
-    "license": "CC BY-SA 4.0",
-    "attribution": "Stephencdickson",
-    "commons_page": "https://commons.wikimedia.org/wiki/File:Edinburgh_Castle_from_the_Grassmarket.jpg",
-    "difficulty": "medium"
-  },
-  {
-    "type": "world_landmark",
     "code": "WLM_094_COLOGNEC",
     "region": "Europe",
     "adjacent_to": [
@@ -14350,7 +14058,7 @@
       "continent": "Europe"
     },
     "media_urls": {
-      "photo": "/img/new/landmark/WLM_094_COLOGNEC.jpg"
+      "photo": "/img/fix/landmark/WLM_094_COLOGNEC.jpg"
     },
     "tags": [
       "world-landmark",
@@ -14384,7 +14092,7 @@
       "continent": "Europe"
     },
     "media_urls": {
-      "photo": "/img/new/landmark/WLM_095_ATOMIUMX.jpg"
+      "photo": "/img/fix/landmark/WLM_095_ATOMIUMX.jpg"
     },
     "tags": [
       "world-landmark",
@@ -14404,40 +14112,6 @@
     "license": "CC BY-SA 4.0",
     "attribution": "Zairon",
     "commons_page": "https://commons.wikimedia.org/wiki/File:Laeken_Atomium_06.jpg",
-    "difficulty": "medium"
-  },
-  {
-    "type": "world_landmark",
-    "code": "WLM_096_RIJKSMUS",
-    "region": "Europe",
-    "adjacent_to": [
-      "Netherlands"
-    ],
-    "hints": {
-      "country": "Netherlands",
-      "continent": "Europe"
-    },
-    "media_urls": {
-      "photo": "/img/new/landmark/WLM_096_RIJKSMUS.jpg"
-    },
-    "tags": [
-      "world-landmark",
-      "landmark",
-      "Europe",
-      "mode-landmark",
-      "mode-radar",
-      "medium-diff"
-    ],
-    "name_th": "ไรกส์มือเซยึม อัมสเตอร์ดัม",
-    "name_en": "Rijksmuseum",
-    "latitude": 52.36,
-    "longitude": 4.8853,
-    "wikidata_qid": "Q190804",
-    "commons_file": "Rijksmuseum in Amsterdam.jpg",
-    "source_extract_en": "The Rijksmuseum (Dutch: [ˈrɛiksmyˌzeːjʏm] ) is the national museum of the Netherlands dedicated to Dutch arts and history, located at the Museum Square in the borough of Amsterdam South, close to the Van Gogh Museum, the Stedelijk Museum Amsterdam, and the Royal Concertgebouw. The Rijksmuseum was founded in The Hague on 19 November 1798 and moved to Amsterdam in 1808, where it was first located in the Royal Palace and later in the Trippenhuis. The current main building was designed by Pierre Cuypers and first opened in 1885. On 13 April 2013, after a ten-year renovation which cost €375 million",
-    "license": "CC BY-SA 3.0",
-    "attribution": "Marco Almbauer",
-    "commons_page": "https://commons.wikimedia.org/wiki/File:Rijksmuseum_in_Amsterdam.jpg",
     "difficulty": "medium"
   },
   {
@@ -14472,74 +14146,6 @@
     "license": "Public domain",
     "attribution": "Aerial_view_of_Lincoln_Memorial_-_east_side.jpg: Carol M. Highsmith\nderivative work: upstateNYer",
     "commons_page": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Lincoln_Memorial_-_east_side_EDIT.jpeg",
-    "difficulty": "easy"
-  },
-  {
-    "type": "world_landmark",
-    "code": "WLM_106_SPACENEE",
-    "region": "North America",
-    "adjacent_to": [
-      "United States"
-    ],
-    "hints": {
-      "country": "United States",
-      "continent": "North America"
-    },
-    "media_urls": {
-      "photo": "/img/new/landmark/WLM_106_SPACENEE.jpg"
-    },
-    "tags": [
-      "world-landmark",
-      "landmark",
-      "Americas",
-      "mode-landmark",
-      "mode-radar",
-      "easy-diff"
-    ],
-    "name_th": "สเปซนิดเดิล",
-    "name_en": "Space Needle",
-    "latitude": 47.6204,
-    "longitude": -122.3491,
-    "wikidata_qid": "Q5317",
-    "commons_file": "Seattle, October 6, 2023 - 60.jpg",
-    "source_extract_en": "The Space Needle is an observation tower in Seattle, Washington, United States. Considered to be an icon of the city, it has been designated a Seattle landmark. Located at 400 Broad Street in the Lower Queen Anne neighborhood, it was built in the Seattle Center for the 1962 World's Fair, which drew more than 2.3 million visitors. At 605 ft (184 m) high, the Space Needle was once the tallest building west of the Mississippi River in the United States. The tower is 138 ft (42 m) wide, weighs 9,550 short tons (8,660 metric tons), and is built to withstand winds of up to 200 mph (320 km/h) and ear",
-    "license": "CC BY-SA 4.0",
-    "attribution": "Another Believer",
-    "commons_page": "https://commons.wikimedia.org/wiki/File:Seattle,_October_6,_2023_-_60.jpg",
-    "difficulty": "easy"
-  },
-  {
-    "type": "world_landmark",
-    "code": "WLM_107_CNTOWERX",
-    "region": "North America",
-    "adjacent_to": [
-      "Canada"
-    ],
-    "hints": {
-      "country": "Canada",
-      "continent": "North America"
-    },
-    "media_urls": {
-      "photo": "/img/new/landmark/WLM_107_CNTOWERX.jpg"
-    },
-    "tags": [
-      "world-landmark",
-      "landmark",
-      "Americas",
-      "mode-landmark",
-      "mode-radar",
-      "easy-diff"
-    ],
-    "name_th": "ซีเอ็นทาวเวอร์",
-    "name_en": "CN Tower",
-    "latitude": 43.6428,
-    "longitude": -79.3871,
-    "wikidata_qid": "Q134883",
-    "commons_file": "CN Tower from Puente de Luz, Toronto, Ontario, 2025-08-25 01.jpg",
-    "source_extract_en": "The CN Tower (French: Tour CN) is a 553.3-metre-high (1,815.3 ft) communications and observation tower in Toronto, Ontario, Canada. Completed in 1976, it is located in downtown Toronto, built on the former Railway Lands. Its name \"CN\" refers to Canadian National, the railway company that built the tower. Following the railway's decision to divest non-core freight railway assets prior to the company's privatization in 1995, it transferred the tower to the Canada Lands Company, a federal Crown corporation responsible for the government's real estate portfolio. The CN Tower held the record for th",
-    "license": "CC BY-SA 4.0",
-    "attribution": "Chris Woodrich",
-    "commons_page": "https://commons.wikimedia.org/wiki/File:CN_Tower_from_Puente_de_Luz,_Toronto,_Ontario,_2025-08-25_01.jpg",
     "difficulty": "easy"
   },
   {
@@ -14588,7 +14194,7 @@
       "continent": "Asia"
     },
     "media_urls": {
-      "photo": "/img/new/landmark/WLM_118_HAWAMAHA.jpg"
+      "photo": "/img/fix/landmark/WLM_118_HAWAMAHA.jpg"
     },
     "tags": [
       "world-landmark",
@@ -14622,7 +14228,7 @@
       "continent": "Asia"
     },
     "media_urls": {
-      "photo": "/img/new/landmark/WLM_124_GARDENSB.jpg"
+      "photo": "/img/fix/landmark/WLM_124_GARDENSB.jpg"
     },
     "tags": [
       "world-landmark",
@@ -14656,7 +14262,7 @@
       "continent": "Asia"
     },
     "media_urls": {
-      "photo": "/img/new/landmark/WLM_129_TOKYOSKY.jpg"
+      "photo": "/img/fix/landmark/WLM_129_TOKYOSKY.jpg"
     },
     "tags": [
       "world-landmark",
@@ -14690,7 +14296,7 @@
       "continent": "Asia"
     },
     "media_urls": {
-      "photo": "/img/new/landmark/WLM_132_SENSJITE.jpg"
+      "photo": "/img/fix/landmark/WLM_132_SENSJITE.jpg"
     },
     "tags": [
       "world-landmark",
@@ -14724,7 +14330,7 @@
       "continent": "Asia"
     },
     "media_urls": {
-      "photo": "/img/new/landmark/WLM_134_MEIJIJIN.jpg"
+      "photo": "/img/fix/landmark/WLM_134_MEIJIJIN.jpg"
     },
     "tags": [
       "world-landmark",
@@ -14758,7 +14364,7 @@
       "continent": "Asia"
     },
     "media_urls": {
-      "photo": "/img/new/landmark/WLM_135_OSAKACAS.jpg"
+      "photo": "/img/fix/landmark/WLM_135_OSAKACAS.jpg"
     },
     "tags": [
       "world-landmark",
@@ -14792,7 +14398,7 @@
       "continent": "Asia"
     },
     "media_urls": {
-      "photo": "/img/new/landmark/WLM_137_KIYOMIZU.jpg"
+      "photo": "/img/fix/landmark/WLM_137_KIYOMIZU.jpg"
     },
     "tags": [
       "world-landmark",
@@ -14802,7 +14408,7 @@
       "mode-radar",
       "medium-diff"
     ],
-    "name_th": "คิโยมิซูเดระ",
+    "name_th": "วัดคิโยมิสึเดระ(วัดน้ำใส)",
     "name_en": "Kiyomizu-dera",
     "latitude": 34.9948,
     "longitude": 135.785,
@@ -14816,40 +14422,6 @@
   },
   {
     "type": "world_landmark",
-    "code": "WLM_140_DIAMONDT",
-    "region": "Asia",
-    "adjacent_to": [
-      "South Korea"
-    ],
-    "hints": {
-      "country": "South Korea",
-      "continent": "Asia"
-    },
-    "media_urls": {
-      "photo": "/img/new/landmark/WLM_140_DIAMONDT.jpg"
-    },
-    "tags": [
-      "world-landmark",
-      "landmark",
-      "Asia",
-      "mode-landmark",
-      "mode-radar",
-      "hard-diff"
-    ],
-    "name_th": "ปูซานทาวเวอร์",
-    "name_en": "Diamond Tower",
-    "latitude": 35.1012,
-    "longitude": 129.0323,
-    "wikidata_qid": "Q490777",
-    "commons_file": "In late summer (29385325145).jpg",
-    "source_extract_en": "Busan Tower (Korean: 부산타워) is a 120-metre-high tower at Yongdusan Park, located in Jung District, Busan, South Korea. It was built in 1973. It is only used for entertainment purposes and doesn't have any transmitting equipment. The deck features panoramic view and a small cafe, only accessible during working hours via two high-speed elevators. The base of the tower is interconnected with a few galleries and souvenir shops. The tower is usually mentioned in tourist guides as a good place to get a view of the city's port.",
-    "license": "CC BY-SA 2.0",
-    "attribution": "Yeong-Nam from Incheon, South Korea",
-    "commons_page": "https://commons.wikimedia.org/wiki/File:In_late_summer_(29385325145).jpg",
-    "difficulty": "hard"
-  },
-  {
-    "type": "world_landmark",
     "code": "WLM_144_ORIENTAL",
     "region": "Asia",
     "adjacent_to": [
@@ -14860,7 +14432,7 @@
       "continent": "Asia"
     },
     "media_urls": {
-      "photo": "/img/new/landmark/WLM_144_ORIENTAL.jpg"
+      "photo": "/img/fix/landmark/WLM_144_ORIENTAL.jpg"
     },
     "tags": [
       "world-landmark",
@@ -14918,75 +14490,6 @@
   },
   {
     "type": "world_landmark",
-    "code": "WLM_192_HOOVERDA",
-    "region": "North America",
-    "adjacent_to": [
-      "United States"
-    ],
-    "hints": {
-      "country": "United States",
-      "continent": "North America"
-    },
-    "media_urls": {
-      "photo": "/img/new/landmark/WLM_192_HOOVERDA.jpg"
-    },
-    "tags": [
-      "world-landmark",
-      "landmark",
-      "Americas",
-      "mode-landmark",
-      "mode-radar",
-      "medium-diff"
-    ],
-    "name_th": "เขื่อนฮูเวอร์",
-    "name_en": "Hoover Dam",
-    "latitude": 36.0158,
-    "longitude": -114.7378,
-    "wikidata_qid": "Q172822",
-    "commons_file": "Hoover Dam and Black Canyon seen from the Mike O'Callaghan–Pat Tillman Memorial Bridge, panorama, Arizona–Nevada.jpg",
-    "source_extract_en": "The Hoover Dam is a concrete arch–gravity dam in the Black Canyon of the Colorado River, on the boundary between the U.S. states of Nevada and Arizona. Constructed between 1931 and 1936, during the Great Depression, it was dedicated on September 30, 1935, by President Franklin D. Roosevelt. Its construction was the result of a massive effort involving thousands of workers, and cost over 96 lives. Bills passed by Congress during its construction referred to it as Hoover Dam (after President Herbert Hoover), but the Roosevelt administration named it Boulder Dam. In 1947, Congress reinstated the ",
-    "license": "CC BY-SA 4.0",
-    "attribution": "Christian David",
-    "commons_page": "https://commons.wikimedia.org/wiki/File:Hoover_Dam_and_Black_Canyon_seen_from_the_Mike_O%27Callaghan%E2%80%93Pat_Tillman_Memorial_Bridge,_panorama,_Arizona%E2%80%93Nevada.jpg",
-    "difficulty": "medium"
-  },
-  {
-    "type": "world_landmark",
-    "code": "WLM_206_BASILICA",
-    "region": "Asia",
-    "adjacent_to": [
-      "Türkiye"
-    ],
-    "hints": {
-      "country": "Türkiye",
-      "continent": "Asia"
-    },
-    "media_urls": {
-      "photo": "/img/new/landmark/WLM_206_BASILICA.jpg"
-    },
-    "tags": [
-      "world-landmark",
-      "landmark",
-      "Asia",
-      "mode-landmark",
-      "mode-radar",
-      "medium-diff"
-    ],
-    "name_th": "บาซิลิกาซิสเทิร์น",
-    "name_en": "Basilica Cistern",
-    "latitude": 41.0084,
-    "longitude": 28.9779,
-    "wikidata_qid": "Q216511",
-    "commons_file": "Cisterna Basílica, Estambul, Turquía, 2024-09-28, DD 58-60 HDR.jpg",
-    "source_extract_en": "The Basilica Cistern, or Cisterna Basilica (Greek: Βασιλική Κινστέρνα, Turkish: Yerebatan Sarnıcı or Yerebatan Sarayı, \"Subterranean Cistern\" or \"Subterranean Palace\"), is the largest of several hundred ancient cisterns that lie beneath the city of Istanbul, Turkey. The cistern, located 150 metres (490 ft) southwest of the Hagia Sophia on the historical peninsula of Sarayburnu, was built in the 6th century during the reign of Byzantine emperor Justinian I. Today, it is kept with little water for public access inside the space.",
-    "license": "CC BY-SA 4.0",
-    "attribution": "Diego Delso",
-    "commons_page": "https://commons.wikimedia.org/wiki/File:Cisterna_Bas%C3%ADlica,_Estambul,_Turqu%C3%ADa,_2024-09-28,_DD_58-60_HDR.jpg",
-    "batch": "famous",
-    "difficulty": "medium"
-  },
-  {
-    "type": "world_landmark",
     "code": "WLM_215_DOLOMITE",
     "region": "Europe",
     "adjacent_to": [
@@ -15032,7 +14535,7 @@
       "continent": "Europe"
     },
     "media_urls": {
-      "photo": "/img/new/landmark/WLM_222_CANTERBU.jpg"
+      "photo": "/img/fix/landmark/WLM_222_CANTERBU.jpg"
     },
     "tags": [
       "world-landmark",
@@ -15067,7 +14570,7 @@
       "continent": "Europe"
     },
     "media_urls": {
-      "photo": "/img/new/landmark/WLM_223_PALACEOF.jpg"
+      "photo": "/img/fix/landmark/WLM_223_PALACEOF.jpg"
     },
     "tags": [
       "world-landmark",
@@ -15102,7 +14605,7 @@
       "continent": "Europe"
     },
     "media_urls": {
-      "photo": "/img/new/landmark/WLM_227_THESHARD.jpg"
+      "photo": "/img/fix/landmark/WLM_227_THESHARD.jpg"
     },
     "tags": [
       "world-landmark",
@@ -15127,111 +14630,6 @@
   },
   {
     "type": "world_landmark",
-    "code": "WLM_228_NOTREDAM",
-    "region": "Europe",
-    "adjacent_to": [
-      "France"
-    ],
-    "hints": {
-      "country": "France",
-      "continent": "Europe"
-    },
-    "media_urls": {
-      "photo": "/img/new/landmark/WLM_228_NOTREDAM.jpg"
-    },
-    "tags": [
-      "world-landmark",
-      "landmark",
-      "Europe",
-      "mode-landmark",
-      "mode-radar",
-      "hard-diff"
-    ],
-    "name_th": "อาสนวิหารชาทร์",
-    "name_en": "Notre-Dame de Chartres",
-    "latitude": 48.4478,
-    "longitude": 1.4878,
-    "wikidata_qid": "Q180274",
-    "commons_file": "Westfassade Chartres.jpg",
-    "source_extract_en": "Chartres Cathedral (French: Cathédrale Notre-Dame de Chartres, lit. 'Cathedral of Our Lady of Chartres') is a Catholic cathedral in Chartres, France, about 80 km (50 miles) southwest of Paris, and is the seat of the Bishop of Chartres. Dedicated in honour of the Virgin Mary ('Our Lady'), it was mostly constructed between 1194 and 1220. It stands on the site of at least five cathedrals that have occupied the site since the Diocese of Chartres was formed as an episcopal see in the 4th century. It is one of the best-known and most influential examples of High Gothic and Classic Gothic architectur",
-    "license": "Public domain",
-    "attribution": "BT",
-    "commons_page": "https://commons.wikimedia.org/wiki/File:Westfassade_Chartres.jpg",
-    "batch": "famous",
-    "difficulty": "hard"
-  },
-  {
-    "type": "world_landmark",
-    "code": "WLM_229_PALAISGA",
-    "region": "Europe",
-    "adjacent_to": [
-      "France"
-    ],
-    "hints": {
-      "country": "France",
-      "continent": "Europe"
-    },
-    "media_urls": {
-      "photo": "/img/new/landmark/WLM_229_PALAISGA.jpg"
-    },
-    "tags": [
-      "world-landmark",
-      "landmark",
-      "Europe",
-      "mode-landmark",
-      "mode-radar",
-      "medium-diff"
-    ],
-    "name_th": "โรงอุปรากรปาแลการ์นีเย",
-    "name_en": "Palais Garnier",
-    "latitude": 48.8719,
-    "longitude": 2.3317,
-    "wikidata_qid": "Q187840",
-    "commons_file": "Paris Palais Garnier 2010-04-06 16.55.07.jpg",
-    "source_extract_en": "The Palais Garnier (French: [palɛ ɡaʁnje] , \"Garnier Palace\"), also known as Opéra Garnier (French: [ɔpeʁa ɡaʁnje] , \"Garnier Opera\"), is a historic 1,979-seat opera house at the Place de l'Opéra in the 9th arrondissement of Paris, France. It was built for the Paris Opera from 1861 to 1875 at the behest of Emperor Napoleon III. Initially referred to as le nouvel Opéra de Paris (the new Paris Opera), it soon became known as the Palais Garnier, \"in acknowledgment of its extraordinary opulence\" and the architect Charles Garnier's plans and designs, which are representative of the Napoleon III sty",
-    "license": "CC BY 3.0",
-    "attribution": "Alexander Hoernigk",
-    "commons_page": "https://commons.wikimedia.org/wiki/File:Paris_Palais_Garnier_2010-04-06_16.55.07.jpg",
-    "batch": "famous",
-    "difficulty": "medium"
-  },
-  {
-    "type": "world_landmark",
-    "code": "WLM_231_CHTEAUDE",
-    "region": "Europe",
-    "adjacent_to": [
-      "France"
-    ],
-    "hints": {
-      "country": "France",
-      "continent": "Europe"
-    },
-    "media_urls": {
-      "photo": "/img/new/landmark/WLM_231_CHTEAUDE.jpg"
-    },
-    "tags": [
-      "world-landmark",
-      "landmark",
-      "Europe",
-      "mode-landmark",
-      "mode-radar",
-      "medium-diff"
-    ],
-    "name_th": "พระราชวังช็องบอร์",
-    "name_en": "Château de Chambord",
-    "latitude": 47.6161,
-    "longitude": 1.5172,
-    "wikidata_qid": "Q205367",
-    "commons_file": "France Loir-et-Cher Chambord Chateau 03.jpg",
-    "source_extract_en": "The Château de Chambord (French pronunciation: [ʃɑto d(ə) ʃɑ̃bɔʁ]) in Chambord, Centre-Val de Loire, France, is one of the most recognisable châteaux in the world because of its very distinctive French Renaissance architecture, which blends traditional French medieval forms with classical Renaissance structures. The building was commissioned by Francis I of France and built between 1519 and 1547. Chambord is the largest château in the Loire Valley; it was built to serve as a hunting lodge for Francis I, who maintained his royal residences at the Château de Blois and Amboise. The original desig",
-    "license": "CC BY-SA 3.0",
-    "attribution": "No machine-readable author provided. Calips assumed (based on copyright claims).",
-    "commons_page": "https://commons.wikimedia.org/wiki/File:France_Loir-et-Cher_Chambord_Chateau_03.jpg",
-    "batch": "famous",
-    "difficulty": "medium"
-  },
-  {
-    "type": "world_landmark",
     "code": "WLM_233_MONTBLAN",
     "region": "Europe",
     "adjacent_to": [
@@ -15242,7 +14640,7 @@
       "continent": "Europe"
     },
     "media_urls": {
-      "photo": "/img/new/landmark/WLM_233_MONTBLAN.jpg"
+      "photo": "/img/fix/landmark/WLM_233_MONTBLAN.jpg"
     },
     "tags": [
       "world-landmark",
@@ -15267,76 +14665,6 @@
   },
   {
     "type": "world_landmark",
-    "code": "WLM_234_HEIDELBE",
-    "region": "Europe",
-    "adjacent_to": [
-      "Germany"
-    ],
-    "hints": {
-      "country": "Germany",
-      "continent": "Europe"
-    },
-    "media_urls": {
-      "photo": "/img/new/landmark/WLM_234_HEIDELBE.jpg"
-    },
-    "tags": [
-      "world-landmark",
-      "landmark",
-      "Europe",
-      "mode-landmark",
-      "mode-radar",
-      "medium-diff"
-    ],
-    "name_th": "ปราสาทไฮเดิลแบร์ค",
-    "name_en": "Heidelberg Castle",
-    "latitude": 49.4106,
-    "longitude": 8.7158,
-    "wikidata_qid": "Q327265",
-    "commons_file": "Heidelberg-Schloß.JPG",
-    "source_extract_en": "Heidelberg Castle (German: Heidelberger Schloss) is a ruin in Germany and landmark of Heidelberg. The castle ruins are among the most important Renaissance structures north of the Alps. The castle has only been partially rebuilt since its demolition in the 17th and 18th centuries. It is located 80 metres (260 ft) up the northern part of the Königstuhl hillside, and thereby dominates the view of the old downtown. It is served by an intermediate station on the Heidelberger Bergbahn funicular railway that runs from Heidelberg's Kornmarkt to the summit of the Königstuhl. The earliest castle struct",
-    "license": "CC BY-SA 3.0",
-    "attribution": "Pumuckel42 (Reinhard Wolf) at de:Wikipedia",
-    "commons_page": "https://commons.wikimedia.org/wiki/File:Heidelberg-Schlo%C3%9F.JPG",
-    "batch": "famous",
-    "difficulty": "medium"
-  },
-  {
-    "type": "world_landmark",
-    "code": "WLM_237_HOHENZOL",
-    "region": "Europe",
-    "adjacent_to": [
-      "Germany"
-    ],
-    "hints": {
-      "country": "Germany",
-      "continent": "Europe"
-    },
-    "media_urls": {
-      "photo": "/img/new/landmark/WLM_237_HOHENZOL.jpg"
-    },
-    "tags": [
-      "world-landmark",
-      "landmark",
-      "Europe",
-      "mode-landmark",
-      "mode-radar",
-      "hard-diff"
-    ],
-    "name_th": "ปราสาทโฮเอินท์ซ็อลเลิร์น",
-    "name_en": "Hohenzollern Castle",
-    "latitude": 48.3236,
-    "longitude": 8.9674,
-    "wikidata_qid": "Q156457",
-    "commons_file": "Burg Hohenzollern ak.jpg",
-    "source_extract_en": "Hohenzollern Castle (German: Burg Hohenzollern [bʊʁk hoːənˈtsɔlɐn] ) is the ancestral seat of the formerly imperial House of Hohenzollern. The third of three hilltop castles built on the site, it is located atop Mount Hohenzollern, above and south of Hechingen, on the edge of the Swabian Jura in central Baden-Württemberg, Germany. The name derives from Söller (terrace), from the Latin solarium. The first castle on the mountain was constructed in the early 11th century. Over the years, the House of Hohenzollern split several times, but the castle remained in the Swabian branch, the dynastic sen",
-    "license": "CC BY-SA 3.0",
-    "attribution": "A. Kniesel (= User:-donald-), Lauffen",
-    "commons_page": "https://commons.wikimedia.org/wiki/File:Burg_Hohenzollern_ak.jpg",
-    "batch": "famous",
-    "difficulty": "hard"
-  },
-  {
-    "type": "world_landmark",
     "code": "WLM_238_BERLINCA",
     "region": "Europe",
     "adjacent_to": [
@@ -15347,7 +14675,7 @@
       "continent": "Europe"
     },
     "media_urls": {
-      "photo": "/img/new/landmark/WLM_238_BERLINCA.jpg"
+      "photo": "/img/fix/landmark/WLM_238_BERLINCA.jpg"
     },
     "tags": [
       "world-landmark",
@@ -15372,146 +14700,6 @@
   },
   {
     "type": "world_landmark",
-    "code": "WLM_256_WINTERPA",
-    "region": "Europe",
-    "adjacent_to": [
-      "Russia"
-    ],
-    "hints": {
-      "country": "Russia",
-      "continent": "Europe"
-    },
-    "media_urls": {
-      "photo": "/img/new/landmark/WLM_256_WINTERPA.jpg"
-    },
-    "tags": [
-      "world-landmark",
-      "landmark",
-      "Europe",
-      "mode-landmark",
-      "mode-radar",
-      "medium-diff"
-    ],
-    "name_th": "พระราชวังฤดูหนาว",
-    "name_en": "Winter Palace",
-    "latitude": 59.9403,
-    "longitude": 30.3139,
-    "wikidata_qid": "Q182147",
-    "commons_file": "Winter Palace Panorama 3.jpg",
-    "source_extract_en": "The Winter Palace is a palace in Saint Petersburg that served as the official residence of the House of Romanov, the emperors of Russia, from 1732 to 1917. The palace and its precincts now house the Hermitage Museum. The floor area is 233,345 square metres (it has been calculated that the palace contains 1,886 doors, 1,945 windows, 1,500 rooms and 117 staircases). The total area of the Winter Palace is 14.2 hectares (approximately 1.52 million square feet). Situated between Palace Embankment and Palace Square, adjacent to the site of Peter the Great's original Winter Palace, the present and fo",
-    "license": "CC BY-SA 4.0",
-    "attribution": "Florstein (Telegram:WikiPhoto.Space)",
-    "commons_page": "https://commons.wikimedia.org/wiki/File:Winter_Palace_Panorama_3.jpg",
-    "batch": "famous",
-    "difficulty": "medium"
-  },
-  {
-    "type": "world_landmark",
-    "code": "WLM_259_HOCHIMIN",
-    "region": "Asia",
-    "adjacent_to": [
-      "Vietnam"
-    ],
-    "hints": {
-      "country": "Vietnam",
-      "continent": "Asia"
-    },
-    "media_urls": {
-      "photo": "/img/new/landmark/WLM_259_HOCHIMIN.jpg"
-    },
-    "tags": [
-      "world-landmark",
-      "landmark",
-      "Asia",
-      "mode-landmark",
-      "mode-radar",
-      "medium-diff"
-    ],
-    "name_th": "สุสานโฮจิมินห์",
-    "name_en": "Ho Chi Minh Mausoleum",
-    "latitude": 21.0367,
-    "longitude": 105.8347,
-    "wikidata_qid": "Q874234",
-    "commons_file": "Lăng Bác - NKS.jpg",
-    "source_extract_en": "The President Ho Chi Minh Mausoleum (Vietnamese: Lăng Chủ tịch Hồ Chí Minh, Lăng Bác) is a mausoleum which serves as the resting place of Vietnamese revolutionary leader and President Ho Chi Minh in Hanoi, Vietnam. It is a large building located in the center of Ba Đình Square, where Ho, Chairman of the Workers' Party of Vietnam from 1951 until his death in 1969, read the Declaration of Independence on September 2, 1945, establishing the Democratic Republic of Vietnam. It is open to the public every morning except Monday and Friday.",
-    "license": "CC BY-SA 4.0",
-    "attribution": "NKSTTSSHNVN",
-    "commons_page": "https://commons.wikimedia.org/wiki/File:L%C4%83ng_B%C3%A1c_-_NKS.jpg",
-    "batch": "famous",
-    "difficulty": "medium"
-  },
-  {
-    "type": "world_landmark",
-    "code": "WLM_260_PHATHATL",
-    "region": "Asia",
-    "adjacent_to": [
-      "Laos"
-    ],
-    "hints": {
-      "country": "Laos",
-      "continent": "Asia"
-    },
-    "media_urls": {
-      "photo": "/img/new/landmark/WLM_260_PHATHATL.jpg"
-    },
-    "tags": [
-      "world-landmark",
-      "landmark",
-      "Asia",
-      "mode-landmark",
-      "mode-radar",
-      "hard-diff"
-    ],
-    "name_th": "พระธาตุหลวง",
-    "name_en": "Pha That Luang",
-    "latitude": 17.9762,
-    "longitude": 102.6342,
-    "wikidata_qid": "Q1059720",
-    "commons_file": "Pha That Luang Vientiane Laos.jpg",
-    "source_extract_en": "Pha That Luang (Lao: ທາດຫຼວງ or ພຣະທາດຫລວງ; pronounced [pʰā.tʰâːt lǔa̯ŋ] \"Great Stupa\") is a gold-covered Buddhist stupa in Vientiane, the capital city of Laos. Since its initial establishment, suggested to be in the 3rd century AD, the stupa has undergone reconstructions, including in the 1930s, due to invasions of the area.",
-    "license": "CC BY-SA 3.0",
-    "attribution": "Jialiang Gao www.peace-on-earth.org",
-    "commons_page": "https://commons.wikimedia.org/wiki/File:Pha_That_Luang_Vientiane_Laos.jpg",
-    "batch": "famous",
-    "difficulty": "hard"
-  },
-  {
-    "type": "world_landmark",
-    "code": "WLM_290_TIANANME",
-    "region": "Asia",
-    "adjacent_to": [
-      "China"
-    ],
-    "hints": {
-      "country": "China",
-      "continent": "Asia"
-    },
-    "media_urls": {
-      "photo": "/img/new/landmark/WLM_290_TIANANME.jpg"
-    },
-    "tags": [
-      "world-landmark",
-      "landmark",
-      "Asia",
-      "mode-landmark",
-      "mode-radar",
-      "easy-diff"
-    ],
-    "name_th": "เทียนอันเหมิน",
-    "name_en": "Tiananmen",
-    "latitude": 39.9074,
-    "longitude": 116.3912,
-    "wikidata_qid": "Q83973",
-    "commons_file": "天安门夜景.jpg",
-    "source_extract_en": "The Tiananmen , also Tian'anmen, is the entrance gate of the Forbidden City imperial palace complex and Imperial City in the center of Beijing, China. It is widely used as a national symbol. First built in 1420 during the Ming dynasty, Tiananmen was the entrance to the Emperor's residence, through which all visitors to the palace walked. In 1949, Mao Zedong proclaimed the People's Republic of China from the balcony, which now features a large portrait of him. Tiananmen is located to the north of Tiananmen Square, and is separated from the plaza by Chang'an Avenue.",
-    "license": "Public domain",
-    "attribution": "Charlie fong冯成",
-    "commons_page": "https://commons.wikimedia.org/wiki/File:%E5%A4%A9%E5%AE%89%E9%97%A8%E5%A4%9C%E6%99%AF.jpg",
-    "batch": "famous",
-    "difficulty": "easy"
-  },
-  {
-    "type": "world_landmark",
     "code": "WLM_291_TDAIJITE",
     "region": "Asia",
     "adjacent_to": [
@@ -15522,7 +14710,7 @@
       "continent": "Asia"
     },
     "media_urls": {
-      "photo": "/img/new/landmark/WLM_291_TDAIJITE.jpg"
+      "photo": "/img/fix/landmark/WLM_291_TDAIJITE.jpg"
     },
     "tags": [
       "world-landmark",
@@ -15732,7 +14920,7 @@
       "continent": "North America"
     },
     "media_urls": {
-      "photo": "/img/new/landmark/WLM_304_UNITEDST.jpg"
+      "photo": "/img/fix/landmark/WLM_304_UNITEDST.jpg"
     },
     "tags": [
       "world-landmark",
@@ -15767,7 +14955,7 @@
       "continent": "Asia"
     },
     "media_urls": {
-      "photo": "/img/new/landmark/WLM_325_KAABAXXX.jpg"
+      "photo": "/img/fix/landmark/WLM_325_KAABAXXX.jpg"
     },
     "tags": [
       "world-landmark",
@@ -15802,7 +14990,7 @@
       "continent": "Asia"
     },
     "media_urls": {
-      "photo": "/img/new/landmark/WLM_353_CHOCOLAT.jpg"
+      "photo": "/img/fix/landmark/WLM_353_CHOCOLAT.jpg"
     },
     "tags": [
       "world-landmark",

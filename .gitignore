@@ -45,3 +45,8 @@ data/expansion/
 _archive/
 data/backups/
 data/expansion/_old/
+
+# party card raw & cutout intermediates
+assets/party-cards/raw/
+assets/party-cards/cutout/
+

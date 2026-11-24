@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next'
 import './globals.css'
 import './theme-c4.css'
+import './bg.css'
 import { FeedbackButton } from '@/components/FeedbackButton'
 import { UiSound } from '@/components/UiSound'
 import { ThemeSync } from '@/components/ThemeSync'

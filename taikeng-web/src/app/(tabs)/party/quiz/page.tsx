@@ -7,7 +7,7 @@ export default function PartyQuizPage() {
       <div className="page-head">
         <div>
           <Link href="/party" className="party-back"><Icon name="back" size={16} />เล่นพร้อมกัน</Link>
-          <h1 className="h1">ตอบคำถามกระดานคะแนน</h1>
+          <h1 className="h1">ศึกชิงเจ้ายุทธภพแห่งปัญญา</h1>
           <p className="muted">หนึ่งคนเป็น MC ถือคำถามและเฉลยบนมือถือ เพื่อนๆ ดูคำถามบนจอกลางด้วยกัน</p>
         </div>
       </div>
