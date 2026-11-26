@@ -5,8 +5,11 @@ import { BG_CATALOG } from '@/lib/bg/catalog'
 // party games: the quiz board has its own page; board games open a room on /party/host?game=<id>
 const QUIZ = { href: '/party/quiz', title: 'ศึกชิงเจ้ายุทธภพแห่งปัญญา', tagline: 'กระดานคะแนน 20 หมวด 3 ระดับ 100 200 300 คะแนน · MC ถือเฉลย เพื่อนดูคำถามบนจอกลาง', icon: 'board', players: '2 ทีมขึ้นไป' }
 
+// working title: the name is still to be chosen
+const KITCHEN = { href: '/party/kitchen', title: 'เกมครัว', tagline: 'ช่วยกันทำอาหารส่งลูกค้า จอกลางเป็นครัว 3 มิติ มือถือ iPhone เป็นจอย', icon: 'utensils', players: '1–4 คน' }
+
 export default function PartyPage() {
-  const games = [QUIZ, ...BG_CATALOG.map(g => ({ ...g, href: '/party/host?game=' + g.id }))]
+  const games = [QUIZ, KITCHEN, ...BG_CATALOG.map(g => ({ ...g, href: '/party/host?game=' + g.id }))]
   return (
     <div className="party-home">
       <div className="page-head party-head">
