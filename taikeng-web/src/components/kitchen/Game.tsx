@@ -75,28 +75,37 @@ export function KitchenGame() {
     h.onLink((id, mode) => { const p = join(id); if (p && mode !== 'none') h.sendTo(id, { t: 'color', c: p.color }) })
 
     // keyboard player for testing without a phone
+    // e.code is the physical key, so it works whatever layout is active (with Thai input, W types 'ไ' in e.key)
+    const MOVE: Record<string, [number, number]> = {
+      KeyW: [0, -1], KeyS: [0, 1], KeyA: [-1, 0], KeyD: [1, 0],
+      ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0],
+    }
     const keys = new Set<string>()
     const kbAxis = () => {
-      setInput(game, 'kb', (keys.has('d') ? 1 : 0) - (keys.has('a') ? 1 : 0), (keys.has('s') ? 1 : 0) - (keys.has('w') ? 1 : 0))
+      let x = 0, y = 0
+      keys.forEach(c => { x += MOVE[c][0]; y += MOVE[c][1] })
+      setInput(game, 'kb', Math.sign(x), Math.sign(y))
     }
     const down = (e: KeyboardEvent) => {
-      const k = e.key.toLowerCase()
-      if (k === 'enter') { if (game.phase === 'lobby') startDay(game); else advance(game); return }
-      if (!'wasd e'.includes(k) || k.length !== 1 || e.repeat) return
-      e.preventDefault()
+      const c = e.code
+      if (c === 'Enter' || c === 'NumpadEnter') { if (game.phase === 'lobby') startDay(game); else advance(game); return }
+      if (!(c in MOVE) && c !== 'Space' && c !== 'KeyE') return
+      e.preventDefault() // no page scrolling, and Space must not also press a focused button
+      if (e.repeat) return
       join('kb')
-      if (k === ' ') padEvent(game, 'kb', { t: 'grab' })
-      else if (k === 'e') padEvent(game, 'kb', { t: 'act', down: true })
-      else keys.add(k)
+      if (c === 'Space') padEvent(game, 'kb', { t: 'grab' })
+      else if (c === 'KeyE') padEvent(game, 'kb', { t: 'act', down: true })
+      else keys.add(c)
       kbAxis()
     }
     const up = (e: KeyboardEvent) => {
-      const k = e.key.toLowerCase()
-      if (k === 'e') padEvent(game, 'kb', { t: 'act', down: false })
-      else keys.delete(k)
+      if (e.code === 'KeyE') padEvent(game, 'kb', { t: 'act', down: false })
+      else keys.delete(e.code)
       kbAxis()
     }
-    window.addEventListener('keydown', down); window.addEventListener('keyup', up)
+    // switching window while a key is held never sends keyup: let go of everything so the cook does not keep walking
+    const release = () => { keys.clear(); padEvent(game, 'kb', { t: 'act', down: false }); kbAxis() }
+    window.addEventListener('keydown', down); window.addEventListener('keyup', up); window.addEventListener('blur', release)
     const keep = setInterval(kbAxis, 200) // the sim stops a player whose input is older than 500 ms
 
     const scene = createScene(mount.current, game)
@@ -117,7 +126,7 @@ export function KitchenGame() {
     setHud(snap(game))
     return () => {
       cancelAnimationFrame(raf); clearInterval(hudTimer); clearInterval(keep)
-      window.removeEventListener('keydown', down); window.removeEventListener('keyup', up)
+      window.removeEventListener('keydown', down); window.removeEventListener('keyup', up); window.removeEventListener('blur', release)
       scene.dispose(); h.close(); host.current = null
     }
   }, [code])
@@ -156,7 +165,7 @@ export function KitchenGame() {
             <div>ผู้เล่นในห้อง: {hud.players.length} คน (เดินลองได้เลยก่อนเริ่ม)</div>
             <PlayerList players={hud.players} rename={rename} recolor={recolor} remove={remove} />
             <button style={btn} onClick={() => startDay(g.current)}>เริ่มวันที่ 1 (Enter)</button>
-            <small style={{ color: '#9a9d94' }}>ลองเล่นด้วยคีย์บอร์ด: W A S D เดิน, Space หยิบ/วาง, ค้าง E ทำ (หั่น/ล้าง)</small>
+            <small style={{ color: '#9a9d94' }}>ลองเล่นด้วยคีย์บอร์ด: W A S D หรือลูกศร เดิน, Space หยิบ/วาง, ค้าง E ทำ (หั่น/ล้าง)</small>
           </div>
         </div>
       )}
