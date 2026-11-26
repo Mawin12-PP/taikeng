@@ -121,14 +121,6 @@ button.cn-card:disabled { cursor: default; opacity: 1; }
 span.ok { color: var(--ok); }
 
 /* คลื่นความคิด */
-.wl-head { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; justify-content: center; }
-.wl-team { padding: 8px 12px; border-radius: var(--r-md); border: 2px solid transparent; background: var(--surface); display: grid; gap: 4px; }
-.wl-team.on { border-color: currentColor; }
-.wl-clue { text-align: center; font-size: clamp(20px, 3vw, 36px); }
-.wl-dial { width: min(100%, 720px); margin: 0 auto; display: grid; gap: 4px; }
-.wl-dial svg { width: 100%; display: block; user-select: none; }
-.wl-ends { display: flex; justify-content: space-between; font-size: clamp(14px, 2vw, 22px); }
-.wl-range { width: 100%; }
 
 /* คนวงใน */
 .in-ans { font-size: clamp(48px, 10vw, 120px); font-weight: 700; font-family: var(--f-display); animation: in-pop 0.4s ease; }
@@ -331,20 +323,6 @@ button.cn-card:not(:disabled):hover { transform: translateY(-2px); }
 .hc-choices { grid-template-columns: 1fr 1fr; gap: 12px; }
 
 /* คลื่นความคิด v2 */
-.wl-head { gap: 14px; }
-.wl-team { border-width: 3px; border-radius: 18px; padding: 10px 16px; min-width: 240px; box-shadow: 0 4px 0 var(--line); }
-.wl-team.on { box-shadow: 0 6px 0 currentColor; }
-.wl-team:not(.on) { opacity: .7; }
-.wl-score { font-size: clamp(30px, 3.6vw, 52px); }
-.wl-dial { width: min(100%, 900px); gap: 8px; }
-.wl-ends { gap: 12px; }
-.wl-end { font-family: var(--f-display); font-size: clamp(20px, 3vw, 42px); padding: 6px 18px; border-radius: 14px; background: var(--surface); border: 2px solid var(--line); box-shadow: 0 4px 0 var(--line); }
-.wl-cd { display: grid; justify-items: center; gap: 12px; padding: 20px 0; }
-.wl-cd-n { font-family: var(--f-display); font-size: clamp(120px, 22vw, 280px); line-height: 1; animation: wl-tick 1s ease-out; }
-@keyframes wl-tick { from { transform: scale(1.4); opacity: .3; } to { transform: none; opacity: 1; } }
-.wl-peek { display: grid; gap: 16px; justify-items: center; width: min(100%, 900px); margin: 0 auto; }
-.wl-peek .bg-hold { min-height: 260px; }
-.wl-peek .bg-hold-cover { font-size: clamp(18px, 2vw, 26px); }
 
 /* คนวงใน v2 */
 .bg-screen .bg-timer.big { font-size: clamp(64px, 12vw, 160px); padding: 10px 40px; border-radius: 40px; box-shadow: 0 6px 0 var(--line); background: var(--surface); }
@@ -361,7 +339,6 @@ button.cn-card:not(:disabled):hover { transform: translateY(-2px); }
   .bg-phone .bg-hold { min-height: 84px; }
   .bg-phone .hc-choices { grid-template-columns: repeat(4, minmax(0, 30vh)); justify-content: center; }
   .bg-phone .hc-secret { width: min(100%, 58vh); margin: 0 auto; }
-  .bg-phone .wl-dial svg { max-height: 56vh; }
   .bg-phone-hero .h1 { font-size: 28px; }
 }
 

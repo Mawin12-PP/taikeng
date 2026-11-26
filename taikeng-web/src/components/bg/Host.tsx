@@ -122,7 +122,9 @@ export function Host({ game: wantGame }: { game?: string } = {}) {
     let saved: Saved | null = null
     try { saved = JSON.parse(localStorage.getItem(SAVE) ?? 'null') } catch {}
     if (!saved || Date.now() - saved.at > 12 * 3600e3 || !saved.code) saved = fresh()
-    if (gameById(saved.gameId)?.soon && !saved.game) saved.gameId = GAMES[0].logic.id
+    // a saved room may point at a game that was removed (or is not playable yet): fall back to the first game
+    if (saved.game && !gameById(saved.game.id)) saved.game = null
+    if ((!gameById(saved.gameId) || gameById(saved.gameId)?.soon) && !saved.game) saved.gameId = GAMES[0].logic.id
     st.current = saved
     let closed = false
     ;(async () => {

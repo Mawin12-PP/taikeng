@@ -3,7 +3,6 @@ import type { GameLogic } from '@/lib/bg/types'
 import type { PhoneProps, ScreenProps } from './ui'
 import codenames from './games/codenames'
 import hues from './games/hues'
-import wavelength from './games/wavelength'
 import insider from './games/insider'
 import coup from './games/coup'
 import onenight from './games/onenight'
@@ -26,6 +25,6 @@ export type GameMod = {
 }
 
 const SOON = new Set<string>() // ids of games listed but not playable yet
-export const GAMES: GameMod[] = [codenames, hues, wavelength, insider, coup, onenight, werewolf, avalon, blades]
+export const GAMES: GameMod[] = [codenames, hues, insider, coup, onenight, werewolf, avalon, blades]
   .map(g => (SOON.has(g.logic.id) ? { ...g, soon: true } : g))
 export const gameById = (id: string | null | undefined) => GAMES.find(g => g.logic.id === id)

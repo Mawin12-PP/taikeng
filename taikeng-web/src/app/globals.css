@@ -318,7 +318,7 @@ main.page { padding-top: 28px; padding-bottom: 64px; }
 .review li { display: flex; align-items: center; gap: 6px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 6px 8px; min-width: 0; }
 .review .ok, .review .no { width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center; color: #fff; flex: none; }
 .review .ok { background: var(--ok); } .review .no { background: var(--bad); }
-.rv-a { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; }
+.rv-a { flex: 1; min-width: 0; font-size: 12px; line-height: 1.35; overflow-wrap: anywhere; } /* wraps: a cut-off answer was unreadable */
 .rv-p { color: var(--muted); font-size: 12px; flex: none; }
 .result-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 
@@ -390,7 +390,9 @@ main.page { padding-top: 28px; padding-bottom: 64px; }
 .map-svg .lbl.end { fill: #8A5F05; }
 .prov.chain + .x { fill: #fff; }
 .map-wrap { position: relative; }
-.map-svg.world { aspect-ratio: 2 / 1; cursor: grab; border-radius: 14px; border: 1px solid var(--line); }
+.map-svg.world { aspect-ratio: 2 / 1; border-radius: 14px; border: 1px solid var(--line); }
+.map-svg.world, .map-svg.thai-pin { cursor: crosshair; } /* the pointer marks where a click pins */
+.map-svg.world:active, .map-svg.thai-pin:active { cursor: grabbing; }
 .map-svg .sea { fill: #E8EEF0; }
 .map-svg .land { fill: #FFFFFF; stroke: #C9CDBF; stroke-width: 1; }
 .pin { fill: #C93A47; stroke: #fff; stroke-width: 3; }
@@ -410,7 +412,7 @@ main.page { padding-top: 28px; padding-bottom: 64px; }
 @keyframes pulse2 { to { box-shadow: 0 0 0 3px #fff, 0 0 0 10px rgba(200, 241, 105, 0.3); } }
 .has-board .stage-img img { max-height: 22dvh; }
 
-.map-svg.thai-pin { aspect-ratio: 828 / 1510; cursor: grab; border-radius: 14px; border: 1px solid var(--line); max-height: min(52dvh, 520px); width: auto; max-width: 100%; margin: 0 auto; display: block; }
+.map-svg.thai-pin { aspect-ratio: 828 / 1510; border-radius: 14px; border: 1px solid var(--line); max-height: min(52dvh, 520px); width: auto; max-width: 100%; margin: 0 auto; display: block; }
 .map-svg.chain-world { aspect-ratio: 2 / 1; touch-action: manipulation; border-radius: 14px; border: 1px solid var(--line); max-height: min(46dvh, 460px); }
 .prov.land-c { fill: #FFFFFF; stroke: #C9CDBF; stroke-width: 1.2; }
 .prov.land-c:hover { fill: #F0F2E8; }
@@ -478,8 +480,10 @@ main.page { padding-top: 28px; padding-bottom: 64px; }
 .mc-dot span { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 700; }
 .mc-dot.target:not(.on) { animation: pulse2 0.9s ease-in-out infinite alternate; box-shadow: 0 0 0 3px #fff, 0 0 0 6px #C8F169; }
 .mc-lbl { position: absolute; max-width: 31%; padding: 4px 8px; border-radius: 8px; font-size: 12px; font-weight: 700; text-align: center; line-height: 1.25; pointer-events: none; overflow-wrap: anywhere; }
-.mc-lbl.up { transform: translate(-50%, calc(-100% - 22px)); }
-.mc-lbl.dn { transform: translate(-50%, 22px); }
+.mc-lbl.up { transform: translate(var(--tx, -50%), calc(-100% - 22px)); }
+/* end stations sit near the edge: hang their label inward so the name is not cut off */
+.mc-lbl.first { --tx: -18px; } .mc-lbl.last { --tx: calc(-100% + 18px); }
+.mc-lbl.dn { transform: translate(var(--tx, -50%), 22px); }
 .mc-chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
 .mc-chip { padding: 10px 14px; border-radius: 12px; border: 1.5px solid var(--ink); background: #fff; font-weight: 600; font-size: 14px; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
 .mc-chip.sel { background: var(--accent); }
@@ -579,9 +583,9 @@ main.page { padding-top: 28px; padding-bottom: 64px; }
 .cy-top { display: flex; justify-content: space-between; align-items: center; font-family: var(--f-mono); font-size: clamp(20px, 3.5vw, 30px); }
 .cy-score { background: rgba(255, 255, 255, 0.1); border-radius: 99px; padding: 2px 16px; }
 .cy-time.low { color: #FF8A80; }
-.cy-word { font-family: var(--f-display); font-weight: 600; line-height: 1.15; font-size: clamp(44px, 12vw, 128px); letter-spacing: -0.02em; overflow-wrap: anywhere; max-width: 100%; }
-.cy-word.l { font-size: clamp(36px, 8.5vw, 96px); }
-.cy-word.xl { font-size: clamp(28px, 6vw, 68px); }
+.cy-word { font-family: var(--f-display); font-weight: 600; line-height: 1.15; font-size: clamp(34px, min(12vw, 19vh), 128px); /* capped by height too: a phone on its side is wide but short */ letter-spacing: -0.02em; overflow-wrap: anywhere; max-width: 100%; }
+.cy-word.l { font-size: clamp(28px, min(8.5vw, 13vh), 96px); }
+.cy-word.xl { font-size: clamp(24px, min(6vw, 10vh), 68px); }
 .cy-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .cy-btns button { min-height: 64px; border-radius: 16px; border: 0; font: inherit; font-size: 18px; font-weight: 600; display: inline-flex; gap: 8px; align-items: center; justify-content: center; color: #fff; cursor: pointer; }
 .cy-btns .kbd { font-family: var(--f-mono); font-size: 12px; opacity: 0.7; }
@@ -670,3 +674,27 @@ main.page { padding-top: 28px; padding-bottom: 64px; }
 .filter-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .filter-bar .lbl { margin-bottom: 0; }
 .filter-clear { padding: 6px 12px; font-size: 13px; min-height: 0; }
+
+/* phones turned sideways: the result screen is taller than the screen, so let the page scroll instead of cutting it off */
+@media (orientation: landscape) and (max-height: 500px) {
+  .play-wrap:has(.result) { height: auto; min-height: var(--vvh, 100dvh); overflow: visible; }
+  .result { height: auto; min-height: var(--vvh, 100dvh); overflow: visible; }
+  .review { overflow: visible; }
+}
+
+/* phones turned sideways: question on the left, answer pad on the right, each scrolling on its own.
+   Stacked, the pad (hangman letters, word blocks) was taller than the ~375px screen and got cut off */
+@media (orientation: landscape) and (max-height: 500px) {
+  .play { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto auto minmax(0, 1fr); column-gap: 12px; max-width: none; }
+  .play > .play-top, .play > .timer, .play > .turn { grid-column: 1 / -1; }
+  .play > .play-stage { grid-column: 1; grid-row: 4; }
+  .play > .play-answer { grid-column: 2; grid-row: 4; min-height: 0; overflow-y: auto; align-content: start; border-radius: 20px; border-bottom: 1px solid var(--line); margin: 6px 0 calc(8px + env(safe-area-inset-bottom)); }
+  .play:not(:has(> .play-answer)) > .play-stage { grid-column: 1 / -1; }
+  .hintbar { gap: 6px; }
+  .hintbar .btn { white-space: nowrap; padding: 0 4px; min-height: 40px; }
+  .gallows { width: 60px; height: 60px; }
+  .key { min-height: 34px; }
+}
+
+/* game setup sheet: long filter lists (music) pushed the start button off screen, so it stays pinned to the sheet's bottom edge */
+.sheet > .btn-pri:last-child { position: sticky; bottom: 0; z-index: 2; box-shadow: 0 -10px 18px 4px var(--surface, #fff); }

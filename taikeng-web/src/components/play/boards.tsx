@@ -249,6 +249,9 @@ export function ChainBoard({ start, end, mode = 'province', names, hint, onFinis
 
 /* ---------- Target Radar ---------- */
 const TH_K = Math.cos((13 * Math.PI) / 180) // same projection as scripts/build-maps.mjs
+// how far a press may wander and still count as a tap: fingers wobble more than a mouse or trackpad click
+const tapSlop = (e: { pointerType: string }) => (e.pointerType === 'touch' ? 10 : 5)
+
 export function PinBoard({ lat, lon, thai = false, hint, onFinish, done }: { lat: number; lon: number; thai?: boolean; hint: number; onFinish: Finish; done: boolean }) {
   // world: 3600x1800 equirectangular; Thailand: 828x1510 province outlines with no names
   const W = thai ? 828 : 3600, HH = thai ? 1510 : 1800
@@ -273,22 +276,77 @@ export function PinBoard({ lat, lon, thai = false, hint, onFinish, done }: { lat
     const r = ref.current!.getBoundingClientRect()
     return { x: view.x + ((e.clientX - r.left) / r.width) * view.w, y: view.y + ((e.clientY - r.top) / r.height) * H(view) }
   }
-  const onDown = (e: React.PointerEvent) => { try { (e.currentTarget as Element).setPointerCapture?.(e.pointerId) } catch {} drag.current = { x: e.clientX, y: e.clientY, vx: view.x, vy: view.y, moved: 0 } }
+  // one pointer drags (or taps to pin), two pointers pinch-zoom; a gesture that ever had two fingers never drops a pin
+  const pts = useRef(new Map<number, { x: number; y: number }>())
+  const pinch = useRef<{ dist: number; mx: number; my: number; v: { x: number; y: number; w: number } } | null>(null)
+  const viewRef = useRef(view)
+  viewRef.current = view
+  const startPinch = () => {
+    const [a, b] = [...pts.current.values()]
+    pinch.current = { dist: Math.hypot(a.x - b.x, a.y - b.y) || 1, mx: (a.x + b.x) / 2, my: (a.y + b.y) / 2, v: viewRef.current }
+  }
+  const onDown = (e: React.PointerEvent) => {
+    try { (e.currentTarget as Element).setPointerCapture?.(e.pointerId) } catch {}
+    pts.current.set(e.pointerId, { x: e.clientX, y: e.clientY })
+    if (pts.current.size === 1) drag.current = { x: e.clientX, y: e.clientY, vx: view.x, vy: view.y, moved: 0 }
+    else { if (drag.current) drag.current.moved = Infinity; startPinch() }
+  }
   const onMove = (e: React.PointerEvent) => {
+    if (!pts.current.has(e.pointerId)) return
+    pts.current.set(e.pointerId, { x: e.clientX, y: e.clientY })
+    const r = ref.current!.getBoundingClientRect()
+    const p = pinch.current
+    if (p && pts.current.size >= 2) {
+      const [a, b] = [...pts.current.values()]
+      const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2
+      const w = Math.max(thai ? 90 : 240, Math.min(W, p.v.w * (p.dist / (Math.hypot(a.x - b.x, a.y - b.y) || 1))))
+      // keep the map point that was under the fingers' midpoint under the midpoint as it moves
+      const ax = p.v.x + ((p.mx - r.left) / r.width) * p.v.w, ay = p.v.y + ((p.my - r.top) / r.height) * H(p.v)
+      setView(clamp({ w, x: ax - ((mx - r.left) / r.width) * w, y: ay - ((my - r.top) / r.height) * H({ w }) }))
+      return
+    }
     const d = drag.current
     if (!d) return
-    const r = ref.current!.getBoundingClientRect()
     const dx = e.clientX - d.x, dy = e.clientY - d.y
     d.moved = Math.max(d.moved, Math.hypot(dx, dy))
-    if (d.moved > 6) setView(v => clamp({ w: v.w, x: d.vx - (dx / r.width) * v.w, y: d.vy - (dy / r.height) * H(v) }))
+    if (d.moved > tapSlop(e)) setView(v => clamp({ w: v.w, x: d.vx - (dx / r.width) * v.w, y: d.vy - (dy / r.height) * H(v) }))
   }
   const onUp = (e: React.PointerEvent) => {
+    pts.current.delete(e.pointerId)
+    if (pts.current.size === 1) { // one finger left after a pinch: carry on dragging from where it is, without pinning
+      const [rest] = [...pts.current.values()]
+      pinch.current = null
+      drag.current = { x: rest.x, y: rest.y, vx: viewRef.current.x, vy: viewRef.current.y, moved: Infinity }
+      return
+    }
+    if (pts.current.size > 1) { startPinch(); return }
+    pinch.current = null
     const d = drag.current
     drag.current = null
-    if (!d || d.moved > 6 || done) return
+    if (!d || d.moved > tapSlop(e) || done) return
     const m = toMap(e)
     setPin(thai ? { lat: 20.6 - m.y / 100, lon: m.x / (100 * TH_K) + 97.2 } : { lat: 90 - m.y / 10, lon: m.x / 10 - 180 })
   }
+  const onCancel = (e: React.PointerEvent) => { pts.current.delete(e.pointerId); pinch.current = null; drag.current = null }
+  // wheel: a trackpad pinch arrives as ctrl+wheel (zoom smoothly), a trackpad two-finger swipe as small pixel deltas (pan),
+  // a mouse wheel as big notches (zoom a step). Native listener because React's wheel handler cannot stop the page from scrolling or zooming
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    const onWheel = (e: WheelEvent) => {
+      e.preventDefault()
+      const r = el.getBoundingClientRect()
+      const cx = (e.clientX - r.left) / r.width, cy = (e.clientY - r.top) / r.height
+      const line = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? r.height : 1
+      const dx = e.deltaX * line, dy = e.deltaY * line
+      const notch = e.deltaMode !== 0 || (dx === 0 && Math.abs(dy) >= 50 && Number.isInteger(dy))
+      if (e.ctrlKey) zoom(Math.exp(Math.max(-0.5, Math.min(0.5, dy * 0.01))), cx, cy)
+      else if (notch) zoom(dy > 0 ? 1.25 : 0.8, cx, cy)
+      else setView(v => clamp({ w: v.w, x: v.x + (dx / r.width) * v.w, y: v.y + (dy / r.height) * H(v) }))
+    }
+    el.addEventListener('wheel', onWheel, { passive: false })
+    return () => el.removeEventListener('wheel', onWheel)
+  }) // re-bound each render so it sees the current zoom/clamp
   const submit = () => {
     if (!pin || done) return
     const km = Math.round(haversineKm(pin.lat, pin.lon, lat, lon))
@@ -315,8 +373,7 @@ export function PinBoard({ lat, lon, thai = false, hint, onFinish, done }: { lat
           onPointerDown={onDown}
           onPointerMove={onMove}
           onPointerUp={onUp}
-          onPointerCancel={() => (drag.current = null)}
-          onWheel={e => { const rect = ref.current!.getBoundingClientRect(); zoom(e.deltaY > 0 ? 1.25 : 0.8, (e.clientX - rect.left) / rect.width, (e.clientY - rect.top) / rect.height) }}
+          onPointerCancel={onCancel}
         >
           <rect x="0" y="0" width={W} height={HH} className="sea" />
           {map.map((d, i) => <path key={i} d={d} className="land" />)}
@@ -330,7 +387,7 @@ export function PinBoard({ lat, lon, thai = false, hint, onFinish, done }: { lat
         </div>
       </div>
       <div className="board-info">
-        {hint >= 1 && !done && <p className="muted small">ลากเพื่อเลื่อนแผนที่ แตะเพื่อปักหมุด ใช้ปุ่ม + − หรือเลื่อนล้อเมาส์เพื่อซูม</p>}
+        {!done && <p className="muted small">แตะหรือคลิกเพื่อปักหมุด · ลากเพื่อเลื่อน · ซูมด้วยการจีบนิ้ว ปุ่ม + − หรือล้อเมาส์</p>}
         {!done ? (
           <button type="button" className="btn btn-pri" disabled={!pin} onClick={submit}><Icon name="map-pin" size={16} />{pin ? 'ยืนยันตำแหน่งนี้' : 'แตะแผนที่เพื่อปักหมุด'}</button>
         ) : result ? <p className="note"><Icon name="map-pin" size={16} />หมุดแดง = ที่คุณปัก · หมุดเขียว = ตำแหน่งจริง ห่าง {result.km.toLocaleString()} กม.</p> : null}
@@ -439,7 +496,7 @@ export function MetroBoard({ stations, color, hint, onFinish, done }: { stations
               <button type="button" className={'mc-dot' + (on ? ' on' : '') + (sel !== null && !on ? ' target' : '')} style={{ left: p.x, top: p.y, background: ring }} onClick={() => sel !== null && place(sel, i)} disabled={on || done} aria-label={on ? s.th : 'ช่องว่างสถานีที่ ' + (i + 1)}>
                 <span style={{ background: on ? s.color : '#fff', color: '#121310' }}>{!on && hint >= 1 ? Array.from(s.th)[0] : ''}</span>
               </button>
-              {on && <span className={'mc-lbl ' + (i % 2 === 0 ? 'up' : 'dn')} style={{ left: p.x, top: p.y, background: s.color, color: ink(s.color) }}>{s.th}</span>}
+              {on && <span className={'mc-lbl ' + (i % 2 === 0 ? 'up' : 'dn') + (i === 0 ? ' first' : i === stations.length - 1 ? ' last' : '')} style={{ left: p.x, top: p.y, background: s.color, color: ink(s.color) }}>{s.th}</span>}
             </div>
           )
         })}
