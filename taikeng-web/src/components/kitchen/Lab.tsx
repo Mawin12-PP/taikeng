@@ -155,6 +155,7 @@ const R = 64 // joystick radius in px
 export function LabPad({ code }: { code: string }) {
   const [started, setStarted] = useState(false)
   const [hold, setHold] = useState('')
+  const [kicked, setKicked] = useState(false)
   const [mode, setMode] = useState<LinkMode>('none')
   const [rtt, setRtt] = useState(-1)
   const [color, setColor] = useState('#444')
@@ -185,7 +186,11 @@ export function LabPad({ code }: { code: string }) {
     padRef.current = p
     p.onMode(setMode)
     p.onRtt(setRtt)
-    p.onEvent(ev => { if (ev.t === 'color') setColor(String(ev.c)); else if (ev.t === 'hold') setHold(String(ev.label)) })
+    p.onEvent(ev => {
+      if (ev.t === 'color') setColor(String(ev.c))
+      else if (ev.t === 'hold') setHold(String(ev.label))
+      else if (ev.t === 'kicked') { setKicked(true); setStarted(false) } // closes the link via the effect cleanup
+    })
     askWake()
     // the screen turning off or a tab switch drops the wake lock and may freeze timers: take it again on return
     const back = () => { if (document.visibilityState === 'visible') askWake() }
@@ -222,6 +227,16 @@ export function LabPad({ code }: { code: string }) {
   const noSelect: React.CSSProperties = { touchAction: 'none', userSelect: 'none', WebkitUserSelect: 'none', WebkitTouchCallout: 'none' } as React.CSSProperties
   const base: React.CSSProperties = { position: 'fixed', inset: 0, background: started ? color : '#121310', color: '#fff', ...noSelect, overflow: 'hidden' }
 
+  if (kicked) {
+    return (
+      <div style={{ ...base, display: 'grid', placeItems: 'center', textAlign: 'center', padding: 24 }}>
+        <div style={{ display: 'grid', gap: 16 }}>
+          <b style={{ fontSize: 20 }}>จอกลางนำคุณออกจากห้องแล้ว</b>
+          <button onClick={() => { setKicked(false); setHold(''); setColor('#444'); setStarted(true) }} style={{ fontSize: 20, padding: '16px 32px', borderRadius: 12, border: 0, background: '#f2f2ee', color: '#121310' }}>เข้าห้องอีกครั้ง</button>
+        </div>
+      </div>
+    )
+  }
   if (!started) {
     return (
       <div style={{ ...base, display: 'grid', placeItems: 'center', textAlign: 'center', padding: 24 }}>

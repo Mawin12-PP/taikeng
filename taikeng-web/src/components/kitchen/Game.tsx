@@ -7,15 +7,16 @@ import { openKitchenHost, type KitchenHost } from '@/lib/kitchen/rtc'
 import { newGame, addPlayer, setInput, padEvent, startDay, advance, step, itemLabel, goalFor, MAX_STRIKES, type Game } from '@/lib/kitchen/sim'
 import { createScene } from '@/lib/kitchen/scene'
 import { QrCode } from '@/components/party/QrCode'
+import { Icon } from '@/components/Icon'
 import { partyLive } from '@/lib/party'
 
 const COLORS = ['#e63946', '#2a9d8f', '#f4a261', '#6a4c93', '#118ab2', '#ef476f']
 const mmss = (s: number) => { const t = Math.max(0, Math.ceil(s)); return Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0') }
 
-type Hud = { phase: Game['phase']; day: number; time: number; earned: number; strikes: number; reason: string; players: { id: string; color: string; hold: string }[] }
+type Hud = { phase: Game['phase']; day: number; time: number; earned: number; strikes: number; reason: string; players: { id: string; name: string; color: string; hold: string }[] }
 const snap = (g: Game): Hud => ({
   phase: g.phase, day: g.day, time: g.timeLeft, earned: g.earned, strikes: g.strikes, reason: g.reason,
-  players: [...g.players.values()].map(p => ({ id: p.id, color: p.color, hold: itemLabel(p.hold) })),
+  players: [...g.players.values()].map(p => ({ id: p.id, name: p.name, color: p.color, hold: itemLabel(p.hold) })),
 })
 
 export function KitchenGame() {
@@ -24,6 +25,26 @@ export function KitchenGame() {
   const mount = useRef<HTMLDivElement>(null)
   const g = useRef<Game>(newGame())
   const host = useRef<KitchenHost | null>(null)
+  const kicked = useRef(new Map<string, number>())
+  // player management: rename, change colour, take out someone who joined by mistake (they can join again any time)
+  const remove = (id: string) => {
+    if (id !== 'kb') { kicked.current.set(id, Date.now()); host.current?.sendTo(id, { t: 'kicked' }) }
+    g.current.players.delete(id)
+    setHud(snap(g.current))
+  }
+  const rename = (id: string, name: string) => {
+    const p = g.current.players.get(id)
+    if (p) { p.name = name.slice(0, 16); setHud(snap(g.current)) }
+  }
+  const recolor = (id: string) => { // next colour nobody else is wearing
+    const p = g.current.players.get(id)
+    if (!p) return
+    const used = new Set([...g.current.players.values()].filter(x => x !== p).map(x => x.color))
+    const i = COLORS.indexOf(p.color)
+    p.color = [...COLORS.slice(i + 1), ...COLORS.slice(0, i + 1)].find(c => !used.has(c)) ?? p.color
+    host.current?.sendTo(id, { t: 'color', c: p.color })
+    setHud(snap(g.current))
+  }
 
   useEffect(() => {
     let c = ''
@@ -37,16 +58,21 @@ export function KitchenGame() {
     const game = g.current
     // dev only: lets a browser test read the state and advance time itself (a hidden pane only gets ~1 frame/s)
     if (process.env.NODE_ENV !== 'production') Object.assign(window, { __kitchen: game, __kitchenStep: (dt: number) => step(game, dt) })
-    const join = (id: string) => addPlayer(game, id, COLORS[game.players.size % COLORS.length])
+    const join = (id: string) => {
+      // just removed: ignore the last packets the phone sent before it saw the removed screen; after that it may join again
+      if (Date.now() - (kicked.current.get(id) ?? 0) < 3000) return null
+      const used = new Set([...game.players.values()].map(p => p.color))
+      return addPlayer(game, id, COLORS.find(c => !used.has(c)) ?? COLORS[game.players.size % COLORS.length])
+    }
     const h = openKitchenHost(code)
     host.current = h
-    h.onInput((id, vx, vy) => { join(id); setInput(game, id, vx, vy) })
+    h.onInput((id, vx, vy) => { if (join(id)) setInput(game, id, vx, vy) })
     h.onEvent((id, ev) => {
-      join(id)
+      if (!join(id)) return
       if (ev.t === 'grab' && (game.phase === 'summary' || game.phase === 'over')) advance(game) // any phone can continue
       else padEvent(game, id, ev)
     })
-    h.onLink((id, mode) => { const p = join(id); if (mode !== 'none') h.sendTo(id, { t: 'color', c: p.color }) })
+    h.onLink((id, mode) => { const p = join(id); if (p && mode !== 'none') h.sendTo(id, { t: 'color', c: p.color }) })
 
     // keyboard player for testing without a phone
     const keys = new Set<string>()
@@ -114,7 +140,7 @@ export function KitchenGame() {
         <div style={{ position: 'absolute', bottom: 12, left: 12, display: 'flex', gap: 10, flexWrap: 'wrap', pointerEvents: 'none' }}>
           {hud.players.map(p => (
             <div key={p.id} style={{ ...panel, padding: '6px 12px', borderLeft: '8px solid ' + p.color, fontSize: 14 }}>
-              {p.id === 'kb' ? 'คีย์บอร์ด' : 'ผู้เล่น ' + p.id.slice(-3)}: {p.hold}
+              {p.name}: {p.hold}
             </div>
           ))}
         </div>
@@ -128,6 +154,7 @@ export function KitchenGame() {
             <small style={{ color: '#9a9d94', wordBreak: 'break-all' }}>{url}</small>
             {!partyLive() && <small>ยังไม่ได้ตั้งค่า Supabase: เล่นได้แค่ระหว่างแท็บในเบราว์เซอร์เดียวกัน</small>}
             <div>ผู้เล่นในห้อง: {hud.players.length} คน (เดินลองได้เลยก่อนเริ่ม)</div>
+            <PlayerList players={hud.players} rename={rename} recolor={recolor} remove={remove} />
             <button style={btn} onClick={() => startDay(g.current)}>เริ่มวันที่ 1 (Enter)</button>
             <small style={{ color: '#9a9d94' }}>ลองเล่นด้วยคีย์บอร์ด: W A S D เดิน, Space หยิบ/วาง, ค้าง E ทำ (หั่น/ล้าง)</small>
           </div>
@@ -139,10 +166,29 @@ export function KitchenGame() {
             <b style={{ fontSize: 24 }}>{hud.phase === 'summary' ? 'จบวันที่ ' + hud.day + ' ผ่านเป้า' : 'จบเกม'}</b>
             <div>{hud.reason}</div>
             <div>ทำเงินได้ {hud.earned} จากเป้า {goalFor(hud.day)} · ลูกค้าโกรธ {hud.strikes}</div>
+            <PlayerList players={hud.players} rename={rename} recolor={recolor} remove={remove} />
             <button style={btn} onClick={() => advance(g.current)}>{hud.phase === 'summary' ? 'วันถัดไป' : 'เริ่มใหม่'} (Enter หรือกดหยิบ/วางบนมือถือ)</button>
           </div>
         </div>
       )}
     </div>
+  )
+}
+
+function PlayerList({ players, rename, recolor, remove }: { players: Hud['players']; rename: (id: string, n: string) => void; recolor: (id: string) => void; remove: (id: string) => void }) {
+  if (!players.length) return null
+  return (
+    <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'grid', gap: 6, width: '100%' }}>
+      {players.map(p => (
+        <li key={p.id} style={{ display: 'flex', alignItems: 'center', gap: 8, background: 'rgba(255,255,255,.06)', borderRadius: 8, padding: '6px 8px' }}>
+          <button onClick={() => recolor(p.id)} aria-label={'เปลี่ยนสีของ ' + p.name} title="เปลี่ยนสี" style={{ width: 22, height: 22, borderRadius: 11, border: '2px solid #fff', background: p.color, cursor: 'pointer', flex: 'none' }} />
+          <input value={p.name} onChange={e => rename(p.id, e.target.value)} onKeyDown={e => e.stopPropagation()} aria-label="ชื่อผู้เล่น" maxLength={16}
+            style={{ flex: 1, minWidth: 0, background: 'transparent', border: 0, borderBottom: '1px solid rgba(255,255,255,.25)', color: 'inherit', font: 'inherit', padding: '2px 0' }} />
+          <button onClick={() => remove(p.id)} aria-label={'เอา ' + p.name + ' ออก'} style={{ display: 'flex', alignItems: 'center', gap: 4, border: 0, borderRadius: 6, padding: '4px 10px', background: '#3a2a2a', color: '#f2c1c1', cursor: 'pointer', flex: 'none' }}>
+            <Icon name="x" size={14} />เอาออก
+          </button>
+        </li>
+      ))}
+    </ul>
   )
 }

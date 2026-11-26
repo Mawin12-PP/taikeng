@@ -64,7 +64,7 @@ export type Cell = { ch: string; item: Item | null; t: number } // t: seconds of
 export type Player = {
   id: string; color: string; x: number; y: number; fx: number; fy: number
   ax: number; ay: number; last: number // latest joystick and when it arrived (game clock)
-  hold: Item | null; act: boolean; grab: boolean
+  name: string; hold: Item | null; act: boolean; grab: boolean
   target: number; moving: boolean; working: boolean
 }
 export type Customer = {
@@ -88,7 +88,7 @@ export function addPlayer(g: Game, id: string, color: string): Player {
   let p = g.players.get(id)
   if (!p) {
     const n = g.players.size
-    p = { id, color, x: 3.5 + (n % 4) * 1.2, y: 3.5 + Math.floor(n / 4), fx: 0, fy: 1, ax: 0, ay: 0, last: g.clock, hold: null, act: false, grab: false, target: -1, moving: false, working: false }
+    p = { id, color, name: id === 'kb' ? 'คีย์บอร์ด' : 'ผู้เล่น ' + (n + 1), x: 3.5 + (n % 4) * 1.2, y: 3.5 + Math.floor(n / 4), fx: 0, fy: 1, ax: 0, ay: 0, last: g.clock, hold: null, act: false, grab: false, target: -1, moving: false, working: false }
     g.players.set(id, p)
   }
   return p
