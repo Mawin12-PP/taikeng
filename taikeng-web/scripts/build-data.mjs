@@ -24,9 +24,23 @@ w('thai-landmarks', geo.filter(x => x.type === 'thai_landmark' && thImg[x.code])
   id: x.code, th: x.name_th, en: x.name_en, region: x.region, photo: thImg[x.code], clue: x.hints?.clue ?? null,
   lat: x.latitude, lon: x.longitude,
 })))
+// The full official motto with only the province's own name (and its short forms) blanked out.
+// The master data's masked_slogan also hides famous places (เกาะช้าง, พระพุทธชินราช...), which are the clues the game is about.
+// Hand-picked forms: an automatic stem match would also blank landmarks such as พระธาตุพนม.
+const NAME_FORMS = {
+  'กรุงเทพมหานคร': ['กรุงเทพฯ'], 'นนทบุรี': ['นนท์'], 'พระนครศรีอยุธยา': ['ศรีอยุธยา'], 'จันทบุรี': ['จันทบุรี', 'จันทบูร'],
+  'นครราชสีมา': ['โคราช'], 'อุบลราชธานี': ['อุบล'], 'กาญจนบุรี': ['กาญจน์'],
+}
+const BLANK = '[_____]'
+const slogan = x => {
+  const full = x.hints?.motto_full
+  if (!full) return x.hints?.masked_slogan ?? null
+  const forms = [x.name_th, ...(NAME_FORMS[x.name_th] ?? [])].sort((a, b) => b.length - a.length)
+  return forms.reduce((s, f) => s.split(f).join(BLANK), full)
+}
 w('provinces', geo.filter(x => x.type === 'province').map(x => ({
   id: x.code, th: x.name_th, en: x.name_en, region: x.region, lat: x.latitude, lon: x.longitude,
-  slogan: x.hints?.masked_slogan ?? null, adj: x.adjacent_to ?? [],
+  slogan: slogan(x), adj: x.adjacent_to ?? [],
 })))
 
 const tr = r('Transit')
