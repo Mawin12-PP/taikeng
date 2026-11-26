@@ -116,6 +116,8 @@ export function openKitchenHost(code: string): KitchenHost {
     else p.ice.push(m.c)
   })
   net.on('in', (m: any) => { if (m?.id) handle(m.id, m, 'relay') })
+  // a phone that typed this room code on the board game join page: tell it this room is the kitchen game
+  net.on('join', (m: { id?: string }) => { if (m?.id) net.send('kitchen', { to: m.id }) })
 
   return {
     onInput: cb => { inputCb = cb },

@@ -241,7 +241,7 @@ export function LabPad({ code }: { code: string }) {
     return (
       <div style={{ ...base, display: 'grid', placeItems: 'center', textAlign: 'center', padding: 24 }}>
         <div style={{ display: 'grid', gap: 16 }}>
-          <b style={{ fontSize: 20 }}>จอยทดสอบ ห้อง {code}</b>
+          <b style={{ fontSize: 20 }}>จอย ห้อง {code}</b>
           <small style={{ color: '#9a9d94' }}>หมุนโทรศัพท์เป็นแนวนอนก่อนเริ่ม</small>
           <button onClick={() => setStarted(true)} style={{ fontSize: 20, padding: '16px 32px', borderRadius: 12, border: 0, background: '#f2f2ee', color: '#121310' }}>แตะเพื่อเริ่ม</button>
         </div>
@@ -256,9 +256,9 @@ export function LabPad({ code }: { code: string }) {
           <div style={{ position: 'absolute', left: R - 26 + stick.x, top: R - 26 + stick.y, width: 52, height: 52, borderRadius: 26, background: 'rgba(255,255,255,.85)' }} />
         </div>
       )}
-      {!stick && <div style={{ position: 'absolute', left: '8%', bottom: '14%', color: 'rgba(255,255,255,.7)', pointerEvents: 'none' }}>แตะค้างฝั่งซ้ายเพื่อเดิน</div>}
-      <button onPointerDown={() => press('grab')} style={{ ...noSelect, position: 'absolute', right: '26%', bottom: '14%', width: 110, height: 110, borderRadius: 55, border: '3px solid #fff', background: flash === 'grab' ? '#fff' : 'rgba(0,0,0,.25)', color: flash === 'grab' ? '#121310' : '#fff', fontSize: 18 }}>หยิบ/วาง</button>
-      <button onPointerDown={() => press('act', true)} onPointerUp={() => press('act', false)} onPointerCancel={() => press('act', false)} style={{ ...noSelect, position: 'absolute', right: '6%', bottom: '28%', width: 110, height: 110, borderRadius: 55, border: '3px solid #fff', background: flash === 'act' ? '#fff' : 'rgba(0,0,0,.25)', color: flash === 'act' ? '#121310' : '#fff', fontSize: 18 }}>ทำ</button>
+      {!stick && <div style={{ position: 'absolute', left: 'calc(8% + env(safe-area-inset-left))', bottom: '14%', color: 'rgba(255,255,255,.7)', pointerEvents: 'none' }}>แตะค้างฝั่งซ้ายเพื่อเดิน</div>}
+      <button onPointerDown={() => press('grab')} style={{ ...noSelect, position: 'absolute', right: 'calc(26% + env(safe-area-inset-right))', bottom: '14%', width: 110, height: 110, borderRadius: 55, border: '3px solid #fff', background: flash === 'grab' ? '#fff' : 'rgba(0,0,0,.25)', color: flash === 'grab' ? '#121310' : '#fff', fontSize: 18 }}>หยิบ/วาง</button>
+      <button onPointerDown={() => press('act', true)} onPointerUp={() => press('act', false)} onPointerCancel={() => press('act', false)} style={{ ...noSelect, position: 'absolute', right: 'calc(6% + env(safe-area-inset-right))', bottom: '28%', width: 110, height: 110, borderRadius: 55, border: '3px solid #fff', background: flash === 'act' ? '#fff' : 'rgba(0,0,0,.25)', color: flash === 'act' ? '#121310' : '#fff', fontSize: 18 }}>ทำ</button>
       <div style={{ position: 'absolute', top: 10, left: 0, right: 0, textAlign: 'center', fontSize: 14, textShadow: '0 1px 3px rgba(0,0,0,.6)', pointerEvents: 'none' }}>
         {MODE_LABEL[mode]}{rtt >= 0 ? ' · ' + rtt + ' ms' : ''}
         {hold && <div style={{ fontSize: 22, fontWeight: 700, marginTop: 4 }}>{hold}</div>}

@@ -92,7 +92,7 @@ function startNight(s: S, ctx: Ctx) {
 function kill(s: S, id: string, ctx: Ctx, why: string) {
   if (!s.alive[id]) return
   s.alive[id] = false
-  s.news.push(`${nameOf(ctx, id)} ตาย (${why}) เป็น${RN[s.role[id]]}`)
+  s.news.push(`${nameOf(ctx, id)} ตาย (${why}) เป็น ${RN[s.role[id]]}`)
   if (s.role[id] === 'hunter') s.hunters.push(id)
   if (s.lovers.includes(id)) { const o = s.lovers.find(x => x !== id)!; if (s.alive[o]) kill(s, o, ctx, 'ตรอมใจตามคนรัก') }
 }
@@ -348,7 +348,7 @@ function Phone({ g, me, act }: PhoneProps) {
           {me.canPeek && <button className="btn btn-sec" onClick={() => act({ t: 'peek' })}>แอบดูว่าหมาป่าเล็งใคร</button>}
           {me.turn === 'thief' && <>
             <p>การ์ดที่เหลือ: {me.extra.map((r: Role) => RN[r]).join(', ')}</p>
-            <div className="bg-row wrap">{me.extra.map((r: Role, k: number) => <button key={k} className="btn btn-sec grow" onClick={() => act({ k })}>สลับเป็น{RN[r]}</button>)}
+            <div className="bg-row wrap">{me.extra.map((r: Role, k: number) => <button key={k} className="btn btn-sec grow" onClick={() => act({ k })}>สลับเป็น {RN[r]}</button>)}
               <button className="btn btn-ghost" onClick={() => act({ k: null })}>ไม่สลับ</button></div>
           </>}
           {me.turn === 'cupid' && <>

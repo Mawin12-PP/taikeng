@@ -3,7 +3,7 @@
 // 1) the shared screen: players tap words there.
 // 2) one spymaster screen (any device that joins the room) shared by both team leaders: shows the key.
 // Clues are spoken out loud; nobody else needs to join.
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type CSSProperties } from 'react'
 import { HOST, shuffled, type GameLogic } from '@/lib/bg/types'
 import { Icon } from '../../Icon'
 import { Banner, Log, type PhoneProps, type ScreenProps } from '../ui'
@@ -82,6 +82,8 @@ const logic: GameLogic<S> = {
 }
 
 const KC: Record<K, string> = { r: 'cn-r', b: 'cn-b', n: 'cn-n', a: 'cn-a' }
+// letters that take width: Thai vowel and tone marks sit above or below and add none
+const visLen = (w: string) => w.replace(/[ัิ-ฺ็-๎]/g, '').length
 
 function Grid({ g, keyMap, onTap, sel, big }: { g: any; keyMap?: K[] | null; onTap?: (i: number) => void; sel?: number | null; big?: boolean }) {
   return (
@@ -92,9 +94,9 @@ function Grid({ g, keyMap, onTap, sel, big }: { g: any; keyMap?: K[] | null; onT
         const cls = 'cn-card' + (o ? ' open ' + KC[o] : k ? ' hint ' + KC[k] : '') + (sel === i ? ' sel' : '') + (g.last?.i === i ? ' last' : '')
         return onTap ? (
           <button key={i} type="button" className={cls} disabled={!!o} onClick={() => onTap(i)}>
-            <span>{w}</span>{sel === i && <small>แตะอีกครั้งเพื่อเปิด</small>}
+            <span style={{ '--len': visLen(w) } as CSSProperties}>{w}</span>{sel === i && <small>แตะอีกครั้งเพื่อเปิด</small>}
           </button>
-        ) : <div key={i} className={cls}><span>{w}</span></div>
+        ) : <div key={i} className={cls}><span style={{ '--len': visLen(w) } as CSSProperties}>{w}</span></div>
       })}
     </div>
   )
@@ -134,7 +136,7 @@ function Screen({ g, host }: ScreenProps) {
         />
       )}
       {g.last && g.phase !== 'end' && g.last.k !== t && g.made === 0 && (
-        <p className={'cn-flash ' + KC[g.last.k as K]} key={g.log.length}>&ldquo;{g.words[g.last.i]}&rdquo; เป็น{KN[g.last.k as K]} เปลี่ยนตา</p>
+        <p className={'cn-flash ' + KC[g.last.k as K]} key={g.log.length}>&ldquo;{g.words[g.last.i]}&rdquo; เป็น {KN[g.last.k as K]} เปลี่ยนตา</p>
       )}
       <Teams g={g} />
       <Grid g={g} keyMap={g.key} big onTap={g.phase === 'end' ? undefined : tap} sel={sel} />

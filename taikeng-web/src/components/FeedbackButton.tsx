@@ -37,8 +37,8 @@ export function FeedbackButton() {
     return () => { clearTimeout(t); window.removeEventListener('keydown', onKey) }
   }, [open])
 
-  if (path.startsWith('/admin') || (path.startsWith('/party/') && path.endsWith('/screen'))) return null // the shared screen is for watching, not typing
-  if (path === '/party/host' || path === '/party/join' || path === '/party/test') return null // board game screens and phones are full screen
+  // party game pages (screens, phones as controllers, MC) fill the view: a floating button covers their controls. Feedback stays on /party itself
+  if (path.startsWith('/admin') || path.startsWith('/party/')) return null
 
   function show() {
     setFrozen(qctx)

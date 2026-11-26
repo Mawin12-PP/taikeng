@@ -2,7 +2,7 @@
 // รัฐประหาร (Coup): bluff about your two hidden characters, last one with influence wins.
 import { useState } from 'react'
 import { HOST, nameOf, shuffled, type Ctx, type GameLogic } from '@/lib/bg/types'
-import { Chip, Countdown, Log, PickPlayer, Section, useName, useUi, type PhoneProps, type ScreenProps } from '../ui'
+import { Chip, Countdown, Hold, Log, PickPlayer, Section, useName, useUi, type PhoneProps, type ScreenProps } from '../ui'
 import type { GameMod } from '../registry'
 
 type Role = 'duke' | 'assassin' | 'captain' | 'ambassador' | 'contessa'
@@ -253,7 +253,7 @@ function PendingLine({ g }: { g: any }) {
   return (
     <div className="cp-pending">
       <b>{name(pd.actor)}: {KN[pd.kind as Kind]}{pd.target ? ' → ' + name(pd.target) : ''}</b>
-      {pd.stage === 'challenge' && <span>อ้างว่าเป็น{RN[pd.claim as Role]} มีใครจะท้าไหม</span>}
+      {pd.stage === 'challenge' && <span>อ้างว่าเป็น {RN[pd.claim as Role]} มีใครจะท้าไหม</span>}
       {pd.stage === 'block' && <span>{pd.kind === 'foreign' ? 'ใครจะอ้างดยุกบล็อกไหม' : name(pd.target) + ' จะบล็อกไหม'}</span>}
       {pd.stage === 'blockChallenge' && <span>{name(pd.blocker)} บล็อกโดยอ้าง{RN[pd.blockRole as Role]} มีใครจะท้าไหม</span>}
       {pd.stage === 'exchange' && <span>{name(pd.actor)} กำลังเลือกการ์ด</span>}
@@ -301,7 +301,12 @@ function Phone({ g, me, act }: PhoneProps) {
   return (
     <div className="bg-stack">
       <div className="cp-hand">
-        {me.cards.map((c: Card, i: number) => <div key={i} className={'cp-mycard' + (c.dead ? ' dead' : '')}><b>{RN[c.role]}</b>{c.dead && <small>เปิดแล้ว</small>}</div>)}
+        {/* your roles stay hidden from people beside you: press and hold to look */}
+        <Hold label="กดค้างเพื่อดูการ์ดของคุณ">
+          <div className="cp-hand-in">
+            {me.cards.map((c: Card, i: number) => <div key={i} className={'cp-mycard' + (c.dead ? ' dead' : '')}><b>{RN[c.role]}</b>{c.dead && <small>เปิดแล้ว</small>}</div>)}
+          </div>
+        </Hold>
         <div className="cp-mycoins"><b className="mono">{mine?.coins}</b><small>เหรียญ</small></div>
       </div>
       {g.phase === 'end' && <Section title={name(g.winner) + ' ชนะ'}><p className="muted">จบเกม</p></Section>}
@@ -312,7 +317,7 @@ function Phone({ g, me, act }: PhoneProps) {
               <button key={k} className="btn btn-sec" aria-pressed={pick === k}
                 disabled={(mine.coins >= 10 && k !== 'coup') || (k === 'coup' && mine.coins < 7) || (k === 'assassinate' && mine.coins < 3)}
                 onClick={() => (TARGETED.includes(k) ? setPick(k) : act({ t: 'do', kind: k }))}>
-                {KN[k]}{CLAIM[k] && <small className="muted"> · {RN[CLAIM[k]!]}</small>}
+                <span>{KN[k]}</span>{CLAIM[k] && <small className="muted">{RN[CLAIM[k]!]}</small>}
               </button>
             ))}
           </div>

@@ -288,6 +288,15 @@ function Phone({ g, me, act }: PhoneProps) {
   const [two, setTwo] = useState<string[]>([])
   const others = players.map(p => p.id).filter(id => id !== myId)
   const myTurn = g.phase === 'play' && g.turn === myId
+  const handAct = myTurn || (g.phase === 'swap10' && g.swapT === myId)
+  // plain spans inside the hold card: the hold itself is a button and buttons cannot nest
+  const hand = (
+    <span className="br-hand">
+      {me.hand.map((c: C, i: number) => handAct
+        ? <button key={i} type="button" className={'br-card ' + cls(c)} onClick={() => act(g.phase === 'swap10' ? { t: 'swapPick', i } : { t: 'play', i })}>{CN[c]}</button>
+        : <span key={i} className={'br-card ' + cls(c)}>{CN[c]}</span>)}
+    </span>
+  )
   return (
     <div className="bg-stack">
       <Hold label="กดค้างเพื่อดูบทและคริสตัล">
@@ -295,15 +304,10 @@ function Phone({ g, me, act }: PhoneProps) {
         {me.info.slice(-4).map((x: string, i: number) => <p key={i} className="small">{x}</p>)}
       </Hold>
       <Section title={`การ์ดในมือ (${me.hand.length})`}>
-        <div className="br-hand">
-          {me.hand.map((c: C, i: number) => (
-            <button key={i} type="button" className={'br-card ' + cls(c)} disabled={!myTurn && !(g.phase === 'swap10' && g.swapT === myId)}
-              onClick={() => act(g.phase === 'swap10' ? { t: 'swapPick', i } : { t: 'play', i })}>{CN[c]}</button>
-          ))}
-        </div>
+        {/* the hand holds your secret role: show it openly only while you have to pick a card, otherwise press and hold */}
+        {handAct ? hand : <Hold label="กดค้างเพื่อดูการ์ดในมือ">{hand}{me.played && <p className="small muted">รอบนี้คุณลง {CN[me.played as C]}</p>}</Hold>}
         {myTurn && <button className="btn btn-sec" disabled={g.forced[myId] === 'must'} onClick={() => act({ t: 'play', i: null })}>ไม่ลงการ์ด</button>}
         {myTurn && <p className="small">ถึงตาคุณ แตะการ์ดเพื่อลงคว่ำ{g.forced[myId] === 'must' ? ' (รอบนี้ต้องลง)' : ''}</p>}
-        {me.played && <p className="small muted">รอบนี้คุณลง {CN[me.played as C]}</p>}
         {g.phase === 'swap10' && g.swapT === myId && <p className="small">เวทสลับการ์ด: แตะการ์ดในมือที่จะสลับกับใบที่ลงไป</p>}
       </Section>
       {g.phase === 'give' && g.coin === myId && (

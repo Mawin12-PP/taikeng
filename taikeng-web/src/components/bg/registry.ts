@@ -25,7 +25,7 @@ export type GameMod = {
   soon?: boolean
 }
 
-const SOON = new Set(['onenight', 'werewolf', 'avalon', 'blades'])
+const SOON = new Set<string>() // ids of games listed but not playable yet
 export const GAMES: GameMod[] = [codenames, hues, wavelength, insider, coup, onenight, werewolf, avalon, blades]
   .map(g => (SOON.has(g.logic.id) ? { ...g, soon: true } : g))
 export const gameById = (id: string | null | undefined) => GAMES.find(g => g.logic.id === id)

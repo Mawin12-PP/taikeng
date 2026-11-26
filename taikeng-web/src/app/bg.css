@@ -145,7 +145,10 @@ span.ok { color: var(--ok); }
 .cp-card.dead { background: var(--bad-soft); color: var(--bad); text-decoration: line-through; }
 .cp-status, .cp-pending { display: flex; gap: 10px; align-items: center; justify-content: center; flex-wrap: wrap; }
 .cp-pending { padding: 10px; border-radius: var(--r-md); background: var(--gold-soft); }
-.cp-hand { display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; }
+.cp-hand { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+.cp-hand .bg-hold { padding: 8px; }
+.cp-hand .bg-hold-in { width: 100%; }
+.cp-hand-in { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; }
 .cp-mycard { display: grid; place-items: center; min-height: 80px; border-radius: var(--r-md); background: var(--ink); color: #fff; font-size: 18px; }
 .cp-mycard.dead { background: var(--bad-soft); color: var(--bad); text-decoration: line-through; }
 .cp-mycoins { display: grid; place-items: center; padding: 0 14px; border-radius: var(--r-md); background: var(--gold-soft); }
@@ -347,3 +350,25 @@ button.cn-card:not(:disabled):hover { transform: translateY(-2px); }
 .bg-screen .bg-timer.big { font-size: clamp(64px, 12vw, 160px); padding: 10px 40px; border-radius: 40px; box-shadow: 0 6px 0 var(--line); background: var(--surface); }
 .bg-screen .bg-timer.big.low { background: var(--bad-soft); }
 .bg-rank li { font-size: clamp(18px, 2vw, 26px); padding: 14px 20px; border-radius: 16px; }
+
+/* phones turned sideways (iPhone landscape is only ~320-430px tall): slimmer chrome, full width, big pieces capped to the screen height */
+@media (orientation: landscape) and (max-height: 500px) {
+  .bg-phone-h { padding-top: calc(6px + env(safe-area-inset-top)); padding-bottom: 6px; padding-left: max(14px, env(safe-area-inset-left)); padding-right: max(14px, env(safe-area-inset-right)); }
+  .bg-phone-main { max-width: none; padding: 10px max(12px, env(safe-area-inset-right)) calc(16px + env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left)); gap: 10px; }
+  .bg-phone .bg-banner { padding: 8px 14px; box-shadow: 0 4px 0 var(--ts); margin-bottom: 4px; }
+  .bg-phone .bg-banner-t { font-size: 20px; }
+  .bg-phone .bg-banner-s { font-size: 13px; }
+  .bg-phone .bg-hold { min-height: 84px; }
+  .bg-phone .hc-choices { grid-template-columns: repeat(4, minmax(0, 30vh)); justify-content: center; }
+  .bg-phone .hc-secret { width: min(100%, 58vh); margin: 0 auto; }
+  .bg-phone .wl-dial svg { max-height: 56vh; }
+  .bg-phone-hero .h1 { font-size: 28px; }
+}
+
+/* codenames on a phone: long words shrink to fit their card instead of breaking mid-syllable (Thai has no spaces to wrap at) */
+.bg-phone .cn-card { container-type: inline-size; padding: 4px 3px; }
+.bg-phone .cn-card span { font-size: max(10px, min(13px, calc(150cqw / var(--len, 6)))); }
+
+/* coup actions: name on top, the role it claims underneath, so nothing breaks mid-word in a half-width button */
+.cp-acts .btn { flex-direction: column; gap: 0; line-height: 1.25; padding: 6px 8px; min-height: 52px; }
+.cp-acts .btn small { font-size: 11px; }

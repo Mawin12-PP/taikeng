@@ -318,6 +318,16 @@ function Phone({ g, act }: PhoneProps) {
     timer.current = setTimeout(() => act({ t: 'dial', v: x }), 100)
   }
   const role = g.mode === 'team' ? <div className={'bg-role ' + (myTeam === 'A' ? 'cn-r' : 'cn-b')}><span>คุณอยู่</span><b>{TN[myTeam]}</b></div> : null
+  if (g.phase === 'end') { // the phone said "look at the screen, your team's turn" after the game was over
+    return (
+      <div className="bg-stack">
+        {role}
+        {g.mode === 'team'
+          ? <Banner tone={g.winner === 'A' ? 'r' : 'b'} kicker="จบเกม" title={`${TN[g.winner as TK]} ชนะ`} sub={`${TN.A} ${g.score.A} : ${g.score.B} ${TN.B}`} />
+          : <Banner tone="gold" kicker="จบเกม" title={`${g.coop} คะแนน`} sub={g.rating} />}
+      </div>
+    )
+  }
   if (g.phase === 'dial' && onTurn && !isPsy) {
     return (
       <div className="bg-stack">

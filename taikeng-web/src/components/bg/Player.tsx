@@ -61,6 +61,7 @@ export function Player({ room, seat, autoName }: { room: string; seat?: string; 
       if (closed) return
       n.on('_ready', () => { join(); n.send('hello', null) })
       n.on('err', (m: { to: string; msg: string }) => { if (m?.to === myId) setErr(m.msg) })
+      n.on('kitchen', (m: { to: string }) => { if (m?.to === myId) location.replace('/party/kitchen?pad=' + joined) }) // the code belongs to a kitchen game room
       n.on('state', async (m: Msg) => {
         if (m?.v !== 1) return
         setOffset(m.now - Date.now())
