@@ -125,7 +125,8 @@ const SPEED = 3.6, RADIUS = 0.3
 function pushOut(g: Game, p: Player) {
   const cx = Math.floor(p.x), cy = Math.floor(p.y)
   for (let y = cy - 1; y <= cy + 1; y++) for (let x = cx - 1; x <= cx + 1; x++) {
-    if (x < 0 || y < 0 || x >= W || y >= H || !solid(g.cells[y * W + x].ch)) continue
+    const outside = x < 0 || y < 0 || x >= W || y >= H // the bottom row has no wall: the map edge itself blocks
+    if (!outside && !solid(g.cells[y * W + x].ch)) continue
     const nx = Math.max(x, Math.min(x + 1, p.x)), ny = Math.max(y, Math.min(y + 1, p.y))
     const dx = p.x - nx, dy = p.y - ny, d = Math.hypot(dx, dy)
     if (d >= RADIUS) continue

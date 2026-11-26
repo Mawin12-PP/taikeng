@@ -50,6 +50,13 @@ wait(4.2); assert.equal(g.cells[8 * W + 4].item.s, 3, 'left on the stove it burn
 p.x = 6.5; p.y = 5.5; setInput(g, 'a', 1, 0); step(g, 0.1); const x0 = p.x; g.clock += 1; step(g, 0.1)
 assert.equal(p.x, x0, 'no input for 500 ms means standing still')
 
+// the bottom row has floor cells with no wall below: the map edge must still stop players
+for (const x of [1.5, 8.5, 13.5]) {
+  p.x = x; p.y = 7.5
+  for (let i = 0; i < 120; i++) { setInput(g, 'a', 0, 1); step(g, 1 / 60) }
+  assert.ok(p.y <= 9 - 0.29, `walked off the map at x ${x}: y ${p.y}`)
+}
+
 // nobody served: customers go angry, 3 strikes end the run
 const g2 = newGame(); addPlayer(g2, 'a', '#f00'); startDay(g2)
 for (let t = 0; t < 400 && g2.phase === 'day'; t += 0.1) step(g2, 0.1)

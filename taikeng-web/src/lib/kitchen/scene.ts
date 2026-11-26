@@ -3,13 +3,13 @@
 // No model or image files: every shape is built here and every texture is painted on a canvas at start-up,
 // so there is nothing to download or license.
 import * as THREE from 'three'
+import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js'
 import { MAP, W, H, progress, DISH_NAME, type Game, type Item } from './sim'
 
 const LABEL: Record<string, string> = { C: 'เคาน์เตอร์', E: 'ไข่', K: 'ไก่', R: 'ข้าว', P: 'จาน', B: 'เขียง', F: 'เตา', S: 'อ่างล้าง', X: 'ถังขยะ', T: 'โต๊ะ' }
 const TOP = 0.9 // counter height
 const CRATE_TOP = TOP + 0.2
 const TABLE_TOP = 0.74
-const SKIN = 0xf1c9a5
 const topOf = (ch: string) => ('EKR'.includes(ch) ? CRATE_TOP : ch === 'T' ? TABLE_TOP : ch === 'X' ? 0.8 : TOP)
 // where an item rests on each station
 const slotY = (ch: string) => (ch === 'F' ? TOP + 0.08 : ch === 'S' ? TOP - 0.12 : ch === 'B' ? TOP + 0.05 : ch === 'T' ? TABLE_TOP + 0.01 : TOP)
@@ -17,11 +17,12 @@ const slotY = (ch: string) => (ch === 'F' ? TOP + 0.08 : ch === 'S' ? TOP - 0.12
 /* ---------- shared geometry and materials ---------- */
 const geos = new Map<string, THREE.BufferGeometry>()
 const geo = <T extends THREE.BufferGeometry>(key: string, make: () => T) => { let g = geos.get(key); if (!g) geos.set(key, (g = make())); return g as T }
-const B = (w: number, h: number, d: number) => geo(`b${w},${h},${d}`, () => new THREE.BoxGeometry(w, h, d))
-const Cy = (rt: number, rb: number, h: number, s = 20) => geo(`c${rt},${rb},${h},${s}`, () => new THREE.CylinderGeometry(rt, rb, h, s))
-const Sp = (r: number) => geo(`s${r}`, () => new THREE.SphereGeometry(r, 16, 12))
-const Ca = (r: number, l: number) => geo(`k${r},${l}`, () => new THREE.CapsuleGeometry(r, l, 4, 12))
-const To = (r: number, t: number) => geo(`t${r},${t}`, () => new THREE.TorusGeometry(r, t, 8, 24))
+// every box gets soft rounded edges (toy-like look); Flat is for floor and wall slabs that must join seamlessly
+const B = (w: number, h: number, d: number) => geo(`b${w},${h},${d}`, () => new RoundedBoxGeometry(w, h, d, 4, Math.min(0.06, w * 0.35, h * 0.35, d * 0.35)))
+const Flat = (w: number, h: number, d: number) => geo(`f${w},${h},${d}`, () => new THREE.BoxGeometry(w, h, d))
+const Cy = (rt: number, rb: number, h: number, s = 20) => geo(`c${rt},${rb},${h},${s}`, () => new THREE.CylinderGeometry(rt, rb, h, Math.max(s, 32)))
+const Sp = (r: number) => geo(`s${r}`, () => new THREE.SphereGeometry(r, 32, 24))
+const To = (r: number, t: number) => geo(`t${r},${t}`, () => new THREE.TorusGeometry(r, t, 12, 40))
 
 const mats = new Map<string, THREE.MeshStandardMaterial>()
 const mat = (color: number, rough = 0.75, metal = 0) => {
@@ -116,11 +117,13 @@ type Live = { burner?: THREE.MeshStandardMaterial; steam?: THREE.Group; water?: 
 
 function cabinet(g: THREE.Group, T: Tex, top: THREE.Material) {
   const h = TOP - 0.05
-  add(g, B(0.96, h - 0.06, 0.9), texMat(T.wood, 0.7), [0, (h - 0.06) / 2 + 0.06, -0.02])
-  add(g, B(0.9, 0.06, 0.84), mat(0x3a2a1c), [0, 0.03, -0.04]) // toe kick
-  add(g, B(0.01, h - 0.16, 0.02), mat(0x6b4a2e), [0, h / 2 + 0.04, 0.435]) // door gap
-  for (const sx of [-0.06, 0.06]) add(g, B(0.03, 0.14, 0.03), STEEL(), [sx, h - 0.15, 0.45])
-  add(g, B(1, 0.06, 1), top, [0, TOP - 0.03, 0])
+  add(g, B(0.94, h - 0.06, 0.88), mat(0xf1e6cc, 0.85), [0, (h - 0.06) / 2 + 0.06, -0.02])
+  add(g, B(0.86, 0.08, 0.8), mat(0x6b4a2e), [0, 0.04, -0.04]) // toe kick
+  for (const sx of [-0.215, 0.215]) { // two rounded door panels with knobs
+    add(g, B(0.4, h - 0.22, 0.04), mat(0xe6d6b4, 0.85), [sx, h / 2 + 0.03, 0.43])
+    add(g, Sp(0.028), mat(0xc58b3c, 0.4, 0.5), [sx * 0.25, h - 0.18, 0.46])
+  }
+  add(g, B(1, 0.09, 1), top, [0, TOP - 0.045, 0])
 }
 
 function station(ch: string, x: number, y: number, T: Tex, scene: THREE.Scene): Live {
@@ -128,12 +131,12 @@ function station(ch: string, x: number, y: number, T: Tex, scene: THREE.Scene): 
   const [fx, fy] = front(x, y); g.rotation.y = Math.atan2(fx, fy)
   scene.add(g)
   const live: Live = {}
-  const stone = texMat(T.stone, 0.45)
+  const stone = texMat(T.wood, 0.55, 0xf0d2a8)
 
   if (ch === '#') {
-    add(g, B(1, 1.3, 1), texMat(T.plaster, 0.95), [0, 0.65, 0])
-    add(g, B(1.01, 0.12, 1.01), texMat(T.darkWood, 0.7), [0, 0.06, 0]) // baseboard
-    add(g, B(1.02, 0.05, 1.02), mat(0xd9cfbd), [0, 1.32, 0]) // cap
+    add(g, Flat(1, 1.3, 1), texMat(T.plaster, 0.95), [0, 0.65, 0])
+    add(g, Flat(1.01, 0.12, 1.01), texMat(T.darkWood, 0.7), [0, 0.06, 0]) // baseboard
+    add(g, Flat(1.02, 0.05, 1.02), mat(0xd9cfbd), [0, 1.32, 0]) // cap
     if (y === 0 && x % 3 === 1) { // windows along the back wall
       add(g, B(0.7, 0.5, 0.02), new THREE.MeshStandardMaterial({ color: 0xbfe3ff, emissive: 0x9fd2ff, emissiveIntensity: 0.6 }), [0, 0.85, 0.5])
       add(g, B(0.78, 0.04, 0.06), mat(0xffffff), [0, 0.58, 0.51])
@@ -147,14 +150,14 @@ function station(ch: string, x: number, y: number, T: Tex, scene: THREE.Scene): 
     add(g, B(0.04, 0.012, 0.22), STEEL(), [0.38, TOP + 0.01, 0.05]) // knife blade
     add(g, B(0.045, 0.03, 0.1), mat(0x222222), [0.38, TOP + 0.02, -0.11])
   } else if (ch === 'F') {
-    add(g, B(0.96, TOP - 0.06, 0.92), mat(0x4a4f56, 0.4, 0.6), [0, (TOP - 0.06) / 2, -0.02])
+    add(g, B(0.96, TOP - 0.06, 0.92), mat(0xf4f3ee, 0.35, 0.1), [0, (TOP - 0.06) / 2, -0.02])
     add(g, B(0.66, 0.3, 0.02), mat(0x111214, 0.2, 0.3), [0, 0.42, 0.45]) // oven window
     add(g, B(0.6, 0.03, 0.04), STEEL(), [0, 0.64, 0.47]) // oven handle
-    for (let i = 0; i < 4; i++) add(g, Cy(0.035, 0.035, 0.04, 12), mat(0x1c1c1e), [-0.3 + i * 0.2, TOP - 0.14, 0.46], [1, 1, 1], [Math.PI / 2, 0, 0])
-    add(g, B(1, 0.05, 1), mat(0x121214, 0.25, 0.2), [0, TOP - 0.025, 0])
+    for (let i = 0; i < 4; i++) add(g, Sp(0.04), mat(0x2b2b2e, 0.4), [-0.3 + i * 0.2, TOP - 0.14, 0.45], [1, 1, 0.7])
+    add(g, B(0.98, 0.07, 0.98), mat(0xe9e8e2, 0.3, 0.1), [0, TOP - 0.035, 0])
     live.burner = new THREE.MeshStandardMaterial({ color: 0x2a2a2a, emissive: 0xff5a10, emissiveIntensity: 0 })
     for (const [bx, bz] of [[-0.24, -0.22], [0.24, -0.22], [-0.24, 0.2], [0.24, 0.2]]) {
-      add(g, To(0.11, 0.014), mat(0x555555, 0.5, 0.6), [bx, TOP + 0.005, bz], [1, 1, 1], [Math.PI / 2, 0, 0])
+      add(g, To(0.11, 0.022), mat(0x2b2b2e, 0.5, 0.4), [bx, TOP + 0.01, bz], [1, 1, 1], [Math.PI / 2, 0, 0])
       add(g, Cy(0.08, 0.08, 0.01), live.burner, [bx, TOP + 0.005, bz])
     }
     // the pan every cooked item sits in, so the stove reads as a stove even when empty
@@ -325,36 +328,44 @@ class Bar {
   }
 }
 
-/* ---------- people: head, torso, two arms, two legs, posed by code ---------- */
-type Look = { shirt: number; pants: number; hat?: boolean; hair?: number; apron?: boolean }
+/* ---------- people: vinyl-figure style (tall rounded head, no neck, stubby legs, tube arms), posed by code ---------- */
+type Look = { color: number; chef?: boolean }
+// a cylinder with rounded top and bottom edges (radius r, height h, corner rr), spun from its side profile
+function roundCyl(r: number, h: number, rr: number, rTop = r) {
+  return geo(`rc${r},${h},${rr},${rTop}`, () => {
+    const pts: THREE.Vector2[] = [new THREE.Vector2(0, 0)]
+    for (let i = 0; i <= 8; i++) { const t = (i / 8) * Math.PI / 2; pts.push(new THREE.Vector2(r - rr + Math.sin(t) * rr, rr - Math.cos(t) * rr)) }
+    for (let i = 0; i <= 8; i++) { const t = (i / 8) * Math.PI / 2; pts.push(new THREE.Vector2(rTop - rr + Math.cos(t) * rr, h - rr + Math.sin(t) * rr)) }
+    pts.push(new THREE.Vector2(0, h))
+    return new THREE.LatheGeometry(pts, 40)
+  })
+}
 class Person {
   g = new THREE.Group(); body = new THREE.Group()
   legL = new THREE.Group(); legR = new THREE.Group(); armL = new THREE.Group(); armR = new THREE.Group()
   phase = rnd() * 6
   constructor(look: Look) {
+    const m = mat(look.color, 0.6)
+    const white = mat(0xfafafa, 0.7)
     this.g.add(this.body)
     for (const [leg, sx] of [[this.legL, -0.085], [this.legR, 0.085]] as const) {
-      leg.position.set(sx, 0.42, 0); this.body.add(leg)
-      add(leg, Ca(0.065, 0.2), mat(look.pants, 0.8), [0, -0.17, 0])
-      add(leg, B(0.11, 0.07, 0.18), mat(0x2b2420, 0.6), [0, -0.37, 0.03])
+      // joints sit inside the torso and a ball caps each one, so limbs stay attached however they swing
+      leg.position.set(sx, 0.26, 0); this.body.add(leg)
+      add(leg, roundCyl(0.078, 0.28, 0.05), m, [0, -0.26, 0])
+      add(leg, Sp(0.076), m)
     }
-    add(this.body, Ca(0.155, 0.2), mat(look.shirt, 0.8), [0, 0.63, 0])
-    if (look.apron) {
-      add(this.body, B(0.24, 0.3, 0.03), mat(0xfafafa, 0.9), [0, 0.57, 0.15])
-      add(this.body, B(0.33, 0.04, 0.33), mat(0xfafafa, 0.9), [0, 0.6, 0]) // apron string
+    add(this.body, roundCyl(0.17, 0.32, 0.07, 0.19), look.chef ? white : m, [0, 0.18, 0]) // torso, a little wider at the shoulders
+    if (look.chef) for (let i = 0; i < 2; i++) add(this.body, Sp(0.022), mat(0x1a1a1a, 0.3), [0.05, 0.27 + i * 0.1, 0.17]) // jacket buttons
+    add(this.body, roundCyl(0.18, 0.34, 0.11, 0.17), m, [0, 0.49, 0]) // big rounded head, no neck
+    if (look.chef) { // tall chef hat
+      add(this.body, roundCyl(0.12, 0.16, 0.03, 0.13), white, [0, 0.81, 0])
+      add(this.body, Sp(0.15), white, [0, 0.99, 0], [1, 0.6, 1])
     }
-    add(this.body, Sp(0.14), mat(SKIN, 0.7), [0, 0.98, 0])
-    for (const sx of [-0.05, 0.05]) add(this.body, Sp(0.018), mat(0x1b1b1b, 0.3), [sx, 1.0, 0.128])
-    add(this.body, B(0.05, 0.012, 0.01), mat(0xb5524a, 0.6), [0, 0.93, 0.135]) // mouth
-    if (look.hat) {
-      add(this.body, Cy(0.12, 0.12, 0.1, 18), mat(0xffffff, 0.9), [0, 1.13, 0])
-      add(this.body, Sp(0.14), mat(0xffffff, 0.9), [0, 1.22, 0], [1, 0.7, 1])
-    }
-    if (look.hair !== undefined) add(this.body, Sp(0.148), mat(look.hair, 0.9), [0, 1.01, -0.025], [1, 0.85, 1])
-    for (const [arm, sx] of [[this.armL, -0.2], [this.armR, 0.2]] as const) {
-      arm.position.set(sx, 0.77, 0); this.body.add(arm)
-      add(arm, Ca(0.045, 0.2), mat(look.shirt, 0.8), [0, -0.14, 0])
-      add(arm, Sp(0.05), mat(SKIN, 0.7), [0, -0.3, 0])
+    for (const [arm, sx] of [[this.armL, -0.175], [this.armR, 0.175]] as const) {
+      arm.position.set(sx, 0.43, 0); this.body.add(arm)
+      add(arm, Sp(0.062), look.chef ? white : m) // shoulder
+      add(arm, roundCyl(0.056, 0.25, 0.045), look.chef ? white : m, [0, -0.24, 0]) // sleeve
+      add(arm, Sp(0.064), m, [0, -0.27, 0]) // hand
     }
   }
   turn(fx: number, fy: number, dt: number) {
@@ -365,38 +376,37 @@ class Person {
   pose(dt: number, time: number, s: { moving: boolean; carry: boolean; work: boolean; sit?: boolean; eat?: boolean }) {
     this.phase += dt * (s.moving ? 11 : 0)
     const sw = s.moving ? Math.sin(this.phase) : 0
-    this.body.position.y = s.sit ? 0.06 : Math.abs(sw) * 0.03
-    this.body.rotation.z = sw * 0.05
-    const leg = s.sit ? -1.45 : sw * 0.6
+    this.body.position.y = s.sit ? 0.27 : Math.abs(sw) * 0.035
+    this.body.rotation.z = sw * 0.06
+    const leg = s.sit ? -1.4 : sw * 0.7
     this.legL.rotation.x = leg; this.legR.rotation.x = s.sit ? leg : -leg
     if (s.carry) { // both hands forward under the held item, chopping or scrubbing when working
       const c = s.work ? Math.sin(time * 26) * 0.35 : 0
-      this.armL.rotation.set(-1.25 + c, 0, -0.35); this.armR.rotation.set(-1.25 - c, 0, 0.35)
+      this.armL.rotation.set(-1.35 + c, 0, -0.25); this.armR.rotation.set(-1.35 - c, 0, 0.25)
     } else if (s.eat) {
       const c = Math.sin(time * 6)
-      this.armL.rotation.set(-0.9 + Math.max(0, c) * 0.6, 0, -0.1); this.armR.rotation.set(-0.9 + Math.max(0, -c) * 0.6, 0, 0.1)
+      this.armL.rotation.set(-1 + Math.max(0, c) * 0.6, 0, -0.1); this.armR.rotation.set(-1 + Math.max(0, -c) * 0.6, 0, 0.1)
     } else {
-      this.armL.rotation.set(-sw * 0.55, 0, -0.08); this.armR.rotation.set(sw * 0.55, 0, 0.08)
+      this.armL.rotation.set(-sw * 0.6, 0, -0.1); this.armR.rotation.set(sw * 0.6, 0, 0.1)
     }
   }
 }
 class PlayerView extends Person {
   hold = new Slot(); ring: THREE.Mesh
   constructor(color: number, scene: THREE.Scene, outline: THREE.Texture) {
-    super({ shirt: color, pants: 0x34383f, hat: true, apron: true })
-    this.hold.g.position.set(0, 0.6, 0.38); this.g.add(this.hold.g)
+    super({ color, chef: true })
+    this.hold.g.position.set(0, 0.42, 0.4); this.g.add(this.hold.g)
     this.ring = new THREE.Mesh(geo('plane', () => new THREE.PlaneGeometry(1, 1)), new THREE.MeshBasicMaterial({ color, map: outline, transparent: true, depthWrite: false }))
     this.ring.rotation.x = -Math.PI / 2; this.ring.renderOrder = 5
     scene.add(this.g, this.ring)
   }
 }
-const HAIR = [0x2b1d14, 0x5a3a1e, 0x1a1a1a, 0x8a5a2b, 0xc9a25a]
-const SHIRT = [0xe9967a, 0x7fb3d5, 0x82c39a, 0xf0c75e, 0xb39ddb, 0xef8fb0]
+const CUSTOMER = 0xf5a33b // every customer the same warm orange, so cooks (own colours + hat) stand out
 class CustomerView extends Person {
   bar = new Bar(0.7); order: THREE.Sprite
-  constructor(id: number, dish: keyof typeof DISH_NAME, scene: THREE.Scene) {
-    super({ shirt: SHIRT[id % SHIRT.length], pants: id % 2 ? 0x3c4a63 : 0x5b4a3a, hair: HAIR[id % HAIR.length] })
-    this.order = textSprite(DISH_NAME[dish], 160, 48); this.order.position.set(0, 1.65, 0)
+  constructor(dish: keyof typeof DISH_NAME, scene: THREE.Scene) {
+    super({ color: CUSTOMER })
+    this.order = textSprite(DISH_NAME[dish], 160, 48); this.order.position.set(0, 1.55, 0)
     this.g.add(this.order); scene.add(this.g, this.bar.g) // the bar sits outside the turning body so it can face the camera
   }
 }
@@ -424,7 +434,7 @@ export function createScene(el: HTMLElement, g: Game) {
   const slots: (Slot | null)[] = [], bars: (Bar | null)[] = [], lives: (Live | null)[] = []
   MAP.forEach((row, y) => [...row].forEach((ch, x) => {
     const i = y * W + x
-    const f = new THREE.Mesh(B(1, 0.1, 1), ch === ',' || ch === 'T' ? plankM : tileM); f.position.set(x + 0.5, -0.05, y + 0.5); f.receiveShadow = true; scene.add(f)
+    const f = new THREE.Mesh(Flat(1, 0.1, 1), ch === ',' || ch === 'T' ? plankM : tileM); f.position.set(x + 0.5, -0.05, y + 0.5); f.receiveShadow = true; scene.add(f)
     slots[i] = bars[i] = lives[i] = null
     if (ch === '.' || ch === ',') return
     lives[i] = station(ch, x, y, T, scene)
@@ -504,14 +514,14 @@ export function createScene(el: HTMLElement, g: Game) {
     for (const [id, v] of custs) if (!live.has(id)) { scene.remove(v.g, v.bar.g); custs.delete(id) }
     for (const k of g.customers) {
       let v = custs.get(k.id)
-      if (!v) { v = new CustomerView(k.id, k.dish, scene); custs.set(k.id, v) }
+      if (!v) { v = new CustomerView(k.dish, scene); custs.set(k.id, v) }
       const seated = k.st === 'wait' || k.st === 'eat'
       v.g.position.set(seated ? k.sx + 0.1 : k.x, 0, k.y)
       v.turn(k.st === 'leave' ? 1 : -1, 0, dt)
       v.pose(dt, time, { moving: k.st === 'walk' || k.st === 'leave', carry: false, work: false, sit: seated, eat: k.st === 'eat' })
       v.order.visible = k.st === 'wait'
       v.bar.set(k.st === 'wait' ? k.patience / k.max : null, k.patience / k.max < 0.3 ? 0xe5533d : 0x6fd08c)
-      v.bar.g.position.set(k.x, 1.4, k.y); v.bar.g.quaternion.copy(cam.quaternion)
+      v.bar.g.position.set(k.x, 1.58, k.y); v.bar.g.quaternion.copy(cam.quaternion)
     }
     renderer.render(scene, cam)
   }

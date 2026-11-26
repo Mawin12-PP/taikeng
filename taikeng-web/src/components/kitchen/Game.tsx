@@ -35,6 +35,8 @@ export function KitchenGame() {
   useEffect(() => {
     if (!code || !mount.current) return
     const game = g.current
+    // dev only: lets a browser test read the state and advance time itself (a hidden pane only gets ~1 frame/s)
+    if (process.env.NODE_ENV !== 'production') Object.assign(window, { __kitchen: game, __kitchenStep: (dt: number) => step(game, dt) })
     const join = (id: string) => addPlayer(game, id, COLORS[game.players.size % COLORS.length])
     const h = openKitchenHost(code)
     host.current = h
