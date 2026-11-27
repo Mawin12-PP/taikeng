@@ -16,6 +16,8 @@ export type GameMod = {
   Phone: FC<PhoneProps>
   howto: string[]
   needsWords?: boolean
+  /** a JSON word list made for this game ({ easy: [], hard: [] }), handed to setup as data.sets */
+  wordsFile?: string
   /** who should scan the QR, when it is not everyone */
   joinNote?: string
   /** devices may join while the game runs; they get the same private view */

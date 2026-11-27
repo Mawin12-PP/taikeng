@@ -51,9 +51,15 @@ const logic: GameLogic<S> = {
   id: 'codenames', title: 'รหัสลับแห่งยุทธภพ', icon: 'grid', min: 1, max: 10,
   blurb: 'ใช้ 2 จอ: จอกลางให้ผู้เล่นแตะเปิดคำ และจอหัวหน้าทีม 1 เครื่องที่หัวหน้าทั้งสองทีมดูร่วมกัน หัวหน้าใบ้ด้วยปากเปล่า 1 คำ + 1 ตัวเลข',
   check: n => (n > 1 ? `ตอนนี้มีมือถือในห้อง ${n} เครื่อง ทุกเครื่องจะเห็นเฉลย ใช้แค่เครื่องเดียวสำหรับหัวหน้าทีม` : null),
-  setup(_players, _o, data, ctx) {
-    const pool = data.words.length >= 25 ? data.words : [...data.words, ...Array.from({ length: 25 }, (_, i) => 'คำ' + (i + 1))]
-    const words = shuffled(pool, ctx.rnd).slice(0, 25)
+  options: [{ key: 'level', label: 'ระดับคำ', type: 'pick', def: 'mix', choices: [{ v: 'easy', label: 'ง่าย' }, { v: 'mix', label: 'ผสม' }, { v: 'hard', label: 'ยาก' }], hint: 'ง่าย = ของใกล้ตัว · ยาก = คำนามธรรมหรือคำที่ตีความได้หลายทาง' }],
+  setup(_players, o, data, ctx) {
+    // words from public/party/codenames.json: everyday Thai nouns, no brands, celebrities or transliterated English
+    const easy = data.sets?.easy ?? [], hard = data.sets?.hard ?? []
+    const picked = o.level === 'easy' ? shuffled(easy, ctx.rnd).slice(0, 25)
+      : o.level === 'hard' ? shuffled(hard, ctx.rnd).slice(0, 25)
+      : [...shuffled(easy, ctx.rnd).slice(0, 13), ...shuffled(hard, ctx.rnd).slice(0, 12)]
+    if (picked.length < 25) throw new Error('คลังคำไม่พอ')
+    const words = shuffled(picked, ctx.rnd)
     const start: T = ctx.rnd() < 0.5 ? 'r' : 'b'
     const key = shuffled<K>([...Array(9).fill(start), ...Array(8).fill(other(start)), ...Array(7).fill('n'), 'a'], ctx.rnd)
     return { words, key, open: Array(25).fill(false), start, turn: start, turnNo: 1, phase: 'play', made: 0, last: null, winner: null, why: '', log: [] }
@@ -163,7 +169,7 @@ function Phone({ g, me }: PhoneProps) {
 }
 
 const mod: GameMod = {
-  logic, Screen, Phone, needsWords: true, anyJoin: true,
+  logic, Screen, Phone, wordsFile: '/party/codenames.json', anyJoin: true,
   joinNote: 'ให้หัวหน้าทีมสแกน QR ด้วยมือถือหรือแท็บเล็ต 1 เครื่อง แล้ววางไว้ให้หัวหน้าทั้งสองทีมดูร่วมกัน ผู้เล่นคนอื่นไม่ต้องเข้าห้อง',
   howto: [
     'แบ่ง 2 ทีมกันเองในวง แต่ละทีมเลือกหัวหน้า 1 คน หัวหน้าสองคนนั่งดูจอหัวหน้าทีมเครื่องเดียวกัน',

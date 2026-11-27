@@ -57,7 +57,6 @@ export function Host({ game: wantGame }: { game?: string } = {}) {
   const [live, setLive] = useState(true)
   const [confirmEnd, setConfirmEnd] = useState(false)
   const [err, setErr] = useState('')
-  const [local, setLocal] = useState('')
   const sendTimer = useRef<any>(null)
 
   const ctxOf = useCallback((s: Saved): Ctx => {
@@ -214,8 +213,9 @@ export function Host({ game: wantGame }: { game?: string } = {}) {
     setErr('')
     try {
       const words = mod.needsWords ? await loadWords() : []
+      const sets = mod.wordsFile ? await fetch(mod.wordsFile).then(r => { if (!r.ok) throw new Error('โหลดคลังคำไม่สำเร็จ'); return r.json() }) : undefined
       const ctx: Ctx = { now: Date.now(), players: s.players, rnd: Math.random }
-      const gs = mod.logic.setup(s.players, opts, { words }, ctx)
+      const gs = mod.logic.setup(s.players, opts, { words, sets }, ctx)
       commit(x => { x.game = { id: x.gameId, ids: x.players.map(p => p.id), s: gs, ...(mod.look ? { look: Date.now() } : {}) } })
     } catch (e: any) { setErr(e?.message ?? 'เริ่มเกมไม่สำเร็จ') }
   }
@@ -226,12 +226,7 @@ export function Host({ game: wantGame }: { game?: string } = {}) {
     if (typeof g.s?.until === 'number' && g.s.until > 0) g.s.until += Date.now() - g.look
     delete g.look
   })
-  const addLocal = () => {
-    const name = local.trim().slice(0, 16)
-    if (!name || n >= MAX_PLAYERS) return
-    commit(x => { x.players.push({ id: 'l' + Math.random().toString(36).slice(2, 9), name }); })
-    setLocal('')
-  }
+
 
   /* ---------- in game ---------- */
   if (s.game) {
@@ -315,10 +310,6 @@ export function Host({ game: wantGame }: { game?: string } = {}) {
                   </li>
                 ))}
               </ol>
-              <div className="bg-row">
-                <input className="input grow" value={local} onChange={e => setLocal(e.target.value)} onKeyDown={e => e.key === 'Enter' && addLocal()} placeholder="เพิ่มชื่อคนที่ไม่ใช้มือถือ" maxLength={16} aria-label="เพิ่มชื่อผู้เล่น" />
-                <button className="btn btn-sec" disabled={!local.trim() || n >= MAX_PLAYERS} onClick={addLocal}><Icon name="plus" size={16} />เพิ่ม</button>
-              </div>
               <a className="btn btn-ghost" href={'/party/test?room=' + s.code} target="_blank" rel="noreferrer"><Icon name="phone" size={16} />เปิดโต๊ะทดสอบ (มือถือจำลองหลายเครื่อง)</a>
             </div>
           </section>

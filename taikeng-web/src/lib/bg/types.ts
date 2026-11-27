@@ -10,7 +10,7 @@ export type Ctx = {
 }
 
 /** words etc. loaded by the host before setup */
-export type GameData = { words: string[] }
+export type GameData = { words: string[]; sets?: Record<string, string[]> }
 
 export type OptionDef =
   | { key: string; label: string; type: 'bool'; def: boolean | ((n: number) => boolean); hint?: string; when?: (n: number) => boolean }
