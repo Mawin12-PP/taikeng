@@ -28,7 +28,7 @@ const TOKEN_ERR: Record<string, string> = {
 }
 const REVEAL_MS = 4500
 
-function useVisualViewport() {
+export function useVisualViewport() {
   useEffect(() => {
     // iOS: when the on-screen keyboard opens, the visible area shrinks AND slides down the page (offsetTop).
     // The play screen is pinned to that visible area (see .play-wrap in globals.css), so it stays whole above the keyboard.

@@ -11,7 +11,9 @@
     "previews": "node scripts/build-previews.mjs",
     "mv": "node scripts/build-mv.mjs",
     "dance": "node scripts/build-mv.mjs --dance",
-    "chayen": "node scripts/build-chayen.mjs"
+    "chayen": "node scripts/build-chayen.mjs",
+    "sudoku": "node --no-warnings scripts/build-sudoku.mjs",
+    "test:sudoku": "node --no-warnings --test src/lib/sudoku/ src/lib/server/sudoku.test.ts"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.119.2",

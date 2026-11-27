@@ -27,7 +27,7 @@ export function FeedbackButton() {
   const [frozen, setFrozen] = useState(qctx)
   const [frozenPage, setFrozenPage] = useState('')
 
-  const inPlay = path.startsWith('/play')
+  const inPlay = path.startsWith('/play') || path.startsWith('/sudoku/play')
 
   useEffect(() => {
     if (!open) return

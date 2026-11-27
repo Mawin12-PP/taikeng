@@ -11,8 +11,11 @@ import { useBest, useRecents, useStats } from '@/lib/store'
 export function GameCard({ g, onOpen, best }: { g: GameDef; onOpen: (g: GameDef) => void; best?: number }) {
   const c = CATS[g.category]
   const soon = g.status === 'soon'
+  const Card = ({ children }: { children: React.ReactNode }) => g.href
+    ? <Link href={g.href} className="game-card">{children}</Link>
+    : <button type="button" className={'game-card' + (soon ? ' soon' : '')} disabled={soon} onClick={() => onOpen(g)} aria-label={g.title + (soon ? ' เร็วๆ นี้' : '')}>{children}</button>
   return (
-    <button type="button" className={'game-card' + (soon ? ' soon' : '')} disabled={soon} onClick={() => onOpen(g)} aria-label={g.title + (soon ? ' เร็วๆ นี้' : '')}>
+    <Card>
       <div className="gc-top">
         <span className="ic-tile" style={soon ? { background: 'transparent', color: 'var(--muted)', border: '2px dashed var(--dash)' } : tileStyle(c)}><Icon name={g.icon} size={24} /></span>
         {soon ? <span className="tag">เร็วๆ นี้</span> : best != null ? <span className="tag best">สูงสุด {best}</span> : null}
@@ -21,7 +24,7 @@ export function GameCard({ g, onOpen, best }: { g: GameDef; onOpen: (g: GameDef)
         <b>{g.title}</b>
         <p>{soon ? g.soonReason : g.tagline}</p>
       </div>
-    </button>
+    </Card>
   )
 }
 

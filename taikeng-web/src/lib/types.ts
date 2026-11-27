@@ -91,6 +91,7 @@ export type GameDef = {
   input: 'search' | 'typing' | 'choice' | 'drag' | 'hangman' | 'map'
   how: string
   filters?: FilterDef[]
+  href?: string // own page instead of the quiz runner (sudoku)
   load?: () => Promise<{ pool: any[]; ctx: any }>
   build?: (pool: any[], ctx: any, n: number, rnd: () => number, sel?: Record<string, string[]>) => Question[]
 }

@@ -652,6 +652,7 @@ const ALL_GAMES: GameDef[] = [
   choiceGame('error-hunter', 'Error Hunter', 'หาจุดที่ผิดแกรมม่า', 'search', 'error_hunter', 'อ่านประโยคแล้วเลือกส่วนที่ผิดไวยากรณ์', 35),
   echo, audioScramble, fillSound,
   phonetic,
+  { id: 'sudoku', category: 'other', title: 'ซูโดกุ', tagline: 'เติมเลขให้ครบ มีโจทย์ใหม่ทุกวัน', icon: 'grid', status: 'live', timer: 0, input: 'choice', how: 'เติมเลขให้ทุกแถว คอลัมน์ และกล่องไม่ซ้ำกัน', href: '/sudoku' },
 ]
 
 export const GAMES: GameDef[] = ALL_GAMES.filter(g => !CLOSED.includes(g.category))
