@@ -342,7 +342,15 @@ function Phone({ g, me, act }: PhoneProps) {
 }
 
 const mod: GameMod = {
-  logic, Screen, Phone,
+  logic, Screen, Phone, look: true,
+  narrate: (g, name) =>
+    g.phase === 'give' ? 'รอบที่ ' + g.round + ' ' + name(g.coin) + ' ยกเหรียญให้คนที่จะใช้คริสตัล'
+    : g.phase === 'spell' ? name(g.user) + ' ใช้เวทคริสตัล ' + g.spellText
+    : g.phase === 'spell10' ? name(g.user) + ' เลือกว่าจะใช้เวทสลับการ์ดหรือไม่'
+    : g.phase === 'swap10' ? name(g.swapT) + ' เลือกการ์ดในมือที่จะสลับ'
+    : g.phase === 'play' ? 'ตาของ ' + name(g.turn) + ' ลงการ์ดคว่ำ หรือไม่ลง'
+    : g.phase === 'result' ? (g.winner ? (g.winner === 'rose' ? 'ฝ่ายกุหลาบชนะ ' : 'ฝ่ายดาบชนะ ') + g.why : 'เปิดผลรอบนี้ ดูที่จอกลาง')
+    : g.phase === 'end' ? 'จบเกม ' + (g.winner === 'rose' ? 'ฝ่ายกุหลาบชนะ' : 'ฝ่ายดาบชนะ') : '',
   howto: [
     'ทุกคนมีการ์ด 3 ใบ (ผี ผู้ศรัทธา และบทลับ) และคริสตัลเวท 1 อัน',
     'ทุกรอบ คนถือเหรียญยกให้คนที่จะใช้คริสตัล แล้ววนกันลงการ์ดคว่ำหรือไม่ลง',

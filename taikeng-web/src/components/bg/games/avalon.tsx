@@ -259,7 +259,14 @@ function Phone({ g, me, act }: PhoneProps) {
 }
 
 const mod: GameMod = {
-  logic, Screen, Phone,
+  logic, Screen, Phone, look: true,
+  narrate: (g, name) =>
+    g.phase === 'propose' ? 'หัวหน้า ' + name(g.leader) + ' เลือกคนไปทำภารกิจ ' + g.size + ' คน'
+    : g.phase === 'vote' ? 'ทุกคนโหวต เห็นด้วย หรือไม่เห็นด้วยกับทีม ' + g.team.map(name).join(' ') + ' บนมือถือ'
+    : g.phase === 'quest' ? 'ทีม ' + g.team.map(name).join(' ') + ' ทำภารกิจลับบนมือถือ'
+    : g.phase === 'lady' ? name(g.lady) + ' ถือตะเกียง เลือกคนที่จะดูฝ่าย'
+    : g.phase === 'assassin' ? 'ฝ่ายดีทำภารกิจสำเร็จสามครั้ง ฝ่ายร้ายปรึกษากัน แล้วมือสังหารชี้ตัวเมอร์ลิน'
+    : g.phase === 'end' ? (g.winner === 'good' ? 'ฝ่ายดีชนะ ' : 'ฝ่ายร้ายชนะ ') + g.why : '',
   howto: [
     'ทุกคนได้บทลับ ฝ่ายดีหรือฝ่ายร้าย ฝ่ายร้ายรู้จักกันเอง เมอร์ลินรู้ว่าใครร้าย',
     'หัวหน้าเลือกทีม ทุกคนโหวต เสียงข้างมากผ่าน ไม่ผ่าน 5 ครั้งติด ฝ่ายร้ายชนะ',

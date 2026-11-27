@@ -1,8 +1,7 @@
 'use client'
 // หมาป่าคืนเดียว (One Night Ultimate Werewolf): one night of secret actions, one vote.
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { HOST, nameOf, shuffled, topVoted, type Ctx, type GameLogic, type OptionDef } from '@/lib/bg/types'
-import { speak } from '@/lib/audio'
 import { Chip, Countdown, Hold, Log, PickPlayer, Section, useName, useUi, type PhoneProps, type ScreenProps } from '../ui'
 import type { GameMod } from '../registry'
 
@@ -266,10 +265,6 @@ const logic: GameLogic<S> = {
 function Screen({ g, host }: ScreenProps) {
   const name = useName()
   const { players } = useUi()
-  useEffect(() => {
-    if (g.phase === 'night' && g.stepText) speak(g.stepText, 'th-TH', 0.95)
-    if (g.phase === 'day' && g.stepNo >= 0) speak('ทุกคน ตื่น เริ่มคุยกันได้', 'th-TH', 0.95)
-  }, [g.phase, g.stepNo, g.stepText])
   if (g.phase === 'end') {
     return (
       <div className="bg-stage center">
@@ -359,7 +354,12 @@ function Phone({ g, me, act }: PhoneProps) {
 }
 
 const mod: GameMod = {
-  logic, Screen, Phone,
+  logic, Screen, Phone, look: true,
+  narrate: g =>
+    g.phase === 'night' ? (g.stepNo === 0 ? 'ราตรีมาเยือน ทุกคนหลับตา ' : '') + g.stepText
+    : g.phase === 'day' ? 'ทุกคนตื่น คุยกันหาหมาป่า อ้างบทอะไรก็ได้'
+    : g.phase === 'vote' ? 'หมดเวลาคุย ทุกคนโหวตคนที่จะให้ตาย บนมือถือ'
+    : g.phase === 'end' ? 'จบเกม ' + g.why : '',
   howto: [
     'การ์ดมีมากกว่าผู้เล่น 3 ใบ วางกลางโต๊ะ ทุกคนได้บทลับ 1 ใบ',
     'กลางคืนจอกลางเรียกทีละบท คนที่ถึงตาทำบนมือถือ บางบทสลับการ์ดคนอื่นได้',

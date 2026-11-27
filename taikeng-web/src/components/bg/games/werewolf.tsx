@@ -1,8 +1,7 @@
 'use client'
 // หมาป่าหลายคืน (Werewolves of Miller's Hollow): nights and days until one side is gone.
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { HOST, nameOf, pickOne, shuffled, topVoted, type Ctx, type GameLogic } from '@/lib/bg/types'
-import { speak } from '@/lib/audio'
 import { Chip, Countdown, Hold, Log, PickPlayer, Section, useName, useUi, type PhoneProps, type ScreenProps } from '../ui'
 import type { GameMod } from '../registry'
 
@@ -142,14 +141,15 @@ function closeVote(s: S, ctx: Ctx) {
 }
 
 const logic: GameLogic<S> = {
-  id: 'werewolf', title: 'อาถรรพ์หมู่บ้านหมาป่าโลหิต', icon: 'paw', min: 8, max: 10,
+  id: 'werewolf', title: 'อาถรรพ์หมู่บ้านหมาป่าโลหิต', icon: 'paw', min: 4, max: 10,
   blurb: 'กลางคืนหมาป่าเลือกเหยื่อ กลางวันชาวบ้านโหวตแขวนคอคนที่สงสัย เล่นวนจนฝ่ายใดฝ่ายหนึ่งหมด จอกลางเป็นผู้ดำเนินเกม',
   options: [
-    { key: 'wolves', label: 'จำนวนหมาป่า', type: 'num', def: 2, min: 1, max: 3, hint: '8-11 คน = 2' },
+    // small groups (4-7) start lighter: fewer wolves and fewer special roles, so one night does not decide the game
+    { key: 'wolves', label: 'จำนวนหมาป่า', type: 'num', def: n => (n <= 6 ? 1 : 2), min: 1, max: 3, hint: '4-6 คน = 1 · 7-10 คน = 2' },
     { key: 'seer', label: RN.seer, type: 'bool', def: true },
-    { key: 'witch', label: RN.witch, type: 'bool', def: true },
-    { key: 'hunter', label: RN.hunter, type: 'bool', def: true },
-    { key: 'cupid', label: RN.cupid, type: 'bool', def: true },
+    { key: 'witch', label: RN.witch, type: 'bool', def: n => n >= 5 },
+    { key: 'hunter', label: RN.hunter, type: 'bool', def: n => n >= 7 },
+    { key: 'cupid', label: RN.cupid, type: 'bool', def: n => n >= 8, hint: 'คู่รักในวงเล็กจบเกมเร็วเกินไป แนะนำ 8 คนขึ้นไป' },
     { key: 'girl', label: RN.girl, type: 'bool', def: false },
     { key: 'thief', label: RN.thief, type: 'bool', def: false, hint: 'เพิ่มชาวบ้าน 2 ใบ' },
     { key: 'secs', label: 'วินาทีต่อบทตอนกลางคืน', type: 'num', def: 20, min: 10, max: 60 },
@@ -157,7 +157,8 @@ const logic: GameLogic<S> = {
   ],
   check(n, o) {
     const sp = (o.wolves ?? 2) + ['seer', 'witch', 'hunter', 'cupid', 'girl', 'thief'].filter(k => o[k]).length
-    return sp > n ? 'บทพิเศษมากกว่าจำนวนผู้เล่น' : null
+    if (sp > n) return 'บทพิเศษมากกว่าจำนวนผู้เล่น'
+    return (o.wolves ?? 2) * 2 >= n ? 'หมาป่าต้องน้อยกว่าครึ่งของผู้เล่น' : null
   },
   setup(players, o, _d, ctx) {
     const ids = players.map(p => p.id)
@@ -297,10 +298,6 @@ const WIN: Record<string, string> = { village: 'ชาวบ้านชนะ',
 function Screen({ g, host }: ScreenProps) {
   const name = useName()
   const { players } = useUi()
-  useEffect(() => {
-    if (g.phase === 'night' && g.stepText) speak((g.stepNo === 0 ? 'ราตรีมาเยือน ทุกคนหลับตา ' : '') + g.stepText, 'th-TH', 0.95)
-    if (g.phase === 'dawn') speak(g.news.join(' '), 'th-TH', 0.95)
-  }, [g.phase, g.stepNo, g.stepText, g.news])
   const al = players.filter(p => g.alive[p.id])
   return (
     <div className="bg-stage center ww-night">
@@ -386,7 +383,16 @@ function Phone({ g, me, act }: PhoneProps) {
 }
 
 const mod: GameMod = {
-  logic, Screen, Phone,
+  logic, Screen, Phone, look: true,
+  narrate: (g, name) =>
+    g.phase === 'night' ? (g.stepNo === 0 ? 'คืนที่ ' + g.night + ' ราตรีมาเยือน ทุกคนหลับตา ' : '') + g.stepText
+    : g.phase === 'dawn' ? 'เช้าแล้ว ทุกคนลืมตา ' + g.news.join(' ')
+    : g.phase === 'day' ? 'คุยกันหาหมาป่า'
+    : g.phase === 'elect' ? 'เลือกนายอำเภอ ทุกคนโหวตบนมือถือ'
+    : g.phase === 'vote' ? 'โหวตแขวนคอ บนมือถือ'
+    : g.phase === 'hunter' ? name(g.hunter) + ' นายพรานตายแล้ว เลือกคนที่จะยิงตามไปด้วย'
+    : g.phase === 'succ' ? 'นายอำเภอ ' + name(g.succFrom) + ' ตาย เลือกนายอำเภอคนต่อไป'
+    : g.phase === 'end' ? 'จบเกม ' + (WIN[g.winner] ?? '') : '',
   howto: [
     'ทุกคนได้บทลับ กลางคืนจอกลางเรียกทีละบท คนที่ถึงตาทำบนมือถือ',
     'หมาป่าเลือกเหยื่อร่วมกัน แม่มดชุบชีวิตหรือวางยาได้อย่างละครั้ง',

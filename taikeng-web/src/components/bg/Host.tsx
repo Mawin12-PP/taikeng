@@ -10,6 +10,7 @@ import { HOST, type Ctx, type P } from '@/lib/bg/types'
 import { loadCards } from '@/lib/chayen'
 import { GAMES, gameById } from './registry'
 import { Ui } from './ui'
+import { speak } from '@/lib/audio'
 
 const SAVE = 'tk-bg-host'
 const MAX_PLAYERS = 10
@@ -22,7 +23,7 @@ type Saved = {
   pubs: Record<string, JsonWebKey | null>
   gameId: string
   opts: Record<string, Record<string, any>>
-  game: null | { id: string; ids: string[]; s: any }
+  game: null | { id: string; ids: string[]; s: any; look?: number } // look: when the card-checking pause began
   keys: { pub: JsonWebKey; priv: JsonWebKey } | null
 }
 
@@ -85,7 +86,7 @@ export function Host({ game: wantGame }: { game?: string } = {}) {
     if (s.game && mod) {
       // games like codenames let a device join mid-game (e.g. the spymaster screen reconnecting)
       const pids = mod.anyJoin ? [...new Set([...s.game.ids, ...s.players.map(p => p.id)])] : s.game.ids
-      game = { id: s.game.id, ids: pids, pub: mod.logic.pub(s.game.s, ctx) }
+      game = { id: s.game.id, ids: pids, pub: mod.logic.pub(s.game.s, ctx), look: !!s.game.look }
       await Promise.all(pids.map(async pid => { priv[pid] = await seal(await keyFor(pid), mod.logic.priv(s.game!.s, pid, ctx)) }))
     }
     net.current.send('state', {
@@ -111,6 +112,7 @@ export function Host({ game: wantGame }: { game?: string } = {}) {
     const mod = gameById(s.game.id)
     if (!mod) return
     if (by !== HOST && !s.game.ids.includes(by)) return 'คุณไม่ได้อยู่ในเกมนี้'
+    if (s.game.look && by !== HOST) return 'รอจอกลางกดเริ่มเกมก่อน'
     const next = structuredClone(s.game.s)
     const e = mod.logic.act(next, by, a, ctxOf(s))
     if (typeof e === 'string') return e
@@ -184,7 +186,7 @@ export function Host({ game: wantGame }: { game?: string } = {}) {
   useEffect(() => {
     const t = setInterval(() => {
       const s = st.current
-      if (!s?.game) return
+      if (!s?.game || s.game.look) return // clocks wait while everyone looks at their card
       const mod = gameById(s.game.id)
       if (!mod?.logic.tick) return
       const next = structuredClone(s.game.s)
@@ -214,9 +216,16 @@ export function Host({ game: wantGame }: { game?: string } = {}) {
       const words = mod.needsWords ? await loadWords() : []
       const ctx: Ctx = { now: Date.now(), players: s.players, rnd: Math.random }
       const gs = mod.logic.setup(s.players, opts, { words }, ctx)
-      commit(x => { x.game = { id: x.gameId, ids: x.players.map(p => p.id), s: gs } })
+      commit(x => { x.game = { id: x.gameId, ids: x.players.map(p => p.id), s: gs, ...(mod.look ? { look: Date.now() } : {}) } })
     } catch (e: any) { setErr(e?.message ?? 'เริ่มเกมไม่สำเร็จ') }
   }
+  // everyone has seen their card: run the game. Its first timer started at setup, so push it back by the time spent looking
+  const go = () => commit(x => {
+    const g = x.game
+    if (!g?.look) return
+    if (typeof g.s?.until === 'number' && g.s.until > 0) g.s.until += Date.now() - g.look
+    delete g.look
+  })
   const addLocal = () => {
     const name = local.trim().slice(0, 16)
     if (!name || n >= MAX_PLAYERS) return
@@ -245,9 +254,19 @@ export function Host({ game: wantGame }: { game?: string } = {}) {
             ) : (
               <button className="btn btn-ghost" onClick={() => setConfirmEnd(true)}><Icon name="x" size={16} />ห้องรอ</button>
             )}
+            {gm.narrate && <Narrator text={s.game.look ? LOOK_SAY : gm.narrate(pub, id => s.players.find(p => p.id === id)?.name ?? '')} until={s.game.look ? 0 : Number(pub?.until) || 0} />}
             <span className="party-room">ห้อง <b className="mono">{s.code}</b></span>
           </header>
-          <main className="party-main"><gm.Screen g={pub} host={a => { const e = runAct(HOST, a); if (e) setErr(e) }} /></main>
+          <main className="party-main">
+            {s.game.look ? (
+              <div className="bg-stage center">
+                <h1 className="h1">ดูบทของตัวเอง</h1>
+                <p className="h3">กดค้างที่มือถือเพื่อดูบท ห้ามให้คนอื่นเห็น จำให้ได้</p>
+                <div className="bg-chips">{s.game.ids.map(id => <span key={id} className="bg-chip">{s.players.find(p => p.id === id)?.name ?? '?'}</span>)}</div>
+                <button className="btn btn-pri btn-lg" onClick={go}><Icon name="play" size={18} />ทุกคนพร้อมแล้ว เริ่มเกม</button>
+              </div>
+            ) : <gm.Screen g={pub} host={a => { const e = runAct(HOST, a); if (e) setErr(e) }} />}
+          </main>
           {ended && (
             <div className="bg-endbar">
               <b className="grow">จบเกมแล้ว เล่นต่อเลยไหม</b>
@@ -341,4 +360,44 @@ export function Host({ game: wantGame }: { game?: string } = {}) {
       </div>
     </Ui.Provider>
   )
+}
+
+/* ---------- narrator: a voice that runs the game from the shared screen ---------- */
+const LOOK_SAY = 'ทุกคนกดค้างที่มือถือ เพื่อดูบทของตัวเอง ห้ามให้คนอื่นเห็น ดูเสร็จแล้วบอกจอกลางว่าพร้อม'
+const VOICE = 'tk-bg-voice'
+const timeWords = (secs: number) => (secs >= 60 ? Math.floor(secs / 60) + ' นาที' + (secs % 60 ? ' ' + (secs % 60) + ' วินาที' : '') : secs + ' วินาที')
+
+/** says what to do whenever the moment changes, adds the time given, then counts down the last seconds */
+function Narrator({ text, until }: { text: string; until: number }) {
+  const [on, setOn] = useState(() => { try { return localStorage.getItem(VOICE) !== 'off' } catch { return true } })
+  const said = useRef('')
+  const counted = useRef(new Set<number>())
+  useEffect(() => {
+    const key = text + '|' + until
+    if (!text || said.current === key) return
+    said.current = key
+    counted.current = new Set()
+    if (!on) return
+    const secs = until > 0 ? Math.round((until - Date.now()) / 1000) : 0
+    speak(text + (secs >= 3 ? ' มีเวลา ' + timeWords(secs) : ''), 'th-TH', 0.95)
+  }, [text, until, on])
+  useEffect(() => {
+    if (!on || !(until > 0)) return
+    const total = Math.round((until - Date.now()) / 1000)
+    const last = total >= 20 ? 5 : 3 // short turns only get 3-2-1 so the instructions are not cut off
+    const t = setInterval(() => {
+      const left = Math.ceil((until - Date.now()) / 1000)
+      if (left <= 0 || counted.current.has(left)) return
+      if (left === 10 && total >= 40) { counted.current.add(left); speak('เหลือ 10 วินาที', 'th-TH', 1) }
+      else if (left <= last && !(typeof speechSynthesis !== 'undefined' && speechSynthesis.speaking)) { counted.current.add(left); speak(String(left), 'th-TH', 1.1) }
+    }, 200)
+    return () => clearInterval(t)
+  }, [until, on])
+  const toggle = () => {
+    const v = !on
+    setOn(v)
+    try { localStorage.setItem(VOICE, v ? 'on' : 'off') } catch {}
+    if (!v && typeof speechSynthesis !== 'undefined') speechSynthesis.cancel()
+  }
+  return <button className="btn btn-ghost" aria-pressed={on} onClick={toggle}><Icon name={on ? 'volume' : 'volume-x'} size={16} />{on ? 'ผู้ดำเนินเกม: เปิดเสียง' : 'ผู้ดำเนินเกม: ปิดเสียง'}</button>
 }

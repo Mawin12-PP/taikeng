@@ -14,7 +14,7 @@ type Msg = {
   now: number
   hostPub: JsonWebKey | null
   lobby: { players: P[]; kicked: string[]; gameId: string }
-  game: null | { id: string; ids: string[]; pub: any }
+  game: null | { id: string; ids: string[]; pub: any; look?: boolean }
   priv: Record<string, Box>
 }
 
@@ -131,7 +131,12 @@ export function Player({ room, seat, autoName }: { room: string; seat?: string; 
           <button className="icon-btn" aria-label="เปลี่ยนชื่อหรือห้อง" onClick={() => { setMsg(null); setJoined('') }}><Icon name="settings" size={16} /></button>
         </header>
         <main className="bg-phone-main">
-          {msg.game && inGame && mod && me !== undefined && <mod.Phone g={msg.game.pub} me={me} act={a => net.current?.send('act', { id: myId, a })} />}
+          {msg.game?.look && inGame && mod && me !== undefined && <>
+            {/* card-checking pause: the game's own phone view in a 'look' phase shows just the role card */}
+            <mod.Phone g={{ ...msg.game.pub, phase: 'look' }} me={me} act={() => {}} />
+            <p className="bg-phone-note"><Icon name="lock" size={16} />จำบทของคุณ แล้วรอจอกลางกดเริ่มเกม</p>
+          </>}
+          {msg.game && !msg.game.look && inGame && mod && me !== undefined && <mod.Phone g={msg.game.pub} me={me} act={a => net.current?.send('act', { id: myId, a })} />}
           {msg.game?.pub?.phase === 'end' && <p className="bg-phone-note"><Icon name="replay" size={16} />รอจอกลางกดเล่นอีกครั้ง หรือเลือกเกมใหม่</p>}
           {msg.game && inGame && me === undefined && <Wait text="กำลังถอดรหัสข้อมูลของคุณ..." />}
           {msg.game && !inGame && <Wait text="มีเกมเล่นอยู่ รอเกมถัดไป" />}

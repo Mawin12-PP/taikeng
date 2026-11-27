@@ -30,15 +30,24 @@ const REVEAL_MS = 4500
 
 function useVisualViewport() {
   useEffect(() => {
+    // iOS: when the on-screen keyboard opens, the visible area shrinks AND slides down the page (offsetTop).
+    // The play screen is pinned to that visible area (see .play-wrap in globals.css), so it stays whole above the keyboard.
     const vv = window.visualViewport
-    const set = () => document.documentElement.style.setProperty('--vvh', (vv ? vv.height : window.innerHeight) + 'px')
+    const root = document.documentElement.style
+    const set = () => {
+      root.setProperty('--vvh', (vv ? vv.height : window.innerHeight) + 'px')
+      root.setProperty('--vvt', (vv ? vv.offsetTop : 0) + 'px')
+    }
     set()
     vv?.addEventListener('resize', set)
+    vv?.addEventListener('scroll', set)
     window.addEventListener('resize', set)
     return () => {
       vv?.removeEventListener('resize', set)
+      vv?.removeEventListener('scroll', set)
       window.removeEventListener('resize', set)
-      document.documentElement.style.removeProperty('--vvh')
+      root.removeProperty('--vvh')
+      root.removeProperty('--vvt')
     }
   }, [])
 }

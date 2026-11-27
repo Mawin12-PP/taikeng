@@ -22,6 +22,10 @@ export type GameMod = {
   anyJoin?: boolean
   /** shown in lists but not playable yet */
   soon?: boolean
+  /** secret roles: the game opens with everyone looking at their own card; the screen starts it with a Ready button */
+  look?: boolean
+  /** what the narrator voice says for this moment of the game ('' = nothing); the host adds the time left */
+  narrate?: (g: any, name: (id: string) => string) => string
 }
 
 const SOON = new Set<string>() // ids of games listed but not playable yet

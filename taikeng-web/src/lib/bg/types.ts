@@ -13,7 +13,7 @@ export type Ctx = {
 export type GameData = { words: string[] }
 
 export type OptionDef =
-  | { key: string; label: string; type: 'bool'; def: boolean; hint?: string; when?: (n: number) => boolean }
+  | { key: string; label: string; type: 'bool'; def: boolean | ((n: number) => boolean); hint?: string; when?: (n: number) => boolean }
   | { key: string; label: string; type: 'num'; def: number | ((n: number) => number); min: number; max: number; step?: number; hint?: string }
   | { key: string; label: string; type: 'pick'; def: string; choices: { v: string; label: string }[]; hint?: string }
 
