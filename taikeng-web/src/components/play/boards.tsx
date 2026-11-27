@@ -56,7 +56,7 @@ export function Search2Input({ options, placeholder, onSubmit }: { options: Opti
           </button>
         ))}
       </div>
-      <SearchInput key={active + '-' + (sel[active]?.value ?? '')} options={options} placeholder={placeholder} onSubmit={set} onTab={() => setActive(a => 1 - a)} onEmptyEnter={check} />
+      <SearchInput options={options} placeholder={placeholder} onSubmit={set} onTab={() => setActive(a => 1 - a)} onEmptyEnter={check} focusTrigger={active} />
       <button type="button" className="btn btn-pri" disabled={!ready} onClick={check}>ตรวจคำตอบ<em className="kbd">{ready ? ' (Enter)' : ''}</em></button>
     </div>
   )
@@ -242,7 +242,7 @@ export function ChainBoard({ start, end, mode = 'province', names, hint, onFinis
         {hint >= 2 && !done && nextOnPath && <p className="hint-out"><Icon name="bulb" size={14} />ก้าวถัดไปที่สั้นที่สุดคือ {label(nextOnPath)}</p>}
         {msg && <p className="fb"><Icon name="alert" size={14} />{msg}</p>}
       </div>
-      {!done && <SearchInput key={chain.length + '-' + wrong} options={options} placeholder={'พิมพ์' + unit + 'ระหว่างทางที่ติดกับพื้นที่ที่ต่อไว้แล้ว'} onSubmit={attempt} />}
+      {!done && <SearchInput options={options} placeholder={'พิมพ์' + unit + 'ระหว่างทางที่ติดกับพื้นที่ที่ต่อไว้แล้ว'} onSubmit={attempt} />}
     </div>
   )
 }

@@ -66,5 +66,5 @@ export { mmss }
 export function shareText(r: Ref, seconds: number, helps: { check: number; reveal: number }): string {
   const when = r.daily ? ' ' + new Date(r.date + 'T00:00:00Z').toLocaleDateString('th-TH', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }) : ' เล่นไม่จำกัด'
   const used = helps.check + helps.reveal
-  return `ทายเก่ง ซูโดกุ ${KIND_TH[r.kind]}${r.kind === '9' ? ' ' + LEVEL_TH[r.level] : ''}${when} · ${mmss(seconds)} · ${used ? `ใช้ตัวช่วย ${used} ครั้ง` : 'ไม่ใช้ตัวช่วย'}`
+  return `ทายเก่ง Sudoku ${KIND_TH[r.kind]}${r.kind === '9' ? ' ' + LEVEL_TH[r.level] : ''}${when} · ${mmss(seconds)} · ${used ? `ใช้ตัวช่วย ${used} ครั้ง` : 'ไม่ใช้ตัวช่วย'}`
 }

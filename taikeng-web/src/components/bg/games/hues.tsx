@@ -25,7 +25,7 @@ type S = {
   order: string[]
   turn: number
   total: number
-  phase: 'pick' | 'guess1' | 'cue2' | 'guess2' | 'score' | 'end'
+  phase: 'pick' | 'cue1' | 'guess1' | 'cue2' | 'guess2' | 'score' | 'end'
   choices: [number, number][]
   target: [number, number] | null
   cue1: string; cue2: string | null
@@ -90,12 +90,17 @@ const logic: GameLogic<S> = {
     const all = s.order.length
     if (a.t === 'pick' && by === g && s.phase === 'pick') {
       const rc = s.choices[a.i]; if (!rc) return 'เลือกสีไม่ถูกต้อง'
-      s.target = rc; s.phase = 'guess1'
+      s.target = rc; s.phase = 'cue1'
+      return
+    }
+    if (a.t === 'cue1' && (by === g || by === HOST) && s.phase === 'cue1') {
+      s.log.push(`${nameOf(ctx, g)} ใบ้รอบแรกเสร็จสิ้น`)
+      s.phase = 'guess1'
       s.queue = Array.from({ length: all - 1 }, (_, k) => s.order[(n + 1 + k) % all])
       return
     }
-    if (a.t === 'cue2' && by === HOST && s.phase === 'cue2') {
-      if (a.pass) { s.log.push(`${nameOf(ctx, g)} ไม่ใบ้ครั้งที่สอง`); score(s); return }
+    if (a.t === 'cue2' && (by === g || by === HOST) && s.phase === 'cue2') {
+      s.log.push(`${nameOf(ctx, g)} ใบ้รอบสองเสร็จสิ้น`)
       s.phase = 'guess2'
       s.queue = Array.from({ length: all - 1 }, (_, k) => s.order[(n - 1 - k + all * 2) % all])
       return
@@ -134,7 +139,7 @@ function Board({ pins, target, order, onTap, pending, small }: { pins: Pin[]; ta
   const at = new Map(pins.map(p => [p.r + ',' + p.c, p]))
   return (
     <div className={'hc-board' + (small ? ' small' : '')}>
-      <div className="hc-grid" style={{ gridTemplateColumns: `20px repeat(${COLS}, 1fr)` }}>
+      <div className="hc-grid" style={{ gridTemplateColumns: `minmax(16px, 20px) repeat(${COLS}, minmax(0, 1fr))` }}>
         <span />
         {Array.from({ length: COLS }, (_, c) => <span key={c} className="hc-lab">{c + 1}</span>)}
         {Array.from({ length: ROWS }, (_, r) => [
@@ -192,17 +197,22 @@ function Screen({ g, host }: ScreenProps) {
   let banner
   if (g.phase === 'pick') {
     banner = <Banner tone="ink" kicker={`รอบ ${g.round}/${g.rounds}`} title={<>คนใบ้: {giver}</>} sub={<>{giver} เลือกสีลับบนมือถือ คนอื่นห้ามแอบดู</>} />
+  } else if (g.phase === 'cue1') {
+    banner = (
+      <Banner tone="ink" kicker={`รอบ ${g.round}/${g.rounds} · คำใบ้รอบแรก`} title={<>{giver} ใบ้ 1 คำ</>} sub="คนใบ้บอกคำใบ้ 1 คำด้วยปากเปล่า แล้วกดเสร็จสิ้น"
+        right={<button className="btn btn-lg bg-banner-btn" onClick={() => host({ t: 'cue1' })}><Icon name="check" size={18} />เสร็จสิ้น</button>} />
+    )
   } else if (placing) {
     banner = (
-      <Banner tone="accent" kicker={g.phase === 'guess1' ? `${giver} ใบ้ 1 คำด้วยปากเปล่า` : `${giver} ใบ้เพิ่มได้ไม่เกิน 2 คำ`}
+      <Banner tone="accent" kicker={g.phase === 'guess1' ? `${giver} ใบ้รอบแรกแล้ว` : `${giver} ใบ้รอบสองแล้ว`}
         title={<>ตา {name(who)} วางหมุด{g.phase === 'guess2' ? 'ที่สอง' : ''}</>}
         sub={!who?.startsWith('l') ? <>จิ้มสีบนมือถือของ {name(who)}</> : pend ? <>เลือก {coord(pend[0], pend[1])} แตะช่องเดิมอีกครั้งเพื่อวาง</> : 'ไม่มีมือถือ: แตะช่องสีบนจอนี้ 1 ครั้งเพื่อเลือก แตะซ้ำเพื่อวาง'}
         right={<span className="hc-pinbig" style={{ background: PIN_COLORS[g.order.indexOf(who) % PIN_COLORS.length] }} />} />
     )
   } else if (g.phase === 'cue2') {
     banner = (
-      <Banner tone="ink" kicker="หมุดรอบแรกครบแล้ว" title={<>{giver} ใบ้เพิ่ม หรือข้าม</>} sub="ใบ้รอบสองได้ไม่เกิน 2 คำ แล้ววางหมุดย้อนลำดับ"
-        right={<div className="bg-row wrap"><button className="btn btn-lg bg-banner-btn" onClick={() => host({ t: 'cue2' })}><Icon name="play" size={18} />ใบ้แล้ว วางหมุดรอบสอง</button><button className="btn btn-lg bg-banner-ghost" onClick={() => host({ t: 'cue2', pass: true })}>ไม่ใบ้เพิ่ม เฉลยเลย</button></div>} />
+      <Banner tone="ink" kicker="หมุดรอบแรกครบแล้ว · คำใบ้รอบที่ 2" title={<>{giver} ใบ้เพิ่มไม่เกิน 2 คำ</>} sub="คนใบ้บอกคำใบ้รอบสองด้วยปากเปล่า แล้วกดเสร็จสิ้น"
+        right={<button className="btn btn-lg bg-banner-btn" onClick={() => host({ t: 'cue2' })}><Icon name="check" size={18} />เสร็จสิ้น</button>} />
     )
   } else {
     banner = (
@@ -238,18 +248,26 @@ function Phone({ g, me, act }: PhoneProps) {
     )
   }
   if (isG && me.target) {
+    const cueRound = g.phase === 'cue1' ? 1 : g.phase === 'cue2' ? 2 : 0
     return (
       <div className="bg-stack">
         <Banner tone="ink" title="สีลับของคุณ" sub="ใบ้ด้วยปากเปล่า ห้ามชื่อสีพื้นฐาน พิกัด หรือของในห้อง" />
         <div className="hc-secret" style={{ background: hueColor(me.target[0], me.target[1]) }}><b className="mono">{coord(me.target[0], me.target[1])}</b></div>
-        <p className="muted center">{g.phase === 'guess1' ? 'รอบแรก ใบ้ 1 คำ' : g.phase === 'cue2' || g.phase === 'guess2' ? 'รอบสอง ใบ้ได้ไม่เกิน 2 คำ' : 'ดูเฉลยบนจอกลาง'}</p>
+        {cueRound ? (
+          <>
+            <p className="center"><b>{cueRound === 1 ? 'รอบแรก: ใบ้ 1 คำ' : 'รอบสอง: ใบ้เพิ่มไม่เกิน 2 คำ'}</b></p>
+            <button className="btn btn-pri btn-lg" onClick={() => act({ t: cueRound === 1 ? 'cue1' : 'cue2' })}><Icon name="check" size={18} />เสร็จสิ้น</button>
+          </>
+        ) : (
+          <p className="muted center">{g.phase === 'guess1' ? 'ทุกคนกำลังวางหมุดแรก' : g.phase === 'guess2' ? 'ทุกคนกำลังวางหมุดที่สอง' : 'ดูเฉลยบนจอกลาง'}</p>
+        )}
       </div>
     )
   }
   const myTurn = (g.phase === 'guess1' || g.phase === 'guess2') && g.queue[0] === myId
   if (myTurn) return <PinPhone g={g} act={act} />
   return (
-    <LookUp text={g.phase === 'pick' ? <>{name(g.giver)} กำลังเลือกสี</> : (g.phase === 'guess1' || g.phase === 'guess2') ? <>ตา <b>{name(g.queue[0])}</b> วางหมุด</> : 'ฟังคำใบ้ ถึงตาคุณแล้วจิ้มสีบนมือถือนี้'}>
+    <LookUp text={g.phase === 'pick' ? <>{name(g.giver)} กำลังเลือกสี</> : g.phase === 'cue1' ? <>ฟังคำใบ้รอบแรกจาก <b>{name(g.giver)}</b></> : g.phase === 'cue2' ? <>ฟังคำใบ้รอบสองจาก <b>{name(g.giver)}</b></> : (g.phase === 'guess1' || g.phase === 'guess2') ? <>ตา <b>{name(g.queue[0])}</b> วางหมุด</> : 'ฟังคำใบ้ ถึงตาคุณแล้วจิ้มสีบนมือถือนี้'}>
       <Scores g={g} />
     </LookUp>
   )
@@ -271,8 +289,8 @@ function PinPhone({ g, act }: { g: any; act: PhoneProps['act'] }) {
 const mod: GameMod = {
   logic, Screen, Phone,
   howto: [
-    'คนใบ้เลือกสีลับบนมือถือ แล้วใบ้ 1 คำด้วยปากเปล่า ทุกคนผลัดกันจิ้มสีบนมือถือตัวเอง',
-    'คนใบ้ใบ้เพิ่มไม่เกิน 2 คำ (หรือข้าม) แล้ววางหมุดที่สองย้อนลำดับ',
+    'คนใบ้เลือกสีลับบนมือถือ แล้วใบ้รอบแรก 1 คำ กด "เสร็จสิ้น" ให้ทุกคนผลัดกันวางหมุดแรก',
+    'จากนั้นคนใบ้ต้องใบ้รอบสองเพิ่มไม่เกิน 2 คำ แล้วกด "เสร็จสิ้น" เพื่อวางหมุดที่สองย้อนลำดับ',
     'ตรงสี 3 / ในกรอบ 3×3 ได้ 2 / ติดกรอบได้ 1 คนใบ้ได้ 1 ต่อหมุดในกรอบ',
     'ห้ามใช้ชื่อสีพื้นฐาน พิกัด หรือของในห้อง',
   ],

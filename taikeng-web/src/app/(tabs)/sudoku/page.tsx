@@ -42,7 +42,7 @@ export default function SudokuHub() {
   return (
     <main className="page wrap sd-hub">
       <div className="sd-head">
-        <h1 style={{ margin: 0 }}>ซูโดกุ</h1>
+        <h1 style={{ margin: 0 }}>Sudoku</h1>
         <span className="tag"><Icon name="flame" size={12} /> เล่นติดกัน {streak(save.results, today)} วัน</span>
       </div>
       <div className="sd-tabs" role="tablist">

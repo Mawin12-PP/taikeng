@@ -46,7 +46,7 @@ export function SudokuPlay({ refFromUrl }: { refFromUrl: Ref | null }) {
     <div className="play-center">
       <Icon name="alert" size={32} />
       <b>ไม่พบโจทย์นี้</b>
-      <Link className="btn" href="/sudoku">กลับหน้าซูโดกุ</Link>
+      <Link className="btn" href="/sudoku">กลับหน้า Sudoku</Link>
     </div>
   )
   if (!loaded || !s) return <div className="play-center"><div className="spinner" /></div>
@@ -321,7 +321,7 @@ function ResultCard({ r, result, claim, streak: st }: { r: Ref; result: Result; 
         {r.daily && <p><Icon name="flame" size={14} /> เล่นติดกัน {st} วัน</p>}
         <div className="sd-row">
           <button type="button" className="btn btn-sec" onClick={share}>{copied ? 'คัดลอกแล้ว' : 'แชร์ผล'}</button>
-          <Link className="btn" href="/sudoku">กลับหน้าซูโดกุ</Link>
+          <Link className="btn" href="/sudoku">กลับหน้า Sudoku</Link>
         </div>
       </div>
     </div>

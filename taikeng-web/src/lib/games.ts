@@ -428,14 +428,50 @@ const rgbOf = (hex: string): [number, number, number] => { const m = hex.replace
 const rgbDist = (a: string, b: string) => { const x = rgbOf(a), y = rgbOf(b); return Math.hypot(x[0] - y[0], x[1] - y[1], x[2] - y[2]) }
 const isNeutral = (hex: string) => { const [r, g, b] = rgbOf(hex); const mx = Math.max(r, g, b); return mx - Math.min(r, g, b) <= 15 || (mx > 0 && (mx - Math.min(r, g, b)) / mx < 0.1) }
 
-// decoys that are clearly different from EVERY colour of the brand (a logo has several, any of them is a right answer)
+function rgbToLab(hex: string): [number, number, number] {
+  const lin = (v: number) => {
+    const x = v / 255
+    return x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4
+  }
+  const [r, g, b] = rgbOf(hex).map(lin)
+  const x = (r * 0.4124564 + g * 0.3575761 + b * 0.1804375) / 0.95047
+  const y = r * 0.2126729 + g * 0.7151522 + b * 0.072175
+  const z = (r * 0.0193339 + g * 0.119192 + b * 0.9503041) / 1.08883
+  const f = (t: number) => (t > 0.008856 ? Math.cbrt(t) : 7.787 * t + 16 / 116)
+  const fx = f(x), fy = f(y), fz = f(z)
+  return [116 * fy - 16, 500 * (fx - fy), 200 * (fy - fz)]
+}
+const labDist = (a: string, b: string) => { const x = rgbToLab(a), y = rgbToLab(b); return Math.hypot(x[0] - y[0], x[1] - y[1], x[2] - y[2]) }
+
+// Similar-shade decoys in the same color family: close enough to be challenging,
+// perceptually distinct enough to tell apart (ΔE >= 15), and well clear of every other colour in the brand's palette.
 function decoyColors(avoid: string[], like: string, rnd: () => number) {
   const [h, s, l] = hexToHsl(like)
+  const others = avoid.filter(a => a !== like)
+  const yellow = h >= 40 && h <= 70
+  const minS = Math.min(s, Math.max(28, s * 0.55))
+  const minL = yellow ? Math.min(l, 36) : 15
   const out: string[] = []
-  let guard = 0
-  while (out.length < 3 && guard++ < 200) {
-    const c = hslToHex(Math.floor(rnd() * 360), Math.max(35, Math.min(95, s + (rnd() - 0.5) * 30)), Math.max(25, Math.min(75, l + (rnd() - 0.5) * 30)))
-    if (avoid.every(a => rgbDist(a, c) > 90) && out.every(o => rgbDist(o, c) > 70)) out.push(c)
+  const tiers = [
+    { dh: yellow ? 15 : 22, ds: 28, dl: 22, minLike: 15, maxLike: 32, minOther: 24, minOut: 15 },
+    { dh: yellow ? 24 : 34, ds: 38, dl: 30, minLike: 13, maxLike: 42, minOther: 20, minOut: 13 },
+    { dh: 55, ds: 48, dl: 36, minLike: 12, maxLike: 56, minOther: 16, minOut: 12 },
+  ]
+  for (const t of tiers) {
+    let guard = 0
+    while (out.length < 3 && guard++ < 300) {
+      const ch = ((h + (rnd() * 2 - 1) * t.dh) % 360 + 360) % 360
+      const cs = Math.max(minS, Math.min(98, s + (rnd() * 2 - 1) * t.ds))
+      const cl = Math.max(minL, Math.min(84, l + (rnd() * 2 - 1) * t.dl))
+      const c = hslToHex(ch, cs, cl)
+      if (isNeutral(c)) continue
+      const dLike = labDist(like, c)
+      if (dLike < t.minLike || dLike > t.maxLike || rgbDist(like, c) < 22) continue
+      if (others.some(a => labDist(a, c) < t.minOther)) continue
+      if (out.some(o => labDist(o, c) < t.minOut || rgbDist(o, c) < 22)) continue
+      out.push(c)
+    }
+    if (out.length === 3) break
   }
   return out
 }
@@ -446,7 +482,9 @@ const colorMaster: GameDef = {
   load: loadLogo((l: any) => l.colorOk && l.palette.some((c: string) => !isNeutral(c))),
   build: (pool, ctx, n, rnd) => take(pool, n, rnd).map(l => {
     const brandCols: string[] = l.palette.map((c: string) => c.toUpperCase())
-    const main = pick(brandCols.filter(c => !isNeutral(c)), rnd)
+    const chromatic = brandCols.filter(c => !isNeutral(c))
+    const vivid = chromatic.filter(c => Math.max(...rgbOf(c)) > 50)
+    const main = pick(vivid.length ? vivid : chromatic, rnd)
     const choices = shuffle([main, ...decoyColors(brandCols, main, rnd)], rnd)
     return {
       id: l.id,
@@ -456,19 +494,6 @@ const colorMaster: GameDef = {
       hints: [{ eliminate: true, text: 'ตัดตัวเลือกที่ผิดออก 1 สี' }, { eliminate: true, text: 'ตัดตัวเลือกที่ผิดออกอีก 1 สี' }],
     } as Question
   }),
-}
-
-const colorPalette: GameDef = {
-  id: 'color-palette', category: 'logo', title: 'Color Palette', tagline: 'ชุดสีปริศนา', icon: 'swatch',
-  status: 'soon', soonReason: 'ปิดปรับปรุงชั่วคราว', timer: 25, input: 'search', how: 'ดูชุดสีประจำแบรนด์ 2–4 สี แล้วทายว่าเป็นแบรนด์อะไร',
-  load: loadLogo((l: any) => l.colorOk),
-  build: (pool, ctx, n, rnd) => take(pool, n, rnd).map(l => ({
-    id: l.id,
-    stage: { prompt: 'ชุดสีนี้เป็นของแบรนด์อะไร', swatches: l.palette, image: l.url, imageClass: 'logo', silhouette: true, imageAtHint: 2 },
-    input: { type: 'search', options: ctx.options, placeholder: 'พิมพ์ชื่อแบรนด์' },
-    answers: [l.id], reveal: { answer: l.brand, note: l.cat, image: l.url },
-    hints: [H('หมวดธุรกิจ: ' + l.cat), { text: 'แสดงเงาโลโก้แบบเบลอ', easier: true }],
-  })),
 }
 
 // ---------- word games ----------
@@ -642,7 +667,7 @@ const ALL_GAMES: GameDef[] = [
   crossTranslate, oddOne,
   mashup,
   musicMv, kpopDance,
-  fullLogo, logoSnippet, colorMaster, colorPalette,
+  fullLogo, logoSnippet, colorMaster,
   pictureReveal,
   hangman, spellingBee, anagram,
   visualVocab,
@@ -652,7 +677,7 @@ const ALL_GAMES: GameDef[] = [
   choiceGame('error-hunter', 'Error Hunter', 'หาจุดที่ผิดแกรมม่า', 'search', 'error_hunter', 'อ่านประโยคแล้วเลือกส่วนที่ผิดไวยากรณ์', 35),
   echo, audioScramble, fillSound,
   phonetic,
-  { id: 'sudoku', category: 'other', title: 'ซูโดกุ', tagline: 'เติมเลขให้ครบ มีโจทย์ใหม่ทุกวัน', icon: 'grid', status: 'live', timer: 0, input: 'choice', how: 'เติมเลขให้ทุกแถว คอลัมน์ และกล่องไม่ซ้ำกัน', href: '/sudoku' },
+  { id: 'sudoku', category: 'other', title: 'Sudoku', tagline: 'เติมเลขให้ครบ มีโจทย์ใหม่ทุกวัน', icon: 'grid', status: 'live', timer: 0, input: 'choice', how: 'เติมเลขให้ทุกแถว คอลัมน์ และกล่องไม่ซ้ำกัน', href: '/sudoku' },
 ]
 
 export const GAMES: GameDef[] = ALL_GAMES.filter(g => !CLOSED.includes(g.category))

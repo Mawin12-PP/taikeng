@@ -83,8 +83,8 @@ test('dates', () => {
 })
 
 test('shareText', () => {
-  assert.equal(shareText(parseKey('d:9:2026-12-01:h')!, 754, { check: 0, reveal: 0 }), 'ทายเก่ง ซูโดกุ 9×9 ยาก 1 ธ.ค. 2569 · 12:34 · ไม่ใช้ตัวช่วย')
-  assert.match(shareText(parseKey('d:samurai:2026-12-01')!, 60, { check: 1, reveal: 2 }), /^ทายเก่ง ซูโดกุ ซามูไร 1 ธ.ค. 2569 · 1:00 · ใช้ตัวช่วย 3 ครั้ง$/)
+  assert.equal(shareText(parseKey('d:9:2026-12-01:h')!, 754, { check: 0, reveal: 0 }), 'ทายเก่ง Sudoku 9×9 ยาก 1 ธ.ค. 2569 · 12:34 · ไม่ใช้ตัวช่วย')
+  assert.match(shareText(parseKey('d:samurai:2026-12-01')!, 60, { check: 1, reveal: 2 }), /^ทายเก่ง Sudoku ซามูไร 1 ธ.ค. 2569 · 1:00 · ใช้ตัวช่วย 3 ครั้ง$/)
 })
 
 test('streak counts only same-day finishes', () => {

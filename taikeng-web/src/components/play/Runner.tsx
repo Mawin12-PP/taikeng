@@ -30,24 +30,60 @@ const REVEAL_MS = 4500
 
 export function useVisualViewport() {
   useEffect(() => {
-    // iOS: when the on-screen keyboard opens, the visible area shrinks AND slides down the page (offsetTop).
-    // The play screen is pinned to that visible area (see .play-wrap in globals.css), so it stays whole above the keyboard.
+    // iOS / iPadOS: when the on-screen keyboard opens, the visible area shrinks AND may slide down (offsetTop).
+    // Pin the play screen to that visible area and keep the outer document from scrolling underneath it.
     const vv = window.visualViewport
-    const root = document.documentElement.style
-    const set = () => {
-      root.setProperty('--vvh', (vv ? vv.height : window.innerHeight) + 'px')
-      root.setProperty('--vvt', (vv ? vv.offsetTop : 0) + 'px')
+    const docEl = document.documentElement
+    const root = docEl.style
+    let focusTimer: ReturnType<typeof setTimeout> | null = null
+
+    const isResult = () => !!document.querySelector('.play-wrap .result')
+    const resetWindowScroll = () => {
+      if (!isResult() && (window.scrollX !== 0 || window.scrollY !== 0)) {
+        window.scrollTo(0, 0)
+      }
     }
+    const keepStageInputVisible = () => {
+      const el = document.activeElement as HTMLElement | null
+      const stage = el?.closest('.play-stage') as HTMLElement | null
+      if (!el || !stage) return
+      const sr = stage.getBoundingClientRect()
+      const er = el.getBoundingClientRect()
+      if (er.bottom > sr.bottom - 8) stage.scrollTop += er.bottom - sr.bottom + 12
+      else if (er.top < sr.top + 8) stage.scrollTop -= sr.top - er.top + 12
+    }
+    const set = () => {
+      const vvh = vv ? vv.height : window.innerHeight
+      root.setProperty('--vvh', vvh + 'px')
+      root.setProperty('--vvt', (vv ? vv.offsetTop : 0) + 'px')
+      const kbOpen = (!vv || vv.scale <= 1.05) && window.innerHeight - vvh > 120
+      if (kbOpen) docEl.setAttribute('data-kb', '1')
+      else docEl.removeAttribute('data-kb')
+      resetWindowScroll()
+      keepStageInputVisible()
+    }
+    const onFocusOut = () => {
+      if (focusTimer) clearTimeout(focusTimer)
+      requestAnimationFrame(set)
+      focusTimer = setTimeout(set, 120)
+    }
+
     set()
     vv?.addEventListener('resize', set)
     vv?.addEventListener('scroll', set)
     window.addEventListener('resize', set)
+    window.addEventListener('scroll', resetWindowScroll, { passive: true })
+    window.addEventListener('focusout', onFocusOut)
     return () => {
+      if (focusTimer) clearTimeout(focusTimer)
       vv?.removeEventListener('resize', set)
       vv?.removeEventListener('scroll', set)
       window.removeEventListener('resize', set)
+      window.removeEventListener('scroll', resetWindowScroll)
+      window.removeEventListener('focusout', onFocusOut)
       root.removeProperty('--vvh')
       root.removeProperty('--vvt')
+      docEl.removeAttribute('data-kb')
     }
   }, [])
 }
@@ -692,9 +728,9 @@ export function GameRunner({ config }: { config: MatchConfig }) {
           {swapToChoices ? (
             <ChoiceGrid choices={shuffledOnce(swapToChoices, q.id)} off={off} onPick={submit} />
           ) : q.input.type === 'search' ? (
-            <SearchInput key={q.id + '-' + left + '-' + wrongs} options={q.input.options} placeholder={q.input.placeholder} onSubmit={submit} />
+            <SearchInput key={q.id} options={q.input.options} placeholder={q.input.placeholder} onSubmit={submit} />
           ) : q.input.type === 'typing' ? (
-            <SlotTyping key={q.id + '-' + wrongs + '-' + tries.length} answer={answerRaw} reveal={revealMode} known={q.spell ? known : undefined} onSubmit={submit} />
+            <SlotTyping key={q.id} answer={answerRaw} reveal={revealMode} known={q.spell ? known : undefined} onSubmit={submit} />
           ) : q.input.type === 'choice' ? (
             <ChoiceGrid choices={q.input.choices} swatch={q.input.swatch} covers={q.input.covers} off={off} onPick={submit} />
           ) : q.input.type === 'hangman' ? (
@@ -702,7 +738,7 @@ export function GameRunner({ config }: { config: MatchConfig }) {
           ) : q.input.type === 'letters' ? (
             <LettersInput key={q.id + '-' + wrongs} letters={q.input.letters} length={q.input.length} onSubmit={submit} />
           ) : q.input.type === 'search2' ? (
-            <Search2Input key={q.id + '-' + wrongs} options={q.input.options} placeholder={q.input.placeholder} onSubmit={submit} />
+            <Search2Input key={q.id} options={q.input.options} placeholder={q.input.placeholder} onSubmit={submit} />
           ) : q.input.type === 'order' ? (
             <OrderInput key={q.id + '-' + wrongs} blocks={q.input.blocks} onSubmit={submit} />
           ) : null}

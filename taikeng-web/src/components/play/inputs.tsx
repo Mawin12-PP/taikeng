@@ -25,7 +25,7 @@ function rank(opts: Option[], q: string, max = 5): Option[] {
 }
 const byLabel = (a: Option, b: Option) => a.label.localeCompare(b.label, 'th')
 
-export function SearchInput({ options, placeholder, onSubmit, disabled, onTab, onEmptyEnter }: { options: Option[]; placeholder?: string; onSubmit: (v: string) => void; disabled?: boolean; onTab?: () => void; onEmptyEnter?: () => void }) {
+export function SearchInput({ options, placeholder, onSubmit, disabled, onTab, onEmptyEnter, focusTrigger }: { options: Option[]; placeholder?: string; onSubmit: (v: string) => void; disabled?: boolean; onTab?: () => void; onEmptyEnter?: () => void; focusTrigger?: unknown }) {
   const [q, setQ] = useState('')
   const [cur, setCur] = useState(0)
   const ref = useRef<HTMLInputElement>(null)
@@ -35,7 +35,7 @@ export function SearchInput({ options, placeholder, onSubmit, disabled, onTab, o
   const pool = useMemo(() => (group ? options.filter(o => o.group === group) : options), [options, group])
   const list = useMemo(() => (group && !norm(q) ? pool.slice().sort(byLabel) : rank(pool, q, group ? 50 : 5)), [pool, q, group])
   useEffect(() => setCur(0), [q, group])
-  useEffect(() => { ref.current?.focus({ preventScroll: true }) }, [])
+  useEffect(() => { ref.current?.focus({ preventScroll: true }) }, [focusTrigger])
   const pick = (o: Option) => { setQ(''); onSubmit(o.value) }
   return (
     <div className="search">
@@ -43,7 +43,7 @@ export function SearchInput({ options, placeholder, onSubmit, disabled, onTab, o
         <ul className={'dd' + (group ? ' dd-scroll' : '')} role="listbox" aria-label="ตัวเลือกคำตอบ">
           {list.map((o, i) => (
             <li key={o.value} role="option" aria-selected={i === cur}>
-              <button type="button" className={'dd-row' + (i === cur ? ' on' : '')} onMouseEnter={() => setCur(i)} onClick={() => pick(o)} disabled={disabled}>
+              <button type="button" className={'dd-row' + (i === cur ? ' on' : '')} onMouseDown={e => e.preventDefault()} onMouseEnter={() => setCur(i)} onClick={() => pick(o)} disabled={disabled}>
                 {o.flag && <img src={o.flag} alt="" className="dd-flag" loading="lazy" />}
                 <span className="dd-main">{o.label}</span>
                 {o.sub && <span className="dd-sub">{o.sub}</span>}
@@ -142,8 +142,8 @@ export function SlotTyping({ answer, reveal, known, onSubmit, disabled }: { answ
   const cursor = free[t.length]
   let k = 0
   return (
-    <form className="tslots-wrap" onSubmit={e => { e.preventDefault(); if (t.length && !disabled) onSubmit(build()) }}>
-      <div className="tslots" onClick={() => ref.current?.focus()} aria-label={'ช่องคำตอบ ' + free.length + ' ช่อง'}>
+    <form className="tslots-wrap" onSubmit={e => { e.preventDefault(); if (t.length && !disabled) { const val = build(); setTyped(''); onSubmit(val) } }}>
+      <div className="tslots" onClick={() => ref.current?.focus({ preventScroll: true })} aria-label={'ช่องคำตอบ ' + free.length + ' ช่อง'}>
         {chars.map((c, i) => {
           if (c === ' ') return <span key={i} className="tgap" />
           const isFixed = fixed(i)

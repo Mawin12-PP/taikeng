@@ -133,7 +133,7 @@ main.page { padding-top: 28px; padding-bottom: 64px; }
 
 /* ---------- setup sheet ---------- */
 .overlay { position: fixed; inset: 0; background: rgba(18, 19, 16, 0.5); z-index: 50; display: grid; align-items: end; justify-items: center; }
-.sheet { width: 100%; max-width: 520px; background: var(--surface); border-radius: 22px 22px 0 0; padding: 12px 20px calc(20px + env(safe-area-inset-bottom)); display: grid; gap: 16px; max-height: 92dvh; overflow: auto; }
+.sheet { width: 100%; max-width: 520px; background: var(--surface); border-radius: 22px 22px 0 0; padding: 12px 20px calc(20px + env(safe-area-inset-bottom)); display: grid; gap: 16px; max-height: min(92dvh, calc(var(--vvh, 100dvh) - 16px)); overflow: auto; overscroll-behavior: contain; }
 .sheet .grab { width: 38px; height: 4px; border-radius: 4px; background: #D6D9CE; justify-self: center; }
 .sheet-h { display: flex; gap: 12px; align-items: center; }
 .sheet-h .grow { flex: 1; min-width: 0; }
@@ -162,6 +162,8 @@ main.page { padding-top: 28px; padding-bottom: 64px; }
 @media (min-width: 768px) { .overlay { align-items: center; } .sheet { border-radius: 22px; } }
 
 /* ---------- play ---------- */
+html:has(.play-wrap:not(:has(.result))),
+body:has(.play-wrap:not(:has(.result))) { overflow: hidden; height: 100%; overscroll-behavior: none; }
 .play-wrap { height: var(--vvh, 100dvh); display: flex; flex-direction: column; background: var(--bg); overflow: hidden; padding-top: env(safe-area-inset-top); }
 /* while answering, pin the screen to the visible area: with the iOS keyboard up the page would otherwise slide and leave the header off screen and a gap below. The result screen (which may scroll) stays in normal flow */
 .play-wrap:not(:has(.result)) { position: fixed; left: 0; right: 0; top: var(--vvt, 0px); overscroll-behavior: none; }
@@ -179,7 +181,7 @@ main.page { padding-top: 28px; padding-bottom: 64px; }
 .timer-bar i.low, .timer .low { background: var(--bad); color: var(--bad); }
 .timer span { min-width: 24px; text-align: right; }
 .turn { font-size: 13px; color: var(--muted); text-align: center; }
-.play-stage { flex: 1; min-height: 0; overflow-y: auto; display: grid; grid-auto-rows: max-content; gap: 10px; align-content: start; padding: 6px 0 12px; }
+.play-stage { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; display: grid; grid-auto-rows: max-content; gap: 10px; align-content: start; padding: 6px 0 12px; }
 .stage { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 16px; display: grid; gap: 12px; justify-items: center; text-align: center; }
 .stage-prompt { font-family: var(--f-display); font-size: clamp(16px, 2.4vw, 20px); font-weight: 500; letter-spacing: -0.01em; white-space: pre-line; }
 .stage-img { width: 100%; display: grid; place-items: center; }
@@ -216,7 +218,8 @@ main.page { padding-top: 28px; padding-bottom: 64px; }
 .reveal-bar i { display: block; height: 100%; background: var(--ink); width: 0; animation: grow linear forwards; }
 @keyframes grow { to { width: 100%; } }
 .reveal .btn { justify-self: end; }
-.play-answer { flex: none; background: var(--surface); border: 1px solid var(--line); border-bottom: 0; border-radius: 20px 20px 0 0; padding: 10px 14px calc(14px + env(safe-area-inset-bottom)); display: grid; gap: 10px; margin: 0 -2px; }
+.play-answer { flex: none; max-height: calc(var(--vvh, 100dvh) - 96px); overflow-y: auto; overscroll-behavior: contain; background: var(--surface); border: 1px solid var(--line); border-bottom: 0; border-radius: 20px 20px 0 0; padding: 10px 14px calc(14px + env(safe-area-inset-bottom)); display: grid; gap: 10px; margin: 0 -2px; }
+html[data-kb="1"] .play-answer { padding-bottom: 10px; }
 .hintbar { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
 .hintbar .btn { padding: 0 8px; font-size: 13px; min-height: 44px; }
 .pattern { text-align: center; font-size: 20px; letter-spacing: 0.1em; margin: 0; }
@@ -226,15 +229,15 @@ main.page { padding-top: 28px; padding-bottom: 64px; }
 .field input { flex: 1; min-width: 0; border: 0; outline: 0; font: inherit; font-size: 16px; background: transparent; min-height: 44px; }
 .field:focus-within { box-shadow: 0 0 0 3px rgba(200, 241, 105, 0.7); }
 .search { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; }
-.dd { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.dd { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; max-height: min(236px, calc(var(--vvh, 100dvh) * 0.34)); overflow-y: auto; overscroll-behavior: contain; }
 .dd-row { width: 100%; display: flex; gap: 10px; align-items: center; border: 0; background: transparent; padding: 8px 10px; min-height: 44px; border-radius: 10px; text-align: left; }
 .dd-row.on, .dd-row:hover { background: var(--surface-2); }
 .dd-flag { width: 24px; height: 16px; object-fit: cover; border-radius: 2px; }
 .dd-main { font-weight: 500; }
 .dd-sub { margin-left: auto; color: #8B8F84; font-size: 13px; }
-.dd-scroll { max-height: 236px; overflow-y: auto; overscroll-behavior: contain; }
-.grp { flex: none; width: 84px; min-width: 0; min-height: 32px; border: 0; border-left: 1px solid #E2E4DC; border-radius: 0; padding: 0 4px 0 10px; background: transparent; font: inherit; font-size: 13px; color: #8B8F84; text-overflow: ellipsis; cursor: pointer; }
-.grp.on { width: 132px; color: var(--ink); font-weight: 600; }
+.dd-scroll { max-height: min(236px, calc(var(--vvh, 100dvh) * 0.34)); overflow-y: auto; overscroll-behavior: contain; }
+.grp { flex: none; width: 96px; min-width: 0; min-height: 32px; border: 0; border-left: 1px solid #E2E4DC; border-radius: 0; padding: 0 4px 0 10px; background: transparent; font: inherit; font-size: 16px; color: #8B8F84; text-overflow: ellipsis; cursor: pointer; } /* 16px prevents iOS/iPadOS auto-zoom when tapping the select */
+.grp.on { width: 140px; color: var(--ink); font-weight: 600; }
 .grp:focus { outline: 0; }
 .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 @media (min-width: 900px) { .choices:not(.choices-sw) { grid-template-columns: 1fr 1fr; } }
@@ -432,7 +435,7 @@ main.page { padding-top: 28px; padding-bottom: 64px; }
   .fb-fab span { display: none; }
   .fb-fab { width: 44px; padding: 0; justify-content: center; }
 }
-.fb-fab.in-play { bottom: auto; top: calc(env(safe-area-inset-top) + 8px); right: 12px; width: 40px; min-height: 40px; padding: 0; justify-content: center; opacity: 0.85; box-shadow: none; }
+.fb-fab.in-play { bottom: auto; top: calc(var(--vvt, 0px) + env(safe-area-inset-top) + 8px); right: 12px; width: 40px; min-height: 40px; padding: 0; justify-content: center; opacity: 0.85; box-shadow: none; }
 .fb-fab.in-play span { display: none; }
 .fb-overlay { z-index: 60; }
 .fb-sub { font-size: 13px; }

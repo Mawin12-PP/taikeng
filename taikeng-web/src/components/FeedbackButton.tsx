@@ -31,7 +31,7 @@ export function FeedbackButton() {
 
   useEffect(() => {
     if (!open) return
-    const t = setTimeout(() => area.current?.focus(), 50)
+    const t = setTimeout(() => area.current?.focus({ preventScroll: true }), 50)
     const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false) }
     window.addEventListener('keydown', onKey)
     return () => { clearTimeout(t); window.removeEventListener('keydown', onKey) }
