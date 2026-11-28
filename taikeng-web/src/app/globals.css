@@ -167,21 +167,21 @@ body:has(.play-wrap:not(:has(.result))) { overflow: hidden; height: 100%; oversc
 .play-wrap { height: var(--vvh, 100dvh); display: flex; flex-direction: column; background: var(--bg); overflow: hidden; padding-top: env(safe-area-inset-top); }
 /* while answering, pin the screen to the visible area: with the iOS keyboard up the page would otherwise slide and leave the header off screen and a gap below. The result screen (which may scroll) stays in normal flow */
 .play-wrap:not(:has(.result)) { position: fixed; left: 0; right: 0; top: var(--vvt, 0px); overscroll-behavior: none; }
-.play { flex: 1; min-height: 0; display: flex; flex-direction: column; width: 100%; max-width: 760px; margin: 0 auto; padding: 8px max(14px, env(safe-area-inset-left)) 0 max(14px, env(safe-area-inset-right)); }
-.play-top { padding-right: 50px; display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center; }
+.play { flex: 1; min-height: 0; display: flex; flex-direction: column; width: 100%; padding: 8px 0 0; }
+.play-top { width: 100%; max-width: 760px; margin: 0 auto; padding-left: max(14px, env(safe-area-inset-left)); padding-right: calc(50px + max(14px, env(safe-area-inset-right))); display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center; }
 .prog { display: flex; gap: 3px; }
 .prog i { flex: 1; height: 5px; border-radius: 5px; background: var(--line); }
 .prog i.d { background: var(--ok); } .prog i.w { background: var(--bad); } .prog i.c { background: var(--ink); }
 .play-score { font-weight: 500; font-size: 14px; min-width: 32px; text-align: right; }
-.timer { display: flex; align-items: center; gap: 8px; margin: 10px 0 6px; font-size: 12px; color: var(--muted); }
+.timer { width: 100%; max-width: 760px; margin: 10px auto 6px; padding-left: max(14px, env(safe-area-inset-left)); padding-right: max(14px, env(safe-area-inset-right)); display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); }
 .timer-bar { flex: 1; height: 4px; border-radius: 4px; background: var(--line); overflow: hidden; }
 .timer-bar i { display: block; height: 100%; width: 100%; background: var(--ink); }
 @keyframes timerbar { from { width: 100%; } to { width: 0; } }
 .fb.old { opacity: 0.75; }
 .timer-bar i.low, .timer .low { background: var(--bad); color: var(--bad); }
 .timer span { min-width: 24px; text-align: right; }
-.turn { font-size: 13px; color: var(--muted); text-align: center; }
-.play-stage { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; display: grid; grid-auto-rows: max-content; gap: 10px; align-content: start; padding: 6px 0 12px; }
+.turn { width: 100%; max-width: 760px; margin: 0 auto; padding-left: max(14px, env(safe-area-inset-left)); padding-right: max(14px, env(safe-area-inset-right)); font-size: 13px; color: var(--muted); text-align: center; }
+.play-stage { flex: 1; min-height: 0; width: 100%; overflow-y: auto; overscroll-behavior: contain; display: grid; grid-auto-rows: max-content; gap: 10px; align-content: start; padding: 6px max(14px, env(safe-area-inset-right), calc((100% - 732px) / 2)) 12px max(14px, env(safe-area-inset-left), calc((100% - 732px) / 2)); }
 .stage { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 16px; display: grid; gap: 12px; justify-items: center; text-align: center; }
 .stage-prompt { font-family: var(--f-display); font-size: clamp(16px, 2.4vw, 20px); font-weight: 500; letter-spacing: -0.01em; white-space: pre-line; }
 .stage-img { width: 100%; display: grid; place-items: center; }
@@ -218,7 +218,7 @@ body:has(.play-wrap:not(:has(.result))) { overflow: hidden; height: 100%; oversc
 .reveal-bar i { display: block; height: 100%; background: var(--ink); width: 0; animation: grow linear forwards; }
 @keyframes grow { to { width: 100%; } }
 .reveal .btn { justify-self: end; }
-.play-answer { flex: none; max-height: calc(var(--vvh, 100dvh) - 96px); overflow-y: auto; overscroll-behavior: contain; background: var(--surface); border: 1px solid var(--line); border-bottom: 0; border-radius: 20px 20px 0 0; padding: 10px 14px calc(14px + env(safe-area-inset-bottom)); display: grid; gap: 10px; margin: 0 -2px; }
+.play-answer { flex: none; width: min(calc(100% - max(14px, env(safe-area-inset-left)) - max(14px, env(safe-area-inset-right)) + 4px), 736px); max-height: calc(var(--vvh, 100dvh) - 96px); overflow-y: auto; overscroll-behavior: contain; background: var(--surface); border: 1px solid var(--line); border-bottom: 0; border-radius: 20px 20px 0 0; padding: 10px 14px calc(14px + env(safe-area-inset-bottom)); display: grid; gap: 10px; margin: 0 auto; }
 html[data-kb="1"] .play-answer { padding-bottom: 10px; }
 .hintbar { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
 .hintbar .btn { padding: 0 8px; font-size: 13px; min-height: 44px; }
@@ -690,10 +690,11 @@ html[data-kb="1"] .play-answer { padding-bottom: 10px; }
 /* phones turned sideways: question on the left, answer pad on the right, each scrolling on its own.
    Stacked, the pad (hangman letters, word blocks) was taller than the ~375px screen and got cut off */
 @media (orientation: landscape) and (max-height: 500px) {
-  .play { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto auto minmax(0, 1fr); column-gap: 12px; max-width: none; }
-  .play > .play-top, .play > .timer, .play > .turn { grid-column: 1 / -1; }
-  .play > .play-stage { grid-column: 1; grid-row: 4; }
-  .play > .play-answer { grid-column: 2; grid-row: 4; min-height: 0; overflow-y: auto; align-content: start; border-radius: 20px; border-bottom: 1px solid var(--line); margin: 6px 0 calc(8px + env(safe-area-inset-bottom)); }
+  .play { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto auto minmax(0, 1fr); column-gap: 12px; padding: 8px max(14px, env(safe-area-inset-left)) 0 max(14px, env(safe-area-inset-right)); }
+  .play > .play-top, .play > .timer, .play > .turn { grid-column: 1 / -1; max-width: none; padding-left: 0; padding-right: 0; }
+  .play > .play-top { padding-right: 50px; }
+  .play > .play-stage { grid-column: 1; grid-row: 4; padding: 6px 0 12px; }
+  .play > .play-answer { grid-column: 2; grid-row: 4; width: auto; min-height: 0; overflow-y: auto; align-content: start; border-radius: 20px; border-bottom: 1px solid var(--line); margin: 6px 0 calc(8px + env(safe-area-inset-bottom)); }
   .play:not(:has(> .play-answer)) > .play-stage { grid-column: 1 / -1; }
   .hintbar { gap: 6px; }
   .hintbar .btn { white-space: nowrap; padding: 0 4px; min-height: 40px; }
