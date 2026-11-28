@@ -133,6 +133,7 @@ main.page { padding-top: 28px; padding-bottom: 64px; }
 
 /* ---------- setup sheet ---------- */
 .overlay { position: fixed; inset: 0; background: rgba(18, 19, 16, 0.5); z-index: 50; display: grid; align-items: end; justify-items: center; }
+@media (hover: none) { html:has(.overlay), body:has(.overlay) { overflow: hidden; overscroll-behavior: none; } }
 .sheet { width: 100%; max-width: 520px; background: var(--surface); border-radius: 22px 22px 0 0; padding: 12px 20px calc(20px + env(safe-area-inset-bottom)); display: grid; gap: 16px; max-height: min(92dvh, calc(var(--vvh, 100dvh) - 16px)); overflow: auto; overscroll-behavior: contain; }
 .sheet .grab { width: 38px; height: 4px; border-radius: 4px; background: #D6D9CE; justify-self: center; }
 .sheet-h { display: flex; gap: 12px; align-items: center; }
@@ -181,7 +182,7 @@ body:has(.play-wrap:not(:has(.result))) { overflow: hidden; height: 100%; oversc
 .timer-bar i.low, .timer .low { background: var(--bad); color: var(--bad); }
 .timer span { min-width: 24px; text-align: right; }
 .turn { width: 100%; max-width: 760px; margin: 0 auto; padding-left: max(14px, env(safe-area-inset-left)); padding-right: max(14px, env(safe-area-inset-right)); font-size: 13px; color: var(--muted); text-align: center; }
-.play-stage { flex: 1; min-height: 0; width: 100%; overflow-y: auto; overscroll-behavior: contain; display: grid; grid-auto-rows: max-content; gap: 10px; align-content: start; padding: 6px max(14px, env(safe-area-inset-right), calc((100% - 732px) / 2)) 12px max(14px, env(safe-area-inset-left), calc((100% - 732px) / 2)); }
+.play-stage { flex: 1; min-height: 0; width: 100%; overflow-y: auto; overscroll-behavior: contain; display: grid; grid-template-columns: minmax(0, 732px); justify-content: center; grid-auto-rows: max-content; gap: 10px; align-content: start; padding: 6px max(14px, env(safe-area-inset-right)) 12px max(14px, env(safe-area-inset-left)); }
 .stage { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 16px; display: grid; gap: 12px; justify-items: center; text-align: center; }
 .stage-prompt { font-family: var(--f-display); font-size: clamp(16px, 2.4vw, 20px); font-weight: 500; letter-spacing: -0.01em; white-space: pre-line; }
 .stage-img { width: 100%; display: grid; place-items: center; }
@@ -319,7 +320,7 @@ html[data-kb="1"] .play-answer { padding-bottom: 10px; }
 .stat-row div { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 6px 8px; text-align: center; display: grid; }
 .stat-row b { font-family: var(--f-mono); font-weight: 500; font-size: 18px; }
 .stat-row small { color: var(--muted); font-size: 11px; }
-.review { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; align-content: start; min-height: 0; overflow-y: auto; }
+.review { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; align-content: start; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
 .review li { display: flex; align-items: center; gap: 6px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 6px 8px; min-width: 0; }
 .review .ok, .review .no { width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center; color: #fff; flex: none; }
 .review .ok { background: var(--ok); } .review .no { background: var(--bad); }
@@ -693,7 +694,7 @@ html[data-kb="1"] .play-answer { padding-bottom: 10px; }
   .play { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto auto minmax(0, 1fr); column-gap: 12px; padding: 8px max(14px, env(safe-area-inset-left)) 0 max(14px, env(safe-area-inset-right)); }
   .play > .play-top, .play > .timer, .play > .turn { grid-column: 1 / -1; max-width: none; padding-left: 0; padding-right: 0; }
   .play > .play-top { padding-right: 50px; }
-  .play > .play-stage { grid-column: 1; grid-row: 4; padding: 6px 0 12px; }
+  .play > .play-stage { grid-column: 1; grid-row: 4; grid-template-columns: minmax(0, 1fr); padding: 6px 0 12px; }
   .play > .play-answer { grid-column: 2; grid-row: 4; width: auto; min-height: 0; overflow-y: auto; align-content: start; border-radius: 20px; border-bottom: 1px solid var(--line); margin: 6px 0 calc(8px + env(safe-area-inset-bottom)); }
   .play:not(:has(> .play-answer)) > .play-stage { grid-column: 1 / -1; }
   .hintbar { gap: 6px; }

@@ -248,7 +248,6 @@ export function GameRunner({ config }: { config: MatchConfig }) {
   const bank = useRef<{ items: any[]; pool: any[]; ctx: any; rnd: () => number } | null>(null)
   const [reward, setReward] = useState<{ tokens: number; bonus: number; pending: boolean; error?: string; capped?: boolean }>({ tokens: 0, bonus: 0, pending: true })
   const matchToken = useRef<string | null>(null)
-  const stageRef = useRef<HTMLDivElement | null>(null)
 
   // load + build
   useEffect(() => {
@@ -665,12 +664,7 @@ export function GameRunner({ config }: { config: MatchConfig }) {
   const finishBoard = (ok: boolean, opts?: { points?: number; scale?: number; note?: string }) => resolve(ok, ok ? 'ok' : 'wrong', '', opts)
 
   return (
-    <div
-      className={'play' + (phase === 'reveal' ? ' is-reveal' : '')}
-      onWheel={e => {
-        if (e.target === e.currentTarget && stageRef.current) stageRef.current.scrollTop += e.deltaY
-      }}
-    >
+    <div className={'play' + (phase === 'reveal' ? ' is-reveal' : '')}>
       <header className="play-top">
         <button className="icon-btn" onClick={() => setConfirmExit(true)} aria-label="ออกจากเกม (Esc)" title="ออกจากเกม · Esc"><Icon name="x" /></button>
         <div className="prog" aria-label={'ข้อ ' + (idx + 1) + ' จาก ' + total}>
@@ -688,7 +682,7 @@ export function GameRunner({ config }: { config: MatchConfig }) {
       </div>
       {duel && <p className="turn">ตาของผู้เล่น {player + 1} · ข้อ {Math.floor(idx / 2) + 1} / {perPlayer}</p>}
 
-      <div ref={stageRef} className={'play-stage' + (boardInput ? ' has-board' : '')}>
+      <div className={'play-stage' + (boardInput ? ' has-board' : '')}>
         <StageView q={q} hint={hint} progress={progress} done={phase === 'reveal'} videoTick={videoTick} onPlay={playStage} onVideoReplay={replayVideo} onClip={playClipHint} onSolo={playSolo} />
         {q.input.type === 'chain' && <ChainBoard key={q.id} start={q.input.start} end={q.input.end} mode={q.input.mode} names={q.input.names} hint={hint} onFinish={finishBoard} done={phase !== 'question'} />}
         {q.input.type === 'pin' && <PinBoard key={q.id} lat={q.input.lat} lon={q.input.lon} thai={q.input.thai} hint={hint} onFinish={finishBoard} done={phase !== 'question'} />}

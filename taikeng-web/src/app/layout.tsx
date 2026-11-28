@@ -5,6 +5,7 @@ import './bg.css'
 import { FeedbackButton } from '@/components/FeedbackButton'
 import { UiSound } from '@/components/UiSound'
 import { ThemeSync } from '@/components/ThemeSync'
+import { ScrollAssist } from '@/components/ScrollAssist'
 
 export const metadata: Metadata = {
   title: 'ทายเก่ง · เกมความรู้',
@@ -35,6 +36,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <UiSound />
         <ThemeSync />
+        <ScrollAssist />
         {children}
         <FeedbackButton />
       </body>
