@@ -47,18 +47,60 @@ function reveal(s: S, i: number) {
   s.made++
 }
 
+const USED_KEY = 'taikeng:codenames:used:v1'
+type UsedPools = { easy: Set<string>; hard: Set<string> }
+
+function loadUsed(): UsedPools {
+  try {
+    if (typeof localStorage === 'undefined') return { easy: new Set(), hard: new Set() }
+    const raw = JSON.parse(localStorage.getItem(USED_KEY) ?? 'null')
+    return {
+      easy: new Set(Array.isArray(raw?.easy) ? raw.easy : []),
+      hard: new Set(Array.isArray(raw?.hard) ? raw.hard : []),
+    }
+  } catch {
+    return { easy: new Set(), hard: new Set() }
+  }
+}
+
+function saveUsed(used: UsedPools) {
+  try {
+    if (typeof localStorage === 'undefined') return
+    localStorage.setItem(USED_KEY, JSON.stringify({ easy: [...used.easy], hard: [...used.hard] }))
+  } catch {}
+}
+
+/** Draw `count` words without repeating until the pool is exhausted, then reset the cycle. */
+function drawWords(pool: string[], count: number, used: Set<string>, rnd: () => number): string[] {
+  const fresh = pool.filter(w => !used.has(w))
+  let picked: string[]
+  if (fresh.length >= count) {
+    picked = shuffled(fresh, rnd).slice(0, count)
+  } else {
+    const first = shuffled(fresh, rnd)
+    used.clear()
+    const firstSet = new Set(first)
+    const rest = shuffled(pool.filter(w => !firstSet.has(w)), rnd).slice(0, count - first.length)
+    picked = [...first, ...rest]
+  }
+  for (const w of picked) used.add(w)
+  return picked
+}
+
 const logic: GameLogic<S> = {
   id: 'codenames', title: 'รหัสลับแห่งยุทธภพ', icon: 'grid', min: 1, max: 10,
   blurb: 'ใช้ 2 จอ: จอกลางให้ผู้เล่นแตะเปิดคำ และจอหัวหน้าทีม 1 เครื่องที่หัวหน้าทั้งสองทีมดูร่วมกัน หัวหน้าใบ้ด้วยปากเปล่า 1 คำ + 1 ตัวเลข',
   check: n => (n > 1 ? `ตอนนี้มีมือถือในห้อง ${n} เครื่อง ทุกเครื่องจะเห็นเฉลย ใช้แค่เครื่องเดียวสำหรับหัวหน้าทีม` : null),
   options: [{ key: 'level', label: 'ระดับคำ', type: 'pick', def: 'mix', choices: [{ v: 'easy', label: 'ง่าย' }, { v: 'mix', label: 'ผสม' }, { v: 'hard', label: 'ยาก' }], hint: 'ง่าย = ของใกล้ตัว · ยาก = คำนามธรรมหรือคำที่ตีความได้หลายทาง' }],
   setup(_players, o, data, ctx) {
-    // words from public/party/codenames.json: everyday Thai nouns, no brands, celebrities or transliterated English
+    // words from public/party/codenames.json: Thai words, no brands, celebrities or transliterated English
     const easy = data.sets?.easy ?? [], hard = data.sets?.hard ?? []
-    const picked = o.level === 'easy' ? shuffled(easy, ctx.rnd).slice(0, 25)
-      : o.level === 'hard' ? shuffled(hard, ctx.rnd).slice(0, 25)
-      : [...shuffled(easy, ctx.rnd).slice(0, 13), ...shuffled(hard, ctx.rnd).slice(0, 12)]
+    const used = loadUsed()
+    const picked = o.level === 'easy' ? drawWords(easy, 25, used.easy, ctx.rnd)
+      : o.level === 'hard' ? drawWords(hard, 25, used.hard, ctx.rnd)
+      : [...drawWords(easy, 10, used.easy, ctx.rnd), ...drawWords(hard, 15, used.hard, ctx.rnd)]
     if (picked.length < 25) throw new Error('คลังคำไม่พอ')
+    saveUsed(used)
     const words = shuffled(picked, ctx.rnd)
     const start: T = ctx.rnd() < 0.5 ? 'r' : 'b'
     const key = shuffled<K>([...Array(9).fill(start), ...Array(8).fill(other(start)), ...Array(7).fill('n'), 'a'], ctx.rnd)
