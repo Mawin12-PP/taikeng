@@ -9,6 +9,7 @@ import onenight from './games/onenight'
 import werewolf from './games/werewolf'
 import avalon from './games/avalon'
 import blades from './games/blades'
+import poker from './games/poker'
 
 export type GameMod = {
   logic: GameLogic
@@ -31,6 +32,6 @@ export type GameMod = {
 }
 
 const SOON = new Set<string>() // ids of games listed but not playable yet
-export const GAMES: GameMod[] = [codenames, hues, insider, coup, onenight, werewolf, avalon, blades]
+export const GAMES: GameMod[] = [codenames, hues, insider, coup, onenight, werewolf, avalon, blades, poker]
   .map(g => (SOON.has(g.logic.id) ? { ...g, soon: true } : g))
 export const gameById = (id: string | null | undefined) => GAMES.find(g => g.logic.id === id)

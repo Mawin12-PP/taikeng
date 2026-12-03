@@ -11,4 +11,5 @@ export const BG_CATALOG: BgInfo[] = [
   { id: 'werewolf', title: 'อาถรรพ์หมู่บ้านหมาป่าโลหิต', icon: 'paw', players: '4–10 คน', tagline: 'กลางคืนหมาป่าล่า กลางวันโหวตแขวนคอ' },
   { id: 'avalon', title: 'ตำนานอัศวินพิชิตไส้ศึก', icon: 'swords', players: '5–10 คน', tagline: 'ฝ่ายดีทำภารกิจ ฝ่ายร้ายแฝงตัวทำลาย' },
   { id: 'blades', title: 'ศึกบุปผาซ่อนคมดาบ', icon: 'heart', players: '5–10 คน', tagline: 'ปกป้องกุหลาบขาวจากฝ่ายดาบ' },
+  { id: 'poker', title: 'ยุทธจักรเซียนพนัน', icon: 'coins', players: '2–10 คน', tagline: 'โป๊กเกอร์ไพ่จริง + ชิปดิจิทัล: จอกลางคุม Pot เทิร์น ที่นั่ง และสรุปโอนเงิน · มือถือกด Bet / Call / Raise' },
 ]

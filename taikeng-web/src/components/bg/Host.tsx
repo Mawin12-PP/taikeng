@@ -60,7 +60,9 @@ export function Host({ game: wantGame }: { game?: string } = {}) {
   const sendTimer = useRef<any>(null)
 
   const ctxOf = useCallback((s: Saved): Ctx => {
-    const ids = s.game?.ids ?? s.players.map(p => p.id)
+    const base = s.game?.ids ?? s.players.map(p => p.id)
+    const mod = s.game ? gameById(s.game.id) : null
+    const ids = mod?.anyJoin ? [...new Set([...base, ...s.players.map(p => p.id)])] : base
     return { now: Date.now(), players: ids.map(id => s.players.find(p => p.id === id) ?? { id, name: '?' }), rnd: Math.random }
   }, [])
 
@@ -110,7 +112,7 @@ export function Host({ game: wantGame }: { game?: string } = {}) {
     if (!s.game) return 'ยังไม่ได้เริ่มเกม'
     const mod = gameById(s.game.id)
     if (!mod) return
-    if (by !== HOST && !s.game.ids.includes(by)) return 'คุณไม่ได้อยู่ในเกมนี้'
+    if (by !== HOST && !s.game.ids.includes(by) && !(mod.anyJoin && s.players.some(p => p.id === by))) return 'คุณไม่ได้อยู่ในเกมนี้'
     if (s.game.look && by !== HOST) return 'รอจอกลางกดเริ่มเกมก่อน'
     const next = structuredClone(s.game.s)
     const e = mod.logic.act(next, by, a, ctxOf(s))
@@ -195,7 +197,7 @@ export function Host({ game: wantGame }: { game?: string } = {}) {
   }, [commit, ctxOf])
 
   const s = st.current
-  const ui = useMemo(() => ({ players: s?.players ?? [], offset: 0, myId: '', online }), [s?.players, online, s?.at]) // eslint-disable-line react-hooks/exhaustive-deps
+  const ui = useMemo(() => ({ players: s?.players ?? [], offset: 0, myId: '', online, room: s?.code }), [s?.players, online, s?.at, s?.code]) // eslint-disable-line react-hooks/exhaustive-deps
 
   if (!s) return <div className="party-center"><div className="spinner" /></div>
 
@@ -303,10 +305,16 @@ export function Host({ game: wantGame }: { game?: string } = {}) {
               {mod.joinNote ? <p className="note bg-joinnote"><Icon name="phone" size={16} />{mod.joinNote}</p>
                 : n === 0 && <p className="muted small">สแกน QR หรือเปิดลิงก์ด้านบนบนมือถือ</p>}
               <ol className="bg-seat">
-                {s.players.map(p => (
+                {s.players.map((p, i) => (
                   <li key={p.id} className={online.has(p.id) || p.id.startsWith('l') ? '' : 'off'}>
                     <span className="grow">{p.name}{p.id.startsWith('l') && <small className="muted"> · ไม่มีมือถือ</small>}</span>
-                    <button className="icon-btn" aria-label={'นำ ' + p.name + ' ออก'} onClick={() => commit(x => { x.players = x.players.filter(v => v.id !== p.id); x.kicked.push(p.id) })}><Icon name="x" size={14} /></button>
+                    {n > 1 && (
+                      <span className="bg-seat-mv">
+                        <button className="icon-btn sm" disabled={i === 0} aria-label={'เลื่อน ' + p.name + ' ขึ้น'} onClick={() => commit(x => { [x.players[i - 1], x.players[i]] = [x.players[i], x.players[i - 1]] })}><Icon name="up" size={14} /></button>
+                        <button className="icon-btn sm" disabled={i === n - 1} aria-label={'เลื่อน ' + p.name + ' ลง'} onClick={() => commit(x => { [x.players[i], x.players[i + 1]] = [x.players[i + 1], x.players[i]] })}><Icon name="down" size={14} /></button>
+                      </span>
+                    )}
+                    <button className="icon-btn sm" aria-label={'นำ ' + p.name + ' ออก'} onClick={() => commit(x => { x.players = x.players.filter(v => v.id !== p.id); x.kicked.push(p.id) })}><Icon name="x" size={14} /></button>
                   </li>
                 ))}
               </ol>

@@ -10,6 +10,7 @@ export type UiCtx = {
   offset: number
   myId: string
   online: Set<string>
+  room?: string
 }
 export const Ui = createContext<UiCtx>({ players: [], offset: 0, myId: '', online: new Set() })
 export const useUi = () => useContext(Ui)
