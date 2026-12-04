@@ -552,8 +552,11 @@ function loadYouTubeApi(): Promise<YTNamespace> {
   if (ytApiPromise) return ytApiPromise
   ytApiPromise = new Promise<YTNamespace>((resolve, reject) => {
     const prev = window.onYouTubeIframeAPIReady
+    // drop a failed script tag, or the next question will not request it again
+    const dropScript = () => document.querySelector('script[src*="youtube.com/iframe_api"]')?.remove()
     const timeout = setTimeout(() => {
       ytApiPromise = null
+      dropScript()
       reject(new Error('YouTube API timeout'))
     }, 10000)
     window.onYouTubeIframeAPIReady = () => {
@@ -572,6 +575,7 @@ function loadYouTubeApi(): Promise<YTNamespace> {
       s.onerror = () => {
         clearTimeout(timeout)
         ytApiPromise = null
+        dropScript()
         reject(new Error('YouTube API script failed'))
       }
       document.head.appendChild(s)
@@ -610,6 +614,8 @@ export function VideoStage({
   const seekTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
   const startSecRef = useRef<number | null>(video.start > 0 ? video.start : null)
   const unmutedRef = useRef(unmuted)
+  // shown with the error message so a player's screenshot tells us why it failed
+  const errRef = useRef('play')
   const doneRef = useRef(done)
   const seekingRef = useRef(false)
   const [status, setStatus] = useState<'loading' | 'playing' | 'paused' | 'blocked' | 'error'>('loading')
@@ -751,8 +757,9 @@ export function VideoStage({
                 setStatus('paused')
               }
             },
-            onError: () => {
+            onError: (ev: { data: number }) => {
               if (!alive) return
+              errRef.current = 'YT' + ev.data
               clearTimers()
               setStatus('error')
               onReadyStatus?.(true)
@@ -761,8 +768,9 @@ export function VideoStage({
         })
         playerRef.current = player
       })
-      .catch(() => {
+      .catch((e: Error) => {
         if (!alive) return
+        errRef.current = e.message
         setStatus('error')
         onReadyStatus?.(true)
       })
@@ -820,7 +828,7 @@ export function VideoStage({
   }, [replayTick, unmuted, done, status, playSnippet])
 
   if (status === 'error') {
-    return <div className="stage-img-bad"><Icon name="alert" />โหลดวิดีโอไม่ได้ กดข้ามได้เลย</div>
+    return <div className="stage-img-bad"><Icon name="alert" />โหลดวิดีโอไม่ได้ กดข้ามได้เลย (รหัส: {errRef.current})</div>
   }
 
   const activeFilter = done ? undefined : filter
