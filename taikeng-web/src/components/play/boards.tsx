@@ -681,6 +681,10 @@ export function VideoStage({
     setStatus('loading')
     onReadyStatus?.(false)
 
+    // YouTube refuses embeds with no referrer (error 153). The site stays 'no-referrer' otherwise: translate.google.com audio needs it.
+    const referrer = document.querySelector('meta[name="referrer"]')
+    referrer?.setAttribute('content', 'strict-origin-when-cross-origin')
+
     loadYouTubeApi()
       .then(YT => {
         if (!alive || !mountEl) return
@@ -777,6 +781,7 @@ export function VideoStage({
 
     return () => {
       alive = false
+      referrer?.setAttribute('content', 'no-referrer')
       clearTimers()
       try { playerRef.current?.destroy() } catch {}
       playerRef.current = null
