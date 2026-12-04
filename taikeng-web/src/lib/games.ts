@@ -531,7 +531,7 @@ const spellingBee: GameDef = {
 
 const anagram: GameDef = {
   id: 'anagram', category: 'word', title: 'Anagram Scramble', tagline: 'เรียงตัวอักษรให้เป็นคำ', icon: 'shuffle',
-  status: 'live', timer: 40, input: 'drag', how: 'แตะตัวอักษรที่สลับกัน เรียงให้เป็นคำศัพท์ตามความหมายภาษาไทย',
+  status: 'live', timer: 40, input: 'drag', how: 'แตะตัวอักษรที่สลับกัน เรียงให้เป็นคำศัพท์ กดใบ้เพื่อดูคำแปล',
   filters: wordFilters(), load: loadWords,
   build: (pool, _c, n, rnd) => take(pool, n, rnd).map(w => {
     let letters = shuffle(w.word.split(''), rnd)
@@ -539,10 +539,10 @@ const anagram: GameDef = {
     while (letters.join('') === w.word && guard++ < 10) letters = shuffle(letters, rnd)
     return {
       id: w.word,
-      stage: { prompt: 'เรียงตัวอักษรให้เป็นคำที่แปลว่า', text: w.th, sub: w.hintTh },
+      stage: { prompt: 'เรียงตัวอักษรให้เป็นคำ' },
       input: { type: 'letters', letters, length: w.word.length },
-      answers: [w.word], reveal: { answer: w.word, note: w.hintEn },
-      hints: [H('ขึ้นต้นด้วยตัว ' + w.word[0]), H('ขึ้นต้นด้วยตัว ' + w.word[0] + ' และลงท้ายด้วยตัว ' + w.word[w.word.length - 1])],
+      answers: [w.word], reveal: { answer: w.word, note: w.th + ' · ' + w.hintEn },
+      hints: [H('แปลว่า ' + w.th), H('ขึ้นต้นด้วยตัว ' + w.word[0] + ' และลงท้ายด้วยตัว ' + w.word[w.word.length - 1])],
     } as Question
   }),
 }
